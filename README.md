@@ -5,6 +5,8 @@
 
 [启动新项目并使用 OptimizationRSI](OptimizationRSI/README.md) · [查看整体框架](framework.md)
 
+开始项目前，先执行 [GPU 硬件验收技能](skills/gpu-hardware-acceptance/SKILL.md)。项目必测项全部通过后，才进入调研、复现和优化。异常、待确认或未测时，先排查并复测。
+
 [FA4 PR3109 与 PR3132 测试归档](projects/FA4/archive/2026-11-23/README.md) · [FA4 测量知识](knowledge/confirmed/fa4-sm120-operator-measurement-and-archiving.md)
 
 # 说明
