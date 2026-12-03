@@ -21,6 +21,10 @@
 
 先准备主模型、草稿和 tokenizer 版本、服务镜像 digest、实际 argv/env、物理 GPU UUID 和 RDMA 映射。三组使用同样的主模型、tokenizer、业务模板、真实投机验证与二机资源预算。保留三种部署所需的各角色设置。源配方不可统一的差异逐项登记，解释时按整套服务方案比较，避免把差异全归因到拓扑。
 
+E01 入口从 `python benchmarks/render_replica_ingress.py --bind NODE_A --replica-a NODE_A --replica-b NODE_B > nginx.conf` 渲染，NODE_A/B 均使用已分配主机的内网 IP。先分别检查 28181/28182 上的模型和流式响应，再用实验独占的有标签容器以 host 网络加载此配置到 28180。代理不合并流式响应；按 AgentX 的 `X-Correlation-ID` 固定一个会话的后端，保留每个后端的请求数与状态码。错误请求保留在 AgentX 记录中。基准前用两组不同相关 ID 确认两个后端均可达，另在日志确认同一 ID 的连续请求命中同一后端。启动容器前先用当前 NGINX 运行时执行 `nginx -t -c /etc/nginx/nginx.conf`。
+
+E02 使用 [launch-two-node-instance.sh](launch-two-node-instance.sh) 在两台节点分别以 rank 0、rank 1 启动，默认 TP16/DCP8，API 仅由 rank 0 提供。按已验收的控制网和 RDMA 设备设置 `NCCL_SOCKET_IFNAME`、`NCCL_IB_HCA` 等参数。使用固定镜像先核对 `vllm serve --help`、模型及草稿身份，随后用启动日志和 NCCL 证据确认 16 rank、跨机 RDMA 及两个节点的资源参与。TP8×PP2 是显式备选 `PARALLEL_LAYOUT=tp8pp2`，需单独记录实际可用性。 [vLLM 多节点 multiprocessing 指南](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/)
+
 ## AgentX 压测
 
 - [InferenceX Standalone AgentX 指南](https://github.com/SemiAnalysisAI/InferenceX/blob/main/inferencex-e2e/docs/agentx-standalone.md)。固定 `agentx-harness==1.0.14`、`agentx` 场景、`semianalysis_cc_traces_weka_062126` 数据集、并发 20、种子 42。冻结数据集 resolved revision、缓存位置和 profile 解析后配置。
