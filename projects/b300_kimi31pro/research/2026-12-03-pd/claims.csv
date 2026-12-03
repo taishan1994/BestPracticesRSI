@@ -1,0 +1,18 @@
+claim_id,statement,claim_type,as_of,confidence,evidence_ids,counter_evidence_ids,derivation,notes
+c-b300-layout,官方 B300 PD 配方按一个 TP8+DCP8 worker 对应一台 B300 组织。,spec,2026-12-03,high,e-vllm-recipe-1,,,外部来源身份；本地 GPU 结果未测。
+c-b300-points,B300 配方提供 1P1D、1P3D、1P2D、2P3D、4P5D 的并发参考点。,spec,2026-12-03,medium,e-vllm-recipe-1,,从官方完整 YAML 的 b300_agentx_pd.runbook 表读取；摘录仅保存布局识别。,外部来源身份；本地 GPU 结果未测。
+c-runtime,本轮 B300 参考的 Dynamo 身份为 ec06c09e7232e24f6faeec4069acdc61e4379916。,spec,2026-12-03,high,e-vllm-recipe-2,,,外部来源身份；本地 GPU 结果未测。
+c-draft,正式 DSpark 草稿为滑窗 GQA 结构，接受长度计数包含 bonus token。,spec,2026-12-03,high,e-dspark-1;e-dspark-2,,,外部来源身份；本地 GPU 结果未测。
+c-sampling,服务 block rejection 与性能 synthetic acceptance 在配方中分别定义。,spec,2026-12-03,medium,e-vllm-recipe-3,,核对 YAML 的 json_args 与 Throughput measurement only 小节；真实 block 路径与合成吞吐不共用结果身份。,外部来源身份；本地 GPU 结果未测。
+c-kv-path,B300 原始配方明确使用 EFA 和按 rank 贡献的 host KV segment。,spec,2026-12-03,high,e-infx-measured-1;e-infx-measured-2,,,外部来源身份；本地 GPU 结果未测。
+c-renderer-gap,本次 c64 渲染只展开一个 P 和一个 D，路由输出 round-robin，完整 worker 数须结合 runbook。,spec,2026-12-03,high,e-renderer-c64-1;e-renderer-c64-2;e-renderer-c64-3;e-renderer-c64-4;e-vllm-recipe-4,,,外部来源身份；本地 GPU 结果未测。
+c-version-drift,较早测量版本与 12 月配置在镜像专用开关上发生变化，不能默认性能相同。,spec,2026-12-03,medium,e-infx-measured-5;e-infx-updated-1,,"比较原始文件 SHA256 和标识符集合，移除的 K31 类变量为 ['K31_CPU1', 'K31_DCPV8', 'K31_E32', 'K31_EXP8', 'K31_EXP8W', 'K31_KDA8', 'K31_KDA8_LEAN', 'K31_KDA8_TABLE', 'K31_NP1', 'K31_NP1_MAX_REQS', 'K31_S20J', 'K31_S20OPU', 'K31_S20QAF', 'K31_S21E32W', 'K31_S21N8', 'K31_S21T8M', 'K31_S21T8T', 'K31_S21W40', 'K31_S22DG', 'K31_S22IP', 'K31_S22LC', 'K31_S22SP', 'K31_S22T56', 'K31_S23DR', 'K31_S23G4', 'K31_S23KS', 'K31_S24FM', 'K31_S30K', 'K31_S31AR', 'K31_S31DG', 'K31_S31FC', 'K31_S31MK', 'K31_T8M', 'K31_T8T', 'K31_T8T_POLL0', 'K31_T8T_SD15', 'K31_T8T_VOTE', 'K31_TCS', 'K31_TCS45', 'K31_W112', 'VLLM_K31_WIDE_ENGINES']。需要重新测量影响。",外部来源身份；本地 GPU 结果未测。
+c-sglang-b300,SGLang cookbook 报告 B300 1P1D 的阶段测量，含 P 362093 tok/s 与 D 2583 tok/s。,measurement,2026-12-03,medium,e-sglang-cookbook-1;e-sglang-cookbook-2;e-sglang-cookbook-3,,条件从同表标题读取，P 为90%前缀命中、C32；D为8K、batch64。属于来源观测。,外部来源身份；本地 GPU 结果未测。
+c-sglang-handoff,SGLang cookbook 要求 D 重启后同步重启 P，刷新交接映射。,spec,2026-12-03,high,e-sglang-cookbook-4,,,外部来源身份；本地 GPU 结果未测。
+c-sglang-memory,SGLang cookbook 给出 TP8 KDA 每请求每 rank 约52 MB的状态估算。,spec,2026-12-03,medium,e-sglang-cookbook-6,,沿用文档限定平台、配置与估算口径，不能替代本地容量剖析。,外部来源身份；本地 GPU 结果未测。
+c-gb300-layout,GB300 官方 TP8+DCP8 配方包含1P5D，worker跨两个4-GPU tray。,spec,2026-12-03,medium,e-renderer-gb300-1;e-vllm-recipe-2,,来自官方完整 YAML gb300_agentx_pd.runbook；渲染摘要仅用于确认 point 身份。,外部来源身份；本地 GPU 结果未测。
+c-gb300-dep,较早 GB300 DEP16 为TP1×DP16×EP16，每侧16GPU，不使用DCP。,spec,2026-12-03,medium,e-vllm-recipe-2,,从独立 gb300_agentx_pd_dep16 段读取；该段使用旧镜像与preview草稿，不能继承新PD配置的测量。,外部来源身份；本地 GPU 结果未测。
+c-gb300-sglang,SGLang 官方报告 GB300 NVL72 的分档 PD AgentX 配置。,spec,2026-12-03,medium,e-sglang-blog-1;e-sglang-blog-2,,完整博客与cookbook核对了多种worker布局和固定接受长度条件；外部测量不迁移为B300成绩。,外部来源身份；本地 GPU 结果未测。
+c-optimization,RecoverSSM、容量预算、分块、路由与EPLB形成待验证优化假设。,prediction,2026-12-03,medium,e-infx-measured-3;e-infx-measured-4;e-infx-updated-3,,按官方配置提出单因素消融，仅表示候选设计，未声称本机收益。,外部来源身份；本地 GPU 结果未测。
+c-measured-sweep,vLLM PR 70188 的作者报告固定版本 sweep 六个性能点、五次 GSM8K 测试通过。,attribution,2026-12-03,medium,e-vllm-pr-status-1,,作者测试说明，尚未取得全部逐请求原始记录独立重算。,外部来源身份；本地 GPU 结果未测。
+c-later-gap,InferenceX PR 5175 的近期文本仍将后续 sweep 的 TTFT 标为待更新。,attribution,2026-12-03,high,e-infx-pr-status-1;e-infx-pr-status-2,,,外部来源身份；本地 GPU 结果未测。

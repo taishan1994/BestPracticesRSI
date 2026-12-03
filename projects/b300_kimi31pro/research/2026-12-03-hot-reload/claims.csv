@@ -1,0 +1,8 @@
+claim_id,statement,claim_type,as_of,confidence,evidence_ids,counter_evidence_ids,derivation,notes
+c-sglang-state,SGLang53817为Draft，当前plugin-first，不能视为正式镜像通用能力。,attribution,2026-12-03,medium,e-sglang-hot-1,,,外部方法与作者测试身份；本地GPU效果未验证。
+c-sglang-scope,当前插件不覆盖attention DP/PP或prefill/draft graphs，Kimi PD组合须另适配。,attribution,2026-12-03,medium,e-sglang-hot-2;e-sglang-hot-3,,,外部方法与作者测试身份；本地GPU效果未验证。
+c-efficiency,热替换减少实验启动成本，不是直接提升服务吞吐。,attribution,2026-12-03,medium,e-sglang-hot-4,,,外部方法与作者测试身份；本地GPU效果未验证。
+c-plugin-validation,固定README的新插件只有CPU adapter tests，旧原型成绩未在新插件复测。,attribution,2026-12-03,medium,e-plugin-pin-2;e-plugin-pin-3,,,外部方法与作者测试身份；本地GPU效果未验证。
+c-candidate,候选通过make_forward返回可替换forward，需保持有效签名与语义。,attribution,2026-12-03,medium,e-plugin-pin-1,,,外部方法与作者测试身份；本地GPU效果未验证。
+c-tkcc-mechanism,TKCC替换forward并重捕图，恢复基线也重捕图；避免重新加载模型。,attribution,2026-12-03,medium,e-tkcc-1;e-tkcc-2;e-tkcc-3,,,外部方法与作者测试身份；本地GPU效果未验证。
+c-tkcc-tier,TKCC使用测量分层且热替换仍需时间；实验吞吐与输出TPS不同。,attribution,2026-12-03,medium,e-tkcc-4;e-tkcc-5,,论文§4.2 Table1和Figure3：MiniMax-M3.1-Flash/TRT-LLM统计非本项目Kimi成绩。,外部方法与作者测试身份；本地GPU效果未验证。

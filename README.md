@@ -5,6 +5,24 @@
 
 [启动新项目并使用 OptimizationRSI](OptimizationRSI/README.md) · [查看整体框架](framework.md)
 
+[RSI 迭代观察台 Dashboard](dashboard/README.md)：在仓库根目录运行 `python -m dashboard serve --port 8765`，打开 `http://127.0.0.1:8765`，查看每轮优化、经验与框架变更；支持导出离线 HTML。
+
+[参考方法论 · 从华为昇腾 DeepSeek 部署实践提炼优化流程](knowledge/methodologies/ascend-deepseek-deployment.md)
+
+[参考方法论 · 沐曦参与的异构 PD 推理与 KV 状态管理](knowledge/methodologies/metax-heterogeneous-pd-serving.md)
+
+[参考方法论 · SGLang 与蚂蚁 H20 部署、专家均衡和通信计算重叠](knowledge/methodologies/sglang-antgroup-h20-deepseek.md)
+
+[参考方法论 · DaoCloud vLLM SLA 达标、profile 诊断与组合回归](knowledge/methodologies/daocloud-vllm-deepseek-v32-sla.md)
+
+[参考方法论 · Together Compiler 与 SGLang 常驻引擎、forward 热替换](knowledge/methodologies/persistent-engine-forward-hot-reload.md)
+
+[参考方法论 · 智谱 Infra Agent 密集反馈与优化骨架](knowledge/methodologies/zhipu-infra-agent-dense-feedback.md)
+
+[参考方法论 · SEIS 跨轮继承、研究检查点与评估审计](knowledge/methodologies/seis-self-evolving-inference-systems.md)
+
+[2026-12-03 仓库更新记录](docs/updates/2026-12-03.md)
+
 开始项目前，先执行 [GPU 硬件验收技能](skills/gpu-hardware-acceptance/SKILL.md)。项目必测项全部通过后，才进入调研、复现和优化。异常、待确认或未测时，先排查并复测。
 
 [FA4 PR3109 与 PR3132 测试归档](projects/FA4/archive/2026-11-23/README.md) · [FA4 测量知识](knowledge/confirmed/fa4-sm120-operator-measurement-and-archiving.md)

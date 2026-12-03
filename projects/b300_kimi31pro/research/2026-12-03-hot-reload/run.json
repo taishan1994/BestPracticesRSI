@@ -1,0 +1,85 @@
+{
+  "run_id": "run-forward-hot-reload-20261203",
+  "slug": "forward-hot-reload-20261203",
+  "as_of": "2026-12-03",
+  "plan_version": 1,
+  "report_version": 1,
+  "stop_reason": "gap_remaining",
+  "stop_note": "PR和论文已定位并归纳可选loop；GPU适配与Kimi组合仍待验证。",
+  "budget": {
+    "limits": {
+      "max_tool_calls": 80,
+      "max_minutes": 30
+    }
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "kind": "search",
+      "summary": "回查SGLang forward patch与Together Compiler，二手线索只用于定位原始PR。"
+    },
+    {
+      "seq": 2,
+      "kind": "fetch",
+      "summary": "阅读SGLang53817、固定commit README和arXiv论文相关章节；下载三提交patch。",
+      "source_ids": [
+        "src-sglang-hot",
+        "src-plugin-pin",
+        "src-tkcc"
+      ]
+    },
+    {
+      "seq": 3,
+      "kind": "fetch_failed",
+      "summary": "Together官网博客web可读，完整下载HTTPS失败；主证据使用论文HTML，不归档二手转载。"
+    },
+    {
+      "seq": 4,
+      "kind": "extract",
+      "summary": "区分早期Core原型与新版plugin-first，短摘录与原始下载hash留档。",
+      "evidence_ids": [
+        "e-sglang-hot-1",
+        "e-sglang-hot-2",
+        "e-sglang-hot-3",
+        "e-sglang-hot-4",
+        "e-plugin-pin-1",
+        "e-plugin-pin-2",
+        "e-plugin-pin-3",
+        "e-tkcc-1",
+        "e-tkcc-2",
+        "e-tkcc-3",
+        "e-tkcc-4",
+        "e-tkcc-5"
+      ]
+    },
+    {
+      "seq": 5,
+      "kind": "claim_added",
+      "summary": "区分免重新加载、图重捕、实验吞吐与服务吞吐，明确插件scope。",
+      "claim_ids": [
+        "c-sglang-state",
+        "c-sglang-scope",
+        "c-efficiency",
+        "c-plugin-validation",
+        "c-candidate",
+        "c-tkcc-mechanism",
+        "c-tkcc-tier"
+      ]
+    },
+    {
+      "seq": 6,
+      "kind": "section_written",
+      "summary": "加入方法论、框架可选执行方式及B300项目入口；未安装插件或改动服务。"
+    },
+    {
+      "seq": 7,
+      "kind": "gap_declared",
+      "summary": "Kimi完整PD/DCP/DSpark、重复capture与恢复仍无本地验证。"
+    },
+    {
+      "seq": 8,
+      "kind": "validate",
+      "summary": "运行上游引用/摘录校验，检查快照hash及新增方法论和框架链接。"
+    }
+  ]
+}

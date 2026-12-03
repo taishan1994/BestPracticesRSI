@@ -1,0 +1,127 @@
+{
+  "run_id": "run-kimi-k31-pd-20261203",
+  "slug": "b300-kimi-k31-pd-20261203",
+  "as_of": "2026-12-03",
+  "plan_version": 2,
+  "report_version": 1,
+  "stop_reason": "gap_remaining",
+  "stop_note": "候选与验证方案已交接；目标机硬件、统一逐请求原始数据及近期去开关版本性能仍有缺口。",
+  "budget": {
+    "limits": {
+      "max_tool_calls": 120,
+      "max_minutes": 40
+    }
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "kind": "search",
+      "summary": "检索B300的模型、配方、官方PD文档与历史测试。"
+    },
+    {
+      "seq": 2,
+      "kind": "fetch",
+      "summary": "克隆DeepResearchRSI并运行上游任务骨架脚本；固定版本e23a8ef7b855be82208de587e4c0c3eef5a51d89。"
+    },
+    {
+      "seq": 3,
+      "kind": "fetch",
+      "summary": "抓取并核对官方源码、渲染配置、SGLang cookbook与草稿卡。",
+      "source_ids": [
+        "src-vllm-recipe",
+        "src-infx-measured",
+        "src-infx-updated",
+        "src-sglang-cookbook",
+        "src-sglang-blog",
+        "src-dspark",
+        "src-renderer-c64",
+        "src-renderer-gb300",
+        "src-vllm-pr-status",
+        "src-infx-pr-status"
+      ]
+    },
+    {
+      "seq": 4,
+      "kind": "search",
+      "summary": "按用户补充扩大到GB300，保持硬件和测量范围。"
+    },
+    {
+      "seq": 5,
+      "kind": "extract",
+      "summary": "从下载文件抽取精确片段，建立完整文件hash及摘录快照hash。",
+      "evidence_ids": [
+        "e-vllm-recipe-1",
+        "e-vllm-recipe-2",
+        "e-vllm-recipe-3",
+        "e-vllm-recipe-4",
+        "e-infx-measured-1",
+        "e-infx-measured-2",
+        "e-infx-measured-3",
+        "e-infx-measured-4",
+        "e-infx-measured-5",
+        "e-infx-updated-1",
+        "e-infx-updated-2",
+        "e-infx-updated-3",
+        "e-sglang-cookbook-1",
+        "e-sglang-cookbook-2",
+        "e-sglang-cookbook-3",
+        "e-sglang-cookbook-4",
+        "e-sglang-cookbook-5",
+        "e-sglang-cookbook-6",
+        "e-sglang-blog-1",
+        "e-sglang-blog-2",
+        "e-dspark-1",
+        "e-dspark-2",
+        "e-renderer-c64-1",
+        "e-renderer-c64-2",
+        "e-renderer-c64-3",
+        "e-renderer-c64-4",
+        "e-renderer-gb300-1",
+        "e-vllm-pr-status-1",
+        "e-vllm-pr-status-2",
+        "e-infx-pr-status-1",
+        "e-infx-pr-status-2",
+        "e-infx-pr-status-3"
+      ]
+    },
+    {
+      "seq": 6,
+      "kind": "claim_added",
+      "summary": "区分配置事实、来源测量与待验证推断。",
+      "claim_ids": [
+        "c-b300-layout",
+        "c-b300-points",
+        "c-runtime",
+        "c-draft",
+        "c-sampling",
+        "c-kv-path",
+        "c-renderer-gap",
+        "c-version-drift",
+        "c-sglang-b300",
+        "c-sglang-handoff",
+        "c-sglang-memory",
+        "c-gb300-layout",
+        "c-gb300-dep",
+        "c-gb300-sglang",
+        "c-optimization",
+        "c-measured-sweep",
+        "c-later-gap"
+      ]
+    },
+    {
+      "seq": 7,
+      "kind": "gap_declared",
+      "summary": "发现渲染默认值、外部代码版本和采样口径分歧，保留GPU验证缺口。"
+    },
+    {
+      "seq": 8,
+      "kind": "section_written",
+      "summary": "完成报告与单机基线对比实验建议。"
+    },
+    {
+      "seq": 9,
+      "kind": "validate",
+      "summary": "运行上游不变量校验器，并独立验证摘录hash、字节数和本地链接。"
+    }
+  ]
+}

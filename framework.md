@@ -29,11 +29,15 @@ flowchart TD
     E --> L["经验与流程改进<br/>归因 · 回归评测 · 审核"]
     L --> K["knowledge / skills<br/>版本化知识与技能"]
     K -.->|"指导后续任务"| C
+    E --> D["Dashboard · 只读投影<br/>轮次趋势 · 证据 · 经验 · 框架变更"]
+    L --> D
+    K --> D
     classDef stage fill:#e7f2fc,stroke:#4b7aa5,color:#142b40
     classDef evidence fill:#e9f5ef,stroke:#4d8468,color:#183b2c
     classDef control fill:#fff2dc,stroke:#a5753b,color:#492e12
     class I,H,R,P,O,X stage
     class E,L,K evidence
+    class D evidence
     class C,G,W,V,B control
 ```
 
@@ -50,6 +54,7 @@ BestPracticesRSI/
 ├── README.md
 ├── framework.md
 ├── assets/                          # 架构图导出版
+├── dashboard/                       # 实时只读观察台、离线HTML导出、记录CLI与模板
 ├── DeepResearchRSI/                 # 调研接入、来源归一、部署配方提取
 ├── ReproduceRSI/                    # 条件对齐、部署复现、外部指标比对
 ├── OptimizationRSI/                 # 瓶颈诊断、假设排序、候选配置生成
@@ -59,8 +64,10 @@ BestPracticesRSI/
 │   ├── runner/                      # 资源租约、容器生命周期、探针、产物采集
 │   ├── evaluators/                  # 可比性、SLA、质量、收益及发布判定
 │   └── evolution/                   # 经验归纳、流程回归、版本晋升
+│       └── changes/                 # RSI自身变更：原因、文件、验证与关联轮次
 ├── policies/                        # 默认 SLA、预算与发布策略
 ├── knowledge/
+│   ├── methodologies/               # 外部实践提炼的方法、来源定位与迁移条件
 │   ├── confirmed/                   # 已验证且注明适用条件的经验
 │   ├── failures/                    # 失败表现、证据与复现条件
 │   └── hypotheses/                  # 待验证的跨项目线索
@@ -79,6 +86,8 @@ BestPracticesRSI/
             ├── benchmarks/          # 请求集、长度/到达率矩阵、压测定义
             ├── quality/             # 质量样本、评分器、最低标准和容差
             ├── runs/                # 每次运行的清单、日志、指标和产物索引
+            ├── observability/
+            │   └── iterations/      # 每轮/每次尝试的不可覆盖JSON记录
             └── reports/             # 复现差异、优化判定、最终报告与发布清单
 ```
 
@@ -108,8 +117,16 @@ BestPracticesRSI/
 | `CandidateSpec` | 父配方 ID、变更项、目标瓶颈、预期收益、可能回归、验证矩阵与资源估算 |
 | `RunRecord` | 任务版本、运行及配方 ID、实际环境指纹、请求集与测量协议版本、重复轮次、退出原因、逐请求指标及日志索引 |
 | `Decision` / `ReleaseManifest` | 评估策略版本、候选及对照运行 ID、门禁结论、适用场景、配方/镜像/产物校验值、回滚版本 |
+| `OptimizationIteration` | 项目/轮次/尝试ID、带时区的记录时间、改动与假设、场景与比较协议、指标、原始判定、证据、阶段事件、经验与框架变更引用 |
+| `FrameworkChange` | RSI自身的变更ID、改动原因、影响文件、实施/验证状态、证据及关联项目；与Git提交状态分别记录 |
 
 各对象包含 `schema_version`。冻结后的任务、配方和运行用不可变 ID 引用。环境指纹至少覆盖驱动、GPU 卡数及拓扑、软件版本、资源限制和运行时实际参数。修改模型语义、资源约束、负载或评估口径时创建新任务版本，重新建立可比基线。
+
+### Dashboard 与记录闭环
+
+[Dashboard](dashboard/README.md) 是上述证据的只读展示层，不作为执行器或评估器。每轮将实际改动、指标和判定通过 `python -m dashboard record iteration --input <记录.json>` 保存到项目的 `observability/iterations/`；重试和确认使用新 ID。经验引用 `knowledge/` 路径；对 RSI 流程/技能/契约本身的修改，通过 `python -m dashboard record change --input <变更.json>` 写入 `core/evolution/changes/`，记录动机、影响与验证。
+
+观察台分别展示优化趋势、轮次证据、经验与框架变更，支持每3秒读取落盘记录和离线单HTML导出。旧迭代 CSV 保留原始判定和来源，未知指标、阶段时间和进度明确显示未记录。只有同场景、同非空比较协议且显式基准引用的指标才计算数值差异；该差异不代替质量、SLA或稳定性门禁。Git提交、未提交变动与语义上的框架改进分开显示。参考 InferRSI 的设计与版本定位见 dashboard 文档。
 
 ## 4. Loop 设计
 
@@ -135,6 +152,20 @@ BestPracticesRSI/
 
 ### 4.3 优化循环
 
+单轮诊断参考 [智谱 Infra Agent 密集反馈方法论](knowledge/methodologies/zhipu-infra-agent-dense-feedback.md)：先提出可反驳假设，再按问题选择正确性差分、系统时间线或局部性能实验。反馈必须指向实际代码、条件与运行证据；局部结论在完整服务路径确认后才能用于晋升。可复用优化骨架同时记录适用条件、资源代价和失败反例。
+
+跨轮积累参考 [SEIS 方法论](knowledge/methodologies/seis-self-evolving-inference-systems.md)：每轮保存代码身份、父检查点、证据、未决问题和恢复命令，下一轮核对后继承。将隔离的研究检查点与已确认最优配方分开；暂时回退或未完成的研究不能更新发布最优。默认串行继承，多链探索需明确授权和独立资源。交接包是项目文档契约，当前未实现自动继承调度。
+
+对保持权重、布局与缓存语义的 forward/kernel 候选，可参考 [常驻引擎与 forward 热替换方法论](knowledge/methodologies/persistent-engine-forward-hot-reload.md)，在已验证支持的实验引擎中执行「排空 → 替换 → 重捕图 → 测量 → 恢复」循环，减少重复加载成本。改变 scheduler、allocator、connector 或并行拓扑时默认使用新实例。热替换实现未通过适配验证时继续采用固定配方部署；实验吞吐与模型服务吞吐分别记录，晋升前在干净实例确认。
+
+SLA 未达标或功能组合失败时，参考 [DaoCloud vLLM 方法论](knowledge/methodologies/daocloud-vllm-deepseek-v32-sla.md)，从实际 kernel 形状、同步与观测开销定位问题。修复经过最小复现、质量回归与端到端容量验证后再合入候选配方。
+
+涉及 MoE 路由、专家迁移、通信计算重叠或 batch/MTP 调优时，参考 [SGLang 与蚂蚁 H20 方法论](knowledge/methodologies/sglang-antgroup-h20-deepseek.md)。结合实际拓扑和路由分布设计对照，区分局部运行时吞吐与端到端有效吞吐，通过门禁后晋升。
+
+涉及 PD 分离、异构设备或分层 KV cache 时，补充 [沐曦异构推理方法论](knowledge/methodologies/metax-heterogeneous-pd-serving.md) 的阶段实测容量、KV 兼容契约和生命周期检查。将瞬时源/目标/staging 容量、交接提交、取消和故障清理纳入验证，按本项目门禁判定发布。
+
+硬件验收通过后，参考 [昇腾 DeepSeek 部署方法论](knowledge/methodologies/ascend-deepseek-deployment.md)，为当前项目建立 Prefill/Decode 成本账、模块并行候选和端到端剖析。在 `reports/optimization-plan.md` 记录首轮假设与验证计划。该方法论保留外部来源与迁移条件，候选通过本地测量和门禁后再归纳为确认经验。当前 NVIDIA 硬件验收技能需为昇腾项目适配 NPU 工具，完成验收后继续。
+
 1. **观察。** 用基线分解排队、prefill、decode、通信和显存瓶颈。结合请求长度、并发、GPU 利用率、KV cache、调度和 kernel profile 形成可验证假设。
 2. **排序。** 按预期收益、证据、资源开销和回归风险选下一项。优先改一个因素，需要联动的改动记录为组合，并用消融验证贡献。候选去重以配方内容、环境、负载和测试协议为键，显式的重复测量保留独立运行 ID。
 3. **筛选。** 用启动和质量冒烟、小流量和短压测淘汰无效候选。候选消耗 GPU 时、运行次数及墙钟预算，筛选结果只用于决定是否进入确认。
@@ -147,6 +178,8 @@ BestPracticesRSI/
 项目收尾时从成功和失败中提取经验，记录适用范围、干预项、观测结果、证据 ID 和失效条件。可疑关联先作为假设，经过可比实验才提升为确认经验。发现跨任务重复出现的流程问题时，可提出检索策略、诊断脚本或技能的变更。
 
 技能和策略候选使用固定的历史回放集以及独立保留样例验证。按检索覆盖率、复现成功率、误判率、找到合格方案所用 GPU 时等指标评估，并检查评估规则与基线是否被意外改变。通过回归及审核后发布版本，下一任务显式选用。运行中的任务继续使用其锁定版本，出问题可按版本回退。
+
+评估器改进也采用独立版本：先保存漏检反例与回放结果，再发布新评估协议，并重跑相关基线与候选。同轮优化不能修改自己的评分依据；不同评估版本的结果不直接拼接收益。回归覆盖真实生成、EOS、请求状态、完整模型执行和任务要求的服务能力；任务分数接近不等同于完整能力等价。评估或反馈契约变更写入 `core/evolution/changes/`，并通过 Dashboard 轮次证据关联。
 
 ### 4.5 状态、预算与恢复
 

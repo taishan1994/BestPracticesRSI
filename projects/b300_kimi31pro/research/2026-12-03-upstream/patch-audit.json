@@ -1,0 +1,59 @@
+[
+  {
+    "file": "vllm-71288.patch",
+    "source_url": "https://github.com/vllm-project/vllm/pull/71288.patch",
+    "fetched_at": "2026-12-03T17:23:10+08:00",
+    "sha256": "9240f931bb3d25468b4fd3cefd30847bcc52dd9b24e8eb4a6cf48af4aab599c2",
+    "byte_size": 29223,
+    "patch_commits": [
+      "158b9b8bc388d5beed9bce9ec314dd6e6aa9858c"
+    ],
+    "changed_files": [
+      "tests/v1/core/test_scheduler.py",
+      "tests/v1/kv_connector/unit/test_mooncake_store_connector.py",
+      "tests/v1/kv_connector/unit/test_mooncake_store_coordinator.py",
+      "tests/v1/kv_connector/unit/test_mooncake_store_lookup.py",
+      "tests/v1/kv_connector/unit/test_mooncake_store_scheduler.py",
+      "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/coordinator.py",
+      "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/data.py",
+      "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/protocol.py",
+      "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/scheduler.py",
+      "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/worker.py"
+    ],
+    "review": "Static review: checkpoint_targets propagated separately from restorable prefix through lookup/IPC; checkpoint creation and retry regressions; no GPU execution.",
+    "limitations": "Patch is dynamic; benchmark revisions on PR page may differ. No vendored code, compile, test or deployment in this task."
+  },
+  {
+    "file": "vllm-66503.patch",
+    "source_url": "https://github.com/vllm-project/vllm/pull/66503.patch",
+    "fetched_at": "2026-12-03T17:23:10+08:00",
+    "sha256": "18d4871ad3093403c8b2501e1401c509a53a7f27ca914551cbd240911bccea6a",
+    "byte_size": 15736,
+    "patch_commits": [
+      "7a1ed30e0e193bb39c5678b41ba11ab636e7ea17"
+    ],
+    "changed_files": [
+      "docs/configuration/optimization.md",
+      "tests/v1/core/test_contiguous_kv_packing.py",
+      "vllm/v1/core/kv_cache_planning.py"
+    ],
+    "review": "Static review: packed-group planner candidate cost/fallback and tests; no Store protocol change; does not prove independent P/D geometry compatible.",
+    "limitations": "Patch is dynamic; benchmark revisions on PR page may differ. No vendored code, compile, test or deployment in this task."
+  },
+  {
+    "file": "sglang-54097.patch",
+    "source_url": "https://github.com/sgl-project/sglang/pull/54097.patch",
+    "fetched_at": "2026-12-03T17:23:10+08:00",
+    "sha256": "b2102c90f6d8bc01cb270e27c41737d8d5baa1b8702a7d3422a9839aa6b4c57e",
+    "byte_size": 12264,
+    "patch_commits": [
+      "2ccdaa44ac6508fda5538f9314ead6fd415d7179"
+    ],
+    "changed_files": [
+      "sgl-router/src/workers/introspect.rs",
+      "sgl-router/src/workers/manager.rs"
+    ],
+    "review": "Static review: prefer live model_info disaggregation_mode, fall back to launch server_info; keep bootstrap port source; tests for both directions/fallbacks.",
+    "limitations": "Patch is dynamic; benchmark revisions on PR page may differ. No vendored code, compile, test or deployment in this task."
+  }
+]
