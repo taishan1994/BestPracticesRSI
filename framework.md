@@ -7,7 +7,12 @@
 ```mermaid
 flowchart TD
     I["任务规格<br/>模型 · 硬件 · 负载 · SLA · 预算"] --> C["编排器<br/>状态 · 预算 · 实验记录"]
-    C --> R["DeepResearchRSI<br/>查证来源与部署配方"]
+    C --> H["硬件验收<br/>执行 GPU 硬件验收技能"]
+    H --> G{"项目必测项全部通过？"}
+    G -->|"通过"| R["DeepResearchRSI<br/>查证来源与部署配方"]
+    G -->|"异常、待确认或未测"| W["阻塞任务<br/>排查后重新验收"]
+    W --> H
+    H -.-> E
     R --> P["ReproduceRSI<br/>在目标机建立本地基线"]
     P -->|"关键条件缺失"| R
     P -->|"提交复现配方"| X["实验执行器<br/>构建 · 部署 · 压测 · 质量评测"]
@@ -27,14 +32,16 @@ flowchart TD
     classDef stage fill:#e7f2fc,stroke:#4b7aa5,color:#142b40
     classDef evidence fill:#e9f5ef,stroke:#4d8468,color:#183b2c
     classDef control fill:#fff2dc,stroke:#a5753b,color:#492e12
-    class I,R,P,O,X stage
+    class I,H,R,P,O,X stage
     class E,L,K evidence
-    class C,V,B control
+    class C,G,W,V,B control
 ```
 
 [下载框架图 SVG](assets/framework.svg)
 
 编排器维护统一的任务状态和预算。三个 RSI 模块依次交接证据与候选方案。复现和优化共用执行器及评估规则，复现测量用于建立基线，优化测量用于决定是否晋升候选。
+
+硬件验收是整个流程的前置门禁。先执行 [GPU 硬件验收技能](skills/gpu-hardware-acceptance/SKILL.md)，项目必测项全部通过后，才进入调研、复现和优化。
 
 ## 2. 目录结构
 
@@ -84,6 +91,7 @@ BestPracticesRSI/
 | 阶段 | 主要动作 | 交接产物 |
 | --- | --- | --- |
 | 任务定义 | 采集目标机规格，冻结模型、工作负载、评估规则和预算 | `TaskSpec`、硬件探测清单 |
+| 硬件验收 | 按 GPU 硬件验收技能检查目标资源，核验项目必测项，异常排查后复测 | `HardwareAcceptance`、报告、原始 JSON 与日志，通过后交接 |
 | DeepResearchRSI | 按模型、硬件和工作负载拆问题，组合代码仓库、模型卡、官方文档和公开实测，去重并查证 | `ResearchBundle`，含来源、主张、配置、可比等级与证据缺口 |
 | ReproduceRSI | 核对外部配方和目标机的差异，锁定依赖，启动并测量可执行方案 | `ReproductionReport`、可执行配方、本地 `baseline_id` |
 | OptimizationRSI | 对本地瓶颈提出可证伪假设，逐轮变更、筛选、确认 | `CandidateSpec`、实验记录、评估判定 |
@@ -94,6 +102,7 @@ BestPracticesRSI/
 | 对象 | 必填内容 |
 | --- | --- |
 | `TaskSpec` | 模型仓库与 revision、权重/量化、tokenizer 与模板版本、GPU 型号/卡数/拓扑/资源上限、负载矩阵与主场景、SLA 策略、质量阈值、基线选择规则、预算、随机种子 |
+| `HardwareAcceptance` | 技能版本、节点和 GPU UUID、环境指纹、项目必测项及验收口径、逐项判定、报告与证据路径、检查时间、整体门禁结论 |
 | `ResearchBundle` | 每项主张的来源 URL、版本或访问日期、证据定位、条件及匹配度、冲突和缺失项、候选配方 |
 | `Recipe` | 镜像 digest、框架与依赖版本、模型引用、补丁 hash、部署参数、启动/健康检查/停止命令 |
 | `CandidateSpec` | 父配方 ID、变更项、目标瓶颈、预期收益、可能回归、验证矩阵与资源估算 |
@@ -103,6 +112,13 @@ BestPracticesRSI/
 各对象包含 `schema_version`。冻结后的任务、配方和运行用不可变 ID 引用。环境指纹至少覆盖驱动、GPU 卡数及拓扑、软件版本、资源限制和运行时实际参数。修改模型语义、资源约束、负载或评估口径时创建新任务版本，重新建立可比基线。
 
 ## 4. Loop 设计
+
+### 4.0 硬件验收循环
+
+1. 在启动任何 RSI 阶段前，执行 `skills/gpu-hardware-acceptance/SKILL.md`。按任务资源范围事先确定必测项和判定依据，覆盖 GPU 型号/卡数/显存、PCIe/NUMA 拓扑、显存带宽、算力及项目所需的互联与集合通信。多节点任务增加 IB/RoCE 与 RDMA 检查。设备不支持或项目不使用的能力明确记录为不适用并注明依据。
+2. 先只读盘点，再按技能规则对空闲资源测试。将报告、JSON 和日志存入 `projects/<硬件标识>/hardware/acceptance/<节点标识>-<时间>/`，并在任务卡的 `hardware.acceptance_ref` 引用报告。报告按技能标记为通过、异常、待确认或未测。缺少规格或同口径健康基线时补齐判定依据。
+3. 所有项目必测项均为通过才放行。任一必测项异常、待确认或未测时进入 `blocked`，记录原因与恢复条件，排查并复测通过后继续。已有部署或本地基线的项目同样先执行此门禁。
+4. 节点、GPU 集合、拓扑、驱动或关键资源配置变化时，暂停后续流程并重新验收受影响项，更新报告引用和环境指纹。每批实验前继续核对资源占用，保证后续实验使用已验收的资源范围。验收报告及支撑放行的原始证据纳入最终归档。
 
 ### 4.1 调研循环
 
@@ -134,7 +150,7 @@ BestPracticesRSI/
 
 ### 4.5 状态、预算与恢复
 
-- 任务主状态为 `planned → researching → reproducing → optimizing → reporting → completed`。复现缺条件可回到 `researching`。资源或关键输入缺失进入 `blocked`，记录恢复条件。预算耗尽进入 `reporting`，报告交代已验证范围与缺口。
+- 任务主状态为 `planned → hardware_checking → researching → reproducing → optimizing → reporting → completed`。硬件门禁未通过进入 `blocked`，恢复时回到 `hardware_checking`。复现缺条件可回到 `researching`。资源或关键输入缺失进入 `blocked`，记录恢复条件。预算耗尽进入 `reporting`，报告交代已验证范围与缺口。
 - 单次实验经历排队、预检、部署、测量、评估和终结。阶段交接先保存产物与校验值，再提交检查点。恢复时已终结运行直接引用，未完整提交的运行标为中断并保留日志。重试使用新运行 ID，记录父尝试并计入预算。
 - 执行器按节点及 GPU 分配带心跳的独占租约，容器与监听端口带任务标签。回收租约前清理对应任务资源，避免遗留进程污染后续测量。对照和候选共享同一测量资源时顺序运行。
 - 把搜索预算和确认预算分开。网络、节点抢占等瞬时故障可以限次重试，OOM、质量退化和性能回归记录为该条件下的结果。单次运行超时、总 GPU 时、墙钟时间与最大候选数均可在任务中配置。
@@ -166,7 +182,7 @@ TTFT 从客户端提交请求计到收到首个生成 token，包含排队与传
 
 ## 6. 首个项目如何落地
 
-1. 在 `projects/pro6000se/hardware/` 采集实际卡数、PCIe/NUMA、P2P、驱动及资源限制，再在模型目录锁定 DeepSeek-V4.1-Flash 的权重 revision、量化和 tokenizer。按短请求、长上下文和带工具调用的场景确定负载与验收矩阵。
+1. 先按 GPU 硬件验收技能检查目标机，将报告和原始证据存入 `projects/pro6000se/hardware/acceptance/`。必测项全部通过后，在模型目录锁定 DeepSeek-V4.1-Flash 的权重 revision、量化和 tokenizer。按短请求、长上下文和带工具调用的场景确定负载与验收矩阵。
 2. 把 README 中的 8 卡 SM120、FlashInfer EP8 和 DSpark 配方录入候选库。先核对实际 SKU、卡数、拓扑、模型版本与负载，再决定能否在本机复现。外部报告的数据作为研究证据保存，本地结果来自重新测量。 [8 卡部署配方](https://github.com/nguyenhoangthuan99/deepseek-v41-flash-sm120)
 3. 先打通一条「锁定配方 → 部署 → 压测 → 质量评估 → 生成报告」的路径，用同一执行器复跑并锁定合格基线。调研和失败归因初期可由人审核，所有阶段使用同一数据契约。
 4. 依据剖析结果挑一个可隔离变量。例如先确认是否受调度、通信或 decode 限制，再测试相应配置或 kernel。通过确认门禁后归档部署配方和证据。第二个模型接入时，用同一套契约检验哪些经验和技能可迁移。
