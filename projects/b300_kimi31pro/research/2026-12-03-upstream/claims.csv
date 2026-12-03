@@ -1,0 +1,31 @@
+claim_id,statement,claim_type,as_of,confidence,evidence_ids,counter_evidence_ids,derivation,notes
+c-vllm-issues-71268,MooncakeStore并发退化报告来自32H100 TP8/PP4，不能当作B300 PD复现。,attribution,2026-12-03,medium,e-vllm-issues-71268-1,,Issue状态从search响应为open；页面项目Backlog不是关闭状态。,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-71288,Open候选将checkpoint创建目标与可恢复前缀分开；作者每点一次且含C2退化。,attribution,2026-12-03,medium,e-vllm-pull-71288-1;e-vllm-pull-71288-2,,下载补丁另记hash；结果为H100特定负载。,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-66503,Open packed planner候选在B300镜像A/B增加容量，但短热前缀burst无吞吐增益。,attribution,2026-12-03,medium,e-vllm-pull-66503-1;e-vllm-pull-66503-2,,CPU验证revision、镜像backport与PD验证身份分离。,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-67547,细粒度滑窗前缀命中仍Open，显式参数与草稿/connector边界需验证。,attribution,2026-12-03,medium,e-vllm-pull-67547-1;e-vllm-pull-67547-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-70647,Closed未合并，作者转向67547；不能把两实现叠加收益。,attribution,2026-12-03,medium,e-vllm-pull-70647-1;e-vllm-pull-70647-2,,评论说明关闭以支持67547，而非Merged。,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-71368,NIXL checkpoint backoff改为opt-in已合并，strict与conditional PD需区分。,attribution,2026-12-03,medium,e-vllm-pull-71368-1;e-vllm-pull-71368-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-70553,AttnRes shared-memory race修复已合并，包含K3.1使用路径。,spec,2026-12-03,medium,e-vllm-pull-70553-1;e-vllm-pull-70553-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-69998,specialized decode后续PR已合并，默认路径与两opt-in路径分别记账。,attribution,2026-12-03,medium,e-vllm-pull-69998-1;e-vllm-pull-69998-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-71123,异构DEP P到DCP D的Open候选增加能力，不证明AgentX更快。,attribution,2026-12-03,medium,e-vllm-pull-71123-1;e-vllm-pull-71123-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-69369,Open NIXL push候选与pull不同，要求同DCP尺度与可兼容SSM/attention布局。,attribution,2026-12-03,medium,e-vllm-pull-69369-1;e-vllm-pull-69369-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-70650,Draft rank-local payload候选有CPU回归，硬件服务与真实Store验证未完成。,attribution,2026-12-03,medium,e-vllm-pull-70650-1;e-vllm-pull-70650-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-vllm-pull-70188,B300 PD配方PR已合并，外部worker数量不直接用作C20比例。,attribution,2026-12-03,medium,e-vllm-pull-70188-1;e-vllm-pull-70188-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-40045,K3 PP prefill + DCP decode + DSpark的历史能力PR已合并。,attribution,2026-12-03,medium,e-sglang-pull-40045-1;e-sglang-pull-40045-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-53167,Open ShardQ存在shape阈值与负载均衡限制，B300单元与异硬件服务证据分离。,attribution,2026-12-03,medium,e-sglang-pull-53167-1;e-sglang-pull-53167-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-54672,Draft DCP top-k本地slot融合只有H20微基准，B300全服务未测。,attribution,2026-12-03,medium,e-sglang-pull-54672-1;e-sglang-pull-54672-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-50956,Draft host state/KV配额候选小收益近噪声，新review版仅补pool sizing验证。,attribution,2026-12-03,medium,e-sglang-pull-50956-1;e-sglang-pull-50956-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-50958,Open PP提前发送KV候选当前排除Kimi所需状态，不进入本项目默认方案。,attribution,2026-12-03,medium,e-sglang-pull-50958-1;e-sglang-pull-50958-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-39500,可选PD checksum已合并，须结合后续layout/rank一致性修复。,attribution,2026-12-03,medium,e-sglang-pull-39500-1;e-sglang-pull-39500-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-39729,checksum后续修复已合并，一些拓扑会跳过校验，需日志验证生效。,attribution,2026-12-03,medium,e-sglang-pull-39729-1;e-sglang-pull-39729-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-54097,Open router候选优先live model_info角色，静态1P1D不预期吞吐收益。,attribution,2026-12-03,medium,e-sglang-pull-54097-1;e-sglang-pull-54097-2,,补丁静态审读的源优先级为model_info→server_info；K8s端到端未测。,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-54535,Full DWDP探索PR Closed未合并，微基准与容量不等于已支持服务。,attribution,2026-12-03,medium,e-sglang-pull-54535-1;e-sglang-pull-54535-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-pull-54730,Hybrid EP×DWDP探索依赖54535，Closed未合并，不是默认配方。,attribution,2026-12-03,medium,e-sglang-pull-54730-1;e-sglang-pull-54730-2,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-sglang-issues-34815,两B300 K3 PP TTFT floor issue自动关闭，不能等同修复。,attribution,2026-12-03,medium,e-sglang-issues-34815-1,,Issue header Closed；bot明确inactivity，保留模型K3而非K3.1身份。,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-blog-vllm-k31,官方K3.1博客解释打包、token分片与精确top-k；后续PR需单独核对版本。,attribution,2026-12-03,medium,e-blog-vllm-k31-1,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-blog-vllm-hyper,K3 hyper博客中decode synthetic AL与跨GPU AgentX比较有不同测量身份。,attribution,2026-12-03,medium,e-blog-vllm-hyper-1,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-blog-lmsys-unified,Unified Radix分开共享前缀身份与各组件复用边界，不能以FULL命中代替KDA恢复。,attribution,2026-12-03,medium,e-blog-lmsys-unified-1,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-blog-lmsys-hicache,HiCache unified L3文章有integration-build与hybrid/draft限制，非通用Kimi DCP能力证明。,attribution,2026-12-03,medium,e-blog-lmsys-hicache-1,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-blog-lmsys-pd-h200,H200博客提供P供给瓶颈定位和三次run统计方法，不能移植算子参数与倍率。,attribution,2026-12-03,medium,e-blog-lmsys-pd-h200-1,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-blog-lmsys-lifetime,LMSYS生命周期文章要求中断后等待在途写，不能立即复用KV槽。,attribution,2026-12-03,medium,e-blog-lmsys-lifetime-1,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。
+c-blog-sglang-k31,官方K3.1新站博客给出GB300 MegaKernel与分档布局，不能照搬到B300/C20。,attribution,2026-12-03,medium,e-blog-sglang-k31-1,,,来源配置/作者测量/讨论，非本地复现；Merged不等于现用镜像或release已包含。

@@ -55,8 +55,16 @@ budget:
 报告及原始证据保存到 projects/<硬件标识>/hardware/acceptance/<节点标识>-<时间>/，更新 task.yaml 的 hardware.acceptance_ref。
 项目必测项全部通过后，才继续调研、复现和优化。异常、待确认或未测时阻塞任务，排查并复测通过后继续。
 硬件通过后检查任务卡和已有基线的可比性。已有合格基线就复用，否则先建立本地基线。
+读取 knowledge/methodologies/ascend-deepseek-deployment.md，结合目标机实测剖析，在 reports/optimization-plan.md 写出阶段成本、部署与并行候选、首轮瓶颈假设及验证方案。
+涉及 PD 分离、异构设备或分层 KV 缓存时，再读取 knowledge/methodologies/metax-heterogeneous-pd-serving.md，补齐阶段容量、KV 兼容契约、瞬时容量和故障恢复验证。
+涉及 MoE、专家均衡、通信计算重叠或 batch/MTP 调优时，读取 knowledge/methodologies/sglang-antgroup-h20-deepseek.md，选择对应的负载、迁移、kernel 与分档 SLA 对照实验。
+遇到 SLA 不达标、同步/日志开销或 PD/MTP 组合故障时，读取 knowledge/methodologies/daocloud-vllm-deepseek-v32-sla.md，用 profile 定位并设计最小复现、修复回归和端到端验证。
 需要外部方案时接入 DeepResearchRSI 查证配方，再用 ReproduceRSI 在目标机验证。
 优先按实测瓶颈提出候选，逐轮筛选和配对确认。每轮记录变更、运行 ID、门禁结果和下一步。
+阅读 knowledge/methodologies/zhipu-infra-agent-dense-feedback.md，按可反驳假设选择最小诊断，保存正确性差分、系统时间线或性能证据。
+阅读 knowledge/methodologies/seis-self-evolving-inference-systems.md，每轮保存代码身份、父检查点、证据和恢复步骤，下一轮核对后继承。研究检查点与已确认最优分开；锁定评估版本，发现评测漏洞时独立修订并重跑基线与候选。
+每轮按 dashboard/templates/iteration.json 填写真实观测，通过 python -m dashboard record iteration --input <记录.json> 落盘；缺失指标填null，不把筛选观测标为已确认。经验引用knowledge路径，框架自身改动另按dashboard/templates/change.json记录原因、文件与验证，并从轮次引用变更ID。
+使用 python -m dashboard serve --port 8765 观察记录，或 python -m dashboard export 导出离线HTML。Dashboard只读，不会启动部署或自动接受候选。
 关键输入或目标机缺失时，在 reports/ 记录缺口和恢复条件。
 达到停止条件后生成最终报告、部署与回滚说明，再按框架规则归档和清理。
 ```
@@ -73,4 +81,18 @@ budget:
 
 上游接入说明见 [DeepResearchRSI](../DeepResearchRSI/README.md) 和 [ReproduceRSI](../ReproduceRSI/README.md)。完整流程见 [架构设计](../framework.md)。
 
+轮次、经验和框架演进可通过 [Dashboard](../dashboard/README.md) 查看。首次使用先复制模板，记录实际结果；UI 的显示状态不替代项目验收。
+
 硬件检查细则见 [GPU 硬件验收技能](../skills/gpu-hardware-acceptance/SKILL.md)。节点、GPU 集合、拓扑、驱动或关键资源配置变化后，先重新验收受影响项，再恢复后续流程。
+
+硬件验收通过后参考 [昇腾 DeepSeek 部署方法论](../knowledge/methodologies/ascend-deepseek-deployment.md) 编写首轮优化计划。现有硬件验收技能适用 NVIDIA，昇腾项目需要适配 NPU 工具并完成必测项验收。
+
+涉及 PD、异构运行时或分层 KV 缓存时，参考 [沐曦异构推理方法论](../knowledge/methodologies/metax-heterogeneous-pd-serving.md)，在优化计划中增加阶段容量、交接契约和容量恢复检查。沐曦设备的硬件验收同样需要对应后端工具适配。
+
+MoE 部署及优化参考 [SGLang 与蚂蚁 H20 方法论](../knowledge/methodologies/sglang-antgroup-h20-deepseek.md)，补充专家亲和性、异步迁移、通信计算重叠、kernel 消融和 batch/MTP 的 SLA 曲线。
+
+SLA 差距及功能组合排查参考 [DaoCloud vLLM 方法论](../knowledge/methodologies/daocloud-vllm-deepseek-v32-sla.md)，补充 kernel 形状、同步与观测开销、PD/MTP 回归和端到端容量验证。
+
+需要反复测试 forward/kernel 候选时，参考 [常驻引擎与 forward 热替换方法论](../knowledge/methodologies/persistent-engine-forward-hot-reload.md)，先验证引擎适配与状态恢复，再复用权重、替换 forward 并重捕图。该方式用于兼容的计算修改，不能替代 allocator、connector、拓扑等变更的新实例对照；晋升仍需干净实例复现。
+
+诊断与经验沉淀参考 [智谱密集反馈方法论](../knowledge/methodologies/zhipu-infra-agent-dense-feedback.md)；跨轮交接和评估回归参考 [SEIS 方法论](../knowledge/methodologies/seis-self-evolving-inference-systems.md)。两者提供工作流约定，不会自动启动 Agent、部署或改变项目验收阈值。

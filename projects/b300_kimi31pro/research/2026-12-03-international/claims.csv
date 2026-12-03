@@ -1,0 +1,13 @@
+claim_id,statement,claim_type,as_of,confidence,evidence_ids,counter_evidence_ids,derivation,notes
+c-trt,TRT-LLM 官方矩阵列出 GB300 32GPU 的 2xTEP8 P + DEP16 D，NIXL路径与grammar限制须保持配置身份。,spec,2026-12-03,high,e-trt-1;e-trt-2;e-trt-3,,,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-llmd,llm-d 提供 GB300 3P1D 与缓存感知路由的社区配方，成绩仍待发布。,spec,2026-12-03,high,e-llmd-1;e-llmd-2;e-llmd-3,,,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-dynamo,Dynamo 的不同资源/并发点同时出现 PD 用户p50速度较高而每卡输出较低，不能视为同预算加速比。,measurement,2026-12-03,medium,e-dynamo-1;e-dynamo-2,,结合页面GPUs字段：聚合8GPU，PD24GPU；表格分别C32/C48；只记录观测，不推导因果。,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-flash-changes,FlashStates 改造frontier、块内状态导出与完整恢复单元的逐出，需要专用分支。,spec,2026-12-03,medium,e-flash-changes-1;e-flash-changes-2;e-flash-changes-3;e-flash-changes-4,,,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-flash-bench,FlashStates GB300为固定缓存预算聚合对照，每点单次，结果窗口为15–45分钟。,attribution,2026-12-03,medium,e-flash-bench-1;e-flash-bench-2;e-flash-bench-3,,,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-flash-data,公开汇总JSON的C52输出吞吐比约1.3616；TTFTp90为9.13→1.95秒。C24则有尾延迟退化。,measurement,2026-12-03,medium,e-flash-data-1;e-flash-data-2;e-flash-data-3;e-flash-data-4,,recompute_metrics.py 按同sessions配对，TPM除60；输入hash固定，未重放逐请求数据。,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-vllm-blog,vLLM 公开token-sharded prefill、带回退的精确top-k与打包交接机制，应核实当前版本是否已包含。,spec,2026-12-03,medium,e-vllm-blog-1;e-vllm-blog-2;e-vllm-blog-3,,配方是8GB300 TP8单请求指定条件；机制与服务全局收益分别记账。,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-kern,kern在GB300的合成多轮对照中替换SGLang D forward报告性能改善，但有严格状态布局与功能验收条件。,attribution,2026-12-03,medium,e-kern-1;e-kern-2;e-kern-3,,同P，P8+D8，共16GPU；64会话；这组结果为作者测量，非独立复现。,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-openrelay,OpenRelay报告逐rank NIC映射修复PD传输，并明确两聚合节点的吞吐对照只是估算。,attribution,2026-12-03,medium,e-openrelay-1;e-openrelay-2;e-openrelay-3,,,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-amd,AMD融合与并行机制可作迁移假设；mono低延迟结果带synthetic AL条件，不预测B300真实接受率收益。,attribution,2026-12-03,medium,e-amd-1;e-amd-2;e-amd-3,,,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-fireworks,Fireworks K3 rollout提供完整状态与有界prefill配对方法，实测为inline，不是K3.1 PD验证。,attribution,2026-12-03,medium,e-fireworks-1;e-fireworks-2;e-fireworks-3;e-fireworks-4,,,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
+c-blackbox,BLACKBOX的B300比较包含cached input，峰值比跨并发，不是可复现的PD引擎对照。,attribution,2026-12-03,medium,e-blackbox-1;e-blackbox-2;e-blackbox-3,,,外部配置或作者测量；本地目标机未复现。短摘录为定位锚点，细节结合原页面、下载hash及报告限定条件核对。
