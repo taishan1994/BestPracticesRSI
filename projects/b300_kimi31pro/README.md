@@ -6,6 +6,8 @@
 
 两机实测使用 003、004 节点，共 16 张 NVIDIA L20D。见 [硬件验收](hardware/acceptance/rsi20261203-c20/report.md)、[AgentX C20 拓扑对比](reports/topology-comparison.md) 和 [原生 vLLM 1P1D 调优](reports/optimization-results.md)。复跑按 [三组实验协议](benchmarks/experiment-protocol.md) 冻结模型、镜像、负载和资源。
 
+续轮对比双 TP8 和原生 vLLM 1P1D 的最大达标并发。并发搜索、均值 SLA 和吞吐拐点统计见 [AgentX 并发拐点实验](benchmarks/concurrency-search-20261204.md)。
+
 [2026-12-03 B300 / GB300 PD 外部调研](research/2026-12-03-pd/REPORT.md) 包含 vLLM/Dynamo 与 SGLang 路线、原始配方的版本差异、优化候选和复现前的证据缺口。来源、证据与主张按 DeepResearchRSI 契约归档。
 
 [国际扩展调研与实验清单](research/2026-12-03-international/REPORT.md) 补充 TensorRT-LLM、llm-d、FlashStates、kern Decode 插件、海外服务商与 AMD 经验，区分可运行配方、作者实测和迁移假设。附同预算聚合/PD 对照、完整状态缓存、缓存感知路由、NIC 映射、投机及融合算子的 E00–E10 实验计划和公开汇总数据复算脚本。
