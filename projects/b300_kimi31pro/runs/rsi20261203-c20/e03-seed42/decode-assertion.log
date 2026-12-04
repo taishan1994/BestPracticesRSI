@@ -1,0 +1,21 @@
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634] EngineCore encountered a fatal error.
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634] Traceback (most recent call last):
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1618, in run_engine_core
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]     engine_core.run_busy_loop()
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/fault_tolerance/engine_core_sentinel.py", line 213, in run_with_fault_tolerance
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]     busy_loop_func(self)
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1677, in run_busy_loop
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]     self._process_engine_step()
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1731, in _process_engine_step
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]     outputs, model_executed = self.step_fn()
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]                               ^^^^^^^^^^^^^^
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 742, in step_with_batch_queue
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]     scheduler_output = self.scheduler.schedule(self._should_throttle_prefills())
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/core/sched/scheduler.py", line 1223, in schedule
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]     self.kv_cache_manager.truncate_computed_blocks(
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/core/kv_cache_manager.py", line 837, in truncate_computed_blocks
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]     assert num_blocks <= len(group_blocks)
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=225) ERROR 12-03 17:14:43 [core.py:1634] AssertionError
+(APIServer pid=1) ERROR 12-03 17:14:43 [async_llm.py:943] AsyncLLM output_handler failed.

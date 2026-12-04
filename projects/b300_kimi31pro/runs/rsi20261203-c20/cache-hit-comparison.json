@@ -1,0 +1,263 @@
+{
+  "method": "Difference of monotonic Prometheus token counters, last scrape at or before each formal window boundary. First scrape after the window also retained to verify that end counters did not advance. Server-derived values are aggregate and do not provide per-request percentiles.",
+  "archive": "/data/b300/rsi-k31-c20-20261203",
+  "evidence": [
+    {
+      "run": "e02",
+      "node": "003",
+      "port": 28180,
+      "agentx_window_utc": [
+        "2026-12-03T16:15:33.327740+00:00",
+        "2026-12-03T16:35:56.193301+00:00"
+      ],
+      "first": {
+        "file": "20261203T161520Z-28180.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 36879030,
+          "vllm:prefix_cache_hits_total": 29689856,
+          "vllm:external_prefix_cache_queries_total": 0,
+          "vllm:external_prefix_cache_hits_total": 0
+        }
+      },
+      "last_in_window": {
+        "file": "20261203T163543Z-28180.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 144078229,
+          "vllm:prefix_cache_hits_total": 131233792,
+          "vllm:external_prefix_cache_queries_total": 0,
+          "vllm:external_prefix_cache_hits_total": 0
+        }
+      },
+      "first_after_window": {
+        "file": "20261203T163559Z-28180.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 144078229,
+          "vllm:prefix_cache_hits_total": 131233792,
+          "vllm:external_prefix_cache_queries_total": 0,
+          "vllm:external_prefix_cache_hits_total": 0
+        }
+      },
+      "local": {
+        "hits": 101543936,
+        "queries": 107199199,
+        "percent": 94.72452867861448
+      },
+      "external": {
+        "hits": 0,
+        "queries": 0,
+        "percent": null
+      },
+      "engine_log": {
+        "log": "e02-tp8pp2-rank0.log",
+        "matches": 145,
+        "first": [
+          [
+            "12-03 16:12:20",
+            [
+              "Prefix cache hit rate: 0.0%"
+            ]
+          ],
+          [
+            "12-03 16:12:30",
+            [
+              "Prefix cache hit rate: 0.0%"
+            ]
+          ]
+        ],
+        "last": [
+          [
+            "12-03 16:36:00",
+            [
+              "Prefix cache hit rate: 94.5%"
+            ]
+          ],
+          [
+            "12-03 16:36:10",
+            [
+              "Prefix cache hit rate: 94.5%"
+            ]
+          ],
+          [
+            "12-03 16:36:20",
+            [
+              "Prefix cache hit rate: 94.5%"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "run": "e03-dspark2",
+      "node": "003",
+      "port": 28181,
+      "agentx_window_utc": [
+        "2026-12-03T18:17:37.903024+00:00",
+        "2026-12-03T18:37:58.725814+00:00"
+      ],
+      "first": {
+        "file": "20261203T181726Z-28181.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 40881367,
+          "vllm:prefix_cache_hits_total": 32241664,
+          "vllm:external_prefix_cache_queries_total": 8639703,
+          "vllm:external_prefix_cache_hits_total": 0
+        }
+      },
+      "last_in_window": {
+        "file": "20261203T183748Z-28181.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 163349180,
+          "vllm:prefix_cache_hits_total": 142983168,
+          "vllm:external_prefix_cache_queries_total": 20366012,
+          "vllm:external_prefix_cache_hits_total": 0
+        }
+      },
+      "first_after_window": {
+        "file": "20261203T183804Z-28181.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 163349180,
+          "vllm:prefix_cache_hits_total": 142983168,
+          "vllm:external_prefix_cache_queries_total": 20366012,
+          "vllm:external_prefix_cache_hits_total": 0
+        }
+      },
+      "local": {
+        "hits": 110741504,
+        "queries": 122467813,
+        "percent": 90.42498701271002
+      },
+      "external": {
+        "hits": 0,
+        "queries": 11726309,
+        "percent": 0
+      },
+      "engine_log": {
+        "log": "e03-dspark2-prefill.log",
+        "matches": 153,
+        "first": [
+          [
+            "12-03 18:12:25",
+            [
+              "Prefix cache hit rate: 0.0%",
+              "External prefix cache hit rate: 0.0%"
+            ]
+          ],
+          [
+            "12-03 18:12:35",
+            [
+              "Prefix cache hit rate: 0.0%",
+              "External prefix cache hit rate: 0.0%"
+            ]
+          ]
+        ],
+        "last": [
+          [
+            "12-03 18:37:35",
+            [
+              "Prefix cache hit rate: 90.2%",
+              "External prefix cache hit rate: 0.0%"
+            ]
+          ],
+          [
+            "12-03 18:37:45",
+            [
+              "Prefix cache hit rate: 90.2%",
+              "External prefix cache hit rate: 0.0%"
+            ]
+          ],
+          [
+            "12-03 18:37:55",
+            [
+              "Prefix cache hit rate: 90.2%",
+              "External prefix cache hit rate: 0.0%"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "run": "e03-dspark2",
+      "node": "004",
+      "port": 28182,
+      "agentx_window_utc": [
+        "2026-12-03T18:17:37.903024+00:00",
+        "2026-12-03T18:37:58.725814+00:00"
+      ],
+      "first": {
+        "file": "20261203T181737Z-28182.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 0,
+          "vllm:prefix_cache_hits_total": 0,
+          "vllm:external_prefix_cache_queries_total": 46258367,
+          "vllm:external_prefix_cache_hits_total": 46258141
+        }
+      },
+      "last_in_window": {
+        "file": "20261203T183746Z-28182.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 0,
+          "vllm:prefix_cache_hits_total": 0,
+          "vllm:external_prefix_cache_queries_total": 163350557,
+          "vllm:external_prefix_cache_hits_total": 163349180
+        }
+      },
+      "first_after_window": {
+        "file": "20261203T183802Z-28182.prom",
+        "values": {
+          "vllm:prefix_cache_queries_total": 0,
+          "vllm:prefix_cache_hits_total": 0,
+          "vllm:external_prefix_cache_queries_total": 163350557,
+          "vllm:external_prefix_cache_hits_total": 163349180
+        }
+      },
+      "local": {
+        "hits": 0,
+        "queries": 0,
+        "percent": null
+      },
+      "external": {
+        "hits": 117091039,
+        "queries": 117092190,
+        "percent": 99.9990170138589
+      },
+      "engine_log": {
+        "log": "e03-dspark2-decode.log",
+        "matches": 156,
+        "first": [
+          [
+            "12-03 18:12:23",
+            [
+              "External prefix cache hit rate: 99.2%"
+            ]
+          ],
+          [
+            "12-03 18:12:33",
+            [
+              "External prefix cache hit rate: 100.0%"
+            ]
+          ]
+        ],
+        "last": [
+          [
+            "12-03 18:38:04",
+            [
+              "External prefix cache hit rate: 100.0%"
+            ]
+          ],
+          [
+            "12-03 18:38:14",
+            [
+              "External prefix cache hit rate: 100.0%"
+            ]
+          ],
+          [
+            "12-03 18:38:24",
+            [
+              "External prefix cache hit rate: 100.0%"
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "title": "003 / 004 硬件分析与 RoCE 复测",
+  "project": "projects/b300_kimi31pro",
+  "node": "003 / 004（各 8 卡）",
+  "model": "驱动报告 NVIDIA L20D；B300 峰值为参考",
+  "recorded_at": "2026-12-04T10:13:14+08:00",
+  "analysis": "两台的 CX8 端点为 Gen6 ×16，上游为 CPU 支持的 Gen5 ×16，协商值均等于各段最高支持值。单组 RoCE 双口合计线速 800 Gbps，主机内存路径的 PCIe 理论上限约 504.1 Gbps。正反向复测 474.06 / 474.45 Gbps，分别占双口标称线速 59.26% / 59.31%、主机 PCIe 上限 94.0% / 94.1%；两口各约 243 Gbps，分流均衡。双组同向并跑达到 944.45 Gbps。板内 CX7 用于 NVSwitch 管理。现有 GPU 探针覆盖 FP32、FP16、BF16 和显存、PCIe、NVLink。FP8、FP4、NVMe 性能、GPU 内存单组 RoCE 峰值及八组同时满载待测。",
+  "specifications": [
+    {
+      "name": "GPU、卡数和显存",
+      "observed": "003、004 各 8 张。驱动报告 NVIDIA L20D，275,040 MiB/卡，sm_103。",
+      "official": "交付文档为 8 GPU/台，未列 GPU SKU。",
+      "source": null,
+      "analysis": "B300 公开数据仅作量级参考。"
+    },
+    {
+      "name": "CPU、NUMA 和内存",
+      "observed": "每台 2× Xeon 6767P，共 128 物理核心、256 线程、2 个 NUMA 节点。安装内存 4,096 GiB。",
+      "official": "Xeon 6767P 每颗 64 核，支持 PCIe 5.0。",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/241845/intel-xeon-6767p-processor-336m-cache-2-40-ghz/specifications.html",
+      "analysis": "CPU、内存容量符合交付规格。"
+    },
+    {
+      "name": "本地 NVMe",
+      "observed": "每台 4× Solidigm SB5PH27X076T，7.68 TB/块。",
+      "official": "交付文档为 4×7.68 TB。",
+      "source": null,
+      "analysis": "数量和容量已核对。未测持续读写和 IOPS。"
+    },
+    {
+      "name": "CX8 → PCIe 交换芯片",
+      "observed": "两台的 bond_0、bond_4 路径均为 64 GT/s ×16，当前值等于最高支持值。",
+      "official": "现场端点支持 Gen6 ×16。",
+      "source": "https://networking-docs.nvidia.com/connectx8hw/port-configurations",
+      "analysis": "网卡端点与交换芯片链路均运行在最高档。"
+    },
+    {
+      "name": "PCIe 交换芯片 → CPU",
+      "observed": "两台的 bond_0、bond_4 路径均为 32 GT/s ×16，当前值等于最高支持值。",
+      "official": "Intel Xeon 6767P 为 Gen5。x16 单向约 504.1 Gbps，未扣事务开销。",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/241845/intel-xeon-6767p-processor-336m-cache-2-40-ghz/specifications.html",
+      "analysis": "平台上游既定规格。主机内存单组 RoCE 的瓶颈在这一段。"
+    },
+    {
+      "name": "NVLink 与 NVSwitch",
+      "observed": "两台全部 GPU 对显示 NV18。每台覆盖 56 个有向 GPU P2P 对。",
+      "official": "NVLink 5 单 GPU 单向 900 GB/s。",
+      "source": "https://resources.nvidia.com/en-us-blackwell-architecture",
+      "analysis": "逐对拷贝约 731–740 GB/s。"
+    },
+    {
+      "name": "CX8 跨机 RDMA",
+      "observed": "8 组 RoCE LAG，每组两条 400 Gbps Ethernet 成员链路。bond_0 的两条链路均 up。",
+      "official": "ConnectX-8 支持 2×400GbE，标称聚合速率 800 Gbps。",
+      "source": "https://networking-docs.nvidia.com/connectx8hw/port-configurations",
+      "analysis": "线速与主机内存端到端吞吐采用不同分母。"
+    },
+    {
+      "name": "板内 CX7 管理链路",
+      "observed": "mlx5_10–mlx5_13 是板载 CX7 Bridge 的四个 PCI 功能，均 Active，显示 100 Gbps。",
+      "official": "CX7 Bridge 用于本机 NVSwitch 管理。",
+      "source": "https://docs.nvidia.com/hgx-platforms/fabric-manager-user-guide/index.html",
+      "analysis": "003→004 原生 IB 写入未完成，两台各有独立子网管理器。"
+    },
+    {
+      "name": "驱动、CUDA、固件和功耗",
+      "observed": "驱动 580.196.07，探针 CUDA 13.4、NCCL 2.32.3。CX8 固件 40.48.1146。16 张卡的功耗上限均为 1,100 W，SM/显存最高时钟为 2,032/3,996 MHz。",
+      "official": "实物 GPU 供应商额定规格待比对。",
+      "source": null,
+      "analysis": "驱动、网卡固件、功耗与时钟配置为 12 月 4 日只读快照。压测期间的连续功耗、温度和时钟未归档。"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "FP32 算力",
+      "unit": "TFLOP/s",
+      "measured": 68.359,
+      "official": 80,
+      "measured_basis": "16 张卡逐卡 8192×8192 稠密 GEMM，TF32 关闭。实测 68.36–68.59 TFLOP/s。",
+      "official_basis": "HGX B300 FP32 公开参考，对应比例 85.4%–85.7%。",
+      "official_source": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet",
+      "command": "python skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --mib 256 --iters 12 --matrix 8192 --gpus 0,1,2,3,4,5,6,7",
+      "tool_version": "PyTorch 2.16.0.dev20261009+cu134 / CUDA 13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/cuda.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/cuda.json"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "数值取观测最低点，完整范围见实测口径和原始数据。现有单一工作集探针缺负载档位、独立重复与连续稳态遥测。"
+      }
+    },
+    {
+      "name": "FP16 算力",
+      "unit": "TFLOP/s",
+      "measured": 1664.246,
+      "official": 4500,
+      "measured_basis": "16 张卡逐卡 8192×8192 稠密 GEMM。实测 1,664–1,769 TFLOP/s。",
+      "official_basis": "HGX B300 稠密 FP16 Tensor Core 公开参考，对应比例 37.0%–39.3%。",
+      "official_source": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet",
+      "command": "python skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --mib 256 --iters 12 --matrix 8192 --gpus 0,1,2,3,4,5,6,7",
+      "tool_version": "PyTorch 2.16.0.dev20261009+cu134 / CUDA 13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/cuda.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/cuda.json"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "数值取观测最低点，完整范围见实测口径和原始数据。现有单一工作集探针缺负载档位、独立重复与连续稳态遥测。"
+      }
+    },
+    {
+      "name": "BF16 算力",
+      "unit": "TFLOP/s",
+      "measured": 1428.699,
+      "official": 4500,
+      "measured_basis": "16 张卡逐卡 8192×8192 稠密 GEMM。实测 1,429–1,816 TFLOP/s。",
+      "official_basis": "HGX B300 稠密 BF16 Tensor Core 公开参考，对应比例 31.7%–40.3%。",
+      "official_source": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet",
+      "command": "python skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --mib 256 --iters 12 --matrix 8192 --gpus 0,1,2,3,4,5,6,7",
+      "tool_version": "PyTorch 2.16.0.dev20261009+cu134 / CUDA 13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/cuda.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/cuda.json"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "数值取观测最低点，完整范围见实测口径和原始数据。现有单一工作集探针缺负载档位、独立重复与连续稳态遥测。"
+      }
+    },
+    {
+      "name": "HBM 显存拷贝",
+      "unit": "GB/s",
+      "measured": 6342.793,
+      "official": 7700,
+      "measured_basis": "16 张卡逐卡 256 MiB 拷贝，按总读写流量计。实测 6.34–6.39 TB/s。",
+      "official_basis": "HGX B300 HBM 峰值公开参考，对应比例 82.4%–83.0%。",
+      "official_source": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet",
+      "command": "python skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --mib 256 --iters 12 --matrix 8192 --gpus 0,1,2,3,4,5,6,7",
+      "tool_version": "PyTorch 2.16.0.dev20261009+cu134 / CUDA 13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/cuda.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/cuda.json"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "数值取观测最低点，完整范围见实测口径和原始数据。现有单一工作集探针缺负载档位、独立重复与连续稳态遥测。"
+      }
+    },
+    {
+      "name": "PCIe CPU → GPU",
+      "unit": "GB/s",
+      "measured": 45.634,
+      "official": null,
+      "measured_basis": "16 张卡逐卡 pinned 内存 H2D。实测 45.63–55.29 GB/s。",
+      "official_basis": null,
+      "official_source": null,
+      "command": "python skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --mib 256 --iters 12 --matrix 8192 --gpus 0,1,2,3,4,5,6,7",
+      "tool_version": "PyTorch 2.16.0.dev20261009+cu134 / CUDA 13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/cuda.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/cuda.json"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "数值取观测最低点，完整范围见实测口径和原始数据。现有单一工作集探针缺负载档位、独立重复与连续稳态遥测。"
+      }
+    },
+    {
+      "name": "PCIe GPU → CPU",
+      "unit": "GB/s",
+      "measured": 57.271,
+      "official": null,
+      "measured_basis": "16 张卡逐卡 pinned 内存 D2H。实测 57.27–57.29 GB/s。",
+      "official_basis": null,
+      "official_source": null,
+      "command": "python skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --mib 256 --iters 12 --matrix 8192 --gpus 0,1,2,3,4,5,6,7",
+      "tool_version": "PyTorch 2.16.0.dev20261009+cu134 / CUDA 13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/cuda.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/cuda.json"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "数值取观测最低点，完整范围见实测口径和原始数据。现有单一工作集探针缺负载档位、独立重复与连续稳态遥测。"
+      }
+    },
+    {
+      "name": "节点内 GPU P2P / NVLink",
+      "unit": "GB/s",
+      "measured": 730.699,
+      "official": 900,
+      "measured_basis": "两台各 56 个有向拷贝对，逐对单方向运行。实测约 731–740 GB/s。",
+      "official_basis": "NVLink 5 单 GPU 单向理论峰值参考，对应比例 81.2%–82.3%。",
+      "official_source": "https://resources.nvidia.com/en-us-blackwell-architecture",
+      "command": "python skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --mib 256 --iters 12 --matrix 8192 --gpus 0,1,2,3,4,5,6,7",
+      "tool_version": "PyTorch 2.16.0.dev20261009+cu134 / CUDA 13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/cuda.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/cuda.json"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "数值取观测最低点，完整范围见实测口径和原始数据。现有单一工作集探针缺负载档位、独立重复与连续稳态遥测。"
+      }
+    },
+    {
+      "name": "单机 8 卡 NCCL AllReduce",
+      "unit": "GiB/s",
+      "measured": 221.166913,
+      "official": null,
+      "measured_basis": "64 MiB 算法带宽，取较慢节点的最慢 rank 口径。两台约 221 GiB/s。",
+      "official_basis": null,
+      "official_source": null,
+      "command": "torchrun 启动 hardware/probe-nccl.py --repeats 12，rank 分配见验收报告及两端日志",
+      "tool_version": "NCCL 2.32.3+cuda13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/nccl8-fixed.log",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/nccl8-fixed.log"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "AllReduce、AllGather、ReduceScatter 正确性通过。记录的是算法带宽，不作物理线速对比。12 次迭代不是独立复测轮数。"
+      }
+    },
+    {
+      "name": "跨机 16 卡 NCCL AllReduce",
+      "unit": "GiB/s",
+      "measured": 184.724706,
+      "official": null,
+      "measured_basis": "64 MiB 算法带宽，最慢 rank 口径。GPUDirect RDMA 已验证。",
+      "official_basis": null,
+      "official_source": null,
+      "command": "torchrun 启动 hardware/probe-nccl.py --repeats 12，rank 分配见验收报告及两端日志",
+      "tool_version": "NCCL 2.32.3+cuda13.4",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/003/nccl16.log",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/004/nccl16.log"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "AllReduce、AllGather、ReduceScatter 正确性通过。记录的是算法带宽，不作物理线速对比。12 次迭代不是独立复测轮数。"
+      }
+    },
+    {
+      "name": "单组 RoCE 003→004",
+      "unit": "Gbps",
+      "measured": 474.06,
+      "official": 800,
+      "measured_basis": "单组、两成员口聚合、单向 Gbps。主机内存 RDMA 有效吞吐相对 800 Gbps 标称线速。",
+      "official_basis": "单组、两成员口聚合、单向 Gbps。主机内存 RDMA 有效吞吐相对 800 Gbps 标称线速。",
+      "official_source": "https://networking-docs.nvidia.com/connectx8hw/port-configurations",
+      "command": "ib_write_bw -d mlx5_bond_0 -i 1 -x 3 --force-link=Ethernet -D 6 -f 1 -F --report_gbits；正向，8 MiB，两个进程，各 8 QP",
+      "tool_version": "perftest 6.28",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/roce-host-memory-retest.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": 1,
+        "steady_seconds": 4,
+        "repeats": 1,
+        "sweep": [
+          {
+            "size": 1,
+            "rate": 450.7
+          },
+          {
+            "size": 4,
+            "rate": 472.14
+          },
+          {
+            "size": 8,
+            "rate": 472.87
+          },
+          {
+            "size": 16,
+            "rate": 472.85
+          }
+        ],
+        "telemetry": [
+          "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/roce-host-memory-retest.json"
+        ],
+        "limit_analysis": "两端均在 Gen5 ×16 上游最高档。4→16 QP 吞吐基本持平，两个成员口均约 243 Gbps。端口计数在约 3 秒窗口内采集，收端有 PFC 增量。 QP 扫描 size 表示每个进程的 QP 数。 同一实测值相当于 Gen5 ×16 主机上游理论上限 504.1 Gbps 的 94.0%。"
+      }
+    },
+    {
+      "name": "单组 RoCE 004→003",
+      "unit": "Gbps",
+      "measured": 474.45,
+      "official": 800,
+      "measured_basis": "单组、两成员口聚合、单向 Gbps。主机内存 RDMA 有效吞吐相对 800 Gbps 标称线速。",
+      "official_basis": "单组、两成员口聚合、单向 Gbps。主机内存 RDMA 有效吞吐相对 800 Gbps 标称线速。",
+      "official_source": "https://networking-docs.nvidia.com/connectx8hw/port-configurations",
+      "command": "ib_write_bw -d mlx5_bond_0 -i 1 -x 3 --force-link=Ethernet -D 6 -f 1 -F --report_gbits；反向，1 MiB，单进程，8 QP",
+      "tool_version": "perftest 6.28",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/roce-host-memory-retest.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": 1,
+        "steady_seconds": 4,
+        "repeats": 1,
+        "sweep": [],
+        "telemetry": [
+          "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/roce-host-memory-retest.json"
+        ],
+        "limit_analysis": "两端均在 Gen5 ×16 上游最高档。4→16 QP 吞吐基本持平，两个成员口均约 243 Gbps。端口计数在约 3 秒窗口内采集，收端有 PFC 增量。 QP 扫描 size 表示每个进程的 QP 数。 同一实测值相当于 Gen5 ×16 主机上游理论上限 504.1 Gbps 的 94.1%。"
+      }
+    },
+    {
+      "name": "双组 RoCE 同时发送 003→004",
+      "unit": "Gbps",
+      "measured": 944.45,
+      "official": 1008.246154,
+      "measured_basis": "两组同时使用主机内存、同方向发送。对照两条独立 Gen5 ×16 上游单向理论带宽之和。",
+      "official_basis": "两组同时使用主机内存、同方向发送。对照两条独立 Gen5 ×16 上游单向理论带宽之和。",
+      "official_source": "https://pcisig.com/sites/default/files/files/PCI-SIG%20Cabling%20Webinar_FINAL.pdf#page=4",
+      "command": "并行运行两条 ib_write_bw 流，mlx5_bond_0 和 mlx5_bond_4 各 8 QP，8 MiB 消息，单向。",
+      "tool_version": "perftest 6.28",
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/roce-host-memory-retest.json",
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": 1,
+        "steady_seconds": 4,
+        "repeats": 1,
+        "sweep": [],
+        "telemetry": [
+          "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/roce-host-memory-retest.json"
+        ],
+        "limit_analysis": "bond_0 为 472.17 Gbps，bond_4 为 472.28 Gbps。范围覆盖受测两组，整机八组未做同时满载。"
+      }
+    }
+  ]
+}

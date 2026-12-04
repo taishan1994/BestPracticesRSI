@@ -7,13 +7,14 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from statistics import mean
 
 
 def percentile_stats(values):
     if not values:
-        return {"count": 0, **dict.fromkeys(("p50", "p90", "p95", "p99"))}
+        return {"count": 0, **dict.fromkeys(("mean", "p50", "p90", "p95", "p99"))}
     ordered = sorted(values)
-    stats = {"count": len(ordered)}
+    stats = {"count": len(ordered), "mean": mean(ordered)}
     for percent in (50, 90, 95, 99):
         position = (len(ordered) - 1) * percent / 100
         lower, upper = math.floor(position), math.ceil(position)
@@ -46,6 +47,7 @@ def summarize(profile, records, gpu_count, ttft_limit, tpot_limit):
     ttft, tpot, itl = [], [], []
     request_counts = Counter()
     error_types = Counter()
+    skipped_records = 0
     earliest, latest = None, None
     untimed = 0
     total_tokens = eligible_tokens = eligible_requests = 0
@@ -57,14 +59,18 @@ def summarize(profile, records, gpu_count, ttft_limit, tpot_limit):
             phase = meta["benchmark_phase"]
             if phase.lower() != "profiling":
                 continue
+            if meta.get("context_overflow_skip"):
+                skipped_records += 1
+                continue
             start, end = meta.get("request_start_ns"), meta.get("request_end_ns")
             if type(start) is int and type(end) is int and 0 < start <= end:
                 earliest = start if earliest is None else min(earliest, start)
                 latest = end if latest is None else max(latest, end)
             else:
                 untimed += 1
-            if row["error"] is not None or meta.get("was_cancelled"):
-                error_type = (row["error"] or {}).get("type") or "UnknownError"
+            error = row.get("error")
+            if error is not None or meta.get("was_cancelled"):
+                error_type = (error or {}).get("type") or "UnknownError"
                 if meta.get("was_cancelled"):
                     request_counts["cancelled"] += 1
                 elif "timeout" in error_type.casefold():
@@ -102,6 +108,11 @@ def summarize(profile, records, gpu_count, ttft_limit, tpot_limit):
     requests = sum(request_counts.values())
     if not requests:
         raise ValueError(f"{records}: no profiling requests")
+    skipped = metric(profile, "skipped_context_overflow_count", "requests", "avg") or 0
+    if int(skipped) != skipped:
+        raise ValueError("Expected an integer skipped context overflow count")
+    skipped = max(int(skipped), skipped_records)
+    offered = requests + skipped
     elapsed = (latest - earliest) / 1e9 if earliest is not None and not untimed else None
     throughput = metric(profile, "output_token_throughput", "tokens/sec", "avg")
     complete_tokens = token_records == request_counts["succeeded"]
@@ -111,7 +122,7 @@ def summarize(profile, records, gpu_count, ttft_limit, tpot_limit):
             "ttft_limit_ms": ttft_limit,
             "tpot_limit_ms": tpot_limit,
             "passing_requests": eligible_requests,
-            "request_pass_rate": eligible_requests / requests,
+            "request_pass_rate": eligible_requests / offered,
             "output_goodput_tok_s": eligible_tokens / elapsed if elapsed else None,
             "goodput_excludes_requests_without_either_latency_metric": True,
         }
@@ -120,6 +131,7 @@ def summarize(profile, records, gpu_count, ttft_limit, tpot_limit):
         "gpu_count": gpu_count,
         "requests": {
             "total": requests,
+            "skipped_context_overflow": skipped,
             **{name: request_counts[name] for name in
                ("succeeded", "timeout", "cancelled", "other_error")},
             "error_types": dict(error_types),
@@ -128,12 +140,18 @@ def summarize(profile, records, gpu_count, ttft_limit, tpot_limit):
         },
         "latencies_ms": {
             "ttft": percentile_stats(ttft),
-            "tpot_from_full_request_time_and_output_length": percentile_stats(tpot),
+            "tpot_from_first_to_last_content_and_output_length": percentile_stats(tpot),
             "itl_aiperf_per_request_average": percentile_stats(itl),
         },
         "harness_output_tok_s": throughput,
         "harness_output_tok_s_per_gpu": throughput / gpu_count if throughput is not None else None,
+        "harness_output_tok_s_per_user": metric(
+            profile, "output_token_throughput_per_user", "tokens/sec/user", "avg"
+        ),
         "elapsed_with_drain_sec": elapsed,
+        "formal_start_ns": earliest if not untimed else None,
+        "formal_end_ns": latest if not untimed else None,
+        "successful_requests_per_sec_with_drain": request_counts["succeeded"] / elapsed if elapsed else None,
         "completion_tok_s_with_drain": total_tokens / elapsed if elapsed and complete_tokens else None,
         "sla_including_all_profile_requests": sla,
     }
@@ -155,6 +173,16 @@ def main():
     records = args.records or args.profile.with_name("profile_export.jsonl")
     profile = json.loads(args.profile.read_text(encoding="utf-8"))
     report = summarize(profile, records, args.gpus, *limits)
+    config = profile.get("input_config") or {}
+    phases = config.get("phases") or []
+    profiling = next((phase for phase in phases if phase.get("name") == "profiling"), {})
+    metadata = profile.get("metadata") or {}
+    report["workload"] = {
+        "dataset": metadata.get("dataset"),
+        "concurrency": profiling.get("concurrency"),
+        "duration_sec": profiling.get("duration"),
+        "submission_valid": metadata.get("submission_valid"),
+    }
     report["provenance"] = {
         "benchmark_id": profile.get("benchmark_id"),
         "aiperf_version": profile.get("aiperf_version"),

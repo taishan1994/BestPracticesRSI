@@ -30,7 +30,7 @@ case "$1" in
     running=$(docker container ls -q --filter "label=$project_label" --filter "label=$lease_label")
     if [[ -n "$running" ]]; then
       mapfile -t containers <<< "$running"
-      docker container stop --timeout 20 "${containers[@]}"
+      docker container stop -t 20 "${containers[@]}"
     fi
     remaining=$(docker container ls -q --filter "label=$project_label" --filter "label=$lease_label")
     if [[ -n "$remaining" ]]; then

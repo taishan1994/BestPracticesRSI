@@ -1,0 +1,38 @@
+schema_version: 1
+model:
+  repository: moonshotai/Kimi-K3.1-Pro
+  revision: 504a9051531552d2c42a1d3ca59fef9867753e3e
+  weight_variant: official MXFP4 checkpoint
+  quantization: MXFP4 routed experts
+  tokenizer_revision: 504a9051531552d2c42a1d3ca59fef9867753e3e
+  chat_template: Kimi K3.1 model tokenizer, checked against the mounted files before launch
+hardware:
+  gpu_model: NVIDIA L20D
+  gpu_count: 16
+  inventory_ref: hardware/acceptance/preallocation-20261203/inventory.json
+  acceptance_ref: hardware/acceptance/rsi20261203-c20/report.md
+  resource_limits: two exclusive eight-GPU nodes
+workload:
+  primary_scenario: InferenceX AgentX standalone C20
+  matrix_ref: benchmarks/experiment-protocol.md
+  seeds: [42, 43, 44]
+  corpus_revision: 23f152f6f0f9399a85901b89a6458def0ef16729
+acceptance:
+  sla_tier: InferX Base
+  ttft_limit_ms: 2000
+  tpot_limit_ms: 70
+  min_sla_pass_rate: 0.95
+  max_error_rate: 0.01
+  quality_spec_ref: quality/experiment-gates.md
+baseline:
+  local_baseline_id: rsi20261203-e03-stable-baseline
+  selection_rule: Use E03 as the fixed PD baseline after smoke and comparability checks; promote only after passing the full OptimizationRSI gates.
+budget:
+  opens_at: "2026-12-03T22:00:00+08:00"
+  release_at: "2026-12-04T07:00:00+08:00"
+  max_gpu_hours: 144
+  max_wall_clock_hours: 9
+  max_candidates: 2
+  confirmation_gpu_hours: 48
+  max_rounds_without_gain: 2
+  minimum_gain_pct: 5
