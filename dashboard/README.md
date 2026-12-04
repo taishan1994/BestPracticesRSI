@@ -14,7 +14,7 @@ python -m dashboard export --output dashboard/artifacts/dashboard.html
 # 用浏览器打开该 HTML；离线文件不依赖 CDN 或服务
 
 python -m dashboard check
-python -m unittest discover -s tests -p "test_dashboard.py"
+python -m unittest discover -s tests -p "test_dashboard*.py"
 ```
 
 实时模式每 3 秒检查落盘数据，保留筛选。刷新失败或新增不完整记录时保留旧视图并显示提示；首次载入的无效文件显示在数据提示中。离线快照需要重新导出才更新，导出内容包括来源文档预览，分享前自行查看内容。服务固定监听 loopback，只有页面与快照 API，不提供任意仓库文件访问或记录写入 API。
