@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "title": "003 / 004 硬件报告：已有证据与满载缺口",
+  "project": "projects/b300_kimi31pro",
+  "node": "003 / 004（各8卡）",
+  "model": "驱动报告 NVIDIA L20D；实物交付SKU待对照",
+  "recorded_at": "2026-12-04T10:06:21+08:00",
+  "analysis": "依据现有两节点验收报告整理。每卡报告275040 MiB、sm_103；主机内存RoCE结果与GPU直连通信分开。算力、显存带宽及GPU通信满载证据尚未结构化提供；不能据CUDA探针或NCCL正确性通过认定打满。规格官标暂留空，待匹配实物SKU和厂商口径。",
+  "specifications": [
+    {
+      "name": "GPU型号/卡数/显存",
+      "observed": "003/004各8张L20D；每卡275040 MiB；sm_103",
+      "official": null,
+      "source": null,
+      "analysis": "见现有验收报告；官标尚待匹配"
+    },
+    {
+      "name": "CPU/NUMA/内存",
+      "observed": null,
+      "official": null,
+      "source": null,
+      "analysis": "见现有验收报告；官标尚待匹配"
+    },
+    {
+      "name": "PCIe代际/宽度",
+      "observed": "验收原文记录CX8端点64 GT/s ×16，上游32 GT/s ×16",
+      "official": null,
+      "source": null,
+      "analysis": "见现有验收报告；官标尚待匹配"
+    },
+    {
+      "name": "NVLink/NVSwitch拓扑",
+      "observed": null,
+      "official": null,
+      "source": null,
+      "analysis": "见现有验收报告；官标尚待匹配"
+    },
+    {
+      "name": "NIC/RDMA速率与映射",
+      "observed": "原文记录跨机RDMA采用CX8 RoCE；板内CX7管理链路不作为跨机数据通路",
+      "official": null,
+      "source": null,
+      "analysis": "见现有验收报告；官标尚待匹配"
+    },
+    {
+      "name": "驱动/CUDA/固件/功耗上限",
+      "observed": null,
+      "official": null,
+      "source": null,
+      "analysis": "见现有验收报告；官标尚待匹配"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "稠密Tensor算力",
+      "unit": "TFLOP/s",
+      "measured": null,
+      "official": null,
+      "measured_basis": null,
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "尚缺完整满载材料，需按报告模板复查"
+      }
+    },
+    {
+      "name": "向量/标量算力",
+      "unit": "TFLOP/s",
+      "measured": null,
+      "official": null,
+      "measured_basis": null,
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "尚缺完整满载材料，需按报告模板复查"
+      }
+    },
+    {
+      "name": "HBM显存带宽",
+      "unit": "GB/s",
+      "measured": null,
+      "official": null,
+      "measured_basis": null,
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "尚缺完整满载材料，需按报告模板复查"
+      }
+    },
+    {
+      "name": "PCIe H2D/D2H",
+      "unit": "GB/s",
+      "measured": null,
+      "official": null,
+      "measured_basis": null,
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "尚缺完整满载材料，需按报告模板复查"
+      }
+    },
+    {
+      "name": "节点内P2P/NVLink",
+      "unit": "GB/s",
+      "measured": null,
+      "official": null,
+      "measured_basis": null,
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "尚缺完整满载材料，需按报告模板复查"
+      }
+    },
+    {
+      "name": "节点内NCCL",
+      "unit": "GB/s",
+      "measured": null,
+      "official": null,
+      "measured_basis": null,
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "尚缺完整满载材料，需按报告模板复查"
+      }
+    },
+    {
+      "name": "RoCE主机内存写入 003→004（历史观测）",
+      "unit": "Gbps",
+      "measured": 475.59,
+      "official": null,
+      "measured_basis": "mlx5_bond_0；8MiB；4QP；单方向；10秒；主机内存，非GPU RDMA",
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": 10,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "已有QP扫描和上游PCIe瓶颈分析见原文；仍缺独立重复、稳态遥测和全链路覆盖材料"
+      }
+    },
+    {
+      "name": "跨机NCCL",
+      "unit": "GB/s",
+      "measured": null,
+      "official": null,
+      "measured_basis": null,
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "尚缺完整满载材料，需按报告模板复查"
+      }
+    },
+    {
+      "name": "RoCE主机内存写入 004→003（历史观测）",
+      "unit": "Gbps",
+      "measured": 475.9,
+      "official": null,
+      "measured_basis": "mlx5_bond_0；8MiB；4QP；单方向；10秒；主机内存，非GPU RDMA",
+      "official_basis": null,
+      "official_source": null,
+      "command": null,
+      "tool_version": null,
+      "evidence": [
+        "projects/b300_kimi31pro/hardware/acceptance/rsi20261203-c20/report.md"
+      ],
+      "load": {
+        "coverage": null,
+        "warmup_seconds": null,
+        "steady_seconds": 10,
+        "repeats": null,
+        "sweep": [],
+        "telemetry": [],
+        "limit_analysis": "已有QP扫描和上游PCIe瓶颈分析见原文；仍缺独立重复、稳态遥测和全链路覆盖材料"
+      }
+    }
+  ]
+}

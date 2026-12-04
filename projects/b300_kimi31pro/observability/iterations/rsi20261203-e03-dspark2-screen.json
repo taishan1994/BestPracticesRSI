@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261203-e03-dspark2-screen",
+  "project": "projects/b300_kimi31pro",
+  "round": 1,
+  "recorded_at": "2026-12-04T02:38:15+08:00",
+  "title": "DSpark 草稿数 4 → 2",
+  "summary": "两端草稿数降至 2，D 的最大 CUDA Graph 捕获大小保持 60 token。单次 seed 42 观测显示吞吐升高，TTFT、TPOT、ITL 尾延迟下降。",
+  "workload": "AgentX 1.0.14 C20，393 条轨迹，正式窗口 1200 秒，逐请求 P95",
+  "status": "not_promoted",
+  "comparison_key": "kimi31pro-504a905-l20d16-native-pd-nixl-p-prefix-only-agentx1.0.14-c20-1200s-p95",
+  "baseline_id": "rsi20261203-e03-stable-baseline",
+  "metrics": {
+    "ttft_ms": 3943.3012515500022,
+    "tpot_ms": 10.034650818942225,
+    "throughput_tok_s": 805.9405295582378,
+    "itl_ms": 10.034650818942223,
+    "output_tok_s_per_gpu": 50.37128309738986
+  },
+  "decision": "保留作为下一轮调度实验的父配置。SLA 通过率 91.30%，低于 95%。",
+  "limitations": "一次完整 seed 42 实测，未满足 SLA 晋升门槛。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261203-c20/e03-dspark2-seed42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261203-c20/e03-dspark2-seed42/e03-dspark2-seed42-nixl-after.prom"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/sglang-antgroup-h20-deepseek.md"
+  ]
+}

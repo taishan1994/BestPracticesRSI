@@ -1,14 +1,17 @@
 基于D:\github\BestPracticesRSI，我要进行2台机器下的实验，包括：
 
 1. 参考/data/b300/zhanghong/deploy_agent/kimi_k31_b300_v1下的部署方案，使用2台机器，每台单独部署一个实例。
-2. 两台机器部署1个实例。
-3. 1p1d部署，参考项目里面的dynamo的4p5d部署方案（这里改为1p1d）.
+2. 1p1d部署，参考项目里面的dynamo的4p5d部署方案（这里改为1p1d）.
 
-测试使用InferenceX的AgentX进行测试，AgentX并发数设置为20（注意设置随机种子）。
+测试使用InferenceX的AgentX进行测试，在满足SLA：mean ttft<=10s，mean tpot<=50ms下，去搜索AgentX的并发，找到满足SLA下的最大并发数，并以横坐标为tok/s/user，纵坐标为tok/s/GPU，找到拐点。
 
-完成上述3种实验配置并进行对比分析。
+完成上述2种实验配置并进行对比分析，找到各自对应的最佳并发数（为了避免多次搜索，可以从一个较高的并发开始二分搜索）。
 
-分析完成之后，针对1p1d，使用BestPracticesRSI框架，在20并发下，进一步去优化吞吐、TTFT、TPOT、ITL等指标。
+分析完成之后，针对1p1d，使用BestPracticesRSI框架，进一步去优化整个推理框架，在满足SLA下，提升支持的最大并发数，并绘制以横坐标为tok/s/user，纵坐标为tok/s/GPU的折线图，方便我分析拐点。
+
+特别注意：
+
+- 我没有手动停止，你必须继续迭代优化，除非时间到期，遇到平台期，自己想办法提出新的优化方法并验证。
 
 其它注意事项：
 

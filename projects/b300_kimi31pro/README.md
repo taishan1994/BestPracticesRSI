@@ -4,7 +4,7 @@
 
 后续 PD 实验的单机对照方案见 [KSEO 单机聚合部署与测试基线](references/kseo-single-node-baseline.md)。该文档固定上游版本，记录单机 Dynamo → vLLM → Mooncake 的候选参数、启动顺序、缓存复用与业务测试方法，以及 PD 对比的控制条件和结果表。
 
-当前已完成对上游文档、配置和部分脚本的阅读整理，部署、GPU 测量和本地基线结果待完成。实验开始前先执行 [硬件验收](../../skills/gpu-hardware-acceptance/SKILL.md)，再冻结实际模型、镜像、负载和资源。
+两机实测使用 003、004 节点，共 16 张 NVIDIA L20D。见 [硬件验收](hardware/acceptance/rsi20261203-c20/report.md)、[AgentX C20 拓扑对比](reports/topology-comparison.md) 和 [原生 vLLM 1P1D 调优](reports/optimization-results.md)。复跑按 [三组实验协议](benchmarks/experiment-protocol.md) 冻结模型、镜像、负载和资源。
 
 [2026-12-03 B300 / GB300 PD 外部调研](research/2026-12-03-pd/REPORT.md) 包含 vLLM/Dynamo 与 SGLang 路线、原始配方的版本差异、优化候选和复现前的证据缺口。来源、证据与主张按 DeepResearchRSI 契约归档。
 

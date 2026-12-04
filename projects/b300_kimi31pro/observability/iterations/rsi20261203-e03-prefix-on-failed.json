@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261203-e03-prefix-on-failed",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-04T01:15:08+08:00",
+  "title": "原生 1P1D 初次基准中止",
+  "summary": "D 在合并本地部分前缀块与远端 NIXL KV 时触发 truncate_computed_blocks 断言，AgentX 达到错误阈值后停止。",
+  "workload": "AgentX 1.0.14 C20，公开轨迹 393 条，种子 42，正式窗口设为 1200 秒",
+  "status": "failed",
+  "metrics": {
+    "ttft_ms": null,
+    "itl_ms": null,
+    "output_tok_s_per_gpu": null,
+    "tpot_ms": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留 DSpark、P 前缀缓存和远端 KV。关闭 D 本地前缀缓存，从冷实例重试。",
+  "limitations": "回放只覆盖约 378 秒，最终导出 315 条请求，其中 34 条失败。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261203-c20/e03-seed42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261203-c20/e03-seed42/e03-seed42-nixl-after.prom"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/metax-heterogeneous-pd-serving.md"
+  ]
+}
