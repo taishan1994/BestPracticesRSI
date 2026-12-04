@@ -61,3 +61,7 @@ python -m dashboard record iteration --input C:/path/to/round.json
 目前接入历史 CSV 和本项目显式 JSON 记录。GPU runner、AgentX、远程 SSH、自动经验提炼、自动审批准入与逐样本进度没有因页面存在而实现；执行者需按契约落盘。新增 runner 后沿用同一记录入口即可被实时视图读取。
 
 本次实际检查和浏览器结果见 [验证记录](VALIDATION.md)。
+
+## 硬件测试报告
+
+新增「硬件报告」页，分为规格分析与算力/带宽/通信实测官标对比。填写和满载证据要求见 [HARDWARE.md](HARDWARE.md)，模板见 [hardware.json](templates/hardware.json)。已有验收原文自动接入；满载材料不完整时列出缺口，不从利用率或正确性通过推断打满。
