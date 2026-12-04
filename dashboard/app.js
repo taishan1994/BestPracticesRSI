@@ -6,7 +6,7 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const labels = {baseline:"基线",planned:"计划中",running:"运行中",observed:"筛选观测",confirmed:"已确认",inconclusive:"证据不足",not_promoted:"未晋级",failed:"失败",cancelled:"已取消",completed:"已完成",skipped:"跳过",proposed:"提议",implemented:"已实施",validated:"已验证",reverted:"已撤回"};
   const categories = {confirmed:"项目实测经验",methodologies:"外部方法论",failures:"失败与边界",hypotheses:"待验证假设",research:"项目调研"};
-  const headings = {iterations:["迭代优化","每一轮，都有据可循。","追踪优化过程、审视真实结果，让实验转化为可复用的经验。"],knowledge:["经验沉淀","从一次发现，到下次起点。","保留适用条件、验证边界和原始来源，让经验能够被正确复用。"],changes:["框架演进","让优化器，也持续进化。","回看 RSI 流程的变化、依据与验证，区分文档实施和运行效果。"]};
+  const headings = {hardware:["硬件报告","先看规格，再看满载实测。","按设备、精度、方向和聚合口径对标；满载证据不齐全时禁止标为已打满。"],iterations:["迭代优化","每一轮，都有据可循。","追踪优化过程、审视真实结果，让实验转化为可复用的经验。"],knowledge:["经验沉淀","从一次发现，到下次起点。","保留适用条件、验证边界和原始来源，让经验能够被正确复用。"],changes:["框架演进","让优化器，也持续进化。","回看 RSI 流程的变化、依据与验证，区分文档实施和运行效果。"]};
   let state = {view:"iterations", project:"", search:"", status:"", category:"", series:"", metric:"throughput_tok_s"};
   try { Object.assign(state, JSON.parse(localStorage.getItem("bprsi-dashboard-v1") || "{}")); } catch (_) {}
   if (!headings[state.view]) state.view="iterations";
@@ -43,7 +43,15 @@
     $("warnings").hidden=!data.warnings.length;
     $("warnings").textContent=data.warnings.length ? `数据提示（${data.warnings.length}）：${data.warnings.join("；")}` : "";
     options($("status-filter"),[["","全部状态"],...Object.entries(labels).filter(([key])=>data.iterations.some(r=>r.status===key))],state.status);
-    renderChart(rows); renderRounds(rows); renderKnowledge(ks); renderChanges(cs); persist();
+    renderHardware(); renderChart(rows); renderRounds(rows); renderKnowledge(ks); renderChanges(cs); persist();
+  }
+  function renderHardware() {
+    const reports=(data.hardware||[]).filter(r=>(!state.project||r.project===state.project)&&searchable(r));
+    $("nav-hardware").textContent=(data.hardware||[]).length;
+    $("hardware-reports").innerHTML='<p class="note">打满指目标资源充分施压并达到稳定平台，不等于达到理论峰值。完整性检查不替代原始证据审阅或硬件验收。官标达成率不设通用通过线。</p>'+reports.map(r=>`<article class="panel"><div class="panel-heading"><div><h2>${esc(r.title)}</h2><p>${esc(r.node)} · ${esc(r.model||"型号待确认")} · ${date(r.recorded_at)}</p></div></div><div class="hardware-body"><h3>一、硬件规格分析</h3><p>${esc(r.analysis||"尚未填写规格与瓶颈分析")}</p><div class="table-scroll"><table><thead><tr><th>规格</th><th>实际识别 / 交付</th><th>官标及来源</th><th>差异分析</th></tr></thead><tbody>${r.specifications.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.observed??"未识别")}</td><td>${esc(x.official??"未确认")} ${officialLink(x.source)}</td><td>${esc(x.analysis||"待分析")}</td></tr>`).join("")}</tbody></table></div><h3>二、算力、带宽与通信实测对标</h3><div class="table-scroll"><table><thead><tr><th>测试 / 范围</th><th>实测</th><th>官标</th><th>达成率</th><th>满载证据</th></tr></thead><tbody>${r.measurements.map(x=>`<tr><td>${esc(x.name)}<small class="cell-sub">${esc(x.measured_basis||"实测口径待补")}</small></td><td>${num(x.measured)} ${esc(x.unit)}</td><td>${num(x.official)} ${esc(x.unit)} ${officialLink(x.official_source)}<small class="cell-sub">${esc(x.official_basis||"官标口径待确认")}</small></td><td>${x.attainment_pct==null?"不可比 / 待补":num(x.attainment_pct)+"%"}</td><td>${x.saturation_complete?"满载材料齐全 · 待审阅":esc(x.saturation_gaps.join("；"))}<details><summary>测试与证据</summary><p>${esc(x.command||"未记录命令")}<br>${esc(x.tool_version||"")}</p><pre>${esc(JSON.stringify(x.load,null,2))}</pre>${sourceButtons(x.evidence_links||[])}</details></td></tr>`).join("")}</tbody></table></div>${sourceButtons([r.source])}</div></article>`).join("")+(reports.length?'':'<div class="empty">暂无结构化硬件实测报告。模板位于 dashboard/templates/hardware.json；未测值保持空白。</div>')+'<article class="panel"><div class="panel-heading"><h2>已有验收报告原文</h2></div><div class="hardware-body">'+sourceButtons((data.hardware_documents||[]).filter(x=>!state.project||x.path.startsWith(state.project+"/")))+'</div></article>';
+  }
+  function officialLink(url) {
+    try {const u=new URL(url);return ["https:","http:"].includes(u.protocol)?`<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">来源 ↗</a>`:"";} catch(_){return "";}
   }
   function renderChart(rows) {
     const groups=new Map();
@@ -154,6 +162,7 @@
     let text=`# BestPracticesRSI 视图摘要\n\n快照：${data.generated_at}\n项目：${projectTitle(state.project)}\n筛选：${state.search||"无"}\n\n`;
     if(state.view==="iterations")rows.forEach(row=>{text+=`## R${row.round} · ${row.title}\n\n场景：${row.workload}\n判定：${row.source_status}\n${row.summary||""}\n来源：${row.source.path}${row.source_line?":"+row.source_line:""}\n指标：${JSON.stringify(row.metrics)}\n\n`;});
     if(state.view==="knowledge")knowledge().filter(k=>!state.category||k.category===state.category).forEach(k=>{text+=`## ${k.title}\n\n类别：${categories[k.category]||k.category}\n来源：${k.source.path}\n${k.summary}\n\n`;});
+    if(state.view==="hardware")text+="## 硬件报告\n\n"+JSON.stringify((data.hardware||[]).filter(r=>(!state.project||r.project===state.project)&&searchable(r)),null,2)+"\n";
     if(state.view==="changes")changes().forEach(c=>{text+=`## ${c.title}\n\n状态：${labels[c.status]}\n${c.summary}\n验证：${c.validation||"未记录"}\n来源：${c.source.path}\n\n`;});
     const url=URL.createObjectURL(new Blob([text],{type:"text/markdown;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="rsi-review.md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };

@@ -125,7 +125,7 @@ def snapshot(root: Path):
         try:
             path = within(root, ref)
             if not path.is_file(): return {"path": ref, "available": False}
-            if path.suffix.lower() not in {".md", ".txt", ".csv", ".json", ".yaml", ".yml", ".py", ".html", ".js", ".css"}:
+            if path.suffix.lower() not in {".md", ".txt", ".log", ".csv", ".json", ".yaml", ".yml", ".py", ".html", ".js", ".css"}:
                 return {"path": ref, "available": False}
             raw = path.read_bytes()
             if len(raw) > MAX_DOCUMENT_BYTES:
@@ -271,6 +271,8 @@ def snapshot(root: Path):
         if not entry: continue
         data["working_tree"].append({"status": entry[:2], "path": entry[3:]})
         if "R" in entry[:2] or "C" in entry[:2]: index += 1
+    from .hardware import collect
+    data["hardware"], data["hardware_documents"] = collect(root, document, data["warnings"])
     data["projects"] = list(project_map.values())
     data["changes"].sort(key=lambda r: datetime.fromisoformat(r["recorded_at"].replace("Z", "+00:00")), reverse=True)
     # Stable version prevents live refresh from destroying selections every poll.

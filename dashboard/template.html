@@ -5,7 +5,7 @@
 <aside class="sidebar">
   <a class="brand" href="#iterations"><span class="brand-mark">R<span>↗</span></span><span>BestPractices<span class="brand-sub">RSI / OBSERVATORY</span></span></a>
   <div class="workspace-label">工作空间</div>
-  <nav aria-label="主要导航"><button class="nav active" data-view="iterations"><span>↗</span> 迭代优化 <b id="nav-rounds">—</b></button><button class="nav" data-view="knowledge"><span>◇</span> 经验沉淀 <b id="nav-knowledge">—</b></button><button class="nav" data-view="changes"><span>⌘</span> 框架演进 <b id="nav-changes">—</b></button></nav>
+  <nav aria-label="主要导航"><button class="nav active" data-view="iterations"><span>↗</span> 迭代优化 <b id="nav-rounds">—</b></button><button class="nav" data-view="knowledge"><span>◇</span> 经验沉淀 <b id="nav-knowledge">—</b></button><button class="nav" data-view="changes"><span>⌘</span> 框架演进 <b id="nav-changes">—</b></button><button class="nav" data-view="hardware"><span>▤</span> 硬件报告 <b id="nav-hardware">—</b></button></nav>
   <div class="side-card"><span class="tiny-label">证据驱动的优化</span><p>让每次尝试有迹可循，<br>让每条经验有据可查。</p><div class="mini-flow">研究 <i>→</i> 复现 <i>→</i> 优化 <i>↺</i></div></div>
   <div class="side-footer"><span class="small-dot"></span> 本地只读视图 <span>v1.0</span></div>
 </aside>
@@ -21,6 +21,7 @@
       <article class="panel"><div class="panel-heading"><div><h2>轮次记录 <span id="round-count" class="count-tag"></span></h2><p>从变更意图到结果判定，沿原始来源回看每一次选择。</p></div><select id="status-filter" aria-label="筛选轮次状态"><option value="">全部状态</option></select></div><div class="table-scroll"><table><thead><tr><th>轮次 / 场景</th><th>本轮改动与优化意图</th><th>吞吐 · tok/s</th><th>记录状态</th><th>关联</th><th></th></tr></thead><tbody id="rounds-body"></tbody></table></div><div id="round-empty" class="empty" hidden>该筛选下尚无迭代记录。研究资料不会自动成为性能结果。</div></article>
     </section>
     <section id="view-knowledge" class="view" hidden><div class="section-toolbar"><div><h2>把发现留下来。</h2><p class="muted">从已确认经验、失败边界到外部方法论，查看来源与关联轮次。</p></div><select id="knowledge-filter" aria-label="筛选经验类别"></select></div><div id="knowledge-grid" class="knowledge-grid"></div></section>
+    <section id="view-hardware" class="view" hidden><div id="hardware-reports"></div></section>
     <section id="view-changes" class="view" hidden><article class="panel"><div class="panel-heading"><div><h2>RSI 如何改进自身 <span class="section-tag">EVOLUTION</span></h2><p>显式记录改了什么、为什么改、如何验证，以及关联的项目与轮次。</p></div></div><div id="changes-list" class="changes-list"></div></article><div class="git-grid"><article class="panel"><div class="panel-heading"><h2>Git 提交 <span class="section-tag">COMMITTED</span></h2></div><div id="commit-list" class="compact-list"></div></article><article class="panel"><div class="panel-heading"><h2>工作区变动 <span class="section-tag amber">UNCOMMITTED</span></h2></div><div id="working-list" class="compact-list"></div></article></div></section>
     <footer class="page-footer"><span>BestPracticesRSI · 记录 → 验证 → 沉淀 → 演进</span><span id="snapshot-time"></span></footer>
   </div>
