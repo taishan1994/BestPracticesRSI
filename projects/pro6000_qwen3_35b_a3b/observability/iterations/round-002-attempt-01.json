@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-01",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T18:26:40.2258647+08:00",
+  "title": "按 vLLM 官方 SPEED-Bench 口径排队",
+  "summary": "用户要求采用官方口径。已固定 NVIDIA qualitative 数据和采样，优先安排 GPU0 的 MTP3 官方负载测试。",
+  "workload": "SPEED-Bench qualitative，C1/C4，temperature 1.0、top-p 0.95、top-k 20。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "数据通过校验并取得 GPU 锁后执行官方负载。",
+  "limitations": "数据仍在准备。官方 B300 发布未列出完整取样和计时参数，本机配置见协议。",
+  "stages": [
+    {
+      "name": "NVIDIA SPEED-Bench qualitative 数据准备",
+      "status": "running"
+    },
+    {
+      "name": "GPU 0 MTP3 官方负载",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

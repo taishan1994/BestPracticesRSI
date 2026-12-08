@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-31",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:36:10.292680+08:00",
+  "title": "Triton MoE GPQA Diamond 原生配对评分",
+  "summary": "Auto 79/100，Triton 82/100，只答对的题数分别为 2 与 5。",
+  "workload": "GPQA Diamond 固定 100 题，C8，seed 947，0-shot，temperature 1、top-p 0.95、top-k 20、high reasoning、32,768 token 上限。",
+  "status": "observed",
+  "comparison_key": "qwen4-gpqa-diamond-100-auto-vs-triton",
+  "baseline_id": "round-003-attempt-31-auto",
+  "metrics": {
+    "accuracy_pct": 82.0
+  },
+  "decision": "记录固定题集内的原生评分差值和停止原因，作为 Triton MoE 性能结果的补充证据。",
+  "limitations": "同一份固定 100 题，每侧一个种子。包含达到上限的样本，按原生评估规则计分。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "Auto/Triton 各 100 条原生 GPQA 评分与配对复算"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gpqa-moe-triton-comparison.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gpqa-moe-triton-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gpqa-moe-triton-protocol.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/confirmed/qwen4-sm120-moe-backend-and-latency.md"
+  ],
+  "change_refs": [
+    "dashboard-native-accuracy-percent"
+  ]
+}

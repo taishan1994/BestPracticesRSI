@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "default_group": "dynamo",
+  "groups": [
+    {
+      "id": "c20",
+      "title": "两机原生1P1D · C20参数迭代",
+      "note": "参数优化链，包含基线与DSpark/分块候选；各点配置有明确差异，按原始记录查看，不把整条曲线当作固定配置的并发曲线。",
+      "points": [
+        {
+          "id": "rsi20261203-e03-prefix-on-failed",
+          "label": "R0"
+        },
+        {
+          "id": "rsi20261203-e03-stable-baseline",
+          "label": "C20"
+        },
+        {
+          "id": "rsi20261203-e03-dspark2-screen",
+          "label": "R1"
+        },
+        {
+          "id": "rsi20261203-e03-adaptive-screen",
+          "label": "R2"
+        }
+      ]
+    },
+    {
+      "id": "tp8-2",
+      "title": "两机双TP8 · 并发搜索",
+      "note": "同一部署配方与负载类型的测点按实际记录时间排列；并发不同不拆图，失败和超标点仍保留。",
+      "points": [
+        {
+          "id": "rsi20261204-dual-tp8-concurrency-baseline",
+          "label": "R0"
+        }
+      ]
+    },
+    {
+      "id": "pd-2",
+      "title": "两机原生1P1D · C40/C48及Prefill参数筛选",
+      "note": "参数筛选链：C40/C48对照及批量/分块候选；配置变化通过节点标题与详情追溯。",
+      "points": [
+        {
+          "id": "rsi20261204-native-pd-c48-reference",
+          "label": "C48"
+        },
+        {
+          "id": "rsi20261204-native-pd-c40-reference",
+          "label": "C40"
+        },
+        {
+          "id": "rsi20261204-native-pd-prefill-b32768",
+          "label": "R1"
+        },
+        {
+          "id": "rsi20261204-native-pd-prefill-chunk2048",
+          "label": "R2"
+        }
+      ]
+    },
+    {
+      "id": "dynamo",
+      "title": "四机Dynamo 2P2D · 官方C640配方 · 文本并发扫描",
+      "note": "同一部署配方与负载类型的测点按实际记录时间排列；并发不同不拆图，失败和超标点仍保留。",
+      "points": [
+        {
+          "id": "rsi20261205-four-dynamo-c160-reference",
+          "label": "C160"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c320-reference",
+          "label": "C320"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c512-reference",
+          "label": "C512"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c416-reference",
+          "label": "C416"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c368-reference",
+          "label": "C368"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c392-reference",
+          "label": "C392"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c380-reference",
+          "label": "C380"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c374-reference",
+          "label": "C374"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c371-reference",
+          "label": "C371"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c372-reference",
+          "label": "C372"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c373-reference",
+          "label": "C373"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c64-anchor",
+          "label": "C64"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-c240-anchor",
+          "label": "C240"
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "title": "四机Dynamo 2P2D · 多模态配方 · 单图负载",
+      "note": "同一部署配方与负载类型的测点按实际记录时间排列；并发不同不拆图，失败和超标点仍保留。",
+      "points": [
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-image-c240",
+          "label": "C240"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-image-c373",
+          "label": "C373"
+        }
+      ]
+    },
+    {
+      "id": "p270",
+      "title": "四机Dynamo 2P2D · 并行Prefill 270GiB · 文本负载",
+      "note": "同一部署配方与负载类型的测点按实际记录时间排列；并发不同不拆图，失败和超标点仍保留。",
+      "points": [
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-p270-text-c373",
+          "label": "C373"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-p270-text-c368",
+          "label": "C368"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-p270-text-c370",
+          "label": "C370"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-p270-text-c369",
+          "label": "C369"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-p270-text-c64",
+          "label": "C64"
+        }
+      ]
+    },
+    {
+      "id": "mm-text",
+      "title": "四机Dynamo 2P2D · 多模态配方 · 文本负载",
+      "note": "同一部署配方与负载类型的测点按实际记录时间排列；并发不同不拆图，失败和超标点仍保留。",
+      "points": [
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-text-c240",
+          "label": "C240"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-multimodal-text-c373",
+          "label": "C373"
+        }
+      ]
+    },
+    {
+      "id": "b20480",
+      "title": "四机Dynamo 2P2D · Prefill预算20480 · 文本负载",
+      "note": "同一部署配方与负载类型的测点按实际记录时间排列；并发不同不拆图，失败和超标点仍保留。",
+      "points": [
+        {
+          "id": "rsi20261205-four-dynamo-prefill-b20480-c380",
+          "label": "C380"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-prefill-b20480-c368",
+          "label": "C368"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-prefill-b20480-c374",
+          "label": "C374"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-prefill-b20480-c377",
+          "label": "C377"
+        },
+        {
+          "id": "rsi20261205-four-dynamo-prefill-b20480-c375",
+          "label": "C375"
+        }
+      ]
+    },
+    {
+      "id": "native-4",
+      "title": "四机原生vLLM 2P2D · 文本并发扫描",
+      "note": "同一部署配方与负载类型的测点按实际记录时间排列；并发不同不拆图，失败和超标点仍保留。",
+      "points": [
+        {
+          "id": "rsi20261205-four-native-c80-reference",
+          "label": "C80"
+        },
+        {
+          "id": "rsi20261205-four-native-c70-reference",
+          "label": "C70"
+        },
+        {
+          "id": "rsi20261205-four-native-c75-reference",
+          "label": "C75"
+        },
+        {
+          "id": "rsi20261205-four-native-c72-reference",
+          "label": "C72"
+        },
+        {
+          "id": "rsi20261205-four-native-c71-reference",
+          "label": "C71"
+        }
+      ]
+    },
+    {
+      "id": "tp8-4",
+      "title": "四机四副本TP8 · 文本并发扫描与复测",
+      "note": "C237包含不同种子复测，按记录时间保留，不能作为独立配置收益。",
+      "points": [
+        {
+          "id": "rsi20261205-four-tp8-c237-reference",
+          "label": "R0"
+        },
+        {
+          "id": "rsi20261205-four-tp8-c128-knee",
+          "label": "C128"
+        },
+        {
+          "id": "rsi20261205-four-tp8-c237-seed43",
+          "label": "C237 · seed43"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-41",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T02:19:40.637Z",
+  "title": "GDN BF16 服务筛选 C64 提升",
+  "summary": "相比 FP32，C64 输出吞吐提升 5.89% 至 2,190.28 token/s，平均 TPOT 降至 27.29 ms，P95 TPOT 降至 41.13 ms。",
+  "status": "observed",
+  "workload": "固定 8,192→1,024，C64，seed 1013，N=640/侧，平均 TPOT ≤30 ms。",
+  "comparison_key": "qwen4-triton-moe-gdn-state-dtype-c64-seed1013",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 2190.283150216945,
+    "output_tok_s_per_gpu": 2190.283150216945,
+    "tpot_ms": 27.293089289199383,
+    "ttft_ms": 1428.4056121105095
+  },
+  "decision": "继续 C66、GPQA 100 题和两侧长上下文回归诊断。",
+  "limitations": "单种子配对，同并发的 Prefill C8 吞吐低 0.39%。Decode C64 首批平均 TTFT 增加约 90 ms。",
+  "stages": [
+    {
+      "name": "BF16 服务启动、冒烟及 C8/C64 配对",
+      "status": "completed"
+    },
+    {
+      "name": "C66 配对与 GPQA",
+      "status": "running"
+    },
+    {
+      "name": "27 题长上下文配对",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-result.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-dynamo-c320-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T11:31:32+08:00",
+  "title": "Dynamo 2P2D C320 官方 C640 配方基线",
+  "summary": "C320 达标，平均 TTFT 5.39 秒，平均 TPOT 18.61 毫秒，输出 229.67 tok/s/GPU。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C320，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA，DSpark synthetic acceptance length 3.81",
+  "comparison_key": "kimi31pro-l20d32-dynamo-2p2d-c640-c320-900s-w10-seed42-synthetic381-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 7349.475649581119,
+    "output_tok_s_per_gpu": 229.67111404940997,
+    "ttft_ms": 5392.315917437932,
+    "tpot_ms": 18.612737206914037,
+    "itl_ms": 18.612737206914037
+  },
+  "decision": "C320 达标并进入 C512。Prefill 合计缓存命中 94.86%。两台 Decode 共发生 83 次 GPU KV 抢占，NIXL 传输失败为零。",
+  "limitations": "60 条在途请求于收尾上限取消。Dynamo 使用官方合成接受，四个独立 TP8 使用实际验证。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-c320-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c320-s42-mooncake-master.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c320-s42-node2-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c320-s42-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c320-s42-node4-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c320-s42-node5-worker-28182-telemetry.json"
+  ]
+}

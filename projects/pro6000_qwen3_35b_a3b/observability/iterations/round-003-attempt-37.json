@@ -1,0 +1,33 @@
+{
+  "id": "round-003-attempt-37",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "title": "GDN BF16 循环状态算子对照",
+  "summary": "层 0、20、38 的 CUDA Graph replay 中位耗时均由 0.478848 ms 降至 0.245376 ms。第 256 步输出相对 RMSE 为 1.99%–2.48%。",
+  "status": "observed",
+  "workload": "C64，每条 4 个投机 token，256 步状态更新，每层 40 次交错 CUDA Graph replay。",
+  "comparison_key": "qwen4-gdn-state-dtype-microbench",
+  "metrics": {},
+  "decision": "已排队进行 Triton MoE 服务级对照，保持 FP32 作为现有配置。",
+  "limitations": "使用合成 QKV 与门控输入，加载三个模型层的真实权重。算子耗时和误差须由独立服务测试验证。",
+  "stages": [
+    {
+      "name": "三层算子耗时与误差对照",
+      "status": "completed"
+    },
+    {
+      "name": "固定长度服务吞吐与 GPQA 对照",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-result.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-result.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md"
+  ],
+  "schema_version": 1,
+  "recorded_at": "2026-12-08T09:30:17.638131+08:00",
+  "baseline_id": null,
+  "knowledge_refs": [],
+  "change_refs": []
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-07",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T21:32:15.6957448+08:00",
+  "title": "官方负载 C1 完成，C4 已启动",
+  "summary": "C1 全量 880 条成功，整卡输出吞吐 182.31 token/s，首 token 后每请求解码速度中位数 192.17 token/s。",
+  "workload": "SPEED-Bench qualitative，C1/C4，temperature 1.0、top-p 0.95、top-k 20。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 182.31335238101803,
+    "output_tok_s_per_gpu": 182.31335238101803,
+    "ttft_ms": 75.99446759559214,
+    "tpot_ms": 5.2036507414062605,
+    "itl_ms": null
+  },
+  "decision": "核验 C4 全量结果后汇总两档。C1 第三个草稿位置接受率为 12.80%，满足既定 MTP2 筛选阈值。",
+  "limitations": "当前指标为 C1 单次实测。221/880 条输出触及本地 4096 token 上限，公开 B300 文章未披露其输出上限。",
+  "stages": [
+    {
+      "name": "固定 HLE 文件校验",
+      "status": "completed"
+    },
+    {
+      "name": "880 条题集还原校验",
+      "status": "completed"
+    },
+    {
+      "name": "官方负载 C1",
+      "status": "completed"
+    },
+    {
+      "name": "官方负载 C4",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/qualitative.sha256",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/c1-report.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/c1-summary.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

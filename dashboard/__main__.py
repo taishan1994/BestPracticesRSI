@@ -4,6 +4,8 @@ import argparse
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Lock
+from time import monotonic
 from urllib.parse import urlsplit
 
 from .model import record_file, snapshot
@@ -18,13 +20,25 @@ def render(data, live=False):
 
 
 def server(root: Path, port: int):
+    snapshot_lock = Lock()
+    cached_snapshot = None
+    expires_at = 0.0
+
+    def live_snapshot():
+        nonlocal cached_snapshot, expires_at
+        with snapshot_lock:
+            if cached_snapshot is None or monotonic() >= expires_at:
+                cached_snapshot = snapshot(root)
+                expires_at = monotonic() + 3
+            return cached_snapshot
+
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             route = urlsplit(self.path).path
             if route not in {"/", "/api/snapshot"}:
                 self.send_error(404); return
             try:
-                data = snapshot(root)
+                data = live_snapshot()
                 body = (render(data, True) if route == "/" else json.dumps(data, ensure_ascii=False, allow_nan=False)).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8" if route == "/" else "application/json; charset=utf-8")

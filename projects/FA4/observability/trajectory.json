@@ -1,0 +1,23 @@
+{
+  "description": "FA4 PR3109 与 PR3132 · RTX PRO 6000 SE · 2026-11-23 归档",
+  "note": "按场景计算几何平均，基线为 PR3109 的对应耗时。两阶段使用不同精度口径。",
+  "stages": ["同精度", "FP8 跨精度"],
+  "tracks": [
+    {
+      "metric": "relative_speedup",
+      "description": "Forward · 165 场景 · PR3109 / PR3132 耗时",
+      "points": [
+        {"id": "archive-same-forward", "label": "165 项"},
+        {"id": "archive-fp8-forward", "label": "165 项"}
+      ]
+    },
+    {
+      "metric": "relative_speedup",
+      "description": "Decode · 120 场景 · PR3109 / PR3132 耗时",
+      "points": [
+        {"id": "archive-same-decode", "label": "120 项"},
+        {"id": "archive-fp8-decode", "label": "120 项"}
+      ]
+    }
+  ]
+}

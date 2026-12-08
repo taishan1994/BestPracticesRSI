@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-dynamo-prefill-b20480-c374",
+  "project": "projects/b300_kimi31pro",
+  "round": 1,
+  "recorded_at": "2026-12-06T22:38:06+08:00",
+  "title": "Dynamo 2P2D Prefill 20,480 token 预算 C374 对照",
+  "summary": "C374 达标，平均 TTFT 9.950 秒、TPOT 18.52 毫秒，输出 234.30 tok/s/GPU。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C374，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA，DSpark synthetic acceptance length 3.81",
+  "comparison_key": "kimi31pro-l20d32-dynamo-2p2d-c640-c374-900s-w10-seed42-synthetic381-mean-sla",
+  "baseline_id": "rsi20261205-four-dynamo-c374-reference",
+  "status": "observed",
+  "metrics": {
+    "throughput_tok_s": 7497.692704396124,
+    "output_tok_s_per_gpu": 234.30289701237888,
+    "ttft_ms": 9949.794872690996,
+    "tpot_ms": 18.516814220143953,
+    "itl_ms": 18.516814220143953
+  },
+  "decision": "种子 42 的实测达标并发超过官方配方 1，TTFT 距门槛约 50 毫秒，继续 C377。",
+  "limitations": "96 条在途请求于收尾上限取消。若它们平均 TTFT 超过 14.30 秒，计入所有发放请求后的均值将越过门槛。根会话逐组留一的范围跨门槛。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-prefill-b20480/search-c374-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-prefill-b20480/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-prefill-b20480/telemetry/search-c374-s42-mooncake-master.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-prefill-b20480/telemetry/prefill-startup.log"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-14",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T04:40:58.7260994+08:00",
+  "title": "长 prefill 单次调度上限 4096 未晋级",
+  "summary": "Prefill C8 低 2.19%，decode C47 低 12.14%，平均 TPOT 从 24.75 增到 28.03 ms。",
+  "workload": "Seed 1003，8,192→1 C8 与 8,192→1,024 C47。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-8192-by-1024-c47-prefill-chunk4k-seed1003",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1557.5257646938348,
+    "output_tok_s_per_gpu": 1557.5257646938348,
+    "ttft_ms": 1404.5390390582938,
+    "tpot_ms": 28.03418236603897,
+    "itl_ms": null
+  },
+  "decision": "保留现有调度。对确认配置采集同负载短时 CPU/GPU trace 后决定下一候选。",
+  "limitations": "Dashboard 指标为候选单轮 C47。画像结果单列。",
+  "stages": [
+    {
+      "name": "4096 调度上限筛选",
+      "status": "completed"
+    },
+    {
+      "name": "已确认配置的 CPU/GPU 画像",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-prefill-chunk4k-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-prefill-chunk4k-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/mean-sla-frontier.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-11",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T04:03:44.7408899+08:00",
+  "title": "24576 批 token 筛选未晋级",
+  "summary": "同种子下 prefill C8 提高 0.88%，decode C47 下降 0.13%，两档均达标。",
+  "workload": "Seed 1003，8,192→1 C8 与 8,192→1,024 C47。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-8192-by-1024-c47-bt24k-seed1003",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1770.532187881287,
+    "output_tok_s_per_gpu": 1770.532187881287,
+    "ttft_ms": 1140.938553060504,
+    "tpot_ms": 24.775493996767292,
+    "itl_ms": null
+  },
+  "decision": "保留 16384 批 token 预算。下一轮只扩展 prefill CUDA Graph 捕获尺寸。",
+  "limitations": "Dashboard 指标为 24576 的单轮 C47 筛选。与历史同种子 16384 腿比较。",
+  "stages": [
+    {
+      "name": "24576 两档同负载筛选",
+      "status": "completed"
+    },
+    {
+      "name": "扩展 prefill CUDA Graph 尺寸",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt24k-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt24k-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-verification.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

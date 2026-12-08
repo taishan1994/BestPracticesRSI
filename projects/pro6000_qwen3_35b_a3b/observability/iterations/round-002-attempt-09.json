@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-09",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T22:29:13.9928714+08:00",
+  "title": "官方 SPEED-Bench 单卡全量基准",
+  "summary": "并发 1 和 4 各成功 880/880 条。整卡输出吞吐分别为 182.31 和 464.83 token/s。",
+  "workload": "固定完整 880 题 SPEED-Bench qualitative，MTP3 并发 1 和 4。",
+  "status": "baseline",
+  "comparison_key": "speed-bench-qualitative-full-c4",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 464.83197218791275,
+    "output_tok_s_per_gpu": 464.83197218791275,
+    "ttft_ms": 94.0593983978033,
+    "tpot_ms": 8.178842068797948,
+    "itl_ms": null
+  },
+  "decision": "归档全量基准。两档第三草稿位置接受率均低于 15%，进入同一份 100 题的 MTP2 对照。",
+  "limitations": "Dashboard 指标为并发 4，两档并发的完整指标见汇总。每档实测一次。",
+  "stages": [
+    {
+      "name": "全量并发 1",
+      "status": "completed"
+    },
+    {
+      "name": "全量并发 4",
+      "status": "completed"
+    },
+    {
+      "name": "100 题 MTP3 对照",
+      "status": "running"
+    },
+    {
+      "name": "100 题 MTP2 候选",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/full-baseline.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/full-baseline-summary.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/screen100-selection.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

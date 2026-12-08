@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-24",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:08:25.402652+08:00",
+  "title": "补全 Triton MoE 并发上界的解码 CUDA Graph",
+  "summary": "保留已捕获的解码图，新增 C65、C66、C67。运行时配对测 C66 与 C67。",
+  "workload": "固定长度 8,192→1,024，seed 1011，每个测点请求数为并发的十倍，平均 TPOT 门限 30 ms。",
+  "status": "planned",
+  "comparison_key": "qwen4-moe-triton-decode-graph-grid-66-67-seed1011",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "取 GPU 0 锁后核对启动生效值，逐点测原图与新增图。",
+  "limitations": "候选已排队，性能数据待测。均匀解码图的填充量随实际批次变化。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "核实图分派及参数来源"
+    },
+    {
+      "status": "planned",
+      "name": "原图与细化图配对筛选"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-upper-frontier.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-profile.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "separate-best-throughput-and-highest-concurrency"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "baseline_id": null,
+  "knowledge_refs": [],
+  "change_refs": [],
+  "id": "round-003-prefill-gdn-bf16",
+  "title": "GDN BF16 Prefill C8 服务筛选",
+  "summary": "输入吞吐 32,990.60 token/s，较同种子 FP32 下降 0.39%，平均 TTFT 1,920.06 ms。",
+  "status": "observed",
+  "workload": "实际长度 8,192→1，C8，seed 1013，两侧各 80 条，平均 TTFT ≤2,000 ms。",
+  "comparison_key": "qwen4-triton-moe-gdn-state-dtype-prefill-c8-seed1013",
+  "metrics": {
+    "throughput_tok_s": 32990.60410790258,
+    "input_tok_s_per_gpu": 32990.60410790258,
+    "ttft_ms": 1920.0644559576176
+  },
+  "decision": "保留筛选点用于观察 BF16 对 Prefill 的影响。",
+  "limitations": "单种子配对。两侧均达标，前缀缓存命中增量为零。",
+  "stages": [
+    {
+      "name": "Prefill C8 配对复算",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-service-screen.json"
+  ],
+  "recorded_at": "2026-12-08T02:19:40.637Z"
+}

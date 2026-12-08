@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "closed-loop-initial-burst-latency",
+  "recorded_at": "2026-12-08T07:24:18.007608+08:00",
+  "title": "闭环场景按提交顺序拆解首批与后续延迟",
+  "summary": "保留正式整窗门限，诊断时按客户端提交顺序复算首批与补入请求的延迟分布。",
+  "rationale": "Qwen4 C65 的后续请求平均 TPOT 为 29.94 ms，合并首批后的正式结果为 30.10 ms。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "files": [
+    "OptimizationRSI/README.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-decode-request-latency.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-decode-request-latency.json"
+  ],
+  "validation": "复算两种子四测点共 2,580 条请求。各组样本数和加权平均与完整请求集一致。"
+}

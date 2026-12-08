@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-40",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T01:57:49.290Z",
+  "title": "FlashInfer autotune Prefill 筛选",
+  "summary": "保持 Auto MoE、MTP3 和 16,384 批 token，移除关闭 FlashInfer autotune 的参数。",
+  "status": "planned",
+  "workload": "seed 1003，Prefill 8,192→1 C8 和 Decode 8,192→1,024 C47，N=10C。",
+  "comparison_key": "qwen4-prefill-flashinfer-autotune-seed1003",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "GPU 0 队列已接收；等待实测启动配置与预热后吞吐。",
+  "limitations": "一次同种子分时筛选，记录启动日志以便区分调优成本与服务吞吐。",
+  "stages": [
+    {
+      "name": "候选启动参数离线核对",
+      "status": "completed"
+    },
+    {
+      "name": "固定实际长度服务测试",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/optimization-plan.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-verification.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

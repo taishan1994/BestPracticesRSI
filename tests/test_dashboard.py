@@ -62,6 +62,15 @@ class DashboardTests(unittest.TestCase):
         with self.assertRaises(ValueError): validate_record(dict(self.record, status="confirmed", evidence=[]), "iteration", self.root)
         validate_record(dict(self.record, status="confirmed", decision="caller verified gates"), "iteration", self.root)
 
+    def test_accuracy_uses_percentage_and_preserves_null(self):
+        self.write_record(dict(self.record, metrics={"accuracy_pct": 79}))
+        self.write_record(dict(self.record, id="r2", metrics={"accuracy_pct": None}))
+        result = snapshot(self.root)
+        self.assertEqual(result["metrics"]["accuracy_pct"]["unit"], "%")
+        self.assertEqual([row["metrics"]["accuracy_pct"] for row in result["iterations"]], [79, None])
+        with self.assertRaises(ValueError):
+            validate_record(dict(self.record, metrics={"accuracy_pct": 100.01}), "iteration", self.root)
+
     def test_paths_cannot_escape_workspace(self):
         for path in ("../secret", "projects/../../secret", "/etc/passwd", "C:\\secret", "projects\\test"):
             with self.subTest(path=path), self.assertRaises(ValueError): within(self.root, path)

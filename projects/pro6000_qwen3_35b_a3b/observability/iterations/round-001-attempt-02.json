@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "round-001-attempt-02",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 1,
+  "recorded_at": "2026-12-07T16:17:49+08:00",
+  "title": "Day-0 单卡基线准备",
+  "summary": "上一记录 round-001-attempt-01 后，ModelScope 固定 revision 的33个权重分片已全部下载并通过 safetensors header/key-set 校验；官方 vLLM Qwen4 镜像仍在拉取，推理服务尚未启动。",
+  "workload": "预定基线：单机单卡 GPU 0，Qwen4-35B-A3B-FP8，固定长度合成文本推理；具体并发矩阵见 benchmarks/workload-matrix.md",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "权重及索引完整性已通过；待官方 Qwen4 vLLM 镜像到位并核验后，在 GPU 0 启动基线服务。",
+  "limitations": "无本机性能/质量数据；生产 SLA 尚未提供。外部数据不计为本机成绩。",
+  "stages": [
+    {
+      "name": "DeepResearchRSI：官方方案调研与基线选择",
+      "status": "completed"
+    },
+    {
+      "name": "单卡硬件与资源盘点",
+      "status": "completed"
+    },
+    {
+      "name": "ModelScope FP8 权重下载（revision f44e3a）",
+      "status": "completed"
+    },
+    {
+      "name": "33分片与64,361 tensor key完整性校验",
+      "status": "completed"
+    },
+    {
+      "name": "官方 vLLM Qwen4 镜像拉取",
+      "status": "running"
+    },
+    {
+      "name": "服务启动、质量冒烟与性能矩阵",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/deepresearch-handoff.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/initial-inventory.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/download-source-comparison.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/download-progress.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/workload-matrix.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

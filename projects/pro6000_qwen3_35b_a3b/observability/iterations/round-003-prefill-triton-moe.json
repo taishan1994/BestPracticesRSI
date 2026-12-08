@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-prefill-triton-moe",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T05:47:43.0594881+08:00",
+  "title": "Triton MoE Prefill C8 三种子复验",
+  "summary": "3 轮实测，平均输入吞吐 33039.99 token/s，平均 TTFT 1916.04 ms。",
+  "status": "not_promoted",
+  "workload": "8,192→1，C8，每轮 N=10C，平均 TTFT ≤ 2,000 ms。",
+  "comparison_key": "qwen4-prefill-8192-to-1-c8",
+  "baseline_id": "round-003-prefill-auto-moe",
+  "metrics": {
+    "throughput_tok_s": 33039.9896114849,
+    "input_tok_s_per_gpu": 33039.9896114849,
+    "ttft_ms": 1916.0394478492283
+  },
+  "decision": "相对 Auto MoE，输入吞吐配对几何均值下降 3.34%。Prefill 保留 Auto MoE。",
+  "limitations": "种子 1002、1003、1004，各侧独立启动；吞吐和 TTFT 使用三次算术平均。",
+  "stages": [
+    {
+      "name": "原始 Prefill 指标复算",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

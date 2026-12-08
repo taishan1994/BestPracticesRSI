@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-native-c75-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T08:02:18+08:00",
+  "title": "原生 2P2D C75 Prefill 排队与 Decode 批量基线",
+  "summary": "C75 的平均 TTFT 超标，Decode 大批量长尾在相邻负载延续。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C75，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA",
+  "comparison_key": "kimi31pro-l20d32-native-2p2d-agentx114-c75-900s-w10-seed42-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 998.1025613500999,
+    "output_tok_s_per_gpu": 31.190705042190622,
+    "ttft_ms": 11714.087885247645,
+    "tpot_ms": 34.22716772242879
+  },
+  "decision": "C75 的 Prefill 平均排队为 5.40 秒和 12.09 秒，两台 Decode 共 3,045 个大于 64 token 的执行步。以此记录对照 Prefill 路由和 Decode 批量调整。",
+  "limitations": "1,381 条成功和 3 条错误记录，55 条在途未导出。将所有缺失 TTFT 设为 0，按全部已发放请求计算仍为 11.24 秒。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/search-c75-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c75-s42-node2-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c75-s42-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c75-s42-node4-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c75-s42-node5-worker-28182-telemetry.json"
+  ]
+}

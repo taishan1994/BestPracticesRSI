@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-25",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:17:34.204643+08:00",
+  "title": "Auto 与 Triton MoE 的 GPQA Diamond 精度对照",
+  "summary": "锁定 100 道 GPQA Diamond 题目和 EvalScope 1.14.1。离线 API 请求及原生逐题评分预检通过。",
+  "workload": "GPQA Diamond 100 题，C8，seed 947，0-shot，temperature 1、top-p 0.95、top-k 20、high reasoning、上限 32,768 token。",
+  "status": "planned",
+  "comparison_key": "qwen4-gpqa-diamond-100-auto-vs-triton",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "使用两套已验证的 MTP3 / 16,384 token 配方，独立启动后按同一原生评分协议比较。",
+  "limitations": "模拟预检覆盖评估链路。实际模型准确率和配对结果待 GPU 任务。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "固定来源、100 题样本与 EvalScope 预检"
+    },
+    {
+      "status": "planned",
+      "name": "两套 MoE 后端的实际 GPQA 对照"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gpqa-moe-triton-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

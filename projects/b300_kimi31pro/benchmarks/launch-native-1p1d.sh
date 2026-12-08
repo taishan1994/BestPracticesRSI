@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E03: InferenceX #5068 Dynamo 4P5D engine parameters, native vLLM 1P1D.
+# E03: InferenceX #5068 engine parameters, native vLLM prefill and decode.
 set -euo pipefail
 
 role=${1:-}
@@ -51,27 +51,54 @@ if [[ "$role" == proxy ]]; then
   exec docker run --pull never --rm -i --name "$name" "${labels[@]}" \
     --network host --entrypoint python3 \
     -e VLLM_API_KEY -e PREFILL_IP -e DECODE_IP -e PREFILL_PORT -e DECODE_PORT \
-    -e PROXY_HOST -e PROXY_PORT "$IMAGE" - <<'PY'
+    -e PROXY_HOST -e PROXY_PORT -e PROXY_MAX_CONNECTIONS \
+    -e PD_PREFILL_HOSTS -e PD_DECODE_HOSTS -e PD_PREFILL_AFFINITY "$IMAGE" - <<'PY'
+import hashlib
 import hmac
+from ipaddress import IPv4Address, IPv4Network
+from itertools import count
+import logging
 import os
 import uuid
+from collections import OrderedDict
 from contextlib import asynccontextmanager
 
 import httpx
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
-from starlette.background import BackgroundTask
 from starlette.responses import Response, StreamingResponse
 
 token = "Bearer " + os.environ["VLLM_API_KEY"]
-prefill_url = f"http://{os.environ['PREFILL_IP']}:{os.environ['PREFILL_PORT']}"
-decode_url = f"http://{os.environ['DECODE_IP']}:{os.environ['DECODE_PORT']}"
+prefill_hosts = os.environ.get("PD_PREFILL_HOSTS", os.environ["PREFILL_IP"]).split(",")
+decode_hosts = os.environ.get("PD_DECODE_HOSTS", os.environ["DECODE_IP"]).split(",")
+hosts = prefill_hosts + decode_hosts
+networks = [IPv4Network(net) for net in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]
+if len(prefill_hosts) != len(decode_hosts) or len(prefill_hosts) not in (1, 2):
+    raise ValueError("Configure either one or two workers on both sides")
+if len(set(hosts)) != len(hosts) or not all(
+    any(IPv4Address(host) in network for network in networks) for host in hosts
+):
+    raise ValueError("Each worker requires a distinct private IPv4 address")
+prefill_urls = [f"http://{host}:{os.environ['PREFILL_PORT']}" for host in prefill_hosts]
+decode_urls = [f"http://{host}:{os.environ['DECODE_PORT']}" for host in decode_hosts]
+prefill_affinity = os.environ.get("PD_PREFILL_AFFINITY", "session")
+if prefill_affinity not in {"session", "parent", "parent-balanced"}:
+    raise ValueError("PD_PREFILL_AFFINITY must be session, parent, or parent-balanced")
+prefill_routes = OrderedDict()
+prefill_route_limit = 65_536
+prefill_in_flight = [0] * len(prefill_urls)
+decode_in_flight = [0] * len(decode_urls)
+decode_round = count()
+logger = logging.getLogger("uvicorn.error")
 
 
 @asynccontextmanager
 async def lifespan(app):
+    connection_limit = int(os.environ.get("PROXY_MAX_CONNECTIONS", "100"))
+    limits = httpx.Limits(max_connections=connection_limit,
+                          max_keepalive_connections=min(20, connection_limit))
     async with httpx.AsyncClient(
-        timeout=httpx.Timeout(1800, connect=10), trust_env=False
+        timeout=httpx.Timeout(1800, connect=10), trust_env=False, limits=limits
     ) as client:
         app.state.client = client
         yield
@@ -91,15 +118,56 @@ def response_from(upstream):
                     media_type=upstream.headers.get("content-type"))
 
 
+def remember_prefill(key, slot):
+    prefill_routes[key] = slot
+    if len(prefill_routes) > prefill_route_limit:
+        prefill_routes.popitem(last=False)
+
+
+def select_prefill(headers, request_id):
+    session = headers.get("X-Correlation-ID")
+    key = hashlib.blake2b((session or request_id).encode(), digest_size=8).digest()
+    slot = int.from_bytes(key, "big") % len(prefill_urls)
+    if prefill_affinity == "session":
+        return slot
+
+    prior_slot = prefill_routes.get(key)
+    if prior_slot is not None:
+        prefill_routes.move_to_end(key)
+        return prior_slot
+
+    parent = headers.get("X-Dynamo-Parent-Session-ID") if session else None
+    parent_key = None
+    if parent:
+        parent_key = hashlib.blake2b(parent.encode(), digest_size=8).digest()
+        parent_slot = prefill_routes.get(parent_key)
+        if parent_slot is not None:
+            prefill_routes.move_to_end(parent_key)
+            remember_prefill(key, parent_slot)
+            return parent_slot
+        slot = int.from_bytes(parent_key, "big") % len(prefill_urls)
+
+    if prefill_affinity == "parent-balanced":
+        preferred_slot = slot
+        slot = min(range(len(prefill_urls)),
+                   key=lambda i: (prefill_in_flight[i], (i - preferred_slot) % len(prefill_urls)))
+        if parent_key is not None:
+            remember_prefill(parent_key, slot)
+
+    if session:
+        remember_prefill(key, slot)
+    return slot
+
+
 @app.get("/health")
 async def health():
-    for base in (prefill_url, decode_url):
+    for base in prefill_urls + decode_urls:
         try:
             response = await app.state.client.get(base + "/health", timeout=5)
             response.raise_for_status()
         except httpx.HTTPError as exc:
             raise HTTPException(503, "A vLLM worker is not ready") from exc
-    return {"status": "ok"}
+    return {"status": "ok", "prefill": len(prefill_urls), "decode": len(decode_urls)}
 
 
 @app.get("/v1/models")
@@ -107,7 +175,7 @@ async def models(request: Request):
     authorized(request)
     try:
         upstream = await app.state.client.get(
-            decode_url + "/v1/models", headers={"Authorization": token}
+            decode_urls[0] + "/v1/models", headers={"Authorization": token}
         )
     except httpx.RequestError as exc:
         raise HTTPException(502, "Decode API unreachable") from exc
@@ -142,32 +210,56 @@ async def completions(request: Request):
         "remote_host": None, "remote_port": None,
     }
 
+    p_slot = select_prefill(request.headers, headers["X-Request-Id"])
+    prefill_in_flight[p_slot] += 1
     try:
-        prefill = await client.post(prefill_url + path, json=warmup, headers=headers)
+        prefill = await client.post(prefill_urls[p_slot] + path, json=warmup, headers=headers)
         if prefill.is_error:
             return response_from(prefill)
         transfer = prefill.json().get("kv_transfer_params")
         if not isinstance(transfer, dict) or not transfer.get("do_remote_prefill"):
             raise HTTPException(502, "Prefill did not return remote KV metadata")
         payload["kv_transfer_params"] = transfer
-        outgoing = client.build_request("POST", decode_url + path,
-                                        json=payload, headers=headers)
-        decode = await client.send(outgoing, stream=bool(payload.get("stream")))
     except (httpx.RequestError, ValueError) as exc:
         raise HTTPException(502, "P/D worker request failed") from exc
+    finally:
+        prefill_in_flight[p_slot] -= 1
 
-    if not payload.get("stream") or decode.is_error:
-        try:
+    first = next(decode_round) % len(decode_urls)
+    d_slot = min(range(len(decode_urls)),
+                 key=lambda i: (decode_in_flight[i], (i - first) % len(decode_urls)))
+    decode_in_flight[d_slot] += 1
+    decode = None
+    streaming = False
+    try:
+        outgoing = client.build_request("POST", decode_urls[d_slot] + path,
+                                        json=payload, headers=headers)
+        decode = await client.send(outgoing, stream=bool(payload.get("stream")))
+        logger.info("prefill=%s decode=%s http_status=%s", p_slot, d_slot, decode.status_code)
+        if not payload.get("stream") or decode.is_error:
             await decode.aread()
             return response_from(decode)
-        finally:
-            await decode.aclose()
-    return StreamingResponse(
-        decode.aiter_bytes(),
-        status_code=decode.status_code,
-        media_type=decode.headers.get("content-type", "text/event-stream"),
-        background=BackgroundTask(decode.aclose),
-    )
+        streaming = True
+        return StreamingResponse(
+            relay_decode(decode, d_slot), status_code=decode.status_code,
+            media_type=decode.headers.get("content-type", "text/event-stream"),
+        )
+    except httpx.RequestError as exc:
+        raise HTTPException(502, "Decode worker request failed") from exc
+    finally:
+        if not streaming:
+            decode_in_flight[d_slot] -= 1
+            if decode is not None:
+                await decode.aclose()
+
+
+async def relay_decode(response, slot):
+    try:
+        async for chunk in response.aiter_bytes():
+            yield chunk
+    finally:
+        decode_in_flight[slot] -= 1
+        await response.aclose()
 
 
 uvicorn.run(app, host=os.environ["PROXY_HOST"], port=int(os.environ["PROXY_PORT"]))
@@ -220,7 +312,10 @@ else
   ip=$DECODE_IP
   port=$DECODE_PORT
   kv_role=kv_consumer
-  max_num_seqs=128
+  max_num_seqs=${DECODE_MAX_NUM_SEQS:-128}
+  [[ "$max_num_seqs" =~ ^[1-9][0-9]*$ ]] || {
+    echo "DECODE_MAX_NUM_SEQS must be a positive integer" >&2; exit 2;
+  }
   gpu_memory_utilization=0.96
   # The frozen runtime can assert while merging a partial local hit with a remote hit.
   prefix_caching=--no-enable-prefix-caching
@@ -238,6 +333,9 @@ else
                --use-replayssm --max-cudagraph-capture-size "$graph_cap"
                --compilation-config "{\"cudagraph_capture_sizes\":[${graph_sizes}]}")
   fi
+  if [[ "${DECODE_CUDAGRAPH_METRICS:-0}" == 1 ]]; then
+    role_args+=(--cudagraph-metrics)
+  fi
 fi
 
 batch_args=()
@@ -246,6 +344,14 @@ if [[ -n "${MAX_BATCH_TOKENS:-}" ]]; then
 fi
 
 kv_config=$(printf '{"kv_connector":"NixlConnector","kv_role":"%s","kv_buffer_device":"cuda","kv_load_failure_policy":"fail","kv_connector_extra_config":{"backends":["UCX"],"enable_cross_layers_blocks":false}}' "$kv_role")
+if [[ "$role" == prefill && -n "${PREFILL_CPU_KV_GIB:-}" ]]; then
+  [[ "$PREFILL_CPU_KV_GIB" =~ ^[1-9][0-9]{0,3}$ ]] || {
+    echo "PREFILL_CPU_KV_GIB must be a positive whole number of GiB" >&2; exit 2;
+  }
+  cpu_kv_bytes=$(( PREFILL_CPU_KV_GIB * 1024 * 1024 * 1024 ))
+  kv_config=$(printf '{"kv_connector":"MultiConnector","kv_role":"kv_both","kv_buffer_device":"cuda","kv_load_failure_policy":"fail","kv_connector_extra_config":{"connectors":[%s,{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"cpu_bytes_to_use":%s}}]}}' \
+    "$kv_config" "$cpu_kv_bytes")
+fi
 
 export VLLM_NIXL_SIDE_CHANNEL_HOST=$ip
 export VLLM_NIXL_SIDE_CHANNEL_PORT=28202
@@ -294,6 +400,7 @@ exec docker run --pull never --rm --name "$name" "${labels[@]}" --network host -
   -e VLLM_SSM_CONV_STATE_LAYOUT -e VLLM_USE_V2_MODEL_RUNNER \
   -e VLLM_USE_DIRECT_DCP_A2A -e VLLM_USE_DIRECT_DCP_Q_GATHER -e VLLM_USE_DIRECT_DCP_KV_GATHER \
   -e VLLM_ALLREDUCE_USE_FLASHINFER -e VLLM_KIMI_K3_SHARD_SP_SHARED_EXPERT \
+  -e VLLM_SPARSE_INDEXER_MAX_LOGITS_MB \
   -e VLLM_USE_NCCL_SYMM_MEM -e VLLM_ENABLE_GEMM_RS -e TOKENSPEED_MLA_FP16_PARTIALS \
   -e VLLM_ENGINE_READY_TIMEOUT_S -e VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS \
   -e VLLM_WORKER_MULTIPROC_METHOD -e UCX_NET_DEVICES -e UCX_MEMTYPE_REG_WHOLE \

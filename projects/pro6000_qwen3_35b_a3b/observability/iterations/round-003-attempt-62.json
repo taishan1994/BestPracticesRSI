@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-62",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T06:41:06.4482086+00:00",
+  "title": "GDN BF16 C73 边界轮的 Prefill",
+  "summary": "固定同一 BF16 容器与种子 1021，配套测量 Prefill 和 Decode 各一次。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "ttft_ms": 1915.6254997942597,
+    "throughput_tok_s": 33065.34824218139,
+    "input_tok_s_per_gpu": 33065.34824218139
+  },
+  "decision": "平均 TTFT 达标。",
+  "limitations": "单次测试，前缀缓存命中增量为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json"
+  ]
+}

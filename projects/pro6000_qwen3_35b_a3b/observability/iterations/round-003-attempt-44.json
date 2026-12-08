@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-44",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T02:41:01.509Z",
+  "title": "Triton C64 官方协议对照完成",
+  "summary": "原官方配方 1,520.54，16,384 + Triton MoE 配方 1,815.43 输出 token/s（+19.39%）。平均 TPOT 由 36.09 降至 30.43 ms。",
+  "status": "observed",
+  "workload": "vLLM bench serve random seed 0，C64，8,192→1,024，256 条正式请求和 8 条预热。",
+  "comparison_key": "qwen4-pr72211-c64-server-edition-tuned",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1815.4342326758322,
+    "output_tok_s_per_gpu": 1815.4342326758322,
+    "tpot_ms": 30.430574979794574,
+    "ttft_ms": 2671.386790363613
+  },
+  "decision": "保留为官方口径下的两项联合优化实测。候选平均 TPOT 仍高于 30 ms。",
+  "limitations": "分时单次配对。两侧命令逐字节一致，前缀命中增量为零。",
+  "stages": [
+    {
+      "name": "核对命令和服务配置",
+      "status": "completed"
+    },
+    {
+      "name": "512 条正式请求逐条复算",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/pr72211-random-8k-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/pr72211-tuned-c64-comparison.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

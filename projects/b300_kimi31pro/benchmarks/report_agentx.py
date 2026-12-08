@@ -7,7 +7,14 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 from statistics import mean
+
+
+PHASE_COMPLETE = re.compile(
+    r"Phase profiling \(profiling\) complete \| completed=([\d,]+), "
+    r"cancelled=([\d,]+), errors=([\d,]+) \| .*?grace_period_timeout=(True|False)"
+)
 
 
 def percentile_stats(values):
@@ -41,6 +48,25 @@ def metric(metrics, key, unit, field="value"):
 def sha256(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def profiling_phase(log, exported_requests):
+    if not log.is_file():
+        return None
+    with log.open(encoding="utf-8", errors="replace") as stream:
+        matches = [match for line in stream if (match := PHASE_COMPLETE.search(line))]
+    if len(matches) != 1:
+        return None
+    completed, cancelled, errors = (
+        int(value.replace(",", "")) for value in matches[0].groups()[:3]
+    )
+    return {
+        "completed": completed,
+        "cancelled": cancelled,
+        "errors_reported_by_phase_runner": errors,
+        "grace_period_timeout": matches[0][4] == "True",
+        "issued_without_export_record": completed + cancelled - exported_requests,
+    }
 
 
 def summarize(profile, records, gpu_count, ttft_limit, tpot_limit):
@@ -148,6 +174,9 @@ def summarize(profile, records, gpu_count, ttft_limit, tpot_limit):
         "harness_output_tok_s_per_user": metric(
             profile, "output_token_throughput_per_user", "tokens/sec/user", "avg"
         ),
+        "harness_e2e_p90_tok_s_per_user": metric(
+            profile, "e2e_normalized_interactivity_p90", "tokens/sec/user", "avg"
+        ),
         "elapsed_with_drain_sec": elapsed,
         "formal_start_ns": earliest if not untimed else None,
         "formal_end_ns": latest if not untimed else None,
@@ -173,6 +202,9 @@ def main():
     records = args.records or args.profile.with_name("profile_export.jsonl")
     profile = json.loads(args.profile.read_text(encoding="utf-8"))
     report = summarize(profile, records, args.gpus, *limits)
+    phase = profiling_phase(args.profile.parent.parent / "agentx.log", report["requests"]["total"])
+    if phase is not None:
+        report["harness_profiling_phase"] = phase
     config = profile.get("input_config") or {}
     phases = config.get("phases") or []
     profiling = next((phase for phase in phases if phase.get("name") == "profiling"), {})
@@ -181,6 +213,7 @@ def main():
         "dataset": metadata.get("dataset"),
         "concurrency": profiling.get("concurrency"),
         "duration_sec": profiling.get("duration"),
+        "warmup_requests_per_lane": profiling.get("warmup_requests_per_lane"),
         "submission_valid": metadata.get("submission_valid"),
     }
     report["provenance"] = {

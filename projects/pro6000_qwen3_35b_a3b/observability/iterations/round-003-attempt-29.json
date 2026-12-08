@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-29",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:48:49.473346+08:00",
+  "title": "Triton FP8 MoE 实测网格的分块筛选",
+  "summary": "用 C64 画像映射 256/64 行、两个投影实际网格以及镜像预置 FP8 分块配置。",
+  "workload": "单卡 CUDA Graph replay，256 专家、top-k 8，均匀及有偏合成路由，每组 32 次。",
+  "status": "planned",
+  "comparison_key": "qwen4-triton-fp8-moe-tile-screen",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "对比 256 行 launch 参数并检查 BF16 输出，64 行测参考网格。",
+  "limitations": "GPU 算子测量已排队。合成路由和分开投影计时用于筛选，继续用正式负载核验。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "匹配画像网格、权重形状和固定镜像配置"
+    },
+    {
+      "status": "planned",
+      "name": "GPU 数值及图重放计时"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-tile-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-decode-profile.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/confirmed/qwen4-sm120-moe-backend-and-latency.md"
+  ],
+  "change_refs": []
+}

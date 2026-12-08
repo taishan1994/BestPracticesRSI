@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "dashboard-single-optimization-trajectory",
+  "recorded_at": "2026-12-08T01:42:49.179Z",
+  "title": "优化看板展示单一主轨迹",
+  "summary": "单张折线图沿实验顺序连接同一性能口径下的实测阶段，点击节点可打开原有证据。场景和指标下拉框已移除。",
+  "rationale": "比较键服务于严格配对审阅。同一目标的基线、并发筛选和确认复验跨越多个比较键，原先分散在不同选项。",
+  "status": "validated",
+  "project": null,
+  "files": [
+    "dashboard/app.js",
+    "dashboard/model.py",
+    "dashboard/template.html",
+    "dashboard/README.md",
+    "projects/pro6000_qwen3_35b_a3b/observability/trajectory.json"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp3-baseline.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.md"
+  ],
+  "validation": "在实时看板确认仅一张 SVG、一条折线、五个实测点和零个图内下拉框。点击 Triton C64 节点可打开来源与证据。数据检查无告警。"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-dynamo-multimodal-p270-text-c373",
+  "project": "projects/b300_kimi31pro",
+  "round": 1,
+  "recorded_at": "2026-12-07T03:57:22+08:00",
+  "title": "Dynamo 2P2D 并行 Prefill 270 GiB 共享段 AgentX 文本 C373",
+  "summary": "平均 TTFT 10.459 秒，平均 TPOT 18.28 毫秒，每卡输出 235.09 tok/s，SLA 未达标。",
+  "workload": "AgentX 1.0.14，393 条文本轨迹，C373，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，DSpark synthetic acceptance length 3.81",
+  "comparison_key": "kimi31pro-l20d32-dynamo-2p2d-c640-c373-900s-w10-seed42-synthetic381-mean-sla",
+  "status": "observed",
+  "metrics": {
+    "throughput_tok_s": 7522.893934962879,
+    "output_tok_s_per_gpu": 235.09043546758997,
+    "ttft_ms": 10458.64071556693,
+    "tpot_ms": 18.280041325675327,
+    "itl_ms": 18.280041325675327
+  },
+  "decision": "测量 7.1875 TiB Mooncake 池在 C373 的同轨迹表现。两个 Prefill 每 rank 注册 270 GiB，两个 Decode 各 rank 注册 190 GiB。",
+  "limitations": "本轮回放文本轨迹，启动时另验收带图流式请求。收尾期取消 73 条在途请求。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal-mooncake-p270/probe-c373-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal-mooncake-p270/telemetry/probe-c373-s42-mooncake-master.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal-mooncake-p270/telemetry/dynamo-2p2d-multimodal-mooncake-p270-image-smoke.json"
+  ]
+}

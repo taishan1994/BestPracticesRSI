@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-28",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:43:49.195488+08:00",
+  "title": "Triton MoE C64 纯解码热点画像",
+  "summary": "Triton fused MoE 占累计内核耗时 33.07%，CUDA GDN decode/MTP 占 29.11%。",
+  "workload": "64 条 8,192→1,024 请求都产生首 token 后采集 PyTorch profiler，精确完成 64 条。",
+  "status": "observed",
+  "comparison_key": "qwen4-moe-triton-c64-decode-only-profile",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "以实际形状、现有 SM120 MoE tuned JSON 和 CUDA GDN 路径确定后续算子候选。",
+  "limitations": "累计内核耗时用于热点定位，可能包含流重叠。正式吞吐来自独立无画像运行。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "C64 纯解码 CUDA trace 采集与复算"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-decode-profile.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-decode-profile.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/confirmed/qwen4-sm120-moe-backend-and-latency.md"
+  ],
+  "change_refs": []
+}

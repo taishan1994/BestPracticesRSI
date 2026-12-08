@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-04",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T19:09:26.5817292+08:00",
+  "title": "官方 qualitative 完整题集已就绪，C1 开跑",
+  "summary": "固定版本的 HLE parquet 已核验，NVIDIA 脚本完成 qualitative 880 条题目还原。正式 C1 正在运行，C4 顺序接续。",
+  "workload": "SPEED-Bench qualitative，C1/C4，temperature 1.0、top-p 0.95、top-k 20。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "等待 C1 和 C4 完成，校验成功数并汇总每请求和整卡吞吐。",
+  "limitations": "尚无完整成绩。B300 公开结果的抽样和预热细节未披露，本机复测条件见协议。",
+  "stages": [
+    {
+      "name": "固定 HLE 文件校验",
+      "status": "completed"
+    },
+    {
+      "name": "880 条题集还原校验",
+      "status": "completed"
+    },
+    {
+      "name": "官方负载 C1",
+      "status": "running"
+    },
+    {
+      "name": "官方负载 C4",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/qualitative.sha256"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

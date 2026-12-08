@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-07",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T02:53:27.1908734+08:00",
+  "title": "16384 批 token 第一对独立复验",
+  "summary": "Seed 1002 同并发下，prefill 与 decode 吞吐分别提高 4.15% 与 7.44%，四点均达标。",
+  "workload": "Prefill 平均 TTFT ≤ 2000 ms；decode 平均 TPOT ≤ 30 ms；固定实际 token 长度；前缀缓存命中增量为零。",
+  "status": "observed",
+  "comparison_key": "qwen4-8192-by-1024-mean-tpot-seed1002-c47",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1790.326693701264,
+    "output_tok_s_per_gpu": 1790.326693701264,
+    "ttft_ms": 1111.076940496036,
+    "tpot_ms": 24.60192293631725,
+    "itl_ms": null
+  },
+  "decision": "完成另外两对独立复验，核对收益与延迟门槛。",
+  "limitations": "Dashboard 指标为候选 decode C47 的第一对独立观测。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "首对独立复验 seed1002"
+    },
+    {
+      "status": "running",
+      "name": "换序复验 seed1003"
+    },
+    {
+      "status": "planned",
+      "name": "第三对独立复验 seed1004"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-frontier.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-verification-seed1002.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-screen.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

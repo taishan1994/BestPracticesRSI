@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-dynamo-c380-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T15:48:38+08:00",
+  "title": "Dynamo 2P2D C380 官方 C640 配方压力点",
+  "summary": "C380 平均 TTFT 为 10.98 秒，超过 10 秒 SLA，平均 TPOT 为 18.54 毫秒。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C380，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA，DSpark synthetic acceptance length 3.81",
+  "comparison_key": "kimi31pro-l20d32-dynamo-2p2d-c640-c380-900s-w10-seed42-synthetic381-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 7629.911239748838,
+    "output_tok_s_per_gpu": 238.43472624215119,
+    "ttft_ms": 10976.215676773121,
+    "tpot_ms": 18.537930610896083,
+    "itl_ms": 18.537930610896087
+  },
+  "decision": "C368 达标、C380 超标，继续测试 C374。C380 两台 Prefill 平均排队为 7.05 秒和 6.62 秒，NIXL 传输失败为零。",
+  "limitations": "91 条在途请求于收尾上限取消。把缺失 TTFT 按零计入，整体均值下界仍为 10.86 秒。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-c380-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c380-s42-mooncake-master.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c380-s42-node2-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c380-s42-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c380-s42-node4-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c380-s42-node5-worker-28182-telemetry.json"
+  ]
+}

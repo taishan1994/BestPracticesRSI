@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-18",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T05:47:40.5831113+08:00",
+  "title": "Auto MoE 三对复验对照",
+  "summary": "C47 三次平均输出吞吐 1,771.25 token/s，每次达标。",
+  "workload": "Seed 1002、1003、1004，同并发 8,192→1 C8 与 8,192→1,024 C47。",
+  "status": "baseline",
+  "comparison_key": "qwen4-8192-by-1024-c47-moe-three-independent-pairs",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1771.2536180866352,
+    "output_tok_s_per_gpu": 1771.2536180866352,
+    "ttft_ms": 1102.4679409422588,
+    "tpot_ms": 24.823077920083055,
+    "itl_ms": null
+  },
+  "decision": "继续使用 auto 作为 C8 prefill 对照。",
+  "limitations": "Dashboard 指标为 decode C47 的三次算术均值。两档配对比和范围见报告。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "三对独立复验"
+    },
+    {
+      "status": "running",
+      "name": "独立 GDN 候选"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.json",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-06",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T02:35:19.0236329+08:00",
+  "title": "16384 批 token 完整并发搜索",
+  "summary": "Prefill 和 decode 的最高达标实测吞吐提高 3.63% 和 9.84%。Decode C58 仅比 30 ms 门槛低约 0.16 ms。",
+  "workload": "Prefill 平均 TTFT ≤ 2000 ms；decode 平均 TPOT ≤ 30 ms；固定实际 token 长度；前缀缓存命中增量为零。",
+  "status": "observed",
+  "comparison_key": "qwen4-8192-by-1024-mean-tpot",
+  "baseline_id": "round-003-attempt-02",
+  "metrics": {
+    "throughput_tok_s": 1814.8521095662911,
+    "output_tok_s_per_gpu": 1814.8521095662911,
+    "ttft_ms": 1400.030155675004,
+    "tpot_ms": 29.839823853613343,
+    "itl_ms": null
+  },
+  "decision": "继续三对独立复验，分别核对共享并发 C8 与 C47。",
+  "limitations": "Dashboard 指标为候选最高合格 decode C58。各配置最佳点并发不同，尚未独立确认 C58。",
+  "stages": [
+    {
+      "name": "prefill 和 decode 完整搜索",
+      "status": "completed"
+    },
+    {
+      "name": "三对独立复验",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-frontier.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-frontier-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-screen.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

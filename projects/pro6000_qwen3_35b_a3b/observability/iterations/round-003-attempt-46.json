@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "baseline_id": null,
+  "knowledge_refs": [],
+  "change_refs": [],
+  "id": "round-003-attempt-46",
+  "recorded_at": "2026-12-08T03:01:04.650Z",
+  "title": "GDN BF16 长上下文召回复算完成",
+  "summary": "27 对实际长度与 token 哈希一致。首段数字诊断 FP32 26/27、BF16 27/27；严格整段匹配为 0/27 和 3/27。",
+  "status": "observed",
+  "workload": "8,192、32,768、65,536 实际输入 token；每个长度共 9 个固定位置和种子组合。",
+  "comparison_key": "qwen4-triton-gdn-state-dtype-long-context-recall",
+  "metrics": {},
+  "decision": "首段数字诊断未发现 BF16 回退，已启动 C64/C66 三个新种子的吞吐复验。",
+  "limitations": "首段数字是观察原始输出后增加的诊断规则，保留原严格整段匹配结果。诊断使用重复文本与合成验证码。",
+  "stages": [
+    {
+      "name": "54 条正式长上下文请求与同输入核验",
+      "status": "completed"
+    },
+    {
+      "name": "三个新种子的 C64/C66 配对",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-long-context-leading-code.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-long-context-strict.json"
+  ]
+}

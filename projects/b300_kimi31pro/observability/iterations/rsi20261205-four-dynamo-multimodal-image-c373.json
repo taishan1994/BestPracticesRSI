@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-dynamo-multimodal-image-c373",
+  "project": "projects/b300_kimi31pro",
+  "round": 1,
+  "recorded_at": "2026-12-07T02:56:31+08:00",
+  "title": "Dynamo 2P2D AIPerf 单图 C373",
+  "summary": "平均 TTFT 3.292 秒，平均 TPOT 14.44 毫秒，每卡输出 290.18 tok/s，SLA 达标。",
+  "workload": "AIPerf 1.0.14 单轮流式请求，512×512 合成 JPEG 1 张，目标文本 ISL 2048、输出上限 128，C373，32 张 L20D，seed 42，预热 60 秒，正式 900 秒",
+  "comparison_key": "kimi31pro-l20d32-dynamo-2p2d-aiperf-image512x512-n1-isl2048-osl128-c373-900s-seed42",
+  "status": "observed",
+  "metrics": {
+    "throughput_tok_s": 9285.915940126924,
+    "output_tok_s_per_gpu": 290.1848731289664,
+    "ttft_ms": 3292.2624051273633,
+    "tpot_ms": 14.441450064900591,
+    "itl_ms": 14.441450064900591
+  },
+  "decision": "复用 AgentX 文本基线的并发档位测量真实图文请求。",
+  "limitations": "图文负载为合成单图、单轮请求。上下文长度和缓存特征随负载变化。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal/image-373-20261206T183901Z/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal/image-373-20261206T183901Z/profile_export_aiperf.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal/image-373-20261206T183901Z/telemetry/image-373-20261206T183901Z-node3-worker-28181-telemetry.json"
+  ]
+}

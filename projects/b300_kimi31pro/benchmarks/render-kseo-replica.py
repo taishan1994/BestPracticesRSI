@@ -110,7 +110,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--bind", required=True, type=IPv4Address)
-    parser.add_argument("--port", required=True, choices=(28181, 28182), type=int)
+    parser.add_argument("--port", required=True, choices=range(28181, 28185), type=int)
     parser.add_argument("--lease", required=True)
     args = parser.parse_args()
     private = [IPv4Network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-prefill-budget16k",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T02:35:19.0236329+08:00",
+  "title": "16,384 批 token Prefill C8 筛选",
+  "summary": "1 轮实测，平均输入吞吐 33921.58 token/s，平均 TTFT 1868.43 ms。",
+  "status": "observed",
+  "workload": "8,192→1，C8，每轮 N=10C，平均 TTFT ≤ 2,000 ms。",
+  "comparison_key": "qwen4-prefill-8192-to-1-c8",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 33921.576372233314,
+    "input_tok_s_per_gpu": 33921.576372233314,
+    "ttft_ms": 1868.427631544182
+  },
+  "decision": "本轮搜索最高达标输入吞吐。",
+  "limitations": "单次实测。每条输入与输出实际长度已核对，前缀命中增量为零。",
+  "stages": [
+    {
+      "name": "原始 Prefill 指标复算",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-frontier.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-frontier-comparison.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

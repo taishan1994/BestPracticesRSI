@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-prefill-mtp2",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T01:26:56.4629288+08:00",
+  "title": "MTP2 Prefill C2 筛选",
+  "summary": "1 轮实测，平均输入吞吐 32650.55 token/s，平均 TTFT 494.61 ms。",
+  "status": "not_promoted",
+  "workload": "8,192→1，C2，每轮 N=10C，平均 TTFT ≤ 2,000 ms。",
+  "comparison_key": "qwen4-prefill-8192-to-1-c2",
+  "baseline_id": "round-003-prefill-baseline",
+  "metrics": {
+    "throughput_tok_s": 32650.548052483984,
+    "input_tok_s_per_gpu": 32650.548052483984,
+    "ttft_ms": 494.60644656792283
+  },
+  "decision": "C2 同口径输入吞吐减少 0.25%。",
+  "limitations": "单次实测。每条输入与输出实际长度已核对，前缀命中增量为零。",
+  "stages": [
+    {
+      "name": "原始 Prefill 指标复算",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp2-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp2-comparison.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

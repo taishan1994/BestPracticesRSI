@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-04",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T01:26:56.4629288+08:00",
+  "title": "MTP2 固定长度搜索未晋级",
+  "summary": "MTP2 prefill 最佳吞吐低 0.25%，decode 最佳合格吞吐低 5.17%。",
+  "workload": "Prefill 平均 TTFT ≤ 2000 ms；decode 平均 TPOT ≤ 30 ms；固定实际 token 长度；前缀缓存命中增量为零。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-8192-by-1024-mean-tpot",
+  "baseline_id": "round-003-attempt-02",
+  "metrics": {
+    "throughput_tok_s": 1566.80747894021,
+    "output_tok_s_per_gpu": 1566.80747894021,
+    "ttft_ms": 1210.3280289131108,
+    "tpot_ms": 25.74148069696006,
+    "itl_ms": null
+  },
+  "decision": "保留 MTP3。下一轮只改批 token 预算至 16384，按四个相同并发点筛选。",
+  "limitations": "Dashboard 指标为 MTP2 最高合格 decode 点 C43。各配置的最高合格点并发不同，同并发数据保留在比较报告。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "MTP2 prefill 搜索"
+    },
+    {
+      "status": "completed",
+      "name": "MTP2 decode 搜索"
+    },
+    {
+      "status": "running",
+      "name": "四点批 token 预算筛选"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp2-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp2-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/mean-sla-frontier.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

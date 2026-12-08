@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-23",
+  "recorded_at": "2026-12-08T06:57:00.933360+08:00",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "title": "HC combine-and-normalize 大形状 8 warps",
+  "summary": "六种形状 BF16 输出一致。四个大形状中位耗时增加 0.17%–0.65%。",
+  "workload": "RTX PRO 6000 SE 单卡，64/8,192/16,384 行，有无门控共享专家，每侧 30 次 CUDA event 计时。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-hc-combine-norm-operator-warps8",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "保留原 HC launch 参数。缓存逐出优先级候选入队。",
+  "limitations": "合成 BF16 输入，报告算子中位耗时。端到端工作负载另行测量。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "原始和 8-warps 数值及计时对照"
+    },
+    {
+      "status": "planned",
+      "name": "残差读取缓存逐出候选"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-combine-warps8.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-combine-warps8.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-profile.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-16",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T05:03:06.5655090+08:00",
+  "title": "Triton MoE 单变量筛选",
+  "summary": "Prefill C8 吞吐低 5.19%，decode C47 吞吐高 5.82%。两档都达标。",
+  "workload": "Seed 1003 同并发，8,192→1 C8 与 8,192→1,024 C47。",
+  "status": "observed",
+  "comparison_key": "qwen4-8192-by-1024-c47-moe-triton-seed1003",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1875.9370424263047,
+    "output_tok_s_per_gpu": 1875.9370424263047,
+    "ttft_ms": 1132.3171471295125,
+    "tpot_ms": 23.365753428200154,
+    "itl_ms": null
+  },
+  "decision": "完成三对独立复验，再确定两档工作负载的适用性。",
+  "limitations": "Dashboard 指标为 Triton MoE 候选单轮 C47。",
+  "stages": [
+    {
+      "name": "Triton MoE 运行时配置以及精确长度筛选",
+      "status": "completed"
+    },
+    {
+      "name": "Triton MoE 三对独立复验",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-profile.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

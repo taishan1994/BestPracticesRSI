@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-31-auto",
+  "recorded_at": "2026-12-08T08:30:21.880568+08:00",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "title": "GPQA Diamond Auto MoE 原生评分基线",
+  "summary": "答对 79/100。91 题正常停止，9 题达到上限且未提取到答案。",
+  "workload": "GPQA Diamond 固定 100 题，C8，seed 947，0-shot，temperature 1、top-p 0.95、top-k 20、high reasoning、32,768 token 上限。",
+  "status": "baseline",
+  "comparison_key": "qwen4-gpqa-diamond-100-auto-vs-triton",
+  "baseline_id": null,
+  "metrics": {
+    "accuracy_pct": 79.0
+  },
+  "decision": "固定原生评分与分母，和同请求的 Triton MoE 结果配对。",
+  "limitations": "一份固定 100 题和一个生成种子，达到上限的样本保留在分母。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "100 题原生评分与响应去重复算"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gpqa-moe-triton-protocol.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "dashboard-native-accuracy-percent"
+  ]
+}

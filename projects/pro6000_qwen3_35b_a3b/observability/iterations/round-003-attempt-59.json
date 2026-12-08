@@ -1,0 +1,22 @@
+{
+  "limitations": "单种子筛选。同批 Prefill 见 R10。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-upper-frontier-checkpoint.json"
+  ],
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "status": "observed",
+  "title": "GDN BF16 Decode C72 单种子筛选",
+  "round": 3,
+  "schema_version": 1,
+  "recorded_at": "2026-12-08T06:17:28.3391267+00:00",
+  "metrics": {
+    "tpot_ms": 29.506192222429956,
+    "throughput_tok_s": 2283.078214306739,
+    "output_tok_s_per_gpu": 2283.078214306739
+  },
+  "summary": "在同一配方和种子下，Decode 输出吞吐比本批对照高 2.68%。",
+  "workload": "Decode 8,192→1,024，C72，种子 1017，720 条正式请求，前缀缓存命中增量为零。",
+  "decision": "整轮平均 TPOT 达标，进入三种子复验。",
+  "id": "round-003-attempt-59"
+}

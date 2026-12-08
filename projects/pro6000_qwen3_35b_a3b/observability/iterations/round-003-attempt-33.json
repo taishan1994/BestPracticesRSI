@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-33",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:37:47.945318+08:00",
+  "title": "Triton FP8 MoE 256 行分块筛选结果",
+  "summary": "7 种参数通过 BF16 校验。group4 的合计耗时降幅约 0.01% 和 0.00%，其余候选至少一种路由回退。",
+  "workload": "固定 GPU 0，两个投影，256 专家 top-k 8，两类合成路由，32 次轮换 CUDA Graph replay。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-triton-fp8-moe-tile-screen",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "保留原服务 tile。group4 的差值小于参考重放的典型样本波动。",
+  "limitations": "投影中位计时之和用于筛选，调度和路由对齐未计入这些内核事件。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "算子输出与图重放计时"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-tile-result.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-tile-result.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/confirmed/qwen4-sm120-moe-backend-and-latency.md"
+  ],
+  "change_refs": []
+}

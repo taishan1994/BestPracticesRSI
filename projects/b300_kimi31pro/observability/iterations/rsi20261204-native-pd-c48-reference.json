@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261204-native-pd-c48-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-05T05:15:11+08:00",
+  "title": "原生 1P1D C48 对照",
+  "summary": "Prefill 固定分块 4096，批量预算 16,384 tokens。C48 正式窗口中 Prefill 平均等待 10.26 条，Decode 平均等待 0.21 条。跨机 NIXL 无失败。",
+  "workload": "AgentX 1.0.14，C48，393 条轨迹，seed 42，正式窗口 900 秒，预热压力每路 10 条，均值 SLA",
+  "status": "baseline",
+  "comparison_key": "kimi31pro-l20d16-nativepd-agentx114-c48-900s-w10-seed42-mean-sla",
+  "metrics": {
+    "ttft_ms": 14923.441274808894,
+    "tpot_ms": 39.62096055103878,
+    "itl_ms": 39.62096055103878,
+    "throughput_tok_s": 529.5270659492775,
+    "output_tok_s_per_gpu": 33.09544162182984
+  },
+  "decision": "C48 平均 TTFT 14.92 秒，超出门槛。C40 达标。保留 C48 用于同并发对照 Prefill 的批量预算。",
+  "limitations": "单种子、单次采样。C41 至 C47 尚待定位。C64 仅取得预热证据。C48 有 27 条请求在收尾超时后取消。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-baseline-reduced-900/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-baseline-reduced-900/search-c48-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-baseline-reduced-900/telemetry/search-c48-s42-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-baseline-reduced-900/telemetry/search-c48-s42-worker-28182-telemetry.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/metax-heterogeneous-pd-serving.md"
+  ]
+}

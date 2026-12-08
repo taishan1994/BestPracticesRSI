@@ -17,7 +17,7 @@ while (( $(date +%s) < cutoff )); do
   stamp=$(date -u +%Y%m%dT%H%M%SZ)
   nvidia-smi --query-gpu=timestamp,index,utilization.gpu,utilization.memory,memory.used,power.draw \
     --format=csv,noheader,nounits >> "$out/gpu.csv" 2>> "$out/errors.log" || true
-  for port in 28180 28181 28182; do
+  for port in 28180 28181 28182 28183 28184; do
     metrics="$out/$stamp-$port.prom"
     if curl --noproxy '*' --fail --silent --max-time 2 "http://$bind:$port/metrics" > "$metrics.tmp"; then
       if grep -Eq '^# (HELP|TYPE) ' "$metrics.tmp"; then

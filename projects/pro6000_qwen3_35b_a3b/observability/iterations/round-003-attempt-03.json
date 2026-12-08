@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-03",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T00:56:46.1235400+08:00",
+  "title": "MTP2 固定长度中期观测和批 token 候选",
+  "summary": "MTP2 prefill 最佳点较 MTP3 低 0.25%。Decode 配对 C32 的吞吐低 14.81%，平均 TPOT 增至 23.12 ms。",
+  "workload": "Prefill 平均 TTFT ≤ 2000 ms；decode 平均 TPOT ≤ 30 ms；固定实际 token 长度；前缀缓存命中增量为零。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "继续 MTP2 的合格点并发搜索，同卡排队 16384 批 token 预算筛选。",
+  "limitations": "Decode 仍在细搜。C32 同并发观察与最佳合格吞吐分别报告。",
+  "stages": [
+    {
+      "name": "MTP2 prefill",
+      "status": "completed"
+    },
+    {
+      "name": "MTP2 decode",
+      "status": "running"
+    },
+    {
+      "name": "16384 批 token 四点筛选",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/mean-sla-frontier.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp3-baseline.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

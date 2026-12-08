@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "dashboard-serialize-live-refresh",
+  "recorded_at": "2026-12-08T02:22:46.208Z",
+  "title": "看板刷新串行化与快照复用",
+  "summary": "浏览器完成一次读取后再安排下一次。服务端合并并发快照重建，并在三秒内复用结果。",
+  "rationale": "本机多项目看板的全量快照构建耗时超过轮询周期，并发重建导致读请求超时。",
+  "project": null,
+  "status": "validated",
+  "files": [
+    "dashboard/app.js",
+    "dashboard/__main__.py",
+    "dashboard/README.md"
+  ],
+  "evidence": [],
+  "validation": "六个同时到达的请求只触发一次快照重建。过期后重建一次。20 项看板测试通过，实机 API 返回四个项目及最新 BF16 记录。"
+}

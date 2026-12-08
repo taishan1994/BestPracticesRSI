@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-tp8-c237-seed43",
+  "project": "projects/b300_kimi31pro",
+  "round": 1,
+  "recorded_at": "2026-12-06T04:59:48+08:00",
+  "title": "四副本 C237 换种子复测",
+  "summary": "四台独立 KSEO TP8 副本使用同一部署、时长及预热规则，C237 在种子 43 的平均 TTFT 超过 10 秒。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C237，32 张 L20D，seed 43，900 秒，预热每路追加 10 个请求，均值 SLA",
+  "comparison_key": "kimi31pro-l20d32-agentx114-c237-900s-w10-seed43-mean-sla",
+  "status": "observed",
+  "metrics": {
+    "throughput_tok_s": 3875.7819523926496,
+    "output_tok_s_per_gpu": 121.1181860122703,
+    "ttft_ms": 13698.597291609165,
+    "tpot_ms": 22.557261922936846
+  },
+  "decision": "C237 种子 42 达标，种子 43 的平均 TTFT 为 13.70 秒，超出门槛。对 269 个根会话逐组留一，平均 TTFT 为 13.60–14.09 秒。",
+  "limitations": "两轮均采用正式窗口成功请求均值。种子 43 的 C238 正在测量，C237 只能作为种子 42 下的达标边界。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8-confirm/probe-c237-s43/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8-confirm/probe-c237-s43/aiperf_artifacts/profile_export_aiperf.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8-confirm/telemetry/probe-c237-s43-node4-worker-28183-telemetry.json",
+    "projects/b300_kimi31pro/reports/four-node-pd-comparison.md"
+  ]
+}

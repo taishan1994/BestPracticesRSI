@@ -60,9 +60,10 @@ budget:
 涉及 MoE、专家均衡、通信计算重叠或 batch/MTP 调优时，读取 knowledge/methodologies/sglang-antgroup-h20-deepseek.md，选择对应的负载、迁移、kernel 与分档 SLA 对照实验。
 遇到 SLA 不达标、同步/日志开销或 PD/MTP 组合故障时，读取 knowledge/methodologies/daocloud-vllm-deepseek-v32-sla.md，用 profile 定位并设计最小复现、修复回归和端到端验证。
 需要外部方案时接入 DeepResearchRSI 查证配方，再用 ReproduceRSI 在目标机验证。
-优先按实测瓶颈提出候选，逐轮筛选和配对确认。每轮记录变更、运行 ID、门禁结果和下一步。
+每轮严格执行：瓶颈证据 → 调度／计算／访存／通信／重叠分析 → 优化假设 → 局部验证 → 端到端确认 → 重新定位瓶颈。按 OptimizationRSI/templates/bottleneck-analysis.md 保存 diagnosis-before.md 和 diagnosis-after.md；五个方向均填写证据或不适用原因，MFU/MBU及算子效率保留可核查口径，未测不补值。以请求关键路径选候选，局部改进仍需通过质量、SLA、稳定性和配对收益门禁。每次确认后检查瓶颈转移，再决定下一轮。轮次 evidence 引用前后诊断、原始profile和测量记录。
 阅读 knowledge/methodologies/zhipu-infra-agent-dense-feedback.md，按可反驳假设选择最小诊断，保存正确性差分、系统时间线或性能证据。
 阅读 knowledge/methodologies/seis-self-evolving-inference-systems.md，每轮保存代码身份、父检查点、证据和恢复步骤，下一轮核对后继承。研究检查点与已确认最优分开；锁定评估版本，发现评测漏洞时独立修订并重跑基线与候选。
+新项目接入时先读 dashboard/DATA_GUIDE.md，按指南建立轮次记录与trajectory.json或chart-groups.json。统一轮次横轴、指标纵轴，逐点说明实际优化操作，完整展示Prefill/Decode，同配置测点归并并避免图过多。框架演进明确哪个项目推动了哪个框架的什么改变；同步核对场景筛选、分页、证据和实时/离线页面。修改Dashboard代码后主动重启本地服务并验证。
 每轮按 dashboard/templates/iteration.json 填写真实观测，通过 python -m dashboard record iteration --input <记录.json> 落盘；缺失指标填null，不把筛选观测标为已确认。经验引用knowledge路径，框架自身改动另按dashboard/templates/change.json记录原因、文件与验证，并从轮次引用变更ID。
 使用 python -m dashboard serve --port 8765 观察记录，或 python -m dashboard export 导出离线HTML。Dashboard只读，不会启动部署或自动接受候选。
 关键输入或目标机缺失时，在 reports/ 记录缺口和恢复条件。
@@ -78,6 +79,22 @@ budget:
 | 筛选候选 | 有可部署、通过质量门禁的配方后，针对实测瓶颈，每轮优先改一个因素。先做冒烟和短压测，记录失败和淘汰原因。 | `configs/`、`runs/` |
 | 确认收益 | 筛选通过后，用相同请求和资源与当前最优、锁定基线做配对测量。通过 SLA、质量、稳定性和收益门禁后更新对应场景的最优方案。没有合格基线时，首次达标结果只报告绝对指标。 | `runs/`、`reports/` |
 | 收尾归档 | 达成目标、预算用尽或达到停止条件后，汇总适用范围、已验证结果、重建与回滚步骤。先核验归档及引用，再清理可重建的缓存、临时文件和已有校验副本的重复产物。 | `reports/` 中的最终报告、发布清单和清理记录 |
+
+### 自然结束负载的性能对照
+
+记录 EOS 设置、最大输出 token 数、实际总输出 token 数、输出长度分位数和达到上限的请求数。客户端如果返回结束原因，同时记录各原因的计数。仅从输出长度可以确认请求是否达到上限，实际结束原因以客户端记录为准。
+
+整卡吞吐使用总输出 token 数除以测量窗口秒数。请求级速度注明采用端到端时间还是首 token 后时间，以及使用均值还是中位数。比较同一批请求的不同配置时，同时报告两边的实际输出长度。外部报告缺少上限或速度定义时，在数值旁注明缺失项。
+
+### 带延迟阈值的并发搜索
+
+记录每个并发点的实际输入输出长度、请求数、缓存状态和延迟统计方式。根据任务卡的延迟条件标记达标点，从达标的实测点中按目标吞吐选择成绩，并保留越线点供诊断。报告分别给出最佳达标吞吐所在并发、最高实测达标并发和越线测点。二分筛选须注明跳过的边界测点。当最佳吞吐和最高达标并发出现在两个点时，独立复验应同时覆盖两个点。
+
+若基准和候选的最高达标点位于不同并发，还需给出相同并发的配对观测。对候选进行独立复验时，每对使用相同种子及请求序列，各对使用不同种子，并记录服务重启和运行顺序。汇总各对吞吐比及范围，逐对报告原延迟条件的达标情况。
+
+使用闭环客户端时，首批并发请求会同时提交，后续请求随空出的槽位补入。排查尾延迟或边界越线时，可以按提交顺序分别复算首批和后续请求的 TTFT、TPOT 及样本数。正式门限继续使用同一次测量的完整请求集。
+
+比较容器时，命令行保留参数顺序，环境变量按变量名和值比较，并检查重复变量名。核对运行时生效参数时，读取引擎初始化记录。候选启动后测量前中断时，续测前核验两侧容器身份、客户端哈希、原有逐请求记录与种子，并记录重启和测量次序。
 
 上游接入说明见 [DeepResearchRSI](../DeepResearchRSI/README.md) 和 [ReproduceRSI](../ReproduceRSI/README.md)。完整流程见 [架构设计](../framework.md)。
 

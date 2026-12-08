@@ -26,9 +26,9 @@ def experiment_origin(url):
         port = address.port
     except (TypeError, ValueError) as exc:
         raise argparse.ArgumentTypeError("Use a loopback or private IPv4 endpoint") from exc
-    if (not private or address.scheme != "http" or port not in (28180, 28181, 28182)
+    if (not private or address.scheme != "http" or port not in range(28180, 28185)
             or address.path not in ("", "/") or address.query or address.fragment or address.username):
-        raise argparse.ArgumentTypeError("Use an experimental endpoint on port 28180, 28181 or 28182")
+        raise argparse.ArgumentTypeError("Use an experimental endpoint on a port from 28180 to 28184")
     return url.rstrip("/")
 
 

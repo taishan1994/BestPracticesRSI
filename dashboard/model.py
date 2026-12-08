@@ -10,14 +10,18 @@ import re
 import subprocess
 import tempfile
 from datetime import datetime, timezone
+from functools import cache, partial
 from pathlib import Path
 
 METRICS = {
     "throughput_tok_s": {"label": "吞吐（来源口径）", "unit": "tok/s", "direction": "higher"},
+    "input_tok_s_per_gpu": {"label": "每卡输入吞吐", "unit": "tok/s/GPU", "direction": "higher"},
     "output_tok_s_per_gpu": {"label": "每卡输出吞吐", "unit": "tok/s/GPU", "direction": "higher"},
     "ttft_ms": {"label": "TTFT", "unit": "ms", "direction": "lower"},
     "tpot_ms": {"label": "TPOT", "unit": "ms/token", "direction": "lower"},
     "itl_ms": {"label": "ITL", "unit": "ms", "direction": "lower"},
+    "accuracy_pct": {"label": "原生准确率", "unit": "%", "direction": "higher", "maximum": 100},
+    "relative_speedup": {"label": "几何平均加速比", "unit": "×", "direction": "higher"},
 }
 STATUSES = {"baseline", "planned", "running", "observed", "confirmed", "inconclusive", "not_promoted", "failed", "cancelled"}
 FRAMEWORK_PATHS = ["framework.md", "README.md", "OptimizationRSI", "core", "policies", "skills", "dashboard"]
@@ -25,10 +29,14 @@ MAX_DOCUMENT_BYTES = 120_000
 
 
 def within(root: Path, relative: str) -> Path:
+    return _within_resolved(root.resolve(), relative)
+
+
+def _within_resolved(root: Path, relative: str) -> Path:
     if not isinstance(relative, str) or not relative or "\\" in relative:
         raise ValueError("路径必须为仓库内的相对 POSIX 路径")
     path = (root / relative).resolve()
-    if Path(relative).is_absolute() or not path.is_relative_to(root.resolve()):
+    if Path(relative).is_absolute() or not path.is_relative_to(root):
         raise ValueError("路径不能越出仓库")
     return path
 
@@ -47,7 +55,9 @@ def timestamp(value):
         raise ValueError("recorded_at 必须包含时区")
 
 
-def validate_record(record: dict, kind: str, root: Path):
+def validate_record(record: dict, kind: str, root: Path, *, resolve_ref=None):
+    if resolve_ref is None:
+        resolve_ref = partial(_within_resolved, root.resolve())
     if not isinstance(record, dict) or record.get("schema_version") != 1:
         raise ValueError("schema_version 必须为 1")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", str(record.get("id", ""))):
@@ -57,14 +67,14 @@ def validate_record(record: dict, kind: str, root: Path):
     timestamp(record.get("recorded_at"))
     project = record.get("project")
     if project is not None:
-        path = within(root, project)
+        path = resolve_ref(project)
         if not project.startswith("projects/") or not path.is_dir():
             raise ValueError("project 必须指向现有项目目录")
     refs = record.get("evidence", [])
     if not isinstance(refs, list):
         raise ValueError("evidence 必须为仓库相对路径数组")
     for ref in refs:
-        if not within(root, ref).is_file():
+        if not resolve_ref(ref).is_file():
             raise ValueError(f"证据文件不存在: {ref}")
     for field in ("knowledge_refs", "change_refs"):
         if not isinstance(record.get(field, []), list) or not all(isinstance(v, str) for v in record.get(field, [])):
@@ -86,6 +96,9 @@ def validate_record(record: dict, kind: str, root: Path):
                 raise ValueError(f"未知指标: {name}")
             if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0):
                 raise ValueError(f"指标必须为非负有限数字或 null: {name}")
+            maximum = METRICS[name].get("maximum")
+            if value is not None and maximum is not None and value > maximum:
+                raise ValueError(f"指标超过上限 {maximum}: {name}")
         for field in ("comparison_key", "baseline_id"):
             if record.get(field) is not None and not isinstance(record[field], str):
                 raise ValueError(f"{field} 必须为字符串或 null")
@@ -98,10 +111,16 @@ def validate_record(record: dict, kind: str, root: Path):
             if stage.get("started_at") and stage.get("finished_at") and datetime.fromisoformat(stage["finished_at"].replace("Z", "+00:00")) < datetime.fromisoformat(stage["started_at"].replace("Z", "+00:00")):
                 raise ValueError("阶段结束时间早于开始时间")
     elif kind == "change":
+        frameworks = record.get("frameworks", [])
+        if not isinstance(frameworks, list) or not all(isinstance(v, str) and v.strip() for v in frameworks):
+            raise ValueError("frameworks 必须为非空名称字符串数组")
+        source_project = record.get("source_project")
+        if source_project is not None and (not isinstance(source_project, str) or not source_project.startswith("projects/") or not within(root, source_project).is_dir()):
+            raise ValueError("source_project 必须指向现有项目目录")
         if record.get("status") not in {"proposed", "implemented", "validated", "reverted"}:
             raise ValueError("change.status 必须为 proposed/implemented/validated/reverted")
         if not isinstance(record.get("files", []), list): raise ValueError("files 必须为数组")
-        for path in record.get("files", []): within(root, path)
+        for path in record.get("files", []): resolve_ref(path)
     else:
         raise ValueError("记录类型只支持 iteration/change")
 
@@ -121,9 +140,12 @@ def snapshot(root: Path):
 
     def relative(path): return path.relative_to(root).as_posix()
 
+    resolve_ref = cache(partial(_within_resolved, root))
+
+    @cache
     def document(ref):
         try:
-            path = within(root, ref)
+            path = resolve_ref(ref)
             if not path.is_file(): return {"path": ref, "available": False}
             if path.suffix.lower() not in {".md", ".txt", ".log", ".csv", ".json", ".yaml", ".yml", ".py", ".html", ".js", ".css"}:
                 return {"path": ref, "available": False}
@@ -161,9 +183,9 @@ def snapshot(root: Path):
         for path in sorted(projects_root.glob("**/observability/iterations/*.json")):
             try:
                 if not path.resolve().is_relative_to(root): raise ValueError("记录路径越出仓库")
-                item = read_json(path); validate_record(item, "iteration", root)
+                item = read_json(path); validate_record(item, "iteration", root, resolve_ref=resolve_ref)
                 expected = path.parent.parent.parent
-                if within(root, item["project"]) != expected.resolve(): raise ValueError("project 与记录所在目录不一致")
+                if resolve_ref(item["project"]) != resolve_ref(relative(expected)): raise ValueError("project 与记录所在目录不一致")
                 project(expected)
                 item = dict(item, source=document(relative(path)), source_kind="record", source_status=item["status"])
                 item["evidence_links"] = [document(ref) for ref in item.get("evidence", [])]
@@ -223,7 +245,7 @@ def snapshot(root: Path):
     for path in sorted((root / "core/evolution/changes").glob("*.json")):
         try:
             if not path.resolve().is_relative_to(root): raise ValueError("变更路径越出仓库")
-            item = read_json(path); validate_record(item, "change", root)
+            item = read_json(path); validate_record(item, "change", root, resolve_ref=resolve_ref)
             data["changes"].append(dict(item, source=document(relative(path)), evidence_links=[document(ref) for ref in item.get("evidence", [])], file_links=[document(ref) for ref in item.get("files", [])]))
         except (OSError, ValueError, KeyError, TypeError) as exc: data["warnings"].append(f"{relative(path)}: {exc}")
 
@@ -259,6 +281,59 @@ def snapshot(root: Path):
             if ref not in known: data["warnings"].append(f"{row['uid']}: 经验引用不存在: {ref}")
         for ref in row.get("change_refs", []):
             if ref not in changes: data["warnings"].append(f"{row['uid']}: 框架变更不存在: {ref}")
+    iterations = {(row["project"], row["id"]): row for row in data["iterations"]}
+    for pid, info in project_map.items():
+        ref = f"{pid}/observability/trajectory.json"
+        try:
+            path = resolve_ref(ref)
+            if not path.is_file():
+                continue
+            trajectory = read_json(path)
+            if not all(
+                isinstance(trajectory[field], str) and trajectory[field].strip()
+                for field in ("description", "note")
+            ):
+                raise ValueError("主轨迹需要说明与口径备注")
+            stages = trajectory["stages"]
+            if not isinstance(stages, list) or not stages or not all(isinstance(label, str) and label.strip() for label in stages):
+                raise ValueError("主轨迹需要有序的阶段标签")
+            tracks = trajectory["tracks"]
+            if not isinstance(tracks, list) or not tracks:
+                raise ValueError("主轨迹需要至少一个指标序列")
+            for track in tracks:
+                metric = track["metric"]
+                points = track["points"]
+                if (metric not in METRICS or not isinstance(track["description"], str)
+                        or not track["description"].strip() or not isinstance(points, list)
+                        or len(points) != len(stages)):
+                    raise ValueError("每个指标序列必须定义口径并与阶段对齐")
+                sources = {}
+                for stage, point in zip(stages, points):
+                    if point is None:
+                        continue
+                    row_id = point["id"]
+                    row = iterations.get((pid, row_id))
+                    if (row is None or row["metrics"].get(metric) is None
+                            or not isinstance(point["label"], str) or not point["label"].strip()):
+                        raise ValueError(f"主轨迹点需引用本项目实测记录并填写标签: {row_id}")
+                    if point.get("reuse_from") != sources.get(row_id):
+                        raise ValueError(f"复用主轨迹实测记录时需通过 reuse_from 标明原始阶段: {row_id}")
+                    sources.setdefault(row_id, stage)
+                if not sources:
+                    raise ValueError("每个指标序列至少需要一个实测点")
+            info["trajectory"] = trajectory
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            data["warnings"].append(f"{ref}: {exc}")
+    from .chart_groups import validate_groups
+    for pid, info in project_map.items():
+        ref = f"{pid}/observability/chart-groups.json"
+        try:
+            path = within(root, ref)
+            if path.is_file():
+                info["chart_groups"] = validate_groups(read_json(path), {row["id"] for row in data["iterations"] if row["project"] == pid})
+                document(ref)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            data["warnings"].append(f"{ref}: {exc}")
     log = git(root, "log", "-12", "--format=%h%x1f%aI%x1f%s", "--", *FRAMEWORK_PATHS)
     for line in log.splitlines():
         parts = line.split("\x1f", 2)

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-64",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T06:49:41.5343217+00:00",
+  "title": "BF16 混合调度与搬运时间线",
+  "summary": "混合窗口 16 步，每步 15,288–15,480 个调度 token，GPU 活动跨度 8.06 秒；显式搬运约占 0.15%。",
+  "workload": "Prefill C8 画像与 Decode C73 的首批混合窗口；GPU 0，固定 BF16 GDN 配方。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "试验混合步的 token 上限，测量 Decode 延迟与 Prefill 首 token 时间。",
+  "limitations": "纯 Decode 画像等待超时，Nsight Compute 返回硬件计数器权限错误。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.json"
+  ]
+}

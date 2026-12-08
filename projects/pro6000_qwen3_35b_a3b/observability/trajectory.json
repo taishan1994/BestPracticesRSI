@@ -1,0 +1,190 @@
+{
+  "description": "Qwen4-35B-A3B · 单卡固定长度测试",
+  "note": "同一配置下测试多档 Decode 并发时，共享对应的 Prefill 实测。橙色标记为实测但未达到延迟目标的点。点击节点可查看并发、实测来源和判定。",
+  "stages": [
+    "基线 R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14"
+  ],
+  "tracks": [
+    {
+      "metric": "input_tok_s_per_gpu",
+      "description": "Prefill · 8,192→1 · 平均 TTFT ≤ 2,000 ms · 输入 token/s",
+      "points": [
+        {
+          "id": "round-003-prefill-baseline",
+          "label": "C2",
+          "operation": "使用 MTP3 配方建立本场景基线"
+        },
+        {
+          "id": "round-003-prefill-mtp2",
+          "label": "C2",
+          "operation": "将 MTP 草稿数由 3 调整为 2"
+        },
+        {
+          "id": "round-003-prefill-budget16k",
+          "label": "C8",
+          "operation": "将批 token 预算设为 16,384"
+        },
+        {
+          "id": "round-003-prefill-auto-moe",
+          "label": "C8",
+          "operation": "使用 Auto MoE 配置并复验"
+        },
+        {
+          "id": "round-003-prefill-triton-moe",
+          "label": "C8",
+          "operation": "使用 Triton MoE 配置并复验"
+        },
+        {
+          "id": "round-003-prefill-gdn-bf16",
+          "label": "C8",
+          "operation": "使用 GDN BF16 配置进行筛选"
+        },
+        {
+          "id": "round-003-attempt-61",
+          "label": "C8",
+          "operation": "补录同配置、同种子 1014 的 Prefill。与 Decode 分开启动测量。"
+        },
+        {
+          "id": "round-003-attempt-61",
+          "label": "C8",
+          "reuse_from": "R6",
+          "operation": "共享 R6 同配置、同种子 1014 的 Prefill 实测。"
+        },
+        {
+          "id": "round-003-attempt-51",
+          "label": "C8",
+          "operation": "固定 GDN BF16 配方，汇总三个独立种子的复验"
+        },
+        {
+          "id": "round-003-attempt-51",
+          "label": "C8",
+          "reuse_from": "R8",
+          "operation": "共享 R8 同配置、同三种子的 Prefill 实测汇总。"
+        },
+        {
+          "id": "round-003-attempt-55",
+          "label": "C8",
+          "operation": "沿用 GDN BF16 配方，用种子 1017 测量 Prefill 对照"
+        },
+        {
+          "id": "round-003-attempt-55",
+          "label": "C8",
+          "reuse_from": "R10",
+          "operation": "共享 R10 同容器、同种子 1017 的 Prefill 实测。"
+        },
+        {
+          "id": "round-003-attempt-55",
+          "label": "C8",
+          "reuse_from": "R10",
+          "operation": "共享 R10 同容器、同种子 1017 的 Prefill 实测。"
+        },
+        {
+          "id": "round-003-attempt-55",
+          "label": "C8",
+          "reuse_from": "R10",
+          "operation": "共享 R10 同容器、同种子 1017 的 Prefill 实测。"
+        },
+        {
+          "id": "round-003-attempt-62",
+          "label": "C8",
+          "operation": "采用同容器与种子 1021，执行一次 Prefill。"
+        }
+      ]
+    },
+    {
+      "metric": "output_tok_s_per_gpu",
+      "description": "Decode · 8,192→1,024 · 平均 TPOT 目标 ≤ 30 ms · 输出 token/s",
+      "points": [
+        {
+          "id": "round-003-attempt-02",
+          "label": "C47",
+          "operation": "使用 MTP3 配方建立本场景基线"
+        },
+        {
+          "id": "round-003-attempt-04",
+          "label": "C43",
+          "operation": "将 MTP 草稿数由 3 调整为 2"
+        },
+        {
+          "id": "round-003-attempt-06",
+          "label": "C58",
+          "operation": "将批 token 预算设为 16,384"
+        },
+        {
+          "id": "round-003-attempt-10",
+          "label": "C58",
+          "operation": "使用 Auto MoE 配置并复验"
+        },
+        {
+          "id": "round-003-attempt-26",
+          "label": "C64",
+          "operation": "使用 Triton MoE 配置并复验"
+        },
+        {
+          "id": "round-003-attempt-42",
+          "label": "C66",
+          "operation": "使用 GDN BF16 配置进行筛选"
+        },
+        {
+          "id": "round-003-attempt-48",
+          "label": "C64",
+          "operation": "保持 GDN BF16 配方，使用独立种子 1014 复验 C64"
+        },
+        {
+          "id": "round-003-attempt-49",
+          "label": "C66",
+          "operation": "保持 GDN BF16 配方，使用独立种子 1014 复验 C66"
+        },
+        {
+          "id": "round-003-attempt-52",
+          "label": "C64",
+          "operation": "固定 GDN BF16 配方，汇总三个独立种子的复验"
+        },
+        {
+          "id": "round-003-attempt-53",
+          "label": "C66",
+          "operation": "固定 GDN BF16 配方，汇总三个独立种子的复验"
+        },
+        {
+          "id": "round-003-attempt-56",
+          "label": "C66",
+          "operation": "沿用 GDN BF16 配方，用种子 1017 测量 Decode 对照"
+        },
+        {
+          "id": "round-003-attempt-57",
+          "label": "C70",
+          "operation": "沿用同批 GDN BF16 配方和种子，将 Decode 并发从 66 提至 70"
+        },
+        {
+          "id": "round-003-attempt-59",
+          "label": "C72",
+          "operation": "沿用同批 GDN BF16 配方和种子，将 Decode 并发从 70 提至 72"
+        },
+        {
+          "id": "round-003-attempt-60",
+          "label": "C74",
+          "operation": "沿用同批 GDN BF16 配方和种子，将 Decode 并发从 72 提至 74。"
+        },
+        {
+          "id": "round-003-attempt-63",
+          "label": "C73",
+          "operation": "采用同容器与种子 1021，测试 C72 和 C74 之间的 Decode 档位。"
+        }
+      ]
+    }
+  ]
+}

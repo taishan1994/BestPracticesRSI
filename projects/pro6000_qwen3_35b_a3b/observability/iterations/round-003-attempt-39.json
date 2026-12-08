@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-39",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T01:55:09.227Z",
+  "title": "vLLM 官方 8K→1K 四并发复测完成",
+  "summary": "C1/C16/C64/C256 的本机输出为 223.52/1,015.67/1,520.54/1,778.00 token/s。1,376 条请求均通过实际长度和错误检查。",
+  "status": "observed",
+  "workload": "vLLM bench serve random，8,192→1,024，C1/C16/C64/C256，seed 0，N=max(32,4C)，预热 min(C,8)。",
+  "comparison_key": "qwen4-pr72211-random-8k-server-edition",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "保留同协议实测矩阵。C64 官方配方的平均 TPOT 36.09 ms，待同客户端的 Triton 配方对照。",
+  "limitations": "上游 Workstation 450 W，本机 Server Edition 600 W；驱动也不同。每档单次实测。",
+  "stages": [
+    {
+      "name": "四档真实长度、缓存与吞吐复算",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/pr72211-random-8k-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/pr72211-random-8k-result.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

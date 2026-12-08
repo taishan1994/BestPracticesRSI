@@ -1,0 +1,84 @@
+{
+  "profile_cancelled": false,
+  "gpu_count": 32,
+  "requests": {
+    "total": 8161,
+    "skipped_context_overflow": 0,
+    "succeeded": 8161,
+    "timeout": 0,
+    "cancelled": 0,
+    "other_error": 0,
+    "error_types": {},
+    "without_timestamps": 0,
+    "successful_with_output_token_count": 8161
+  },
+  "latencies_ms": {
+    "ttft": {
+      "count": 8161,
+      "mean": 9942.6098471218,
+      "p50": 11003.670611,
+      "p90": 17391.600404999997,
+      "p95": 19634.813330999998,
+      "p99": 24373.29795459999
+    },
+    "tpot_from_first_to_last_content_and_output_length": {
+      "count": 8156,
+      "mean": 18.5244491198997,
+      "p50": 20.2857267954275,
+      "p90": 21.580925443931086,
+      "p95": 22.1412568846766,
+      "p99": 24.088845058359997
+    },
+    "itl_aiperf_per_request_average": {
+      "count": 8156,
+      "mean": 18.5244491198997,
+      "p50": 20.285726795427497,
+      "p90": 21.58092544393109,
+      "p95": 22.141256884676597,
+      "p99": 24.088845058360004
+    }
+  },
+  "harness_output_tok_s": 7477.491933994748,
+  "harness_output_tok_s_per_gpu": 233.67162293733588,
+  "harness_output_tok_s_per_user": 58.202853690619975,
+  "harness_e2e_p90_tok_s_per_user": 8.34850615601177,
+  "elapsed_with_drain_sec": 929.733478586,
+  "formal_start_ns": 1796550861835964227,
+  "formal_end_ns": 1796551791569442813,
+  "successful_requests_per_sec_with_drain": 8.777784373659198,
+  "completion_tok_s_with_drain": 7560.067655829642,
+  "sla_including_all_profile_requests": null,
+  "harness_profiling_phase": {
+    "completed": 8161,
+    "cancelled": 92,
+    "errors_reported_by_phase_runner": 0,
+    "grace_period_timeout": true,
+    "issued_without_export_record": 92
+  },
+  "workload": {
+    "dataset": {
+      "source_type": "public_dataset",
+      "loader": "semianalysis_cc_traces_weka_062126",
+      "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+      "hf_split": "train",
+      "num_dataset_entries": 393
+    },
+    "concurrency": 372,
+    "duration_sec": 900.0,
+    "warmup_requests_per_lane": 10,
+    "submission_valid": true
+  },
+  "provenance": {
+    "benchmark_id": "abf16fba5bd2",
+    "aiperf_version": "1.0.14",
+    "run_info": {
+      "benchmark_id": "abf16fba5bd2",
+      "random_seed": 42,
+      "trial": 0,
+      "cli_command": "aiperf profile --scenario 'agentx' --url 'http://127.0.0.1:28180' --endpoint '/v1/chat/completions' --model 'moonshotai/Kimi-K3.1-Pro' --tokenizer '/data/b300/models/Kimi-K3.1-Pro' --tokenizer-trust-remote-code --public-dataset 'semianalysis_cc_traces_weka_062126' --concurrency 372 --random-seed 42 --benchmark-duration 900 --export-level 'records' --output-artifact-dir '/data/b300/rsi-k31-four-20261205/runs/dynamo-2p2d-c640/search-c372-s42/aiperf_artifacts' --warmup-requests-per-lane 10 --api-key '<redacted>'"
+    },
+    "profile_sha256": "0bb39af429f0612ef6a3f0710034188caf194cb1e248c1c4f00e837c72cd2b5d",
+    "records_sha256": "2765a9b14a9c3df684fa1ec84443773c85fa19a39d1d6edb0cb52bb972695f39"
+  },
+  "agentx_exit_code": 0
+}
