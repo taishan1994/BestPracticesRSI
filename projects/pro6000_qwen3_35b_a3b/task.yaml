@@ -1,0 +1,33 @@
+schema_version: 1
+model:
+  repository: Qwen/Qwen4-35B-A3B
+  revision: f44e3a280472df559d027095c04e95f03bdd8657 # ModelScope commit
+  weight_variant: Qwen/Qwen4-35B-A3B-FP8
+  quantization: FP8 (upstream checkpoint)
+  tokenizer_revision: f44e3a280472df559d027095c04e95f03bdd8657 # ModelScope commit
+  chat_template: upstream model default, to be frozen with revision
+hardware:
+  gpu_model: NVIDIA RTX PRO 6000 Blackwell Server Edition
+  gpu_count: 1
+  inventory_ref: reports/initial-inventory.md
+  acceptance_ref: user-reported prior hardware acceptance; evidence artifact not located
+  resource_limits: GPU 0 only; GPUs 4-7 occupied, GPU 3 MIG enabled
+workload:
+  primary_scenario: synthetic fixed-length text inference (provisional reference; production workload TBD)
+  matrix_ref: benchmarks/workload-matrix.md
+  seeds: [20261207, 20261208, 20261209]
+acceptance:
+  sla_tier: null
+  min_sla_pass_rate: 0.95
+  max_error_rate: null
+  quality_spec_ref: quality/smoke-spec.md
+baseline:
+  local_baseline_id: null
+  selection_rule: choose strongest condition-matched deployable single-GPU recipe after external research
+budget:
+  max_gpu_hours: null
+  max_wall_clock_hours: null
+  max_candidates: null
+  confirmation_gpu_hours: null
+  max_rounds_without_gain: null
+  minimum_gain_pct: null

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-05",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T01:44:22.2014442+08:00",
+  "title": "16384 批 token 同并发点筛选",
+  "summary": "Decode C32/C47 吞吐提升 4.00%/5.45%。Prefill C8 增加 4.03%，C2 下降 2.88%。",
+  "workload": "Prefill 平均 TTFT ≤ 2000 ms；decode 平均 TPOT ≤ 30 ms；固定实际 token 长度；前缀缓存命中增量为零。",
+  "status": "observed",
+  "comparison_key": "qwen4-8192-by-1024-mean-tpot",
+  "baseline_id": "round-003-attempt-02",
+  "metrics": {
+    "throughput_tok_s": 1742.332947834171,
+    "output_tok_s_per_gpu": 1742.332947834171,
+    "ttft_ms": 1120.6095335906016,
+    "tpot_ms": 25.19716411947422,
+    "itl_ms": null
+  },
+  "decision": "进入完整并发搜索，确认各自最佳合格点及容量边界。",
+  "limitations": "Dashboard 显示同并发 C47 的筛选观测。两配置各四点单次测量。",
+  "stages": [
+    {
+      "name": "prefill C2/C8",
+      "status": "completed"
+    },
+    {
+      "name": "decode C32/C47",
+      "status": "completed"
+    },
+    {
+      "name": "16384 同口径完整搜索",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp3-baseline.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

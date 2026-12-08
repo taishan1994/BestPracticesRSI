@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-02",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T00:36:41.3322895+08:00",
+  "title": "Qwen4 单卡固定长度 MTP3 基准完成",
+  "summary": "Prefill C2 最高达标输入吞吐 32,732.04 token/s。Decode C47 最高达标输出吞吐 1,652.26 token/s，平均 TPOT 26.49 ms。",
+  "workload": "Prefill 平均 TTFT ≤ 2000 ms；decode 平均 TPOT ≤ 30 ms；固定实际 token 长度；前缀缓存命中增量为零。",
+  "status": "baseline",
+  "comparison_key": "qwen4-8192-by-1024-mean-tpot",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1652.2620052244195,
+    "output_tok_s_per_gpu": 1652.2620052244195,
+    "ttft_ms": 1360.345548113927,
+    "tpot_ms": 26.488821326322324,
+    "itl_ms": null
+  },
+  "decision": "MTP2 按同协议接续。复测相邻并发波动后再决定是否采用新配置。",
+  "limitations": "Dashboard 指标为 decode 最佳已测点。两档各并发一次。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "MTP3 prefill 固定长度搜索"
+    },
+    {
+      "status": "completed",
+      "name": "MTP3 decode 固定长度搜索"
+    },
+    {
+      "status": "running",
+      "name": "MTP2 固定长度对照"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp3-baseline.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp3-baseline.json",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/mean-sla-frontier.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

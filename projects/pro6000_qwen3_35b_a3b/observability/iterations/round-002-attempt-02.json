@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-02",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T18:39:19.3970931+08:00",
+  "title": "官方题集需要 HLE 授权",
+  "summary": "完整 qualitative 题集需要还原的占位中有 208 条来自 cais/hle。目标机访问固定 HLE 文件返回 401 GatedRepo。公开依赖继续下载。",
+  "workload": "SPEED-Bench qualitative，C1/C4，temperature 1.0、top-p 0.95、top-k 20。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "授权检查通过后自动续跑完整还原，并在题集校验通过后开始 C1/C4。",
+  "limitations": "官方口径的 GPU 测试尚未开始，服务器用户需要先登录具备 HLE 权限的 HF 账号。",
+  "stages": [
+    {
+      "name": "公开来源下载",
+      "status": "running"
+    },
+    {
+      "name": "用户 HF 登录与 HLE 文件访问校验",
+      "status": "running"
+    },
+    {
+      "name": "官方负载压测",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

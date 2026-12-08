@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "condition-matched-external-reproduction",
+  "recorded_at": "2026-12-07T17:49:26.2877180+08:00",
+  "title": "明确外部成绩的复现条件",
+  "summary": "记录外部数值评估所需的可比条件。缺少目标硬件和负载的参考成绩时，将官方配方转为本地基线。",
+  "rationale": "Qwen4 官方配方支持 RTX Pro 6000，但公布的性能来自 B300，ReproduceRSI 通用评估器又要求正数参考指标。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "files": [
+    "ReproduceRSI/README.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/research-bundle/REPORT.md"
+  ],
+  "validation": "核对上游 f36cf973 的 reference_metrics 检查并在 Qwen4 配方中记录适用分支。尚无本机性能样本。"
+}

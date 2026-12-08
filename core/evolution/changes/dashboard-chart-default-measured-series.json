@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "dashboard-chart-default-measured-series",
+  "recorded_at": "2026-12-08T01:33:27.093Z",
+  "title": "优化轨迹默认显示实测序列",
+  "summary": "默认优先展示实测点最多的可比序列，保留仍有数据的手动选择。只有计划的筛选范围显示说明，记录仍可在表格中审阅。",
+  "rationale": "已上线看板默认选中最早建立的计划序列，导致曲线空白，即使同一筛选范围已有四个可比吞吐实测点。",
+  "status": "validated",
+  "project": null,
+  "files": [
+    "dashboard/app.js",
+    "dashboard/README.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.md"
+  ],
+  "validation": "刷新线上看板后，默认序列渲染四个实测点和一条折线。使用实时快照验证旧空序列恢复、有效选择保留，以及仅筛出计划记录时仍能审阅表格。"
+}

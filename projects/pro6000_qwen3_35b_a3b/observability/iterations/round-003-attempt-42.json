@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-42",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T02:22:46.208Z",
+  "title": "GDN BF16 服务筛选 C66 提升",
+  "summary": "BF16 在 C66 输出 2,213.96 token/s，同并发提高 7.30%；平均 TPOT 27.88 ms，P95 43.20 ms。",
+  "status": "observed",
+  "workload": "固定 8,192→1,024，C66，seed 1013，N=660/侧，平均 TPOT ≤30 ms。",
+  "comparison_key": "qwen4-triton-moe-gdn-state-dtype-c66-seed1013",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 2213.9606712079,
+    "output_tok_s_per_gpu": 2213.9606712079,
+    "tpot_ms": 27.8833583440624,
+    "ttft_ms": 1428.9642547066746
+  },
+  "decision": "已开始 100 题 GPQA 对照，长上下文诊断继续排队。",
+  "limitations": "单种子配对；C66 首批平均 TTFT 增加约 76 ms。",
+  "stages": [
+    {
+      "name": "三档服务配对指标复算",
+      "status": "completed"
+    },
+    {
+      "name": "GPQA 同样本精度验证",
+      "status": "running"
+    },
+    {
+      "name": "8K/32K/64K 配对",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-service-screen.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

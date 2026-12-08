@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-12",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T04:16:14.0713293+08:00",
+  "title": "长 prefill CUDA Graph 筛选未晋级",
+  "summary": "Prefill C8 吞吐低 0.17%，decode C47 低 0.39%，图捕获日志内存由 2.74 GiB 增到 4.84 GiB。",
+  "workload": "Seed 1003，8,192→1 C8 与 8,192→1,024 C47。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-8192-by-1024-c47-prefill-graph-seed1003",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1765.7821890071627,
+    "output_tok_s_per_gpu": 1765.7821890071627,
+    "ttft_ms": 1120.818529158157,
+    "tpot_ms": 24.791011618147067,
+    "itl_ms": null
+  },
+  "decision": "保留 16384 和原 prefill 图设置。下一轮单改 MTP 草稿深度到 4。",
+  "limitations": "Dashboard 指标为图候选单轮 C47，与历史同种子 16,384 腿比较。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "长 prefill 图捕获及筛选"
+    },
+    {
+      "status": "running",
+      "name": "MTP4 筛选"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-prefill-graph-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-prefill-graph-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

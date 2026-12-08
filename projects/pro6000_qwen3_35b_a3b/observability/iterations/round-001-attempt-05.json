@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "round-001-attempt-05",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 1,
+  "recorded_at": "2026-12-07T17:39:23.7112249+08:00",
+  "title": "单卡部署任务已接续镜像拉取",
+  "summary": "修正模型软链接分片校验和 GPU 状态解析，并在目标服务器启动接续任务。接续任务等待官方镜像，固定摘要后启动 GPU 0，冒烟通过后运行基线。",
+  "workload": "固定长度合成文本；输入1024、输出256、并发1/4/8，每组3轮；种子20261207–20261209；具体协议见benchmarks/workload-matrix.md",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "等待接续任务生成部署和测量证据。",
+  "limitations": "当前没有本机性能或质量数据；生产SLA尚未提供。外部性能数据不计入本机成绩。",
+  "stages": [
+    {
+      "name": "DeepResearchRSI：官方方案调研与基线选择",
+      "status": "completed"
+    },
+    {
+      "name": "单卡硬件与资源盘点",
+      "status": "completed"
+    },
+    {
+      "name": "ModelScope FP8 权重下载（revision f44e3a）",
+      "status": "completed"
+    },
+    {
+      "name": "33分片与64,361 tensor key完整性校验",
+      "status": "completed"
+    },
+    {
+      "name": "三seed负载矩阵与benchmark执行脚本",
+      "status": "completed"
+    },
+    {
+      "name": "官方 vLLM Qwen4 镜像拉取",
+      "status": "running"
+    },
+    {
+      "name": "服务启动、质量冒烟与性能矩阵",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/deepresearch-handoff.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/initial-inventory.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/download-source-comparison.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/download-progress.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/workload-matrix.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/run-baseline-matrix.sh",
+    "projects/pro6000_qwen3_35b_a3b/task.yaml",
+    "projects/pro6000_qwen3_35b_a3b/reports/sessions/2026-12-07-runtime-image-pull/handoff.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/sessions/2026-12-07-runtime-image-pull/checkpoint.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/sessions/2026-12-07-runtime-image-pull/feedback.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/sessions/2026-12-07-runtime-image-pull/resume.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/day0-run-status.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

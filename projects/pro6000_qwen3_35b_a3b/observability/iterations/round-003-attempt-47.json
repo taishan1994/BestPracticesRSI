@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-47",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T03:03:04.002Z",
+  "title": "GDN BF16 三种子独立复验已启动",
+  "summary": "GPU 0 已开始第一对的 FP32 对照。C64、C66 在新种子 1014、1015、1016 各对照一次。",
+  "status": "running",
+  "workload": "固定实际 8,192→1,024，C64/C66，N=10C，平均 TPOT ≤30 ms。每侧独立重启。",
+  "comparison_key": "qwen4-triton-gdn-bf16-decode-verification",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "每对完整落盘后更新 C64 和 C66 的达标次数、吞吐几何均值和幅度。",
+  "limitations": "只使用 GPU 0。同一配对的两次测量分时执行；第 2 对反转配置与并发测量顺序。",
+  "stages": [
+    {
+      "name": "服务身份、输入和证据文件校验",
+      "status": "completed"
+    },
+    {
+      "name": "Seed 1014 FP32 与 BF16 配对",
+      "status": "running"
+    },
+    {
+      "name": "Seed 1015 与 1016",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-gpqa-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-long-context-leading-code.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

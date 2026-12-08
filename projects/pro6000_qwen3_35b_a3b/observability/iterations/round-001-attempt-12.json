@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "round-001-attempt-12",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 1,
+  "recorded_at": "2026-12-07T18:29:03.3805933+08:00",
+  "title": "合成基线九轮完成并归档",
+  "summary": "九轮750请求有效，按每档三轮汇总。C1/C4/C8每卡输出吞吐中位数为155.15/357.96/500.66 tok/s。",
+  "workload": "标称1024输入/256输出，C1/C4/C8，每档三轮。",
+  "status": "baseline",
+  "comparison_key": "synthetic-random-1024-256",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": 155.15,
+    "ttft_ms": 149.21,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "保存合成基线，后续优先用官方 SPEED-Bench qualitative。",
+  "limitations": "Metrics字段仅显示C1三轮中位数。完整分档指标和原始JSON哈希在验证报告。本轮使用合成负载，官方 SPEED-Bench 为独立比较组。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "GPU 0 正确性冒烟"
+    },
+    {
+      "status": "completed",
+      "name": "九轮合成基线"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/synthetic-baseline/validated-matrix.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/synthetic-baseline/summary.csv",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/workload-matrix.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

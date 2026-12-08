@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-27",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:36:01.111509+08:00",
+  "title": "HC combine-and-normalize 残差缓存逐出候选",
+  "summary": "六组 BF16 输出一致。大形状中位耗时变化 −0.34% 到 +0.20%，64 行门控场景增加 7.39%。",
+  "workload": "RTX PRO 6000 SE，64/8,192/16,384 行，有无门控共享专家，30 次交错 CUDA event。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-hc-combine-norm-residual-evict-first",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "保留服务现有残差读取策略，继续 Triton MoE 纯解码画像。",
+  "limitations": "合成算子输入及 CUDA event 中位耗时，整模型结果采用独立正式测量。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "残差缓存策略逐形状校验与计时"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-combine-residual-evict-first.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-combine-residual-evict-first.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-profile.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

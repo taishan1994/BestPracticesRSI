@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-dynamo-multimodal-text-c373",
+  "project": "projects/b300_kimi31pro",
+  "round": 1,
+  "recorded_at": "2026-12-07T02:22:06+08:00",
+  "title": "Dynamo 2P2D 启用多模态后的 AgentX 文本 C373",
+  "summary": "平均 TTFT 10.668 秒，平均 TPOT 18.20 毫秒，每卡输出 231.85 tok/s，SLA 未达标。",
+  "workload": "AgentX 1.0.14，393 条文本轨迹，C373，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，DSpark synthetic acceptance length 3.81",
+  "comparison_key": "kimi31pro-l20d32-dynamo-2p2d-c640-c373-900s-w10-seed42-synthetic381-mean-sla",
+  "status": "observed",
+  "metrics": {
+    "throughput_tok_s": 7419.170988994185,
+    "output_tok_s_per_gpu": 231.84909340606828,
+    "ttft_ms": 10668.017456551535,
+    "tpot_ms": 18.1997012781768,
+    "itl_ms": 18.1997012781768
+  },
+  "decision": "以 C373 的同轨迹结果衡量启用多模态后的文本表现。",
+  "limitations": "本轮回放文本轨迹，图文用相同并发另行测试。收尾期取消 69 条在途请求。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal/probe-c373-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal/telemetry/probe-c373-s42-mooncake-master.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-multimodal/telemetry/dynamo-2p2d-multimodal-image-smoke.json"
+  ]
+}

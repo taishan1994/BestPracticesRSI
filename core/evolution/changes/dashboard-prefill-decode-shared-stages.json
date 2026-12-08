@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "dashboard-prefill-decode-shared-stages",
+  "project": null,
+  "recorded_at": "2026-12-08T01:55:09.227Z",
+  "title": "同图展示 Prefill 和 Decode",
+  "summary": "同一张图包含共享阶段的两条曲线，分别使用输入和输出吞吐纵轴。节点打开对应负载的证据。",
+  "rationale": "单一解码曲线没有体现 Prefill 的收益和取舍。",
+  "status": "validated",
+  "files": [
+    "dashboard/app.js",
+    "dashboard/model.py",
+    "dashboard/style.css",
+    "projects/pro6000_qwen3_35b_a3b/observability/trajectory.json"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.md"
+  ],
+  "validation": "实时浏览器确认一张 SVG、两条折线、十个数据点、零个图内下拉框；点击 Prefill 节点可打开原始 JSON。"
+}

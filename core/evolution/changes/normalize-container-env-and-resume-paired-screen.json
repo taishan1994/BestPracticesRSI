@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "normalize-container-env-and-resume-paired-screen",
+  "recorded_at": "2026-12-08T08:04:46.342579+08:00",
+  "title": "语义核对容器环境变量并续测已验证配对",
+  "summary": "环境变量按名称和值核对，从引擎初始化记录核验生效配置，已验证的控制测点可保留。",
+  "rationale": "CUDA Graph 候选启动后，Docker 环境变量顺序触发误判。启动日志还同时打印请求配置和引擎生效配置。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "files": [
+    "OptimizationRSI/README.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-upper-frontier.md"
+  ],
+  "validation": "用两个真实容器快照校验变量、镜像和参数，从引擎日志核验新增三档。复算两档共 1,330 条控制请求后排队续测。"
+}

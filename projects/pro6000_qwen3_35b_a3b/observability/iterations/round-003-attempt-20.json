@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-20",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T06:00:51.1194140+08:00",
+  "title": "GDN Triton 解码路径未晋级",
+  "summary": "Prefill C8 吞吐低 1.59%，decode C47 低 3.37%。两档都达标。",
+  "workload": "固定长度 8,192→1 C8 与 8,192→1,024 C47，同种子 1003。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-8192-by-1024-c47-gdn-triton-seed1003",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1712.9470617768798,
+    "output_tok_s_per_gpu": 1712.9470617768798,
+    "ttft_ms": 1148.2641656853339,
+    "tpot_ms": 25.57192606912299,
+    "itl_ms": null
+  },
+  "decision": "保留 CUDA GDN。开始已确认 Triton MoE 配置的解码并发搜索。",
+  "limitations": "Dashboard 指标为 GDN Triton 候选单轮 C47。",
+  "stages": [
+    {
+      "name": "GDN Triton 两档筛选",
+      "status": "completed"
+    },
+    {
+      "name": "Triton MoE 解码并发搜索",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-gdn-triton-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-gdn-triton-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-50",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T03:36:11.365Z",
+  "title": "GDN BF16 同种子 Prefill 配对已排队",
+  "summary": "补测和 Decode 相同的 FP32/BF16 配方及种子 1014、1015、1016。",
+  "status": "planned",
+  "workload": "Prefill 固定实际 8,192→1，C8，每种子每侧 80 条正式请求，平均 TTFT ≤2,000 ms。",
+  "comparison_key": "qwen4-triton-gdn-bf16-prefill-verification",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "等现有 Decode 复验释放 GPU 0 后开始，实测完成后同时更新配对记录与图上的点。",
+  "limitations": "同一 GPU 分时运行 Prefill 和 Decode。已做离线筛选结果回放，待正式 Prefill 性能实测。",
+  "stages": [
+    {
+      "name": "容器身份及 C8 比较脚本预检",
+      "status": "completed"
+    },
+    {
+      "name": "三组 Prefill 配对",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-service-screen.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "round-001-attempt-11",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 1,
+  "recorded_at": "2026-12-07T18:19:49.9808971+08:00",
+  "title": "并发 1 三轮基线观测，MTP=2 已排队",
+  "summary": "并发1三轮均完成50/50请求、无错误。三轮输出吞吐中位数155.15 tok/s，三轮TTFT P50中位数149.21 ms。第三个草稿位置的接受率为8.43%至9.21%。",
+  "workload": "并发1，50请求×3轮，每轮一枚固定种子，标称1024输入/256输出。并发4/8仍在运行。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": 155.15,
+    "ttft_ms": 149.21,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "等待完整基线。低第三位置接受率在三轮重复，启动条件满足后筛选 MTP=2。",
+  "limitations": "仅并发1，指标为三轮中位数，TTFT为各轮P50的中位数。其余负载尚无汇总，生产SLA未设定。",
+  "stages": [
+    {
+      "name": "DeepResearchRSI：官方方案调研与基线选择",
+      "status": "completed"
+    },
+    {
+      "name": "单卡硬件与资源盘点",
+      "status": "completed"
+    },
+    {
+      "name": "ModelScope FP8 权重下载（revision f44e3a）",
+      "status": "completed"
+    },
+    {
+      "name": "33分片与64,361 tensor key完整性校验",
+      "status": "completed"
+    },
+    {
+      "name": "三seed负载矩阵与benchmark执行脚本",
+      "status": "completed"
+    },
+    {
+      "name": "官方 vLLM Qwen4 镜像拉取（DaoCloud，清单与 Docker Hub 一致）",
+      "status": "completed"
+    },
+    {
+      "name": "服务启动、质量冒烟与性能矩阵",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/deepresearch-handoff.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/initial-inventory.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/download-source-comparison.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/download-progress.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/workload-matrix.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/run-baseline-matrix.sh",
+    "projects/pro6000_qwen3_35b_a3b/task.yaml",
+    "projects/pro6000_qwen3_35b_a3b/reports/sessions/2026-12-07-runtime-image-pull/handoff.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/sessions/2026-12-07-runtime-image-pull/checkpoint.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/sessions/2026-12-07-runtime-image-pull/feedback.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/sessions/2026-12-07-runtime-image-pull/resume.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/day0-run-status.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/research-bundle/REPORT.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/research-bundle/validation.txt",
+    "projects/pro6000_qwen3_35b_a3b/reports/optimization-plan.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

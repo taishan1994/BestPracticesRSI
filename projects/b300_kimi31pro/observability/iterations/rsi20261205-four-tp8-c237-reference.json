@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-tp8-c237-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T03:59:17+08:00",
+  "title": "四个独立 TP8 的 AgentX 并发边界",
+  "summary": "四台各运行一个 KSEO TP8 副本，使用本机 Mooncake CPU 池和会话哈希。种子 42 的 900 秒正式窗口观察到 C237 通过、C238 超标。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C237，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA",
+  "status": "baseline",
+  "comparison_key": "kimi31pro-l20d32-agentx114-c237-900s-w10-seed42-mean-sla",
+  "metrics": {
+    "throughput_tok_s": 4118.950544114704,
+    "output_tok_s_per_gpu": 128.7172045035845,
+    "ttft_ms": 9679.86810154875,
+    "tpot_ms": 22.421050509439095
+  },
+  "decision": "C237 的均值 TTFT 为 9.68 秒，均值 TPOT 为 22.42 毫秒。相邻 C238 的均值 TTFT 为 11.43 秒。",
+  "limitations": "这是种子 42 的观察边界。较低负载的 C64 回放和另一种子的边界复测仍在本轮计划内。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8/search-c237-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8/search-c238-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8/telemetry/search-c237-s42-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/reports/four-node-pd-comparison.md"
+  ]
+}

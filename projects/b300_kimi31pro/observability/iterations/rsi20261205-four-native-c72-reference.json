@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-native-c72-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T08:32:14+08:00",
+  "title": "原生 2P2D C72 TTFT 基线",
+  "summary": "C72 超过 10 秒 TTFT 门槛，两台 Prefill 都有秒级排队。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C72，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA",
+  "comparison_key": "kimi31pro-l20d32-native-2p2d-agentx114-c72-900s-w10-seed42-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 770.1910312890953,
+    "output_tok_s_per_gpu": 24.06846972778423,
+    "ttft_ms": 10930.760623411954,
+    "tpot_ms": 42.22128500583676
+  },
+  "decision": "C72 TTFT 超标。两台 Prefill 平均排队 9.35 秒和 6.55 秒，超过 Decode 的 0.30 秒和 0.33 秒。",
+  "limitations": "1,238 条成功，2 条错误，59 条在途未导出。将缺失 TTFT 设为 0 后按所有已发放请求计算，均值下界为 10.42 秒。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/search-c72-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c72-s42-node2-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c72-s42-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c72-s42-node4-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c72-s42-node5-worker-28182-telemetry.json"
+  ]
+}

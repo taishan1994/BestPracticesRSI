@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-01",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-07T23:51:55.7071020+08:00",
+  "title": "迁移 DeepSeek 固定长度服务延迟阈值",
+  "summary": "Qwen4 在单卡用 8192→1 与 8192→1024、N=10C 搜索。Prefill C8 通过，C16 越线。",
+  "workload": "Prefill 平均 TTFT ≤ 2000 ms；decode 平均 TPOT ≤ 30 ms；固定实际 token 长度；前缀缓存命中增量为零。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "完成 MTP3 后同卡筛选 MTP2。用固定长度指标决定下一轮。",
+  "limitations": "首轮仅有部分并发结果。旧 SPEED-Bench 换序复测未完成配对，已归档。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "迁移历史协议"
+    },
+    {
+      "status": "completed",
+      "name": "8192 输入的 API 精确长度预检"
+    },
+    {
+      "status": "running",
+      "name": "MTP3 基准"
+    },
+    {
+      "status": "planned",
+      "name": "MTP2 对照"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/mean-sla-frontier.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/screen100-mtp2.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

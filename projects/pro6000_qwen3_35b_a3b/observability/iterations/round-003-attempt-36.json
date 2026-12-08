@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-36",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T09:22:31.989074+08:00",
+  "title": "Triton MoE 动态 MTP C64/C66 配对",
+  "summary": "C64 候选吞吐变化 -1.15%，平均 TPOT 29.37 ms。C66 候选吞吐变化 -0.57%，平均 TPOT 30.10 ms。",
+  "status": "not_promoted",
+  "workload": "seed 1012，8,192→1,024，C64/C66，每档 N=10C，平均 TPOT ≤30 ms。",
+  "comparison_key": "qwen4-triton-moe-dynamic-mtp-48-64-66",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "两档吞吐下降。C66 候选越线，继续使用固定 MTP3。",
+  "limitations": "单种子配对，草稿位置计数器含一次预热。正式指标覆盖 2,600 条实际请求。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "配对吞吐、SLA 和实际草稿数核对"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-dynamic-mtp.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-dynamic-mtp.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

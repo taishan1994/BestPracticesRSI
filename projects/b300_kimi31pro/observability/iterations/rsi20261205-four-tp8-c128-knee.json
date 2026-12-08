@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-tp8-c128-knee",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T04:20:43+08:00",
+  "title": "四副本吞吐折中点 C128",
+  "summary": "补测 C64 后，以达标 Pareto 曲线两轴归一化后的端点连线确定 C128 为实测拐点。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C128，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA",
+  "status": "observed",
+  "comparison_key": "kimi31pro-l20d32-agentx114-c128-900s-w10-seed42-mean-sla",
+  "metrics": {
+    "throughput_tok_s": 3618.196119572488,
+    "output_tok_s_per_gpu": 113.06862873664025,
+    "ttft_ms": 1323.7466271239389,
+    "tpot_ms": 18.338574685939633
+  },
+  "decision": "C128 为 28.72 tok/s/user、113.07 tok/s/GPU，达到 C236 已测最高达标吞吐的 85.7%。最大达标并发位于 C237。",
+  "limitations": "拐点仅在种子 42 的已测并发档上选择。横轴为端到端按 token 归一化后 P90 延迟的倒数。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8/probe-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/four-tp8/search-c128-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/throughput-tradeoff.png"
+  ]
+}

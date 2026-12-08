@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "separate-best-throughput-and-highest-concurrency",
+  "recorded_at": "2026-12-08T06:57:00.933360+08:00",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "status": "implemented",
+  "title": "分别报告吞吐最佳点和最高达标并发",
+  "summary": "带延迟门限的并发筛选分别记录最佳吞吐、最高达标并发、越线点与二分跳过点。",
+  "rationale": "Qwen4 的 C65 达到 30 ms 门限，C64 的输出吞吐更高。只记录一个测点会漏掉另一项观察。",
+  "files": [
+    "OptimizationRSI/README.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-upper-frontier.md"
+  ],
+  "validation": "根据 3,350 条精确请求复算五点。C64 为 2,073.96 token/s，C65 为最高实测达标并发。三种子复验脚本选中两点。"
+}

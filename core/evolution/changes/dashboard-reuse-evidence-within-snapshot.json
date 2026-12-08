@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "dashboard-reuse-evidence-within-snapshot",
+  "recorded_at": "2026-12-08T02:27:17.255Z",
+  "title": "单次看板快照复用证据路径与预览",
+  "summary": "在当次快照内缓存已验证的仓库路径和证据预览，共享同一个报告的轮次复用读取结果。",
+  "rationale": "本机多项目快照中，Windows 文件路径解析和证据文件重复读取占用较多时间。",
+  "project": null,
+  "status": "validated",
+  "files": [
+    "dashboard/model.py",
+    "dashboard/README.md"
+  ],
+  "evidence": [],
+  "validation": "相同仓库 154 条记录、436 个预览，交错测量不启用缓存 3.58/3.93 秒，启用缓存 2.26/2.33 秒，快照内容相同。20 项看板测试通过。"
+}

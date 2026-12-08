@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261204-native-pd-c40-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-05T06:23:21+08:00",
+  "title": "原生 1P1D C40 对照",
+  "summary": "Prefill 批量预算 16,384 tokens，4096 固定分块。C40 平均 TTFT 8.14 秒，TPOT 44.86 毫秒。",
+  "workload": "AgentX 1.0.14，C40，393 条轨迹，seed 42，正式窗口 900 秒，预热压力每路 10 条，均值 SLA",
+  "status": "baseline",
+  "comparison_key": "kimi31pro-l20d16-nativepd-agentx114-c40-900s-w10-seed42-mean-sla",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 490.44832861201104,
+    "output_tok_s_per_gpu": 30.65302053825069,
+    "ttft_ms": 8138.9220670518325,
+    "tpot_ms": 44.859167354180116,
+    "itl_ms": 44.859167354180116
+  },
+  "decision": "C40 达标并保留为短分块对照。C48 因 TTFT 超标。",
+  "limitations": "单种子、单次测量。C41 至 C47 尚待定位。C40 收尾超时后取消 26 条请求。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-baseline-reduced-900/search-c40-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-baseline-reduced-900/telemetry/search-c40-s42-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-baseline-reduced-900/telemetry/search-c40-s42-worker-28182-telemetry.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/metax-heterogeneous-pd-serving.md"
+  ]
+}

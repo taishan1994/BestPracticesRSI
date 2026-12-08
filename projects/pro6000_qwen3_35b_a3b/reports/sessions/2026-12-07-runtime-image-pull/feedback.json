@@ -1,0 +1,15 @@
+{
+  "checkpoint_ref": "reports/sessions/2026-12-07-runtime-image-pull/checkpoint.json",
+  "evidence": [
+    {"ref":"reports/download-progress.md","claim":"Pinned ModelScope weight snapshot and shard validation; last recorded checkpoint at 09:11 UTC"},
+    {"ref":"reports/optimization-plan.md","claim":"Provisional workload and optimization hypotheses"},
+    {"ref":"configs/serve-qwen4-gpu0.sh","claim":"Guarded GPU0-only serving command"},
+    {"ref":"configs/run-baseline-matrix.sh","claim":"Frozen baseline matrix runner"},
+    {"ref":"benchmarks/workload-matrix.md","claim":"Synthetic workload conditions and seeds"},
+    {"ref":"quality/smoke-spec.md","claim":"Pre-benchmark correctness smoke requirements"}
+  ],
+  "counterevidence_refs": [],
+  "supported_conclusion": "Weights and benchmark protocol are ready; the runtime image remains the current blocking dependency and no inference result exists.",
+  "remaining_uncertainty": "Image pull completion, exact image digest, Qwen4 initialization and API correctness on GPU0, and all performance metrics.",
+  "next_discriminating_experiment": "Once the image is available, start it on GPU0 and distinguish launch/runtime compatibility from model correctness using the smoke specification before measuring performance."
+}

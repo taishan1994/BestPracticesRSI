@@ -1,0 +1,38 @@
+{
+  "description": "填写项目、硬件与优化目标",
+  "note": "填写指标与SLA口径；R0/R1为优化链展示编号，原始轮次保留在记录中。",
+  "stages": [
+    "基线 R0",
+    "R1"
+  ],
+  "tracks": [
+    {
+      "metric": "input_tok_s_per_gpu",
+      "description": "Prefill · 填写输入/输出长度、SLA与单位",
+      "points": [
+        {
+          "id": "prefill-baseline",
+          "label": "填写实际并发",
+          "operation": "建立原始配方基线"
+        },
+        {
+          "id": "prefill-candidate-001",
+          "label": "填写实际并发",
+          "operation": "填写本轮真实配置变更"
+        }
+      ]
+    },
+    {
+      "metric": "output_tok_s_per_gpu",
+      "description": "Decode · 填写输入/输出长度、SLA与单位",
+      "points": [
+        {
+          "id": "decode-baseline",
+          "label": "填写实际并发",
+          "operation": "建立原始配方基线"
+        },
+        null
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-26",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:34:15.225337+08:00",
+  "title": "Triton MoE 解码并发上界三种子复验",
+  "summary": "C64 达标 3/3、C65 达标 2/3。C64 的三次吞吐均值为 2,066.25 token/s。",
+  "workload": "8,192→1,024，N=10C，三个独立重启种子，复算 3,870 条正式请求。",
+  "status": "confirmed",
+  "comparison_key": "qwen4-8192-by-1024-moe-triton-c64-c65-three-seeds",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 2066.25456993985,
+    "output_tok_s_per_gpu": 2066.25456993985,
+    "tpot_ms": 28.978023383382848,
+    "ttft_ms": 1403.1528732778195
+  },
+  "decision": "固定长度解码以三次达标且吞吐均值最高的 C64 为当前预选，继续纯解码画像、图配置及精度对照。",
+  "limitations": "门限为整轮平均 TPOT ≤30 ms。以相同负载的探索范围与实测点为准。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "C64 和 C65 三种子复验"
+    },
+    {
+      "status": "planned",
+      "name": "Triton 纯解码画像和候选优化"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-decode-request-latency.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/confirmed/qwen4-sm120-moe-backend-and-latency.md"
+  ],
+  "change_refs": [
+    "measured-latency-concurrency-frontier",
+    "closed-loop-initial-burst-latency"
+  ]
+}

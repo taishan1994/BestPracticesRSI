@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "dashboard-native-accuracy-percent",
+  "recorded_at": "2026-12-08T08:30:21.880568+08:00",
+  "title": "看板支持原生准确率和百分点差值",
+  "summary": "以 0–100 录入原生准确率，原生准确率与同协议基线的差值用百分点显示。",
+  "rationale": "Qwen4 的 GPQA 配对需要记录题集精度以及吞吐，现有结构只覆盖性能指标。",
+  "status": "validated",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "files": [
+    "dashboard/model.py",
+    "dashboard/app.js",
+    "tests/test_dashboard.py"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gpqa-moe-triton-protocol.md"
+  ],
+  "validation": "20 项 Dashboard 单测通过。渲染检查验证 79% 到 81% 显示为两个百分点。"
+}

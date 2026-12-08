@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-10",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T22:54:29.1273944+08:00",
+  "title": "100 题 MTP3 优化对照完成",
+  "summary": "并发 1 和 4 各完成 100/100，零失败。整卡输出吞吐分别为 182.04 和 462.38 token/s。",
+  "workload": "固定 100 题 SPEED-Bench qualitative 子集，先重启原 MTP3 再跑并发 1 和 4。",
+  "status": "baseline",
+  "comparison_key": "speed-bench-qualitative-screen100-c4",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 462.3786543367481,
+    "output_tok_s_per_gpu": 462.3786543367481,
+    "ttft_ms": 94.48884055018425,
+    "tpot_ms": 8.13840757107746,
+    "itl_ms": null
+  },
+  "decision": "MTP2 按同协议和同样本接续，完成后核对题集摘要、服务配置和输入长度。",
+  "limitations": "Dashboard 指标为并发 4 的 100 题对照。全量基准另见 round-002-attempt-09。",
+  "stages": [
+    {
+      "name": "MTP3 重启和四类冒烟",
+      "status": "completed"
+    },
+    {
+      "name": "100 题 MTP3 并发 1",
+      "status": "completed"
+    },
+    {
+      "name": "100 题 MTP3 并发 4",
+      "status": "completed"
+    },
+    {
+      "name": "100 题 MTP2 候选",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/screen100-mtp3-summary.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/screen100-selection.json",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/protocol.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

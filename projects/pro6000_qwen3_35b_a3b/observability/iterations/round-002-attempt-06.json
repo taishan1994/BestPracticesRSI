@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-06",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T20:20:07.9070837+08:00",
+  "title": "官方负载 C1 半程",
+  "summary": "C1 已完成 442/880 请求。累计运行约 71 分钟，服务错误和中止均为 0。",
+  "workload": "SPEED-Bench qualitative，C1/C4，temperature 1.0、top-p 0.95、top-k 20。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "等待 C1 和 C4 完成，校验成功数并汇总每请求和整卡吞吐。",
+  "limitations": "运行检查点，未生成正式吞吐和延迟汇总。",
+  "stages": [
+    {
+      "name": "固定 HLE 文件校验",
+      "status": "completed"
+    },
+    {
+      "name": "880 条题集还原校验",
+      "status": "completed"
+    },
+    {
+      "name": "官方负载 C1",
+      "status": "running"
+    },
+    {
+      "name": "官方负载 C4",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/qualitative.sha256"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

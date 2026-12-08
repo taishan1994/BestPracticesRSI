@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-38",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T01:46:15.466Z",
+  "title": "Triton MoE 使用官方 C64 协议对照",
+  "summary": "固定同一 vLLM bench serve 客户端命令、权重与 GPU，在已测官方 C64 配方上对照本地 Triton MoE 和 16,384 批 token 配方。",
+  "status": "planned",
+  "workload": "8,192→1,024，C64，random seed 0，256 正式请求、8 条预热。",
+  "comparison_key": "qwen4-pr72211-c64-server-edition-tuned",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "已进入 GPU 0 队列，采集吞吐、平均 TTFT/TPOT 及逐条长度。",
+  "limitations": "官方对照和候选各一轮，分时同机测试。两个改动合并对照。",
+  "stages": [
+    {
+      "name": "启动参数和 C64 原始结果回放",
+      "status": "completed"
+    },
+    {
+      "name": "候选 GPU 0 服务实测",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/pr72211-random-8k-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

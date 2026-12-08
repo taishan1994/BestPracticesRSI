@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261204-dual-tp8-concurrency-baseline",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-05T02:53:54+08:00",
+  "title": "双 TP8 AgentX 并发基线",
+  "summary": "两节点各运行一个 TP8 和独立的 2 TiB Mooncake CPU 池。正式回放覆盖八个并发点。",
+  "workload": "AgentX 1.0.14，C111，393 条轨迹，seed 42，正式窗口 900 秒，均值 SLA",
+  "status": "baseline",
+  "comparison_key": "kimi31pro-l20d16-agentx114-c111-900s-seed42-mean-sla",
+  "metrics": {
+    "ttft_ms": 9693.63141248765,
+    "tpot_ms": 22.414577746392588,
+    "itl_ms": 22.414577746392588,
+    "throughput_tok_s": 2215.2890685714074,
+    "output_tok_s_per_gpu": 138.45556678571296
+  },
+  "decision": "本轮最高达标点是 C111，C112 平均 TTFT 为 10.022 秒。AgentX 曲线上 C96 是实测可行拐点。",
+  "limitations": "单种子、单次采样。C112 比 TTFT 门槛高约 22 毫秒，需结合跨种子复测判断波动。C111 有 60 条请求在停止发送后的窗口耗尽时取消。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/dual-baseline-900/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/dual-baseline-900/search-c111-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/dual-baseline-900/search-c112-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/throughput-tradeoff.png"
+  ],
+  "knowledge_refs": []
+}

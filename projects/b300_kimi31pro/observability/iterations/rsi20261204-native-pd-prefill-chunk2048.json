@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261204-native-pd-prefill-chunk2048",
+  "project": "projects/b300_kimi31pro",
+  "round": 2,
+  "recorded_at": "2026-12-05T06:56:46+08:00",
+  "title": "Prefill 固定分块 2048 tokens",
+  "summary": "批量预算恢复为 16,384 tokens，分块从 4096 缩为 2048。Decode 保持原配置，流式、工具调用、长输入和跨机 KV 冒烟通过。",
+  "workload": "AgentX 1.0.14，C40，393 条轨迹，seed 42，正式窗口 900 秒，预热压力每路 10 条，均值 SLA",
+  "status": "observed",
+  "comparison_key": "kimi31pro-l20d16-nativepd-agentx114-c40-900s-w10-seed42-mean-sla",
+  "baseline_id": "rsi20261204-native-pd-c40-reference",
+  "metrics": {
+    "throughput_tok_s": 507.89812612133227,
+    "output_tok_s_per_gpu": 31.743632882583267,
+    "ttft_ms": 8190.358942226869,
+    "tpot_ms": 42.189460947624255,
+    "itl_ms": 42.18946094762426
+  },
+  "decision": "C40 达标。相比 C40 基线，输出吞吐增加 3.56%，平均 TPOT 下降 5.95%，平均 TTFT 增加 0.63%。",
+  "limitations": "每套配置各一次 seed 42 测量。更高并发与提升后的上限仍待验证。此轮正式采样结束后，按租约清理两台机器。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-prefill-chunk2048/probe-c40-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-prefill-chunk2048/probe-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-prefill-chunk2048/telemetry/probe-c40-s42-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/pd-prefill-chunk2048/telemetry/probe-c40-s42-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261204-concurrency/release-verification.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/metax-heterogeneous-pd-serving.md"
+  ]
+}

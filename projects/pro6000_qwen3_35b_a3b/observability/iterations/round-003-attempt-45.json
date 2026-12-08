@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-45",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T02:52:13.768Z",
+  "title": "FlashInfer autotune 未通过吞吐筛选",
+  "summary": "C8 Prefill 输入吞吐下降 0.08%，C47 Decode 输出吞吐下降 1.79%，两档平均延迟达标。",
+  "status": "not_promoted",
+  "workload": "真实长度 8,192→1 C8 和 8,192→1,024 C47，seed 1003，N=10C。结构化指标取 Prefill C8。",
+  "comparison_key": "qwen4-prefill-flashinfer-autotune-seed1003",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 34067.0511285591,
+    "input_tok_s_per_gpu": 34067.0511285591,
+    "ttft_ms": 1860.4350293404423
+  },
+  "decision": "保留现有 Auto MoE 配方中的禁用 autotune 参数。",
+  "limitations": "分时单种子筛选。服务日志独立记录暖机，性能结果覆盖 1,100 条正式请求。",
+  "stages": [
+    {
+      "name": "运行时确认 autotune 路径",
+      "status": "completed"
+    },
+    {
+      "name": "C8 Prefill 与 C47 Decode 校验",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/optimization-plan.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-prefill-autotune-comparison.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

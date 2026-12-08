@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-dynamo-c372-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T18:12:20+08:00",
+  "title": "Dynamo 2P2D C372 官方 C640 配方基线",
+  "summary": "C372 达标，平均 TTFT 9.943 秒、平均 TPOT 18.52 毫秒，输出 233.67 tok/s/GPU。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C372，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA，DSpark synthetic acceptance length 3.81",
+  "comparison_key": "kimi31pro-l20d32-dynamo-2p2d-c640-c372-900s-w10-seed42-synthetic381-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 7477.491933994748,
+    "output_tok_s_per_gpu": 233.67162293733588,
+    "ttft_ms": 9942.6098471218,
+    "tpot_ms": 18.5244491198997,
+    "itl_ms": 18.5244491198997
+  },
+  "decision": "C372 达标，下一点 C373。C371 仍为当前最高达标每卡吞吐，曲线拐点为 C320。",
+  "limitations": "92 条在途请求于收尾上限取消。若其平均 TTFT 超过 15.09 秒，计入全部已发放请求后的均值将超过 10 秒。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-c372-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c372-s42-mooncake-master.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c372-s42-node2-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c372-s42-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c372-s42-node4-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c372-s42-node5-worker-28182-telemetry.json"
+  ]
+}

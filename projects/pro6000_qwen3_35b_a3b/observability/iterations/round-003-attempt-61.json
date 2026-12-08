@@ -1,0 +1,21 @@
+{
+  "title": "补录 GDN BF16 种子 1014 的 Prefill 实测",
+  "status": "observed",
+  "metrics": {
+    "input_tok_s_per_gpu": 33097.788984632425,
+    "ttft_ms": 1913.789653609274
+  },
+  "limitations": "Prefill 和 Decode 使用相同容器配置、GPU 与种子，分开启动测量。",
+  "id": "round-003-attempt-61",
+  "decision": "平均 TTFT 达标，同一 Prefill 实测对应两档 Decode。",
+  "summary": "从既有原始请求复算，补录 R6、R7 对应的同配置同种子 Prefill。",
+  "round": 3,
+  "schema_version": 1,
+  "recorded_at": "2026-12-08T06:26:18.6828739+00:00",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-prefill-verified.json"
+  ],
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "workload": "Prefill 8,192→1，C8，种子 1014，80 条正式请求，前缀缓存命中增量为零。"
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-09",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T03:24:54.7721751+08:00",
+  "title": "16384 批 token 三对同并发复验",
+  "summary": "三对均通过原延迟门槛。配对吞吐比几何均值提升 prefill 4.24%、decode 5.84%。",
+  "workload": "Prefill 平均 TTFT ≤ 2000 ms；decode 平均 TPOT ≤ 30 ms；固定实际 token 长度；前缀缓存命中增量为零。",
+  "status": "confirmed",
+  "comparison_key": "qwen4-8192-by-1024-c47-three-independent-pairs",
+  "baseline_id": "round-003-attempt-08",
+  "metrics": {
+    "throughput_tok_s": 1767.6666889906312,
+    "output_tok_s_per_gpu": 1767.6666889906312,
+    "ttft_ms": 1129.8771154653966,
+    "tpot_ms": 24.86593453581794,
+    "itl_ms": null
+  },
+  "decision": "在已验证 C8/C47 采用 16384 作为后续优化对照。继续验证 C58。",
+  "limitations": "Dashboard 指标为共用 decode C47 的三次算术均值，配对比几何均值见验证报告。",
+  "stages": [
+    {
+      "name": "三对独立重启和冒烟",
+      "status": "completed"
+    },
+    {
+      "name": "prefill C8 和 decode C47",
+      "status": "completed"
+    },
+    {
+      "name": "候选 C58 达标复验",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-verification.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-frontier.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

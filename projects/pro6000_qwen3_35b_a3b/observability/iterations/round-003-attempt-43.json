@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-43",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T02:34:48.314Z",
+  "title": "GDN BF16 GPQA Diamond 100 题对照",
+  "summary": "相同 100 题中 FP32 82/100，BF16 83/100；4 题仅 FP32 对，5 题仅 BF16 对。双侧精确 McNemar p=1.00。",
+  "status": "observed",
+  "workload": "GPQA Diamond 同一固定 100 题、相同提示、选项顺序和原生聊天接口。",
+  "comparison_key": "qwen4-triton-moe-gdn-state-dtype-gpqa100",
+  "baseline_id": null,
+  "metrics": {
+    "accuracy_pct": 83
+  },
+  "decision": "继续查看长上下文召回，保留 BF16 为候选。",
+  "limitations": "单个固定样本上的精度观测；FP32 有 8 题、BF16 有 9 题到生成上限且未提取到答案。",
+  "stages": [
+    {
+      "name": "100 题逐题配对与评分校验",
+      "status": "completed"
+    },
+    {
+      "name": "8K/32K/64K 长上下文诊断",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-gpqa-comparison.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-17",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T05:18:47.5314396+08:00",
+  "title": "Triton MoE 第一对独立复验",
+  "summary": "Seed 1002 的 prefill C8 吞吐低 3.63%，decode C47 高 9.24%；两套配置四点均达标。",
+  "workload": "Seed 1002 同并发，8,192→1 C8 与 8,192→1,024 C47，配对独立重启。",
+  "status": "observed",
+  "comparison_key": "qwen4-8192-by-1024-c47-moe-triton-seed1002",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1920.442111946834,
+    "output_tok_s_per_gpu": 1920.442111946834,
+    "ttft_ms": 1132.2355302447017,
+    "tpot_ms": 22.751896387570334,
+    "itl_ms": null
+  },
+  "decision": "完成另两对复验。独立的 GDN Triton 试验排队。",
+  "limitations": "Dashboard 指标为 Triton 候选首对 C47。",
+  "stages": [
+    {
+      "name": "第一对独立复验",
+      "status": "completed"
+    },
+    {
+      "name": "换序复验",
+      "status": "running"
+    },
+    {
+      "name": "独立 GDN Triton 试验",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification-seed1002.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-profile.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

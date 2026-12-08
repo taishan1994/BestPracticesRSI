@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-08",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T22:20:23.5359958+08:00",
+  "title": "优化筛选改为 100 道固定分层题",
+  "summary": "覆盖官方 qualitative 全部 11 类。复跑确认选样可重复，替换尚未用卡的全量 MTP2 任务。",
+  "workload": "100 题固定筛选子集，MTP3/MTP2 各跑 C1 和 C4。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "正式全量基准结束后，同卡顺序启动两套优化对照，两侧均先通过相同冒烟检查。",
+  "limitations": "尚无 100 题性能样本。筛选结果代表固定子集。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "100 题选择与重复校验"
+    },
+    {
+      "status": "running",
+      "name": "正式全量 C4"
+    },
+    {
+      "status": "planned",
+      "name": "100 题 MTP3 对照"
+    },
+    {
+      "status": "planned",
+      "name": "100 题 MTP2 候选"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/screen100-selection.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/c1-report.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

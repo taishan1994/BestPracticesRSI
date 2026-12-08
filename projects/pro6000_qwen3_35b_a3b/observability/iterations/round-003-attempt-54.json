@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-54",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T05:53:12.6382277+00:00",
+  "title": "GDN BF16 更高并发筛选",
+  "summary": "沿用已复验的 BF16 容器，在 GPU 0 同批分时测量 Prefill 和 Decode。",
+  "workload": "种子 1017，Prefill 8192→1 C8，Decode 8192→1024 C66/C70/C72/C74。",
+  "status": "planned",
+  "metrics": {},
+  "decision": "筛选满足平均 TPOT ≤30 ms 的候选，然后用独立种子复验。",
+  "limitations": "单种子筛选，实验进行中。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-verification.md"
+  ]
+}

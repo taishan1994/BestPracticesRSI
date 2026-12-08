@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-11",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T23:22:33.4340488+08:00",
+  "title": "MTP2 首轮 100 题筛选",
+  "summary": "与 MTP3 相比，并发 1 和 4 整卡吞吐分别增加 6.48% 和 7.51%。并发 4 首 token 延迟中位数增加 20.09%。",
+  "workload": "同一固定 100 题子集，MTP3 与 MTP2 分别执行并发 1 和 4。",
+  "status": "observed",
+  "comparison_key": "speed-bench-qualitative-screen100-c4",
+  "baseline_id": "round-002-attempt-10",
+  "metrics": {
+    "throughput_tok_s": 497.09942165837276,
+    "output_tok_s_per_gpu": 497.09942165837276,
+    "ttft_ms": 113.47210290841758,
+    "tpot_ms": 7.61056891152341,
+    "itl_ms": null
+  },
+  "decision": "交换顺序复测 MTP2 与 MTP3，核对吞吐和首 token 延迟变化能否重现。",
+  "limitations": "Dashboard 指标为 MTP2 并发 4。每套配置每档一次，输出 token 数随采样变化。",
+  "stages": [
+    {
+      "name": "两配置冒烟",
+      "status": "completed"
+    },
+    {
+      "name": "100 题两档配对",
+      "status": "completed"
+    },
+    {
+      "name": "交换顺序复测",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/screen100-mtp2.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/screen100-mtp2-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/screen100-selection.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting"
+  ]
+}

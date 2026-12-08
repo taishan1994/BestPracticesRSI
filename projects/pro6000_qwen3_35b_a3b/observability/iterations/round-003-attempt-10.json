@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-10",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T03:50:34.9362268+08:00",
+  "title": "16384 批 token 并发 58 边界复验",
+  "summary": "三次重启均满足固定长度 30 ms 阈值，算术平均 1,882.53 输出 token/s，平均 TPOT 28.90 ms。",
+  "workload": "8,192→1,024，C58，三个新种子，每次 580 条。",
+  "status": "confirmed",
+  "comparison_key": "qwen4-8192-by-1024-c58-three-independent-runs",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1882.5343025293605,
+    "output_tok_s_per_gpu": 1882.5343025293605,
+    "ttft_ms": 1288.3768780306837,
+    "tpot_ms": 28.895649639563118,
+    "itl_ms": null
+  },
+  "decision": "C58 在当前固定负载通过。进一步筛选 24576 批 token 预算。",
+  "limitations": "候选侧绝对结果。两配置的同并发配对见 C47 独立复验。",
+  "stages": [
+    {
+      "name": "三次同负载 C58 启动与实测",
+      "status": "completed"
+    },
+    {
+      "name": "24576 对照筛选",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-limit.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-limit.json",
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/mean-sla-frontier.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

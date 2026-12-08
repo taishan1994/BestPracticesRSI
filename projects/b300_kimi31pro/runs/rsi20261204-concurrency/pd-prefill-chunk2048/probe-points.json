@@ -1,0 +1,43 @@
+{
+  "ttft_limit_ms": 10000,
+  "tpot_limit_ms": 50,
+  "points": [
+    {
+      "concurrency": 40,
+      "seed": 42,
+      "stage": "probe",
+      "attempt": 1,
+      "seconds": 900,
+      "warmup_requests_per_lane": 10,
+      "status": "pass",
+      "ttft_mean_ms": 8190.358942226869,
+      "tpot_mean_ms": 42.189460947624255,
+      "tok_s_user": 112.39105206716803,
+      "tok_s_user_e2e_p90": 8.106989842607067,
+      "tok_s_gpu": 31.743632882583267,
+      "requests": {
+        "total": 790,
+        "skipped_context_overflow": 0,
+        "succeeded": 789,
+        "timeout": 0,
+        "cancelled": 0,
+        "other_error": 1,
+        "error_types": {
+          "InvalidInferenceResultError": 1
+        },
+        "without_timestamps": 0,
+        "successful_with_output_token_count": 789
+      },
+      "harness_profiling_phase": {
+        "completed": 790,
+        "cancelled": 24,
+        "errors_reported_by_phase_runner": 0,
+        "grace_period_timeout": true,
+        "issued_without_export_record": 24
+      },
+      "summary": "probe-c40-s42/summary.json"
+    }
+  ],
+  "maximum_observed_passing_concurrency": 40,
+  "adjacent_failure_observed": false
+}

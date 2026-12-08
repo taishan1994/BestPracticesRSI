@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-34",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:47:30.191269+08:00",
+  "title": "Triton MoE 高调度批次减少 MTP 草稿数",
+  "summary": "C66 的计数器窗口中第三位置接受率 43.07%。保留原生 MTP，49 个请求起使用两个草稿 token。",
+  "workload": "seed 1012，C64/C66，固定 8,192→1,024，N=10C，平均 TPOT ≤30 ms。",
+  "status": "planned",
+  "comparison_key": "qwen4-triton-moe-dynamic-mtp-48-64-66",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "用原 Triton MTP3 配方配对，核验实际草稿验证位置、吞吐和门限。",
+  "limitations": "按调度中实际请求数选择草稿深度。服务器计数器包含档位预热，性能指标来自正式请求。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "原生调度规则、命令差异与计数器预检"
+    },
+    {
+      "status": "planned",
+      "name": "C64/C66 真实服务配对"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-dynamic-mtp-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

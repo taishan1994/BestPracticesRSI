@@ -7,19 +7,25 @@
   const labels = {baseline:"基线",planned:"计划中",running:"运行中",observed:"筛选观测",confirmed:"已确认",inconclusive:"证据不足",not_promoted:"未晋级",failed:"失败",cancelled:"已取消",completed:"已完成",skipped:"跳过",proposed:"提议",implemented:"已实施",validated:"已验证",reverted:"已撤回"};
   const categories = {confirmed:"项目实测经验",methodologies:"外部方法论",failures:"失败与边界",hypotheses:"待验证假设",research:"项目调研"};
   const headings = {hardware:["硬件报告","先看规格，再看满载实测。","按设备、精度、方向和聚合口径对标；满载证据不齐全时禁止标为已打满。"],iterations:["迭代优化","每一轮，都有据可循。","追踪优化过程、审视真实结果，让实验转化为可复用的经验。"],knowledge:["经验沉淀","从一次发现，到下次起点。","保留适用条件、验证边界和原始来源，让经验能够被正确复用。"],changes:["框架演进","让优化器，也持续进化。","回看 RSI 流程的变化、依据与验证，区分文档实施和运行效果。"]};
-  let state = {view:"iterations", project:"", search:"", status:"", category:"", series:"", metric:"throughput_tok_s"};
+  let state = {view:"iterations", project:"", search:"", status:"", category:"", chartGroup:"", chartMetric:"output_tok_s_per_gpu", evolutionOwner:"", evolutionFramework:"", scene:"", page:1, pageSize:10};
   try { Object.assign(state, JSON.parse(localStorage.getItem("bprsi-dashboard-v1") || "{}")); } catch (_) {}
   if (!headings[state.view]) state.view="iterations";
   const num = value => typeof value === "number" && Number.isFinite(value) ? value.toLocaleString("zh-CN",{maximumFractionDigits:2}) : "—";
+  const metricNumber = (value, metric) => metric==="relative_speedup"&&Number.isFinite(value)
+    ? value.toLocaleString("zh-CN",{maximumFractionDigits:5}) : num(value);
   const date = value => value ? new Date(value).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}) : "未记录时间";
   const pill = value => `<span class="pill ${esc(value)}">${esc(labels[value] || value || "未记录")}</span>`;
   const searchable = item => [item.id,item.title,item.summary,item.round,item.workload,item.source_status,item.rationale].filter(Boolean).join(" ").toLowerCase().includes(state.search.toLowerCase());
   const byProject = item => !state.project || !item.project || item.project === state.project;
   const rounds = () => data.iterations.filter(item => (!state.project || item.project === state.project) && searchable(item));
   const knowledge = () => data.knowledge.filter(item => byProject(item) && searchable(item));
-  const changes = () => data.changes.filter(item => byProject(item) && searchable(item));
+  const changes = () => data.changes.filter(item => (!state.project||(!item.project&&!item.source_project)||item.project===state.project||item.source_project===state.project) && searchable(item));
   const projectTitle = id => data.projects.find(p=>p.id===id)?.title || id || "跨项目";
   const seriesKey = row => `${row.project}::${row.workload}::${row.comparison_key || row.source.path}`;
+  const scenarioKey = row => `${row.project}::${row.workload}`;
+  const scenarioLabel = row => row.project==="projects/pro6000se/deepseek-v4.1-flash"
+    ? ({"8192/1":"Prefill 场景 · 8192→1","8192/1024":"Decode 场景 · 8192→1024"}[row.workload]||row.workload) : row.workload;
+  const filteredRounds = rows => rows.filter(row=>(!state.status||row.status===state.status)&&(!state.scene||scenarioKey(row)===state.scene));
   const persist = () => {try {localStorage.setItem("bprsi-dashboard-v1",JSON.stringify(state));} catch (_) {}};
   function options(element, items, selected) {
     element.innerHTML = items.map(([value,label])=>`<option value="${esc(value)}">${esc(label)}</option>`).join("");
@@ -43,7 +49,7 @@
     $("warnings").hidden=!data.warnings.length;
     $("warnings").textContent=data.warnings.length ? `数据提示（${data.warnings.length}）：${data.warnings.join("；")}` : "";
     options($("status-filter"),[["","全部状态"],...Object.entries(labels).filter(([key])=>data.iterations.some(r=>r.status===key))],state.status);
-    renderHardware(); renderChart(rows); renderRounds(rows); renderKnowledge(ks); renderChanges(cs); persist();
+    renderHardware(); renderChart(); renderRounds(rows); renderKnowledge(ks); renderChanges(cs); persist();
   }
   function renderHardware() {
     const reports=(data.hardware||[]).filter(r=>(!state.project||r.project===state.project)&&searchable(r));
@@ -53,40 +59,122 @@
   function officialLink(url) {
     try {const u=new URL(url);return ["https:","http:"].includes(u.protocol)?`<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">来源 ↗</a>`:"";} catch(_){return "";}
   }
-  function renderChart(rows) {
-    const groups=new Map();
-    rows.forEach(row=>{const key=seriesKey(row);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);});
-    groups.forEach(list=>{if(list.every(row=>row.source_kind==="record"))list.sort((a,b)=>a.round-b.round||Date.parse(a.recorded_at)-Date.parse(b.recorded_at));});
-    state.series=options($("series-filter"),[...groups].map(([key,list])=>[key,`${projectTitle(list[0].project)} · ${list[0].workload}${list[0].comparison_key?" · "+list[0].comparison_key:" · 历史观测"}`]),state.series);
-    const series=groups.get(state.series)||[];
-    const available=Object.entries(data.metrics).filter(([key])=>series.some(row=>typeof row.metrics?.[key]==="number"));
-    state.metric=options($("metric-filter"),available.map(([key,meta])=>[key,`${meta.label} · ${meta.unit}`]),state.metric);
-    if (!available.length) {$("chart").innerHTML='<div class="empty">尚无可绘制的实测指标。缺失数据保留为空。</div>';return;}
-    const values=series.map(row=>row.metrics?.[state.metric]).filter(value=>typeof value==="number");
+  function chartSeries() {
+    const rows=data.iterations.filter(row=>!state.project||row.project===state.project);
+    const configured=data.projects.find(p=>p.id===state.project&&p.chart_groups);
+    $("chart-group-controls").hidden=!configured;
+    if(configured){
+      const config=configured.chart_groups, byId=new Map(rows.map(r=>[r.id,r]));
+      const choices=config.groups.map(g=>[g.id,`${g.title}（${g.points.length}条）`]);
+      state.chartGroup=options($("chart-group-filter"),choices,state.chartGroup||config.default_group);
+      const group=config.groups.find(g=>g.id===state.chartGroup);
+      const series=group.points.map((p,index)=>({...byId.get(p.id),chartLabel:p.label,chartStep:`R${index+1}`}));
+      const metrics=Object.entries(data.metrics).filter(([key])=>series.some(r=>Number.isFinite(r.metrics?.[key])));
+      state.chartMetric=options($("chart-metric-filter"),metrics.map(([key,v])=>[key,`${v.label} · ${v.unit}`]),state.chartMetric);
+      const ungrouped=rows.filter(r=>!config.groups.some(g=>g.points.some(p=>p.id===r.id))).length;
+      return metrics.length?{description:group.title,note:`${group.note} 横轴 R1、R2… 是本组按记录顺序编号的迭代展示序号；原始轮次与并发保留在详情。绘图分组不改变比较协议或自动确认收益。${ungrouped?`另有${ungrouped}条未分组记录，请在下方轮次表查看。`:""}`,
+        tracks:[{metric:state.chartMetric,series,description:`${group.title} · ${data.metrics[state.chartMetric].label} (${data.metrics[state.chartMetric].unit})`,stages:group.points.map((p,index)=>`R${index+1}`),showStages:true}]}:null;
+    }
+    const tracks=[];
+    for (const project of data.projects.filter(p=>!state.project||p.id===state.project)) {
+      const owned=rows.filter(row=>row.project===project.id);
+      if (project.chart_groups) {
+        const config=project.chart_groups, group=config.groups.find(g=>g.id===config.default_group);
+        const byId=new Map(owned.map(r=>[r.id,r]));
+        const series=group.points.map((p,index)=>({...byId.get(p.id),chartLabel:p.label,chartStep:`R${index+1}`}));
+        const metric=series.some(r=>Number.isFinite(r.metrics?.output_tok_s_per_gpu))?"output_tok_s_per_gpu":"throughput_tok_s";
+        tracks.push({metric,series,showStages:true,description:`${project.title} · ${group.title} · ${data.metrics[metric].unit}`,stages:group.points.map((p,index)=>`R${index+1}`)});
+        continue;
+      }
+      if (project.trajectory) {
+        const byId=new Map(owned.map(row=>[row.id,row]));
+        project.trajectory.tracks.forEach((track,index)=>tracks.push({
+          metric:track.metric, description:`${project.title} · ${track.description}`,
+          stages:project.trajectory.stages, showStages:index===project.trajectory.tracks.length-1,
+          series:track.points.map(point=>point ? {...byId.get(point.id),chartLabel:point.label,chartOperation:point.operation||""}:null),
+        }));
+        continue;
+      }
+      const groups=new Map();
+      owned.forEach(row=>{const key=seriesKey(row);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);});
+      for (const series of groups.values()) {
+        const metric="throughput_tok_s";
+        if (!series.some(row=>Number.isFinite(row.metrics?.[metric]))) continue;
+        if(series.every(row=>row.source_kind==="record"))series.sort((a,b)=>a.round-b.round||Date.parse(a.recorded_at)-Date.parse(b.recorded_at));
+        const workload=series[0].workload;
+        const historical=series[0].source_kind==="historical_csv"&&project.id==="projects/pro6000se/deepseek-v4.1-flash";
+        const phase=historical?({"8192/1":"Prefill 场景 · ","8192/1024":"Decode 场景 · "}[workload]||""):"";
+        tracks.push({metric,series,showStages:true,
+          description:`${project.title} · ${phase}${workload} · ${data.metrics[metric].unit}`,
+          stages:series.map(row=>String(row.round).startsWith("Baseline")?"基线":`R${row.round}`)});
+      }
+    }
+    const selectedTrajectory=data.projects.find(project=>project.id===state.project)?.trajectory;
+    return tracks.length?{description:selectedTrajectory?.description||"按项目展示轨迹；有配置分组的项目展示默认组，选中项目后可切换",note:selectedTrajectory?.note||"不同场景独立纵轴；历史筛选记录的配置/并发可能变化。Prefill/Decode 为负载场景标签，非拆分阶段计时或局部算子吞吐。",tracks}:null;
+  }
+  function renderChart() {
+    const trace=chartSeries();
+    $("chart-description").textContent=trace?.description||"";
+    if (!trace) {
+      $("chart").classList.remove("chart-stacked");
+      $("chart").innerHTML='<div class="empty">当前筛选范围没有实测指标。</div>';
+      $("chart-note").textContent="计划和未完成的记录仍可在下方查看。";
+      return;
+    }
+    const {tracks,stages,note}=trace;
+    const W=1000,H=230;
+    $("chart").classList.toggle("chart-stacked",tracks.length>1);
+    const panels=tracks.map((track,index)=>renderTrack(track,track.stages||stages,track.showStages??(index===tracks.length-1),W,H));
+    $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H*tracks.length}" role="group" aria-label="优化轨迹">${panels.map((panel,index)=>`<g transform="translate(0 ${H*index})">${panel}</g>`).join("")}</svg>`;
+    $("chart-note").textContent=note;
+  }
+  function renderTrack({series,metric,description},stages,showStages,W,H) {
+    const values=series.map(row=>row?.metrics?.[metric]).filter(Number.isFinite);
     let low=Math.min(...values),high=Math.max(...values),pad=(high-low)*.25 || Math.abs(high)*.1 || 1;
-    low=Math.max(0,low-pad);high+=pad;
-    const W=1000,H=230,L=68,R=25,T=26,B=36,w=W-L-R,h=H-T-B;
+    low=Math.max(0,low-pad);
+    high=Math.min(data.metrics[metric].maximum ?? Infinity,high+pad);
+    const L=75,R=25,T=44,B=50,w=W-L-R,h=H-T-B;
     const x=index=>L+(series.length>1?index*w/(series.length-1):w/2), y=value=>T+h-(value-low)/(high-low)*h;
-    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(data.metrics[state.metric].label)}逐轮记录图">`;
-    for(let i=0;i<4;i++) {const v=low+(high-low)*i/3,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#eaf0e7" stroke-dasharray="3 5"/><text class="chart-label" x="${L-13}" y="${yy+3}" text-anchor="end">${esc(num(v))}</text>`;}
+    let svg=description?`<text class="chart-track-title" x="${L}" y="20">${esc(description)}</text>`:"";
+    for(let i=0;i<4;i++) {const v=low+(high-low)*i/3,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#eaf0e7" stroke-dasharray="3 5"/><text class="chart-label" x="${L-13}" y="${yy+3}" text-anchor="end">${esc(metricNumber(v,metric))}</text>`;}
     let segment=[];const segments=[];
-    series.forEach((row,i)=>{if(typeof row.metrics?.[state.metric]==="number")segment.push(`${x(i)},${y(row.metrics[state.metric])}`);else{if(segment.length)segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);
+    series.forEach((row,i)=>{if(Number.isFinite(row?.metrics?.[metric]))segment.push(`${x(i)},${y(row.metrics[metric])}`);else{if(segment.length)segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);
     segments.forEach(points=>{svg+=`<polyline points="${points.join(" ")}" fill="none" stroke="#80af97" stroke-width="2"/>`;});
     series.forEach((row,i)=>{
-      const value=row.metrics?.[state.metric],xx=x(i);
-      if(i===0||i===series.length-1||i%Math.max(1,Math.ceil(series.length/8))===0) svg+=`<text class="chart-label" x="${xx}" y="${H-10}" text-anchor="middle">${esc(String(row.round).startsWith("Baseline")?"基线":`R${row.round}`)}</text>`;
-      if(typeof value!=="number") return;
+      const value=row?.metrics?.[metric],xx=x(i);
+      const anchor=series.length===1?"middle":i===0?"start":i===series.length-1?"end":"middle";
+      const showLabel=i===0||i===series.length-1||i%Math.max(1,Math.ceil(series.length/8))===0;
+      if(showStages&&showLabel) svg+=`<text class="chart-stage" x="${xx}" y="${H-24}" text-anchor="${anchor}">${esc(stages[i])}</text>`;
+      if(!Number.isFinite(value)) return;
+      const display=metricNumber(value,metric);
+      const withUnit=metric==="relative_speedup"?display+"×":display;
       const color=row.status==="confirmed"?"#15816b":row.status==="baseline"?"#657b73":row.status==="not_promoted"?"#c38a46":"#92b8a4";
-      svg+=`<circle class="chart-point" tabindex="0" role="button" data-round="${esc(row.uid)}" cx="${xx}" cy="${y(value)}" r="${row.status==="confirmed"?5.5:4.5}" fill="${color}" aria-label="轮次 ${esc(row.round)} ${esc(row.title)} ${esc(num(value))}"><title>${esc(row.title)} · ${esc(num(value))} ${esc(data.metrics[state.metric].unit)} · ${esc(row.source_status)}</title></circle>`;
-      if(i===0||i===series.length-1)svg+=`<text class="chart-value" x="${xx}" y="${y(value)-14}" text-anchor="${i===0?"start":"end"}">${esc(num(value))}</text>`;
+      const step=row.chartStep||stages[i], meta=data.metrics[metric];
+      const description=`${step} · ${meta.label} ${display} ${meta.unit}`;
+      svg+=`<circle class="chart-point" tabindex="0" role="button" data-round="${esc(row.uid)}" data-chart-step="${esc(step)}" data-chart-operation="${esc(row.chartOperation||"")}" data-chart-label="${esc(row.chartLabel||"")}" cx="${xx}" cy="${y(value)}" r="${row.status==="confirmed"?5.5:4.5}" fill="${color}" aria-label="${esc(description)}，查看详情"><title>${esc(description)}</title></circle>`;
+      if((row.chartLabel&&showLabel)||i===0||i===series.length-1) {
+        svg+=`<text class="chart-value" x="${xx}" y="${y(value)-14}" text-anchor="${anchor}">${esc(withUnit)}</text>`;
+      }
     });
-    svg+='</svg>';$("chart").innerHTML=svg;
-    $("chart-note").textContent=series.some(r=>!r.comparison_key)?"按记录顺序展示；历史配置/并发可能变化，不自动计算配对收益。":"仅展示同 comparison_key 的记录；门禁结论以来源为准。";
+    if(showStages)svg+=`<text class="chart-stage" x="${W-R}" y="${H-5}" text-anchor="end">迭代轮次</text>`;
+    return svg;
   }
   function renderRounds(rows) {
-    const visible=rows.filter(row=>!state.status||row.status===state.status);
+    const scenarios=new Map();
+    data.iterations.filter(row=>!state.project||row.project===state.project).forEach(row=>scenarios.set(scenarioKey(row),`${state.project?"":projectTitle(row.project)+" · "}${scenarioLabel(row)}`));
+    state.scene=options($("scenario-filter"),[["","全部场景"],...scenarios],state.scene);
+    const visible=filteredRounds(rows).sort((a,b)=>(Date.parse(b.recorded_at)||0)-(Date.parse(a.recorded_at)||0));
+    state.pageSize=[10,20,50].includes(Number(state.pageSize))?Number(state.pageSize):10;
+    const pages=Math.max(1,Math.ceil(visible.length/state.pageSize));
+    state.page=Math.max(1,Math.min(pages,Number.isInteger(state.page)?state.page:1));
+    const offset=(state.page-1)*state.pageSize;
+    const pageRows=visible.slice(offset,offset+state.pageSize);
+    $("page-size").value=String(state.pageSize);
+    $("page-prev").disabled=state.page<=1; $("page-next").disabled=state.page>=pages;
+    $("page-number").textContent=`第 ${state.page} / ${pages} 页`;
+    $("page-summary").textContent=visible.length?`共 ${visible.length} 条 · 显示 ${offset+1}–${offset+pageRows.length} 条`:"共 0 条";
     $("round-count").textContent=`${visible.length} RECORDS`; $("round-empty").hidden=visible.length>0;
-    $("rounds-body").innerHTML=visible.map(row=>`<tr><td><span class="round-code">${esc(String(row.round).startsWith("Baseline")?"BASELINE":"R"+row.round)}</span><span class="cell-sub">${esc(row.workload)}</span></td><td><span class="change-title">${esc(row.title)}</span><span class="explanation">${esc(row.summary||row.hypothesis||"尚未记录优化意图")}</span></td><td><span class="metric-value">${num(row.metrics?.throughput_tok_s)}</span></td><td>${pill(row.status)}<span class="cell-sub">${esc(row.source_status||"")}</span></td><td><span class="link-count">${row.knowledge_refs?.length||0} 经验 · ${row.change_refs?.length||0} 变更</span></td><td><button class="text-button" data-round="${esc(row.uid)}">审阅 ↗</button></td></tr>`).join("");
+    $("rounds-body").innerHTML=pageRows.map(row=>`<tr><td><span class="round-code">${esc(String(row.round).startsWith("Baseline")?"BASELINE":"R"+row.round)}</span><span class="cell-sub">${esc(scenarioLabel(row))}${!state.project?" · "+esc(projectTitle(row.project)):""}</span>${row.recorded_at?`<time class="cell-sub" datetime="${esc(row.recorded_at)}">${esc(date(row.recorded_at))}</time>`:""}</td><td><span class="change-title">${esc(row.title)}</span><span class="explanation">${esc(row.summary||row.hypothesis||"尚未记录优化意图")}</span></td><td><span class="metric-value">${num(row.metrics?.throughput_tok_s)}</span></td><td>${pill(row.status)}<span class="cell-sub">${esc(row.source_status||"")}</span></td><td><span class="link-count">${row.knowledge_refs?.length||0} 经验 · ${row.change_refs?.length||0} 变更</span></td><td><button class="text-button" data-round="${esc(row.uid)}">审阅 ↗</button></td></tr>`).join("");
   }
   function renderKnowledge(items) {
     options($("knowledge-filter"),[["","全部经验类别"],...Object.entries(categories)],state.category);
@@ -96,8 +184,39 @@
       return `<article class="knowledge-card"><div><span class="pill ${item.category==="confirmed"?"confirmed":"proposed"}">${esc(categories[item.category]||item.category)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p><footer><span>${count} 个显式关联轮次 · ${item.project?"项目内":"跨项目"}</span><button class="text-button" data-knowledge="${esc(item.id)}">查看来源 ↗</button></footer></article>`;
     }).join("") || '<div class="empty">尚无匹配的经验记录。</div>';
   }
+  const evolutionOwner = item => item.source_project||item.project||"__global__";
+  const evolutionOwnerLabel = item => evolutionOwner(item)==="__global__"?"全局框架 · 未指定来源项目":projectTitle(evolutionOwner(item));
+  function frameworkLabels(item) {
+    if(item.frameworks?.length)return item.frameworks;
+    const labels=new Set();
+    (item.files||[]).forEach(path=>{
+      const first=path.split("/")[0];
+      if(["DeepResearchRSI","ReproduceRSI","OptimizationRSI"].includes(first))labels.add(first);
+      else if(first==="dashboard")labels.add("Dashboard");
+      else if(first==="skills")labels.add("Skills 技能");
+      else if(first==="core"||first==="policies")labels.add("RSI 核心与评估");
+      else if(first==="knowledge")labels.add("知识与方法论");
+      else if(first==="framework.md"||first==="README.md")labels.add("BestPracticesRSI 流程");
+    });
+    return [...labels].length?[...labels]:["未标注框架模块"];
+  }
+  const filteredChanges = items => items.filter(item=>(!state.evolutionOwner||evolutionOwner(item)===state.evolutionOwner)&&(!state.evolutionFramework||frameworkLabels(item).includes(state.evolutionFramework)));
   function renderChanges(items) {
-    $("changes-list").innerHTML=items.map(item=>`<article class="evolution-item"><div class="evolution-meta"><span>${esc(date(item.recorded_at))}</span>${pill(item.status)}</div><h3>${esc(item.title)}</h3><p>${esc(item.summary||item.rationale||"未记录说明")}</p><button class="text-button" data-change="${esc(item.id)}">查看变更与验证 ↗</button></article>`).join("")||'<div class="empty">尚无显式框架变更记录。Git 提交不自动成为已验证的改进。</div>';
+    const projects=data.projects.filter(p=>!state.project||p.id===state.project);
+    const owners=[["__global__","公共改进 / 来源未登记"],...projects.map(p=>[p.id,p.title])];
+    state.evolutionOwner=options($("evolution-owner-filter"),[["","全部项目与公共改进"],...owners],state.evolutionOwner);
+    const frameworks=[...new Set(items.flatMap(frameworkLabels))];
+    state.evolutionFramework=options($("evolution-framework-filter"),[["","全部框架"],...frameworks.map(x=>[x,x])],state.evolutionFramework);
+    const visible=filteredChanges(items);
+    const renderItem=item=>`<article class="evolution-item"><div class="evolution-meta"><span>${esc(date(item.recorded_at))}</span>${pill(item.status)}</div><h3>${esc(item.title)}</h3><p class="evolution-framework"><strong>演进的框架：</strong>${esc(frameworkLabels(item).join(" / "))}${item.frameworks?.length?"":"（按变更文件分类）"}</p><p><strong>具体改变：</strong>${esc(item.summary||"未记录具体改变")}</p><p><strong>推动原因：</strong>${esc(item.rationale||"未记录推动原因")}</p><p><strong>验证情况：</strong>${esc(item.validation||"未记录验证")}</p><details><summary>影响文件</summary><p class="cell-sub">${esc((item.files||[]).join(" · "))}</p></details><button class="text-button" data-change="${esc(item.id)}">查看关联轮次与证据 ↗</button></article>`;
+    const scopedProjects=projects.filter(p=>!state.evolutionOwner||state.evolutionOwner===p.id);
+    $("changes-list").innerHTML=scopedProjects.map(project=>{
+      const contributed=visible.filter(item=>evolutionOwner(item)===project.id);
+      return `<section class="evolution-group" data-evolution-project="${esc(project.id)}"><h2>${esc(project.title)} <span class="count-tag">${contributed.length} 条</span></h2><p class="muted">该项目推动的框架演进</p>${contributed.map(renderItem).join("")||'<p class="empty">当前筛选下未找到该项目登记的框架演进。项目性能优化不自动算作框架演进，来源未登记的变更列在公共区。</p>'}</section>`;
+    }).join("");
+    const common=visible.filter(item=>evolutionOwner(item)==="__global__");
+    if(!state.evolutionOwner||state.evolutionOwner==="__global__")$("changes-list").innerHTML+=`<section class="evolution-group"><h2>公共框架改进 / 来源项目未登记 <span class="count-tag">${common.length} 条</span></h2><p class="muted">这些记录未明确填写由哪个项目推动，不自动分摊到各项目。</p>${common.map(renderItem).join("")||'<p class="empty">当前筛选下无公共变更。</p>'}</section>`;
+    $("evolution-count").textContent=`${visible.length} 条变更 · ${scopedProjects.length} 个项目`;
     $("commit-list").innerHTML=data.commits.map(item=>`<div class="compact-item"><code>${esc(item.commit)}</code><span>${esc(item.title)}<small>${esc(date(item.recorded_at))}</small></span></div>`).join("")||'<div class="empty">Git 历史不可用。</div>';
     $("working-list").innerHTML=data.working_tree.map(item=>`<div class="compact-item"><code>${esc(item.status)}</code><span>${esc(item.path)}<small>尚未提交 · 不代表已验证</small></span></div>`).join("")||'<div class="empty">没有检测到框架路径的未提交变动，或 Git 不可用。</div>';
   }
@@ -110,20 +229,24 @@
     const seconds=((stage.finished_at?Date.parse(stage.finished_at):Date.now())-Date.parse(stage.started_at))/1000;
     return `${stage.finished_at?"":"已运行 "}${num(Math.max(0,seconds))} s`;
   }
-  function openRound(uid) {
+  function openRound(uid, chartStep=null, operation="", chartLabel="") {
     const row=data.iterations.find(item=>item.uid===uid);if(!row)return;
     const baseline=data.iterations.find(item=>item.project===row.project&&item.id===row.baseline_id);
     const comparable=baseline&&baseline.status==="baseline"&&row.comparison_key&&baseline.comparison_key===row.comparison_key&&baseline.workload===row.workload;
     const metrics=Object.entries(data.metrics).map(([key,meta])=>{
       let difference="";const value=row.metrics?.[key],base=baseline?.metrics?.[key];
-      if(comparable&&typeof value==="number"&&typeof base==="number"&&base>0) difference=`<small>相对基准观测差异 ${num((value/base-1)*100)}% · ${meta.direction==="higher"?"越高越好":"越低越好"}</small>`;
-      return `<div><small>${esc(meta.label)} · ${esc(meta.unit)}</small><strong>${num(value)}</strong>${difference}</div>`;
+      if(comparable&&typeof value==="number"&&typeof base==="number") {
+        const accuracy=key==="accuracy_pct";
+        const delta=accuracy ? `${num(value-base)} 个百分点` : base>0 ? `${num((value/base-1)*100)}%` : "";
+        if(delta)difference=`<small>${accuracy?"与基准的准确率差值":"相对基准观测差异"} ${delta} · ${meta.direction==="higher"?"越高越好":"越低越好"}</small>`;
+      }
+      return `<div><small>${esc(meta.label)} · ${esc(meta.unit)}</small><strong>${metricNumber(value,key)}</strong>${difference}</div>`;
     }).join("");
     const relatedK=(row.knowledge_refs||[]).map(ref=>{const k=data.knowledge.find(k=>k.id===ref);return k?`<button class="source-button" data-knowledge="${esc(ref)}">◇ ${esc(k.title)}</button>`:`<p class="missing">经验引用不可用：${esc(ref)}</p>`;}).join("");
     const relatedC=(row.change_refs||[]).map(ref=>{const c=data.changes.find(c=>c.id===ref);return c?`<button class="source-button" data-change="${esc(ref)}">⌘ ${esc(c.title)}</button>`:`<p class="missing">变更引用不可用：${esc(ref)}</p>`;}).join("");
-    dialog(`ROUND ${row.round} · ${row.workload}`,row.title,
+    dialog(`${chartStep?"图内迭代 "+chartStep+" · 原始记录 ":""}ROUND ${row.round} · ${row.workload}`,row.title,
       `${pill(row.status)}<span class="muted"> · ${esc(projectTitle(row.project))} · ${esc(date(row.recorded_at))}</span>`+
-      section("本轮改了什么 / 优化假设",`<p>${esc(row.summary||row.hypothesis||"未记录")}</p>`)+
+      section("本轮优化操作",`${operation?`<p><strong>配置操作：</strong>${esc(operation)}</p>`:""}${chartLabel?`<p><strong>测点附注：</strong>${esc(chartLabel)}</p>`:""}<p><strong>${esc(row.title)}</strong></p><p>${esc(row.summary||row.hypothesis||"未记录操作说明")}</p>`)+
       `<div class="detail-metrics">${metrics}</div>`+
       section("判定与验证边界",`<p>${esc(row.decision||row.source_status||"未记录判定")}</p><p class="note">${esc(row.limitations||(!comparable?"未具备可比协议与基准引用；不自动计算收益。":"数值差异不代替质量、SLA 与稳定性门禁。"))}</p>`)+
       section("执行阶段",row.stages?.length?`<div class="stages">${row.stages.map(stage=>`<div class="stage">${esc(stage.name)} ${pill(stage.status)}<small>${esc(duration(stage))}</small></div>`).join("")}</div>`:'<p class="missing">未记录阶段事件；不从文件时间推断执行进度或耗时。</p>')+
@@ -138,7 +261,7 @@
   function openChange(id) {
     const item=data.changes.find(c=>c.id===id);if(!item)return;
     const related=data.iterations.filter(row=>row.change_refs?.includes(id));
-    dialog("FRAMEWORK EVOLUTION",item.title,pill(item.status)+section("变更与原因",`<p>${esc(item.summary||"未记录")}</p><p>${esc(item.rationale||"")}</p>`)+section("验证与影响范围",`<p>${esc(item.validation||"尚未记录验证")}</p><p class="note">文档实施、代码实现和目标机效果是不同状态。Git 是否提交请查看框架演进页面。</p>`)+section("关联轮次",related.map(row=>`<button class="source-button" data-round="${esc(row.uid)}">R${esc(row.round)} · ${esc(row.title)}</button>`).join("")||'<p class="missing">尚无显式关联轮次。</p>')+section("文件与证据",sourceButtons([...(item.file_links||[]),...(item.evidence_links||[]),item.source])));
+    dialog("FRAMEWORK EVOLUTION",item.title,pill(item.status)+section("来源项目与涉及框架",`<p>来源项目：${esc(evolutionOwnerLabel(item))}</p><p>涉及框架：${esc(frameworkLabels(item).join(" / "))}${item.frameworks?.length?"":"（按变更文件分类）"}</p>`)+section("变更与原因",`<p>${esc(item.summary||"未记录")}</p><p>${esc(item.rationale||"")}</p>`)+section("验证与影响范围",`<p>${esc(item.validation||"尚未记录验证")}</p><p class="note">文档实施、代码实现和目标机效果是不同状态。Git 是否提交请查看框架演进页面。</p>`)+section("关联轮次",related.map(row=>`<button class="source-button" data-round="${esc(row.uid)}">R${esc(row.round)} · ${esc(row.title)}</button>`).join("")||'<p class="missing">尚无显式关联轮次。</p>')+section("文件与证据",sourceButtons([...(item.file_links||[]),...(item.evidence_links||[]),item.source])));
   }
   function documentPreview(path) {
     const doc=data.documents[path];if(!doc)return '<p class="missing">该来源在当前快照中不可用。</p>';
@@ -147,33 +270,37 @@
   document.addEventListener("click",event=>{
     const node=event.target.closest("[data-round],[data-knowledge],[data-change],[data-document],[data-view]");if(!node)return;
     if(node.dataset.view){state.view=node.dataset.view;render();}
-    else if(node.dataset.round)openRound(node.dataset.round);
+    else if(node.dataset.round)openRound(node.dataset.round,node.dataset.chartStep||null,node.dataset.chartOperation||"",node.dataset.chartLabel||"");
     else if(node.dataset.knowledge)openKnowledge(node.dataset.knowledge);
     else if(node.dataset.change)openChange(node.dataset.change);
     else if(node.dataset.document)dialog("SOURCE / 原始记录",node.dataset.document,documentPreview(node.dataset.document));
   });
-  document.addEventListener("keydown",event=>{if(event.key==="Enter"&&event.target.matches(".chart-point"))openRound(event.target.dataset.round);});
+  document.addEventListener("keydown",event=>{if(event.key==="Enter"&&event.target.matches(".chart-point"))openRound(event.target.dataset.round,event.target.dataset.chartStep||null,event.target.dataset.chartOperation||"",event.target.dataset.chartLabel||"");});
   $("close-dialog").onclick=()=>$("detail-dialog").close();
   $("detail-dialog").addEventListener("click",event=>{if(event.target===$("detail-dialog")){const rect=event.target.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)event.target.close();}});
-  [["project-filter","project"],["status-filter","status"],["knowledge-filter","category"],["series-filter","series"],["metric-filter","metric"]].forEach(([id,key])=>$(id).addEventListener("change",()=>{state[key]=$(id).value;render();}));
-  $("search").addEventListener("input",()=>{state.search=$("search").value;render();$("search").focus();});
+  [["project-filter","project"],["status-filter","status"],["knowledge-filter","category"],["scenario-filter","scene"],["evolution-owner-filter","evolutionOwner"],["evolution-framework-filter","evolutionFramework"],["chart-group-filter","chartGroup"],["chart-metric-filter","chartMetric"]].forEach(([id,key])=>$(id).addEventListener("change",()=>{state[key]=$(id).value;state.page=1;if(key==="project"){state.scene="";state.chartGroup="";state.evolutionOwner="";state.evolutionFramework="";}render();}));
+  $("search").addEventListener("input",()=>{state.search=$("search").value;state.page=1;render();$("search").focus();});
+  $("page-prev").onclick=()=>{state.page--;render();};
+  $("page-next").onclick=()=>{state.page++;render();};
+  $("page-size").onchange=()=>{state.pageSize=Number($("page-size").value);state.page=1;render();};
   $("export-review").onclick=()=>{
-    const rows=rounds().filter(row=>!state.status||row.status===state.status);
-    let text=`# BestPracticesRSI 视图摘要\n\n快照：${data.generated_at}\n项目：${projectTitle(state.project)}\n筛选：${state.search||"无"}\n\n`;
+    const rows=filteredRounds(rounds());
+    let text=`# BestPracticesRSI 视图摘要\n\n快照：${data.generated_at}\n项目：${projectTitle(state.project)}\n筛选：${state.search||"无"}\n场景：${state.scene||"全部"}\n状态：${state.status||"全部"}\n轮次导出包含全部筛选结果，不受分页限制。\n\n`;
     if(state.view==="iterations")rows.forEach(row=>{text+=`## R${row.round} · ${row.title}\n\n场景：${row.workload}\n判定：${row.source_status}\n${row.summary||""}\n来源：${row.source.path}${row.source_line?":"+row.source_line:""}\n指标：${JSON.stringify(row.metrics)}\n\n`;});
     if(state.view==="knowledge")knowledge().filter(k=>!state.category||k.category===state.category).forEach(k=>{text+=`## ${k.title}\n\n类别：${categories[k.category]||k.category}\n来源：${k.source.path}\n${k.summary}\n\n`;});
     if(state.view==="hardware")text+="## 硬件报告\n\n"+JSON.stringify((data.hardware||[]).filter(r=>(!state.project||r.project===state.project)&&searchable(r)),null,2)+"\n";
-    if(state.view==="changes")changes().forEach(c=>{text+=`## ${c.title}\n\n状态：${labels[c.status]}\n${c.summary}\n验证：${c.validation||"未记录"}\n来源：${c.source.path}\n\n`;});
+    if(state.view==="changes")filteredChanges(changes()).forEach(c=>{text+=`## ${c.title}\n\n来源项目：${evolutionOwnerLabel(c)}\n涉及框架：${frameworkLabels(c).join(" / ")}\n状态：${labels[c.status]}\n${c.summary}\n验证：${c.validation||"未记录"}\n来源：${c.source.path}\n\n`;});
     const url=URL.createObjectURL(new Blob([text],{type:"text/markdown;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="rsi-review.md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   function connection(ok,message) {$("live-text").textContent=message;$("live-text").parentElement.classList.toggle("error",!ok);}
   async function refresh() {
-    try {const response=await fetch("/api/snapshot",{cache:"no-store"});if(!response.ok)throw Error(response.status);const next=await response.json();
+    try {const response=await fetch("/api/snapshot",{cache:"no-store",signal:AbortSignal.timeout(30000)});if(!response.ok)throw Error(response.status);const next=await response.json();
       // A half-written record does not erase the previous coherent view.
       if(next.warnings.length>data.warnings.length){connection(false,`记录不完整 · 保留上次视图（${next.warnings.length} 条提示）`);return;}
       if(next.version!==data.version){data=next;render();}connection(true,`实时 · ${new Date().toLocaleTimeString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})} 已同步`);
     }catch(_){connection(false,"连接中断 · 保留上次视图，正在重试");}
+    finally{setTimeout(refresh,3000);}
   }
   render();connection(true,live?"实时只读 · 每 3 秒检查":"离线快照 · 重新导出后更新");
-  if(live)setInterval(refresh,3000);
+  if(live)setTimeout(refresh,3000);
 })();

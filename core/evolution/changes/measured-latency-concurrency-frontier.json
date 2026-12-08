@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "measured-latency-concurrency-frontier",
+  "recorded_at": "2026-12-08T02:08:55.3885512+08:00",
+  "title": "记录带延迟阈值的并发可达吞吐",
+  "summary": "按目标延迟筛选逐点结果，报告最高合格实测吞吐、越线点和同并发配对。独立复验记录每对种子、配置顺序及达标情况。",
+  "rationale": "Qwen4 MTP2 的并发 64 有较高的原始吞吐，却超过 30 ms，MTP3 与候选的最高合格点也出现在不同并发。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "files": [
+    "OptimizationRSI/README.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp3-baseline.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp2-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-screen.md"
+  ],
+  "validation": "用 MTP3/MTP2 的原始请求记录复算延迟和吞吐，核验最佳合格点及越线点。新的独立复验汇总使用两套真实筛选文件验证逐对复算，并拒绝把部分配对记为完整结果。"
+}

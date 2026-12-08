@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "variable-output-performance-reporting",
+  "recorded_at": "2026-12-07T21:35:07.3294937+08:00",
+  "title": "明确自然结束负载的输出长度和速度口径",
+  "summary": "在 OptimizationRSI 中记录长度上限、实际长度、触顶数和速度定义，区分整卡吞吐与请求级速度。",
+  "rationale": "SPEED-Bench 并发 1 有 221/880 条输出达到 4096 token，整卡吞吐为 182.31 token/s，请求级解码中位数为 192.17 token/s。两项速度分母不同，原客户端结果也没有逐请求结束原因。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "files": [
+    "OptimizationRSI/README.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/c1-report.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/speedbench/c1-summary.json"
+  ],
+  "validation": "回读服务器原始结果，核验 880 条请求、1,561,504 个输出 token、221 条达到上限，并以 8,564.9459 秒复算 182.31335 token/s。核验客户端没有逐请求结束原因字段，Dashboard 校验通过。"
+}

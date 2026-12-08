@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "round-002-attempt-03",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 2,
+  "recorded_at": "2026-12-07T18:59:11.9378389+08:00",
+  "title": "HLE 授权已核验，恢复完整题集还原",
+  "summary": "目标机请求固定 HLE parquet 时授权通过，后台已启动完整 qualitative 还原。",
+  "workload": "SPEED-Bench qualitative，C1/C4，temperature 1.0、top-p 0.95、top-k 20。",
+  "status": "running",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "完整题集校验通过后运行 C1 和 C4。",
+  "limitations": "正式性能结果尚未生成。",
+  "stages": [
+    {
+      "name": "用户 HF 登录及 HLE 文件访问校验",
+      "status": "completed"
+    },
+    {
+      "name": "NVIDIA 完整数据还原",
+      "status": "running"
+    },
+    {
+      "name": "官方负载压测",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/benchmarks/speed-bench/protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction"
+  ]
+}

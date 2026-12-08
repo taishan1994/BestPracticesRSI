@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-15",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T04:50:14.0991541+08:00",
+  "title": "固定长度 CPU/GPU 瓶颈画像",
+  "summary": "C47 采样内核累计耗时中，两类 DeepGEMM 占 34.69%，GDN decode MTP 占 20.09%。",
+  "workload": "8,192→1 C8 和 8,192→1,024 C47，各一波画像请求。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null
+  },
+  "decision": "保持 MTP3 与 16384，单改 MoE 到 Triton，使用同请求筛选。",
+  "limitations": "画像窗口用于诊断。正式 SLA 结果另查无画像记录。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "C8/C47 CPU 和 CUDA trace"
+    },
+    {
+      "status": "running",
+      "name": "Triton MoE 单变量筛选"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-profile.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-prefill-chunk4k-screen.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

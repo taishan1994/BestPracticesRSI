@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-13",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T04:28:56.5633820+08:00",
+  "title": "MTP4 单变量筛选未晋级",
+  "summary": "Prefill C8 低 0.19%，decode C47 低 2.82%，第四个草稿位置接受率 31.23%。",
+  "workload": "Seed 1003，8,192→1 C8 与 8,192→1,024 C47。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-8192-by-1024-c47-mtp4-seed1003",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 1722.6989598692521,
+    "output_tok_s_per_gpu": 1722.6989598692521,
+    "ttft_ms": 1190.7884307562354,
+    "tpot_ms": 25.3526072889231,
+    "itl_ms": null
+  },
+  "decision": "沿用 MTP3。下一轮筛选长 prefill 单次调度上限 4096。",
+  "limitations": "Dashboard 指标为 MTP4 单轮 C47，与历史同种子 MTP3 腿比较。",
+  "stages": [
+    {
+      "name": "MTP4 同条件筛选",
+      "status": "completed"
+    },
+    {
+      "name": "长 prefill 单次调度 4096",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp4-screen.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-mtp4-comparison.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-bt16k-verification.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

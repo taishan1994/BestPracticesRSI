@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-native-c70-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T07:33:29+08:00",
+  "title": "原生 2P2D C70 Decode 批量基线",
+  "summary": "C70 的均值达标，但输出吞吐下降，长解码尾部集中在两台 Decode 均出现较大运行批量的时段。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C70，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA",
+  "comparison_key": "kimi31pro-l20d32-native-2p2d-agentx114-c70-900s-w10-seed42-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 922.2522669049738,
+    "output_tok_s_per_gpu": 28.82038334078043,
+    "ttft_ms": 9728.102404345007,
+    "tpot_ms": 34.6119272849292
+  },
+  "decision": "C70 通过。两台 Decode 采样均超过 20 个运行请求时，364 个有匹配采样的请求平均 TPOT 为 98.49 毫秒。在两台始终不超过 20 的 162 个请求中，平均 TPOT 为 4.87 毫秒。",
+  "limitations": "收尾取消 54 条请求。批量关联使用 15 秒间隔的双侧状态采样，序列上限的影响以单项对照复测为准。 大体积逐请求原件仅保留本地，GitHub提供汇总与原始数据校验清单；逐请求复算需另取原件。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/search-c70-s42/summary.json",
+    "docs/updates/2026-12-08-local-raw-data.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c70-decode-queue-samples.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c70-s42-node4-worker-28182-telemetry.json"
+  ]
+}

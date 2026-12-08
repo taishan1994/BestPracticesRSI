@@ -1,0 +1,89 @@
+{
+  "external_source": "https://github.com/vllm-project/vllm/pull/72211",
+  "remote_run": "runs/pr72211-random-8k-20261208T010228Z-xSPw1C",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 615.71.09, 600.00 W",
+  "inputs": {
+    "input_tokens": 8192,
+    "output_tokens": 1024,
+    "seed": 0
+  },
+  "runner_sha256": "391320eb267c6b41fe1f98cc795f0a2fbeddb4ad922aeea574bdc7a5a97030f3",
+  "cells": [
+    {
+      "concurrency": 1,
+      "requests": 32,
+      "output_tok_s": 223.5199157607218,
+      "mean_ttft_ms": 263.9058233908145,
+      "mean_tpot_ms": 4.2197821889824185,
+      "prefix_hit_delta_including_warmups": 0,
+      "pr_output_tok_s": 208,
+      "difference_pct": 7.461497961885488,
+      "p95_ttft_ms": 276.3415119610727,
+      "p95_tpot_ms": 8.194928202948342,
+      "individual_tpot_lte30": 32,
+      "evidence_sha256": {
+        "result.json": "51e650051922ea6854118ec1271dfb5c0b6a52caff250a1ad2daaefa97afa7bb",
+        "client-command.txt": "cb32fb54be1b0c158adef9f15a9760194beb746b90025c5e427e47800c3a5780",
+        "before.prom": "2cb17b91a3f6c2ad9471add75a82890986438d45d3ad4cde92d459a500d72281",
+        "after.prom": "36dc56f929813b8038e81d6f63200a12e872335c28a5ec9c39ef6b16c2353ad2"
+      }
+    },
+    {
+      "concurrency": 16,
+      "requests": 64,
+      "output_tok_s": 1015.6723647648067,
+      "mean_ttft_ms": 962.0756725707906,
+      "mean_tpot_ms": 13.716634249415435,
+      "prefix_hit_delta_including_warmups": 0,
+      "pr_output_tok_s": 1136,
+      "difference_pct": -10.592221411548708,
+      "p95_ttft_ms": 3616.2023100769147,
+      "p95_tpot_ms": 20.871536970436246,
+      "individual_tpot_lte30": 64,
+      "evidence_sha256": {
+        "result.json": "e57592678d393b42e430aa41f95ee398bbcda246d86c9c362cfae11ff64afc69",
+        "client-command.txt": "143c6a63856dd20335670fa54454544dc765af724c8c7a6beacb1f4aaf0a46af",
+        "before.prom": "ad70afa9ce6e91bc8a214938e4d3c9bb294c3f989f85560e880adb88eeceae34",
+        "after.prom": "0a9a9a180b673e8350105cf312b1ea65ac9f5050d03bb0a8dc95ff1d42108d7f"
+      }
+    },
+    {
+      "concurrency": 64,
+      "requests": 256,
+      "output_tok_s": 1520.540508128485,
+      "mean_ttft_ms": 2946.940932963116,
+      "mean_tpot_ms": 36.09457190861242,
+      "prefix_hit_delta_including_warmups": 0,
+      "pr_output_tok_s": 1641,
+      "difference_pct": -7.340614983029548,
+      "p95_ttft_ms": 15700.653414940462,
+      "p95_tpot_ms": 53.04789830195851,
+      "individual_tpot_lte30": 91,
+      "evidence_sha256": {
+        "result.json": "b6b06cebe34b62e523831ebf5b988f8af5d07eb27e65a5c381cdad13d4e64797",
+        "client-command.txt": "368375010ba8423baf6e4437ab2a1001a28b8893cf43bab60d3026da27fcd7ef",
+        "before.prom": "ac6bba0aeb1f6ef17c8948b280cdbff8f0b6bc8ad4348a035a59ff7ca25ce642",
+        "after.prom": "a89eb59d9c07cb9b6eea6f2e28a5c1dfac831b23b7e233e955d42eb419d6a18d"
+      }
+    },
+    {
+      "concurrency": 256,
+      "requests": 1024,
+      "output_tok_s": 1778.004945660742,
+      "mean_ttft_ms": 81075.45473677327,
+      "mean_tpot_ms": 52.95189043380349,
+      "prefix_hit_delta_including_warmups": 0,
+      "pr_output_tok_s": 1631,
+      "difference_pct": 9.013178765220232,
+      "p95_ttft_ms": 104270.39352841675,
+      "p95_tpot_ms": 82.00063302371932,
+      "individual_tpot_lte30": 27,
+      "evidence_sha256": {
+        "result.json": "652a70cc88275e64bf2aec59488937c76aa58147fb3f11511537cb02a646818c",
+        "client-command.txt": "bf6b89e4e6cb85a67cde4528547fdd7ec8302caa1196b2f4e1299d1ecf4b26b5",
+        "before.prom": "6aa1ed89179c3aec3762e36ee0e60cdc608c85492412fba723aa230d09ef6f63",
+        "after.prom": "406342504f23579829f21c6c67507f99cc579e02f97605addd242f59fc296f00"
+      }
+    }
+  ]
+}

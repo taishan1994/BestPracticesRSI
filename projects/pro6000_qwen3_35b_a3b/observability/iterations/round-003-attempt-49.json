@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-49",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T03:27:20.973Z",
+  "title": "GDN BF16 新种子 1014：C66 提升 7.34%",
+  "summary": "FP32 2,057.89 → BF16 2,209.00 输出 token/s；平均 TPOT 30.13 → 27.94 ms，P95 46.13 → 42.48 ms。",
+  "status": "observed",
+  "workload": "固定实际 8,192→1,024，C66，seed 1014，两侧各 660 条，平均 TPOT ≤30 ms。",
+  "comparison_key": "qwen4-triton-gdn-bf16-decode-verification-c66",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 2208.99565068573,
+    "output_tok_s_per_gpu": 2208.99565068573,
+    "ttft_ms": 1407.4986350447448,
+    "tpot_ms": 27.943884903717084
+  },
+  "decision": "首组 C64 和 C66 均出现收益，BF16 两档均达标。继续另外两个种子。",
+  "limitations": "三组独立复验中已完成第一组。C66 的 FP32 对照超过平均 TPOT 门限。",
+  "stages": [
+    {
+      "name": "Seed 1014 C64/C66 配对原始数据复算",
+      "status": "completed"
+    },
+    {
+      "name": "Seed 1015 与 1016",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-verification-seed1014.json"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-30",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:51:13.558646+08:00",
+  "title": "Triton MoE 解码 CUDA Graph 补档配对",
+  "summary": "C66 配对吞吐 -1.17%，候选平均 TPOT 30.31 ms。C67 配对吞吐 -0.36%，候选平均 TPOT 30.74 ms。",
+  "workload": "seed 1011，8,192→1,024，N=10C，C66/C67 每侧一轮。逐条复算 2,660 条请求。",
+  "status": "not_promoted",
+  "comparison_key": "qwen4-moe-triton-decode-graph-grid-66-67-seed1011",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "保留原解码图档位，继续其他候选。",
+  "limitations": "固定长度单种子筛选，平均 TPOT 门限 30 ms。对照先启动，第一组配对作为方向观测。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "C66/C67 原图与补档对照"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-decode-graph-grid.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-decode-graph-grid.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-limit.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/confirmed/qwen4-sm120-moe-backend-and-latency.md"
+  ],
+  "change_refs": [
+    "normalize-container-env-and-resume-paired-screen"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-63",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T06:41:06.8910073+00:00",
+  "title": "GDN BF16 Decode C73 边界测试",
+  "summary": "固定同一 BF16 容器与种子 1021，配套测量 Prefill 和 Decode 各一次。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "throughput_tok_s": 2263.7012755258284,
+    "output_tok_s_per_gpu": 2263.7012755258284,
+    "tpot_ms": 30.15326928961247
+  },
+  "decision": "平均 TPOT 超过 30 ms，保留 C72 作为目前最高达标实测档。",
+  "limitations": "单次测试，前缀缓存命中增量为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json"
+  ]
+}

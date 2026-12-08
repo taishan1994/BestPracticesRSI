@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-dynamo-c160-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T10:45:59+08:00",
+  "title": "Dynamo 2P2D C160 官方 C640 配方基线",
+  "summary": "C160 达标，平均 TTFT 1.35 秒，平均 TPOT 12.73 毫秒，输出 165.07 tok/s/GPU。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C160，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA，DSpark synthetic acceptance length 3.81",
+  "comparison_key": "kimi31pro-l20d32-dynamo-2p2d-c640-c160-900s-w10-seed42-synthetic381-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 5282.177017978667,
+    "output_tok_s_per_gpu": 165.06803181183335,
+    "ttft_ms": 1347.4763599466692,
+    "tpot_ms": 12.730362057607824,
+    "itl_ms": 12.730362057607824
+  },
+  "decision": "C160 通过。Prefill 合计缓存命中 94.85%，两台 Decode 平均 GPU 利用率为 98.69% 和 100%。继续向 C320 扩展边界。",
+  "limitations": "25 条在途请求于收尾上限取消。Dynamo 使用官方合成接受，四个独立 TP8 使用实际验证，两套配方间的吞吐差值包含采样方式影响。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-c160-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c160-s42-node2-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c160-s42-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c160-s42-node4-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/telemetry/search-c160-s42-node5-worker-28182-telemetry.json"
+  ]
+}

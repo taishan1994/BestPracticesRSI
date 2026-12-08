@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-native-c80-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T06:23:59+08:00",
+  "title": "原生 2P2D 的 C80 基线",
+  "summary": "同一 AgentX 流量口径下，C80 的平均 TTFT 超标。两台 Prefill 排队差异明显。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C80，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA",
+  "comparison_key": "kimi31pro-l20d32-native-2p2d-agentx114-c80-900s-w10-seed42-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 1765.5422506752159,
+    "output_tok_s_per_gpu": 55.173195333600496,
+    "ttft_ms": 18672.628954467713,
+    "tpot_ms": 7.325827134615884
+  },
+  "decision": "C80 未过平均 TTFT 门槛。002 Prefill 排队均值 27.87 秒，003 为 5.01 秒，NIXL 单次传输均值约 0.021 秒。",
+  "limitations": "种子 42 首档结果，后续测点将定位最大达标并发。采用七条共同在线 RoCE 链路。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/search-c80-s42/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c80-s42-node2-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c80-s42-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c80-s42-node4-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/reports/four-node-pd-comparison.md"
+  ]
+}

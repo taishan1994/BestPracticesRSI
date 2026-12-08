@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-51",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T05:48:24.770231+00:00",
+  "title": "GDN BF16 Prefill C8 三种子复验完成",
+  "summary": "BF16 平均 33,067.13 token/s，配对变化 -0.10%，三次均达标。",
+  "status": "observed",
+  "workload": "固定 8,192→1，C8，seed 1014/1015/1016，每侧每种子 N=10C。",
+  "comparison_key": "qwen4-triton-gdn-bf16-prefill-c8-3seeds",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 33067.1341311981,
+    "input_tok_s_per_gpu": 33067.1341311981,
+    "ttft_ms": 1915.6097947464634
+  },
+  "decision": "Prefill 保留 Auto MoE 配方。",
+  "limitations": "单卡分时测试；统计口径见报告。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-prefill-verified.json"
+  ],
+  "stages": [
+    {
+      "name": "三组实际长度、缓存、吞吐与延迟复算",
+      "status": "completed"
+    }
+  ]
+}

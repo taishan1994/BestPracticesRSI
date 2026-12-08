@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "rsi20261205-four-native-c71-reference",
+  "project": "projects/b300_kimi31pro",
+  "round": 0,
+  "recorded_at": "2026-12-06T09:02:29+08:00",
+  "title": "原生 2P2D C71 相邻失败基线",
+  "summary": "原生 vLLM 2P2D 在种子 42 的相邻边界为 C70 通过、C71 的平均 TTFT 超标。",
+  "workload": "AgentX 1.0.14，393 条轨迹，C71，32 张 L20D，seed 42，900 秒，预热每路追加 10 个请求，均值 SLA",
+  "comparison_key": "kimi31pro-l20d32-native-2p2d-agentx114-c71-900s-w10-seed42-mean-sla",
+  "status": "baseline",
+  "metrics": {
+    "throughput_tok_s": 787.7897687013907,
+    "output_tok_s_per_gpu": 24.61843027191846,
+    "ttft_ms": 11118.748295252573,
+    "tpot_ms": 39.61539664232145
+  },
+  "decision": "C71 的平均 TTFT 为 11.12 秒，两台 Prefill 的平均排队为 7.46 秒和 8.47 秒。C70 是种子 42 最大实测通过值。",
+  "limitations": "采用第二次正式运行。1,263 条成功、2 条错误，54 条在途请求未导出。将缺失 TTFT 设为 0 后，按全部已发放请求计算的均值下界仍为 10.65 秒。",
+  "evidence": [
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/search-c71-s42-attempt2/summary.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/search-points.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c71-s42-attempt2-node2-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c71-s42-attempt2-node3-worker-28181-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c71-s42-attempt2-node4-worker-28182-telemetry.json",
+    "projects/b300_kimi31pro/runs/rsi20261205-four/native-2p2d/telemetry/search-c71-s42-attempt2-node5-worker-28182-telemetry.json"
+  ]
+}

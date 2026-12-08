@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-21",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T06:23:53.4667270+08:00",
+  "title": "Triton MoE 首轮解码并发搜索",
+  "summary": "同并发 58 吞吐提高 10.87%。C64 达到 2,062.30 输出 token/s、28.99 ms TPOT。",
+  "workload": "固定长度 8,192→1,024，seed 1001，N=10C。",
+  "status": "observed",
+  "comparison_key": "qwen4-8192-by-1024-c64-moe-frontier-seed1001",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": 2062.300228034276,
+    "output_tok_s_per_gpu": 2062.300228034276,
+    "ttft_ms": 1428.456886044296,
+    "tpot_ms": 28.99306462047224,
+    "itl_ms": null
+  },
+  "decision": "独立重启复测 C64 并继续搜索 C72 与必要的区间。",
+  "limitations": "Dashboard 指标来自候选单轮 C64。Auto 同并发点超出 TPOT 条件。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "Triton MoE C1 到 C64 搜索"
+    },
+    {
+      "status": "running",
+      "name": "Triton MoE 上界扩展"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-frontier.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-frontier.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}

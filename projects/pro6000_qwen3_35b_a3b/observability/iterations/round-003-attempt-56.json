@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-56",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T06:01:20.8993744+00:00",
+  "title": "GDN BF16 Decode 固定配方对照",
+  "summary": "在 GPU 0 沿用 BF16 容器，同批完成种子 1017 的 Prefill 和 Decode 对照。",
+  "workload": "Decode 8,192→1,024，C66，种子 1017，660 条正式请求，前缀缓存命中增量为零。",
+  "status": "observed",
+  "metrics": {
+    "output_tok_s_per_gpu": 2223.3836166496676,
+    "tpot_ms": 27.749016356298366,
+    "throughput_tok_s": 2223.3836166496676
+  },
+  "decision": "平均 TPOT 达标，为更高并发筛选提供对照。",
+  "limitations": "单种子筛选。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-upper-frontier-checkpoint.json"
+  ]
+}

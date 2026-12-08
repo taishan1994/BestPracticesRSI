@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-32",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:27:07.571698+08:00",
+  "title": "CUDA GDN 循环状态的 FP32/BF16 算子筛选",
+  "summary": "按 C64 画像复用 CUDA MTP 算子，基于实际检查点的三个 GDN 层参数测试状态精度。",
+  "workload": "64×4 投机解码，256 步误差跟踪，40 次交错 CUDA Graph replay。",
+  "status": "planned",
+  "comparison_key": "qwen4-gdn-mtp64-recurrent-state-bf16-operator",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "对比状态和输出误差以及耗时，采用模型默认 FP32 作为对照。",
+  "limitations": "合成逐步输入用于筛选，时间和误差待测。精度变化需要独立长序列与评分验证。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "核对检查点权重形状和 CUDA 算子接口"
+    },
+    {
+      "status": "planned",
+      "name": "GPU 误差及时间对照"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-state-dtype-protocol.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-decode-profile.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": []
+}

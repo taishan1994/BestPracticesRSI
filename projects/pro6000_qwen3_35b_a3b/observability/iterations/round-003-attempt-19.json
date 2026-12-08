@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-19",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T05:47:43.0594881+08:00",
+  "title": "Triton MoE 三对独立复验",
+  "summary": "C47 配对解码加速 7.66%，C8 prefill 吞吐低 3.34%，两档三对均达标。",
+  "workload": "Seed 1002、1003、1004，同并发 8,192→1 C8 与 8,192→1,024 C47。",
+  "status": "confirmed",
+  "comparison_key": "qwen4-8192-by-1024-c47-moe-three-independent-pairs",
+  "baseline_id": "round-003-attempt-18",
+  "metrics": {
+    "throughput_tok_s": 1906.9544057182586,
+    "output_tok_s_per_gpu": 1906.9544057182586,
+    "ttft_ms": 1144.8195718810068,
+    "tpot_ms": 22.934691577530128,
+    "itl_ms": null
+  },
+  "decision": "确认 Triton C47 解码收益。C8 prefill 沿用 auto，继续验证独立 GDN 候选。",
+  "limitations": "Dashboard 指标为 decode C47 的三次算术均值。两档配对比和范围见报告。",
+  "stages": [
+    {
+      "status": "completed",
+      "name": "三对独立复验"
+    },
+    {
+      "status": "running",
+      "name": "独立 GDN 候选"
+    }
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mean-sla-moe-triton-verification.json",
+    "projects/pro6000_qwen3_35b_a3b/configs/reproduction-recipe.md"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [
+    "condition-matched-external-reproduction",
+    "variable-output-performance-reporting",
+    "measured-latency-concurrency-frontier"
+  ]
+}
