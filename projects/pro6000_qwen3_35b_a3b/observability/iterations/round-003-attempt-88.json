@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-88",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T09:35:31.6629385+00:00",
+  "title": "修正后的 CUDA GDN 通过真实同批与缓存验证",
+  "summary": "抽查一层，至少 75 步和 7 个较早的跨块状态逐元素一致。16 条续写累计命中 18,432 个缓存 token。",
+  "workload": "GPU 0，16 条冷请求及续写，1,120 输入 token，1,152-token 缓存边界。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "复用同一校验容器，关闭诊断，在种子 1021 下各测试一次 Prefill 和 Decode。",
+  "limitations": "运行时精确对照抽查一层，实际提交覆盖 30 层。正式吞吐尚待配对完成。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-v2-int64-audit.json"
+  ]
+}

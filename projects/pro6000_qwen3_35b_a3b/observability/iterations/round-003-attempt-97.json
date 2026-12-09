@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-97",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T10:26:14.3441753+00:00",
+  "title": "预计算 GDN 提交计划未缩短 GPU 耗时",
+  "summary": "30 层所有状态逐元素相同。直接合并与预计算 GPU 中位耗时为 3.2531 和 3.2536 ms，主机入队多 2.89 µs。",
+  "workload": "GPU 0，73 个请求，30 层，4 步含请求重排与较早的边界状态。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "后续集中减少稠密状态读写，试验在下一步递推中融合上一步接受状态的恢复。",
+  "limitations": "共享一组元数据的隔离算子测量。未接入服务。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-group-planned.json"
+  ]
+}

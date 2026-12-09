@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-77",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:06:02.5274488+00:00",
+  "title": "GDN 秩一增量与递推融合",
+  "summary": "73 请求跨 8 步，接受状态与输出逐元素一致；Triton 原型每步中位耗时 276.12→99.87 µs。",
+  "workload": "GPU 0，BF16 状态，MTP 四行，接受数 1–4，固定请求集 CUDA Graph 隔离实验。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "验证真实服务依赖的批重排与槽位复用。",
+  "limitations": "与等分块稠密 Triton 对照的算子原型，不是服务吞吐。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-fused-delta-recurrence.json"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-96",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T10:21:21.577284+00:00",
+  "title": "GDN 五组提交 · Decode",
+  "summary": "与 R18 同种子对比，吞吐 2,310.09 → 2,306.47 token/s（-0.16%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2306.4695600200675,
+    "throughput_tok_s": 2306.4695600200675,
+    "tpot_ms": 29.601454601964786
+  },
+  "decision": "平均 TPOT 达标。合并后本轮吞吐基本持平，后续以 R18 为对照。",
+  "limitations": "同种子单次配对，关闭逐元素诊断，前缀缓存新增命中为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-group-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-delta-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-group-audit.json"
+  ]
+}

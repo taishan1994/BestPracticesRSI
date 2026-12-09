@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-117",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T04:45:14.415186+00:00",
+  "title": "MTP 词表投影与贪心归约 · Decode",
+  "summary": "SM120 将 73 和 80 行 MTP 草稿的 BF16 词表投影与贪心归约融合。与 R26 同种子对比，吞吐 2,432.58 → 2,444.91 token/s（+0.51%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2444.9146185809805,
+    "throughput_tok_s": 2444.9146185809805,
+    "tpot_ms": 27.892077017010465
+  },
+  "decision": "平均 TPOT达标，本轮吞吐较 R26 +0.51%。 候选作用于稳态的 MTP 草稿采样。",
+  "limitations": "同种子每场景一次，前缀缓存新增命中为零。草稿 ID 经 73 路服务同批核对。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-bf16-argmax-head-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-r26-gemm-shapes.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-bf16-argmax-head-screen.json"
+  ]
+}

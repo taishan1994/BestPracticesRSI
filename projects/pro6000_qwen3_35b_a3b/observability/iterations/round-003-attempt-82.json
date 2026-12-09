@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-82",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:38:10.9261637+00:00",
+  "title": "原生 CUDA BF16 GDN 只提交接受状态",
+  "summary": "绕开验证阶段的稠密 BF16 状态写回，包含提交 kernel 后每层每步 274.08→107.42 µs。8 步输出和接受状态逐元素一致。",
+  "workload": "GPU 0，73 请求，MTP 四行，接受长度 1–4，跨 8 步重排并复用 11 个槽。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "验证跨块保存所需的额外状态，再接入服务采样器。",
+  "limitations": "CUDA Graph 隔离实验。接受数来自测试序列，尚未连接服务采样器。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-cuda-delta.json"
+  ]
+}

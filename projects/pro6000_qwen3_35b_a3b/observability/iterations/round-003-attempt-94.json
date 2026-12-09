@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-94",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T10:12:19.4859502+00:00",
+  "title": "真实 V2 worker 将 30 层 GDN 提交合并为 5 次",
+  "summary": "在真实请求抽查一层，至少 75 步及 8 个较早边界逐元素一致。16 条续写共命中 18,432 token。",
+  "workload": "GPU 0，16 条冷请求及 16 条续写，跨 1,152-token 缓存边界。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "用同一容器关闭诊断，种子 1021 各测一次 Prefill 和 Decode。",
+  "limitations": "真实同批逐元素校验抽查一层。正式配对耗时另行记录。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-group-audit.json"
+  ]
+}

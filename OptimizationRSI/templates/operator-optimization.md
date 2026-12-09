@@ -27,6 +27,20 @@
 
 对路由或数据依赖分派算子，优先按实际执行分布选择回放样本。MoE 可记录真实请求行、CUDA Graph 物理行、每专家路由数和 GPU 对齐行数，先验证按路由重算的对齐结果，再按填充程度抽取代表样本。回放结果注明哪些张量来自服务、哪些是合成输入，并分别报告上下投影耗时与误差。对有效 FLOP、图填充和专家对齐使用各自的分母。 [Qwen4 实测案例](../../projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-r21-routing.json)
 
+按批大小派发算子时，记录服务的调度 token 数与算子实际收到的 CUDA Graph 填充尺寸。通过时间线核对主路径及草稿路径各自的物理形状，再对照局部回放确定派发范围。将通过正确性、耗时比较和正式派发核验的形状写入候选证据。 [Qwen4 HC Decode 形状](../../projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-decode-shape-evidence.json)
+
+验证访存调参时，按实际调用形状分别报告大批次与稳态 Decode。挑选包含分页间接寻址和代表性局部性的输入，交错计时原始二进制、同工具链重编基线和候选。记录每种形状的输出一致性与回退条件。切换分片或合并方式时，另外记录浮点归约顺序变化及引起的输出差异。 [Qwen4 QSA 回放](../../projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-kv-locality.json)
+
+分析通用 GEMM 热点时，记录 CPU 算子输入形状并用跟踪关联 ID 对应 GPU 发射。报告时长归因覆盖率，保留无法直接关联的 CUDA Graph 发射，并用相邻核、启动配置、模型权重和代码核验候选调用点。 [Qwen4 GEMM 形状](../../projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-r26-gemm-shapes.json)
+
+GEMM 的 β=0 专用路径可用预填 NaN 的输出缓冲区检查旧数据是否参与计算。捕获前准备好分块对应的内核对象，保留到图重放结束。在真实权重上分别核对稳态和大批次形状，再按服务里的实际形状派发。 [Qwen4 QKVZ 分块](../../projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-bf16-cutile-tiles.json)
+
+筛选重复执行的投影时，记录同权重热缓存、驱逐缓存及多层权重轮换三种计时。轮换使用不同层的实际权重，逐层对照输出，保留独立投影和端到端吞吐的各自结果。 [Qwen4 30 层轮换回放](../../projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-bf16-layer-cycle.json)
+
+对分页稀疏核的访存候选，记录页表、真实步长和索引顺序。回放可用合成数值复现访问地址，记录哪些数据来自服务及哪些是合成的。若想在相邻查询之间共享 tile，分别统计选择集合的重合和同槽位重合。 [Qwen4 QSA 路由回放](../../projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-captured-route-locality.json)
+
+改动 CTA 顺序时，检查所有输出 tile 均恰好覆盖一次，并验证无法整除分组的尾部。服务内可在同一批输入上对照原内核，把诊断和正式性能运行分别记录。 [Qwen4 CTA 分组筛选](../../projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-cta-group-sweep.json)
+
 ## 反伪优化检查
 
 - 新随机输入、固定指针换值、换地址同值：命令/结果/不适用原因。

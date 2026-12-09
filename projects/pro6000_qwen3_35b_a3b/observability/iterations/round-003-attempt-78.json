@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-78",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:08:57.3469314+00:00",
+  "title": "GDN 融合增量原型的槽位生命周期",
+  "summary": "8 步重排并复用 11 个状态槽，输出和接受状态均逐元素一致；稳定批单步 275.74→100.64 µs。",
+  "workload": "GPU 0，73 请求，MTP 四行，覆盖接受长度 1–4，模拟批重排与槽位复用。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "下一步评估接受后提交，并覆盖服务缓存边界。",
+  "limitations": "隔离 Triton 原型，尚未接入线上调度与缓存生命周期。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-fused-delta-lifecycle.json"
+  ]
+}

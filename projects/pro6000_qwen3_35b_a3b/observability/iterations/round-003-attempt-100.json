@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-100",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T10:55:55.572319+00:00",
+  "title": "GDN 跨步融合恢复 · Prefill",
+  "summary": "与 R18 同种子对比，吞吐 33,130.88 → 33,058.56 token/s（-0.22%）。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "input_tok_s_per_gpu": 33058.558467131654,
+    "throughput_tok_s": 33058.558467131654,
+    "ttft_ms": 1915.998512931401
+  },
+  "decision": "平均 TTFT 达标，输入吞吐与 R18 基本持平。",
+  "limitations": "同种子单次配对，关闭逐元素诊断，前缀缓存新增命中为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-inline-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-delta-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-inline-audit.json"
+  ]
+}

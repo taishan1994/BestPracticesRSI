@@ -1,0 +1,113 @@
+{
+  "seed": 1021,
+  "gpu": 0,
+  "input_tokens": 8192,
+  "control": {
+    "run": "runs/gdn-bf16-upper-frontier-20261209T051626Z-lwIMyN",
+    "recorded_at": "2026-12-09T05:23:45.492048+00:00",
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.457052307669073,
+      "mean_ttft_ms": 1781.9563734461553,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35507.29493938162,
+      "output_tok_s": 4.334386589279983,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 1781.9563734461553,
+        "p50_ms": 1843.0096111260355,
+        "p95_ms": 1847.0976325450465
+      }
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 302.59477324364707,
+      "mean_ttft_ms": 1432.3072183354159,
+      "mean_tpot_ms": 27.605935043098967,
+      "input_tok_s": 19762.93224068619,
+      "output_tok_s": 2470.366530085774,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 27.605935043098963,
+        "p50_ms": 24.215109400289137,
+        "p95_ms": 42.340563611925845
+      }
+    }
+  },
+  "candidate": {
+    "run": "runs/gdn-bf16-upper-frontier-20261209T054134Z-kCQSvy",
+    "recorded_at": "2026-12-09T05:49:05.080958+00:00",
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.349963933229446,
+      "mean_ttft_ms": 1771.3964035152458,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35714.51161346571,
+      "output_tok_s": 4.359681593440638,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 1771.3964035152458,
+        "p50_ms": 1831.5631859004498,
+        "p95_ms": 1838.0387640325353
+      }
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 304.8755886349827,
+      "mean_ttft_ms": 1431.2404186420194,
+      "mean_tpot_ms": 27.788630441134927,
+      "input_tok_s": 19615.083079543783,
+      "output_tok_s": 2451.885384942973,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 27.78863044113493,
+        "p50_ms": 24.301967435886944,
+        "p95_ms": 43.142657819611884
+      }
+    }
+  },
+  "native_validation": "runs/gdn-native-worker-20261209T053625Z-ckd8bp",
+  "prefix_continuation_smoke": {
+    "exact": 16,
+    "count": 16,
+    "cache_hit_tokens": 18432
+  },
+  "mtp_audit": {
+    "requests": 73,
+    "prompt_tokens": 512,
+    "generated_tokens": 9344,
+    "concurrency": 73
+  },
+  "mtp_audit_dispatch": [
+    "RSI Qwen4 MTP fused greedy head same-batch audit for 80 rows"
+  ],
+  "qkvz_audit_dispatch": [
+    "RSI GDN QKVZ cuTile same-batch audit for 304 rows, tile 128x128x32"
+  ],
+  "qkvz_dispatch": [
+    "RSI GDN QKVZ cuTile fast path for 304 rows, tile 128x128x32"
+  ],
+  "qsa_dispatch": [
+    "RSI CAKE SM120 CTA interleaving fast path enabled"
+  ],
+  "qsa_audit_dispatch": [
+    "RSI CAKE SM120 CTA interleaving same-batch audit enabled"
+  ],
+  "scope": "sm_120a CAKE whole-tile single KV split, 8192\u201316384 rows, 16 query heads, 2 KV heads"
+}

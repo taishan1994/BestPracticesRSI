@@ -1,0 +1,93 @@
+{
+  "run": "runs/uncached-gdn-prefix-cache-off-20261209T065801Z-c8NUWlFA",
+  "gpu_uuid": "GPU-29d9cab2-0bcb-f320-3844-5613ebea94be",
+  "seed": 1021,
+  "prefix_caching_enabled": false,
+  "control": {
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.499565056990832,
+      "mean_ttft_ms": 1785.3360454319045,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35425.69773835547,
+      "output_tok_s": 4.324425993451595,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 1854.6334928832948,
+      "raw_result": "runs/uncached-gdn-prefix-cache-off-20261209T065801Z-c8NUWlFA/control/frontier/o1-c8.json"
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 316.79841624060646,
+      "mean_ttft_ms": 1441.1717977878727,
+      "mean_tpot_ms": 28.969162318402176,
+      "input_tok_s": 18876.86204674112,
+      "output_tok_s": 2359.60775584264,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 44.472055617566944,
+      "raw_result": "runs/uncached-gdn-prefix-cache-off-20261209T065801Z-c8NUWlFA/control/frontier/o1024-c73.json"
+    }
+  },
+  "candidate": {
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.510995869059116,
+      "mean_ttft_ms": 1786.5336914896034,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35403.82184922993,
+      "output_tok_s": 4.321755596829825,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 1853.724426124245,
+      "raw_result": "runs/uncached-gdn-prefix-cache-off-20261209T065801Z-c8NUWlFA/candidate/frontier/o1-c8.json",
+      "throughput_delta_pct": -0.061751470040505296,
+      "mean_latency_delta_ms": 1.1976460576988757
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 305.3815256981179,
+      "mean_ttft_ms": 1476.3057289115625,
+      "mean_tpot_ms": 27.843629659766307,
+      "input_tok_s": 19582.586033418513,
+      "output_tok_s": 2447.823254177314,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 43.06484443997693,
+      "raw_result": "runs/uncached-gdn-prefix-cache-off-20261209T065801Z-c8NUWlFA/candidate/frontier/o1024-c73.json",
+      "throughput_delta_pct": 3.738566213653227,
+      "mean_latency_delta_ms": -1.1255326586358692
+    }
+  },
+  "selected_for_next_round": {
+    "side": "candidate",
+    "criterion": "highest Decode throughput among configurations that meet both mean latency limits",
+    "prefill_tok_s": 35403.82184922993,
+    "decode_tok_s": 2447.823254177314
+  },
+  "diagnostic_audit": "reports/gdn-uncached-inline-audit.json"
+}

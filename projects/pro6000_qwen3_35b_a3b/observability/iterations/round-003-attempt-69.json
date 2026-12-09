@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-69",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:22:36.4537604+00:00",
+  "title": "共享专家辅助 stream 上限 384 · Decode",
+  "summary": "Decode 吞吐比同配置同种子对照变化 -0.67%。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2248.421376908978,
+    "throughput_tok_s": 2248.421376908978,
+    "tpot_ms": 30.33759882785985
+  },
+  "decision": "平均 TPOT 超出门限；保留 256 行启用阈值。",
+  "limitations": "GPU 0，同种子单轮固定长度，stream 活动由另行画像确认。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-shared-stream384.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json"
+  ]
+}

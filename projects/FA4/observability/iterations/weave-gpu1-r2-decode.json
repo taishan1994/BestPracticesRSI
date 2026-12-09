@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-r2-decode",
+  "project": "projects/FA4",
+  "round": 2,
+  "recorded_at": "2026-12-09T04:26:00+00:00",
+  "title": "WeaveProfiler R2 · Decode",
+  "status": "observed",
+  "summary": "D256 变长请求启用动态分片预算，并收紧 D64 单请求 4K 分页 KV 的分片粒度。",
+  "workload": "Decode · 120 个归档算子场景 · RTX PRO 6000 Blackwell SE GPU 1 · CUDA Graph 回放 · 自动 SplitKV",
+  "comparison_key": "fa4-pr3109-gpu1-archive-aba-decode",
+  "baseline_id": "weave-gpu1-baseline-decode",
+  "metrics": {
+    "relative_speedup": 1.0391919441208004
+  },
+  "decision": "保留动态分片 v2 作为下一轮 Decode 筛选的对照。",
+  "limitations": "117 个输出逐位一致，另外 3 个重分片场景通过数值容差。算子级延迟。",
+  "evidence": [
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r2.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/README.md"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}

@@ -1,0 +1,91 @@
+{
+  "run": "/home/gob001915/pro6000_qwen3_35b_a3b/runs/moe-fp8-activation-formal-prefix-cache-off-20261209T074109Z-T8Evlpcg",
+  "gpu_uuid": "GPU-29d9cab2-0bcb-f320-3844-5613ebea94be",
+  "seed": 1021,
+  "prefix_caching_enabled": false,
+  "control": {
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.46540915314108,
+      "mean_ttft_ms": 1782.0708228857256,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35491.22548895805,
+      "output_tok_s": 4.332424986445075,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 1849.4549957104027,
+      "raw_result": "/home/gob001915/pro6000_qwen3_35b_a3b/runs/moe-fp8-activation-formal-prefix-cache-off-20261209T074109Z-T8Evlpcg/control/frontier/o1-c8.json"
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 307.44835492316633,
+      "mean_ttft_ms": 1477.2158559475554,
+      "mean_tpot_ms": 27.999968182777167,
+      "input_tok_s": 19450.941610972313,
+      "output_tok_s": 2431.367701371539,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 43.2249000783052,
+      "raw_result": "/home/gob001915/pro6000_qwen3_35b_a3b/runs/moe-fp8-activation-formal-prefix-cache-off-20261209T074109Z-T8Evlpcg/control/frontier/o1024-c73.json"
+    }
+  },
+  "candidate": {
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.24712671712041,
+      "mean_ttft_ms": 1760.0166497402824,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35915.79157419381,
+      "output_tok_s": 4.384251901146706,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 1827.6315769180655,
+      "raw_result": "/home/gob001915/pro6000_qwen3_35b_a3b/runs/moe-fp8-activation-formal-prefix-cache-off-20261209T074109Z-T8Evlpcg/candidate/frontier/o1-c8.json",
+      "throughput_delta_pct": 1.1962564813881915,
+      "mean_latency_delta_ms": -22.0541731454432
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 305.8499193978496,
+      "mean_ttft_ms": 1438.0748915077786,
+      "mean_tpot_ms": 27.86218682077676,
+      "input_tok_s": 19552.596292239028,
+      "output_tok_s": 2444.0745365298785,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 43.034642320745355,
+      "raw_result": "/home/gob001915/pro6000_qwen3_35b_a3b/runs/moe-fp8-activation-formal-prefix-cache-off-20261209T074109Z-T8Evlpcg/candidate/frontier/o1024-c73.json",
+      "throughput_delta_pct": 0.5226208751219152,
+      "mean_latency_delta_ms": -0.13778136200040692
+    }
+  },
+  "selected_for_next_round": {
+    "side": "candidate",
+    "criterion": "maximum Decode throughput among configurations meeting both mean latency limits, then Prefill throughput"
+  },
+  "diagnostic_audit": "reports/moe-fp8-activation-quant-audit.json"
+}

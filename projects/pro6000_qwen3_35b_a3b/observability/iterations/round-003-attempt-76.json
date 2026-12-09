@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-76",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:00:33.5900548+00:00",
+  "title": "GDN BF16 接受状态秩一增量重建",
+  "summary": "覆盖接受数 1–4，38,273,024 个 BF16 结果与稠密递推一致；独立重建最快 104.02 µs。",
+  "workload": "GPU 0，73 请求，四组 FP32 秩一增量，BF16 状态重建微基准。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "进入跨轮 GDN 递推融合原型，检查总耗时与输出。",
+  "limitations": "使用合成增量，服务中的递推和状态管理尚未测量。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-state-reconstruct.json"
+  ]
+}

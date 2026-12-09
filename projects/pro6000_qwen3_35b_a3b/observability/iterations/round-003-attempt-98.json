@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-98",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T10:29:44.5449193+00:00",
+  "title": "将 GDN 接受状态恢复融合进下一步原生递推",
+  "summary": "按真实的先递推 30 层再接受的顺序隔离测量，GPU 每步 5.395→4.014 ms。30 层接受状态逐元素一致。",
+  "workload": "GPU 0，73 请求，4-token MTP 窗口，单层校验覆盖 9 步重排、槽复用及 43 个边界状态。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "验证真实 worker 的边界提前提交、混合批回退和按请求槽索引的 CUDA Graph 接入。",
+  "limitations": "隔离 CUDA Graph 测量。单层回放有回退，服务吞吐尚未测量。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-inline-restore.json"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-79",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:12:07.9430519+00:00",
+  "title": "GDN 接受后提交的融合增量原型",
+  "summary": "将提交时间纳入计时，每步 277.40→112.41 µs；重排与槽位复用的逐元素校验通过。",
+  "workload": "GPU 0，73 请求，MTP 四行；8 步跨批校验，接受长度 1–4。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "优先使用接受后提交路径对接 worker 的稠密状态缓存边界。",
+  "limitations": "Triton 隔离对照，接受数来自测试序列，尚未连接服务采样器。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-post-accept-delta.json"
+  ]
+}

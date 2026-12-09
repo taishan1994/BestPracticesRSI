@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-r5-decode",
+  "project": "projects/FA4",
+  "round": 5,
+  "recorded_at": "2026-12-09T07:26:01.374611+00:00",
+  "title": "WeaveProfiler R5 · Decode",
+  "status": "observed",
+  "summary": "沿用 R4 动态分片、合并与短 KV 数据流。",
+  "workload": "Decode · 120 个归档算子场景 · RTX PRO 6000 Blackwell SE GPU 1 · CUDA Graph 回放 · 自动 SplitKV",
+  "comparison_key": "fa4-pr3109-gpu1-archive-aba-decode",
+  "baseline_id": "weave-gpu1-baseline-decode",
+  "metrics": {
+    "relative_speedup": 1.028034513628251
+  },
+  "decision": "总体尚未达到 1.20×。两阶段等权几何平均 1.0045×。",
+  "limitations": "GPU 1 固定 285 个归档算子场景，前后原版包夹对照，关闭探针计时，独立 FP32 抽样验证。",
+  "evidence": [
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r5.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/README.md"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}

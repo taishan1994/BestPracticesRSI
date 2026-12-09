@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-73",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:54:26.5761385+00:00",
+  "title": "PLE 组包实际服务时间线",
+  "summary": "步形状和发射行数相同，lookup 时间在 Prefill 下降 0.66%，在混合 Decode 下降 0.73%。",
+  "workload": "GPU 0，C8 Prefill 与 C73 Decode 的混合窗口及候选稳态窗口，独立画像。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "组包微基准收益未转化为同规模服务 lookup 收益，保留原服务 lookup。",
+  "limitations": "原版缺少对应的纯 Decode 窗口，本记录不作为正式吞吐。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-ple-pack4-trace.json"
+  ]
+}

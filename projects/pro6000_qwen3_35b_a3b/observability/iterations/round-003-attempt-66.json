@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-66",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:04:18.6437390+00:00",
+  "title": "混合步 token 上限 8,192 · Decode",
+  "summary": "Decode 吞吐比同配置同种子对照变化 -6.47%。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2117.2358692465086,
+    "throughput_tok_s": 2117.2358692465086,
+    "tpot_ms": 32.273717854062824
+  },
+  "decision": "平均 TPOT 上升且超过门限，保留原调度。",
+  "limitations": "GPU 0 单轮同种子、固定长度配对。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-mixed-cap8192.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json"
+  ]
+}

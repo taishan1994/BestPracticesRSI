@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r33-prefill",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T07:18:47.785546+00:00",
+  "title": "GDN 关缓存延迟写回 · Prefill",
+  "summary": "只规划接受槽位，批次切换前写回延迟状态。吞吐 35,425.70 → 35,403.82 token/s（-0.06%）。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，80 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "input_tok_s_per_gpu": 35403.82184922993,
+    "throughput_tok_s": 35403.82184922993,
+    "ttft_ms": 1786.5336914896034
+  },
+  "decision": "平均 TTFT 1,786.53 ms，2,000 ms 门限达标。纳入后续关缓存配方。",
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。接受状态逐位验证来自独立同批诊断，正式配对关闭诊断。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-uncached-inline-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-uncached-inline-audit.json"
+  ]
+}

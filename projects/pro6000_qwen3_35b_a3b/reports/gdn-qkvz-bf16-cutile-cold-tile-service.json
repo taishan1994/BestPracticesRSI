@@ -1,0 +1,108 @@
+{
+  "seed": 1021,
+  "gpu": 0,
+  "input_tokens": 8192,
+  "control": {
+    "run": "runs/gdn-bf16-upper-frontier-20261209T043742Z-LPCQvZ",
+    "recorded_at": "2026-12-09T04:45:14.415186+00:00",
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.549743082839996,
+      "mean_ttft_ms": 1790.9323274332564,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35329.86937195161,
+      "output_tok_s": 4.312728194818312,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 1790.9323274332564,
+        "p50_ms": 1851.8134674523026,
+        "p95_ms": 1858.066686661914
+      }
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 305.7448281911202,
+      "mean_ttft_ms": 1455.9124757586787,
+      "mean_tpot_ms": 27.892077017010465,
+      "input_tok_s": 19559.316948647844,
+      "output_tok_s": 2444.9146185809805,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 27.892077017010465,
+        "p50_ms": 24.813621930590486,
+        "p95_ms": 43.1301886959362
+      }
+    }
+  },
+  "candidate": {
+    "run": "runs/gdn-bf16-upper-frontier-20261209T051626Z-lwIMyN",
+    "recorded_at": "2026-12-09T05:23:45.492048+00:00",
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.457052307669073,
+      "mean_ttft_ms": 1781.9563734461553,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35507.29493938162,
+      "output_tok_s": 4.334386589279983,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 1781.9563734461553,
+        "p50_ms": 1843.0096111260355,
+        "p95_ms": 1847.0976325450465
+      }
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 302.59477324364707,
+      "mean_ttft_ms": 1432.3072183354159,
+      "mean_tpot_ms": 27.605935043098967,
+      "input_tok_s": 19762.93224068619,
+      "output_tok_s": 2470.366530085774,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 27.605935043098963,
+        "p50_ms": 24.215109400289137,
+        "p95_ms": 42.340563611925845
+      }
+    }
+  },
+  "native_validation": "runs/gdn-native-worker-20261209T051113Z-pxbuQj",
+  "prefix_continuation_smoke": {
+    "exact": 15,
+    "count": 16,
+    "cache_hit_tokens": 18432
+  },
+  "mtp_audit": {
+    "requests": 73,
+    "prompt_tokens": 512,
+    "generated_tokens": 9344,
+    "concurrency": 73
+  },
+  "mtp_audit_dispatch": [
+    "RSI Qwen4 MTP fused greedy head same-batch audit for 80 rows",
+    "RSI Qwen4 MTP fused greedy head same-batch audit for 73 rows"
+  ],
+  "qkvz_audit_dispatch": [
+    "RSI GDN QKVZ cuTile same-batch audit for 304 rows, tile 128x128x32"
+  ],
+  "qkvz_dispatch": [
+    "RSI GDN QKVZ cuTile fast path for 304 rows, tile 128x128x32"
+  ],
+  "scope": "sm_120a single-GPU BF16 GDN QKVZ at M=304, N=12288, K=2048, tile 128x128x32 with occupancy 2 and split epilogue"
+}

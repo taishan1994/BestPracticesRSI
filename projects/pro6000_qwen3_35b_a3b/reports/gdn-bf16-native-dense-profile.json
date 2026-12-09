@@ -1,0 +1,101 @@
+{
+  "remote_run": "runs/mean-sla-gdn-bf16-profile-20261208T094855Z-qwXihB",
+  "trace": "decode-c73_dp0_pp0_tp0_dcp0_ep0_rank0.1796724028151448811.pt.trace.json.gz",
+  "workload": {
+    "profile_prefix": "decode-c73",
+    "input_tokens": 8192,
+    "output_tokens": 1024,
+    "active_requests": 73,
+    "exact_requests": 73,
+    "cache_hits_delta": 0,
+    "profile_options": {
+      "profile_prefix": "decode-c73",
+      "delay_iterations": 8,
+      "max_iterations": 32
+    },
+    "prefill_complete_before_start": true,
+    "mixed_profile_prefix": null
+  },
+  "execution": {
+    "devices": [
+      {
+        "trace_device": 0,
+        "activity_span_ms": 1300.290205078125,
+        "kernel_union_ms": 1285.8175068359376,
+        "transfer_union_ms": 1.054533203125,
+        "kernel_transfer_overlap_ms": 0.0603837890625,
+        "transfer_without_kernel_ms": 0.9941494140625,
+        "observed_gpu_gap_ms": 13.478548828125,
+        "gpu_gap_over_100_us_count": 19,
+        "gpu_gap_p95_us": 0.4169921875,
+        "transfers": [
+          {
+            "name": "Memcpy DtoD (Device -> Device)",
+            "events": 672,
+            "bytes": 202913696,
+            "union_ms": 0.7530205078125
+          },
+          {
+            "name": "Memcpy DtoH (Device -> Pinned)",
+            "events": 128,
+            "bytes": 121472,
+            "union_ms": 0.0742705078125
+          },
+          {
+            "name": "Memcpy HtoD (Pinned -> Device)",
+            "events": 224,
+            "bytes": 557440,
+            "union_ms": 0.2346982421875
+          }
+        ]
+      }
+    ],
+    "iteration_shapes": [
+      {
+        "scheduled_tokens": 292,
+        "context_requests": 0,
+        "generation_requests": 73,
+        "steps": 32
+      }
+    ],
+    "host_cuda_synchronization": [
+      {
+        "name": "cudaEventSynchronize",
+        "calls": 32,
+        "duration_sum_ms": 422.3334469999999
+      },
+      {
+        "name": "cudaDeviceSynchronize",
+        "calls": 1,
+        "duration_sum_ms": 32.603331
+      }
+    ]
+  },
+  "gdn_decode": [
+    {
+      "trace_device": 0,
+      "phase": "dense",
+      "launches": 960,
+      "graph_launches": 960,
+      "total_ms": 242.968101,
+      "median_kernel_us": 252.996,
+      "eager_cuda_launch_api_matches": 0,
+      "eager_cuda_launch_api_ms": 0.0,
+      "launch_shapes": [
+        {
+          "grid": [
+            76,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "launches": 960
+        }
+      ]
+    }
+  ]
+}

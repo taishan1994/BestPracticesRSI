@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-70",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:33:03.7537236+00:00",
+  "title": "PLE pinned UVA lookup 的 CTA 行组包",
+  "summary": "每 CTA 处理 4 行，三档微基准耗时降低 30.26%–73.03%。",
+  "workload": "GPU 0，1 GiB pinned 表，128 字节/行，4,673 / 245,889 / 262,145 行，CUDA Graph 单次实验。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "4 行候选逐字节输出一致，进入服务配对测量。",
+  "limitations": "微基准合成 ID，显存带宽与服务吞吐另测。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/ple-uva-row-packing.json"
+  ]
+}

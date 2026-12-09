@@ -1,0 +1,126 @@
+{
+  "remote_run": "runs/mean-sla-gdn-bf16-profile-20261208T094639Z-5Xs1qF",
+  "trace": "decode-c73_dp0_pp0_tp0_dcp0_ep0_rank0.1796723581905326395.pt.trace.json.gz",
+  "workload": {
+    "profile_prefix": "decode-c73",
+    "input_tokens": 8192,
+    "output_tokens": 1024,
+    "active_requests": 73,
+    "exact_requests": 73,
+    "cache_hits_delta": 0,
+    "profile_options": {
+      "profile_prefix": "decode-c73",
+      "delay_iterations": 8,
+      "max_iterations": 32
+    },
+    "prefill_complete_before_start": true,
+    "mixed_profile_prefix": null
+  },
+  "execution": {
+    "devices": [
+      {
+        "trace_device": 0,
+        "activity_span_ms": 1235.0355712890625,
+        "kernel_union_ms": 1222.924130859375,
+        "transfer_union_ms": 1.2128212890625,
+        "kernel_transfer_overlap_ms": 0.0809716796875,
+        "transfer_without_kernel_ms": 1.131849609375,
+        "observed_gpu_gap_ms": 10.9795908203125,
+        "gpu_gap_over_100_us_count": 13,
+        "gpu_gap_p95_us": 0.4140625,
+        "transfers": [
+          {
+            "name": "Memcpy DtoD (Device -> Device)",
+            "events": 672,
+            "bytes": 202913696,
+            "union_ms": 0.885228515625
+          },
+          {
+            "name": "Memcpy DtoH (Device -> Pinned)",
+            "events": 128,
+            "bytes": 121472,
+            "union_ms": 0.08839453125
+          },
+          {
+            "name": "Memcpy HtoD (Pinned -> Device)",
+            "events": 224,
+            "bytes": 557440,
+            "union_ms": 0.2391982421875
+          }
+        ]
+      }
+    ],
+    "iteration_shapes": [
+      {
+        "scheduled_tokens": 292,
+        "context_requests": 0,
+        "generation_requests": 73,
+        "steps": 32
+      }
+    ],
+    "host_cuda_synchronization": [
+      {
+        "name": "cudaEventSynchronize",
+        "calls": 32,
+        "duration_sum_ms": 710.3954200000002
+      },
+      {
+        "name": "cudaDeviceSynchronize",
+        "calls": 1,
+        "duration_sum_ms": 41.415821
+      }
+    ]
+  },
+  "gdn_decode": [
+    {
+      "trace_device": 0,
+      "phase": "delta_commit",
+      "launches": 960,
+      "graph_launches": 0,
+      "total_ms": 107.634674,
+      "median_kernel_us": 112.85,
+      "eager_cuda_launch_api_matches": 960,
+      "eager_cuda_launch_api_ms": 3.746285,
+      "launch_shapes": [
+        {
+          "grid": [
+            73,
+            32,
+            8
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "launches": 960
+        }
+      ]
+    },
+    {
+      "trace_device": 0,
+      "phase": "delta_record",
+      "launches": 960,
+      "graph_launches": 960,
+      "total_ms": 68.48724,
+      "median_kernel_us": 71.297,
+      "eager_cuda_launch_api_matches": 0,
+      "eager_cuda_launch_api_ms": 0.0,
+      "launch_shapes": [
+        {
+          "grid": [
+            76,
+            32,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "launches": 960
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-control-prefill",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T06:43:49.492500+00:00",
+  "title": "关闭前缀缓存的性能基线 · Prefill",
+  "status": "baseline",
+  "workload": "Prefill 8,192→1，C8，80 条正式请求，种子 1021，关闭前缀缓存。",
+  "summary": "显式关闭前缀缓存，采用原有 GDN 状态提交，在 GPU 2 建立基线。吞吐 35,541.23 token/s。",
+  "metrics": {
+    "input_tok_s_per_gpu": 35541.2270308576,
+    "throughput_tok_s": 35541.2270308576,
+    "ttft_ms": 1779.517524939729
+  },
+  "decision": "平均 TTFT 1,779.52 ms，达到 2,000 ms 门限。作为关缓存配对测量的参照。",
+  "limitations": "单卡同种子每场景一次。运行时确认缓存关闭，测量前后的命中计数均为零。对照改用物理 GPU 2。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/prefix-cache-off-baseline.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/prefix-cache-protocol-audit.md"
+  ]
+}

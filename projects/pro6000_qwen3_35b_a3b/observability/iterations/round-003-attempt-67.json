@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-67",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:10:22.3821136+00:00",
+  "title": "Triton FP8 MoE 固定网格工作分派",
+  "summary": "将投影的网格改为 376 或 752 个 CTA，由 GPU 端循环处理有效 tile。",
+  "workload": "GPU 0，256 隐藏行、256 个专家、top-k 8，上下投影各覆盖两种路由。",
+  "status": "not_promoted",
+  "metrics": {},
+  "decision": "八组 BF16 输出通过校验；候选中位耗时增加 0.20%–9.06%，保留原网格。",
+  "limitations": "算子级 CUDA Graph 微基准，独立于正式 Prefill 与 Decode 吞吐。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-persistent-launch.json"
+  ]
+}

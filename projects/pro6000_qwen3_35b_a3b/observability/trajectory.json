@@ -1,6 +1,6 @@
 {
   "description": "Qwen4-35B-A3B · 单卡固定长度测试",
-  "note": "同一配置下测试多档 Decode 并发时，共享对应的 Prefill 实测。橙色标记为实测但未达到延迟目标的点。点击节点可查看并发、实测来源和判定。",
+  "note": "R0–R31 启用前缀缓存，固定长度正式测量的新增命中均为零。从关缓存基线起，正式配对均显式关闭缓存。橙色标记为实测后未纳入后续配方的点。点击节点可查看并发、实测来源和判定。",
   "stages": [
     "基线 R0",
     "R1",
@@ -16,7 +16,29 @@
     "R11",
     "R12",
     "R13",
-    "R14"
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "缓存口径切换",
+    "关缓存基线",
+    "R32",
+    "R33",
+    "R34"
   ],
   "tracks": [
     {
@@ -102,6 +124,112 @@
           "id": "round-003-attempt-62",
           "label": "C8",
           "operation": "采用同容器与种子 1021，执行一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-65",
+          "label": "C8",
+          "operation": "混合步上限改为 8,192，单独检查 Prefill 配套指标。"
+        },
+        {
+          "id": "round-003-attempt-68",
+          "label": "C8",
+          "operation": "共享专家辅助 stream 启用上限改为 384 行，检查配套 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-71",
+          "label": "C8",
+          "operation": "PLE pinned 表 lookup 采用 4 行/CTA，检查配套 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-89",
+          "label": "C8",
+          "operation": "启用原生 CUDA GDN 延迟写回，同种子一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-95",
+          "label": "C8",
+          "operation": "采用五组 GDN 提交，与 R18 同种子一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-100",
+          "label": "C8",
+          "operation": "跨步融合恢复，与 R18 同种子一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-102",
+          "label": "C8",
+          "operation": "将上步接受增量暂存进 CTA 共享内存，与 R20 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-104",
+          "label": "C8",
+          "operation": "选择 304 行图形状的下投影 K64，与 R21 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-106",
+          "label": "C8",
+          "operation": "在大批次合并四条 HC 分支，与 R22 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-108",
+          "label": "C8",
+          "operation": "启用 8,192 行及以上的 SM120 上投影与门控融合，与 R23 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-110",
+          "label": "C8",
+          "operation": "通过实测的 304 行形状启用 HC 融合，与 R24 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-112",
+          "label": "C8",
+          "operation": "对 SM120 大批次门控融合使用 N256 与三阶流水线，与 R25 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-114",
+          "label": "C8",
+          "operation": "对 SM120 的 8,192–16,384 行 CAKE 路径启用 L1 缓存，与 R26 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-116",
+          "label": "C8",
+          "operation": "对 SM120 的 73 和 80 行 MTP 草稿启用词表投影与贪心归约融合，与 R26 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-118",
+          "label": "C8",
+          "operation": "对 SM120 的 304 行 QKVZ 使用 cuTile 分块，与 R28 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-120",
+          "label": "C8",
+          "operation": "对 SM120 的 304 行 QKVZ 使用冷热回放筛出的 128×128×32 分块，与 R28 同种子各测一次 Prefill。"
+        },
+        {
+          "id": "round-003-attempt-122",
+          "label": "C8",
+          "operation": "对 SM120 的 CAKE 大批次启用 KV 头交错 CTA 顺序，与 R30 同种子各测一次 Prefill。"
+        },
+        null,
+        {
+          "id": "prefix-off-control-prefill",
+          "label": "C8",
+          "operation": "显式关闭前缀缓存，采用原有 GDN 状态提交，建立同口径基线"
+        },
+        {
+          "id": "prefix-off-candidate-prefill",
+          "label": "C8",
+          "operation": "仅在纯 Prefill 的目标区间启用 QSA KV 头交错派发"
+        },
+        {
+          "id": "prefix-off-r33-prefill",
+          "label": "C8",
+          "operation": "关缓存 GDN 延迟写回，仅规划接受槽位"
+        },
+        {
+          "id": "prefix-off-r34-prefill",
+          "label": "C8",
+          "operation": "在 131,072 行批次融合 MoE 门控与 FP8 块量化"
         }
       ]
     },
@@ -183,6 +311,112 @@
           "id": "round-003-attempt-63",
           "label": "C73",
           "operation": "采用同容器与种子 1021，测试 C72 和 C74 之间的 Decode 档位。"
+        },
+        {
+          "id": "round-003-attempt-66",
+          "label": "C73",
+          "operation": "将混合调度步的 token 上限从 16,384 限至 8,192。"
+        },
+        {
+          "id": "round-003-attempt-69",
+          "label": "C73",
+          "operation": "将共享专家辅助 stream 启用上限从 256 行提高至 384 行。"
+        },
+        {
+          "id": "round-003-attempt-72",
+          "label": "C73",
+          "operation": "PLE pinned 表 lookup 采用 4 行/CTA，检查端到端 Decode。"
+        },
+        {
+          "id": "round-003-attempt-90",
+          "label": "C73",
+          "operation": "启用原生 CUDA GDN 延迟写回，同种子一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-96",
+          "label": "C73",
+          "operation": "采用五组 GDN 提交，与 R18 同种子一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-101",
+          "label": "C73",
+          "operation": "跨步融合恢复，与 R18 同种子一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-103",
+          "label": "C73",
+          "operation": "将上步接受增量暂存进 CTA 共享内存，与 R20 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-105",
+          "label": "C73",
+          "operation": "选择 304 行图形状的下投影 K64，与 R21 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-107",
+          "label": "C73",
+          "operation": "在大批次合并四条 HC 分支，与 R22 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-109",
+          "label": "C73",
+          "operation": "启用 8,192 行及以上的 SM120 上投影与门控融合，与 R23 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-111",
+          "label": "C73",
+          "operation": "通过实测的 304 行形状启用 HC 融合，与 R24 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-113",
+          "label": "C73",
+          "operation": "对 SM120 大批次门控融合使用 N256 与三阶流水线，与 R25 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-115",
+          "label": "C73",
+          "operation": "对 SM120 的 8,192–16,384 行 CAKE 路径启用 L1 缓存，与 R26 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-117",
+          "label": "C73",
+          "operation": "对 SM120 的 73 和 80 行 MTP 草稿启用词表投影与贪心归约融合，与 R26 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-119",
+          "label": "C73",
+          "operation": "对 SM120 的 304 行 QKVZ 使用 cuTile 分块，与 R28 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-121",
+          "label": "C73",
+          "operation": "对 SM120 的 304 行 QKVZ 使用冷热回放筛出的 128×128×32 分块，与 R28 同种子各测一次 Decode。"
+        },
+        {
+          "id": "round-003-attempt-123",
+          "label": "C73",
+          "operation": "对 SM120 的 CAKE 大批次启用 KV 头交错 CTA 顺序，与 R30 同种子各测一次 Decode。"
+        },
+        null,
+        {
+          "id": "prefix-off-control-decode",
+          "label": "C73",
+          "operation": "显式关闭前缀缓存，采用原有 GDN 状态提交，建立同口径基线"
+        },
+        {
+          "id": "prefix-off-candidate-decode",
+          "label": "C73",
+          "operation": "仅在纯 Prefill 的目标区间启用 QSA KV 头交错派发"
+        },
+        {
+          "id": "prefix-off-r33-decode",
+          "label": "C73",
+          "operation": "关缓存 GDN 延迟写回，仅规划接受槽位"
+        },
+        {
+          "id": "prefix-off-r34-decode",
+          "label": "C73",
+          "operation": "在 131,072 行批次融合 MoE 门控与 FP8 块量化"
         }
       ]
     }

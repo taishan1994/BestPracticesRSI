@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-baseline-prefill",
+  "project": "projects/FA4",
+  "round": 0,
+  "recorded_at": "2026-12-09T04:31:50+00:00",
+  "title": "冻结 PR #3109 · Prefill 基线",
+  "status": "baseline",
+  "summary": "按案例取候选前后两次原版 CUDA Graph 中位时延的均值，几何平均归一化为 1.0×。",
+  "workload": "Prefill · 165 个归档算子场景 · RTX PRO 6000 Blackwell SE GPU 1 · CUDA Graph 回放 · 自动 SplitKV",
+  "comparison_key": "fa4-pr3109-gpu1-archive-aba-prefill",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 1.0
+  },
+  "decision": "作为此阶段按案例比较的基准。",
+  "limitations": "固定提交 064643897f27c3d7b2058743d9e4dbdbf0d66325。",
+  "evidence": [
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r2.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/README.md"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}

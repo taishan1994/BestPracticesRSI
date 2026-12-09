@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-candidate-decode",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T06:54:21.010632+00:00",
+  "title": "QSA 纯 Prefill 批次派发 · Decode",
+  "summary": "仅在纯 Prefill 的目标区间启用 QSA KV 头交错派发。与关缓存基线相比，吞吐 2,357.36 → 2,352.00 token/s（-0.23%）。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1,024，C73，730 条正式请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2351.9997763312554,
+    "throughput_tok_s": 2351.9997763312554,
+    "tpot_ms": 28.99284849353861
+  },
+  "decision": "平均 TPOT 28.99 ms，达标。对比为同卡、同种子各一次。 后续关缓存优化沿用原基线配方。",
+  "limitations": "单卡同种子每场景一次。运行时核对缓存关闭，测量前后命中计数均为零。两侧均采用原有 GDN 状态提交。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-phase-prefix-cache-off.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/prefix-cache-protocol-audit.md"
+  ]
+}

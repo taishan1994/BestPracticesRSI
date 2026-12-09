@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-115",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T04:17:46.287284+00:00",
+  "title": "CAKE 大批次 KV L1 读取 · Decode",
+  "summary": "SM120 仅在符合形状的大批次允许 CAKE 异步 KV 复制经过 L1。与 R26 同种子对比，吞吐 2,432.58 → 2,426.15 token/s（-0.26%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2426.1528213505107,
+    "throughput_tok_s": 2426.1528213505107,
+    "tpot_ms": 28.097315644995017
+  },
+  "decision": "平均 TPOT达标，本轮吞吐较 R26 -0.26%，保留 R26 为后续对照。 吞吐包含首轮 Prefill 与混合批次，稳态使用原核。",
+  "limitations": "同种子每场景一次，前缀缓存新增命中为零。逐位一致来自合成分页回放。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-kv-locality-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/qsa-r26-paired-profile.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-kv-locality.json"
+  ]
+}

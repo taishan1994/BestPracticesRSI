@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r33-decode",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T07:18:47.785546+00:00",
+  "title": "GDN 关缓存延迟写回 · Decode",
+  "summary": "只规划接受槽位，批次切换前写回延迟状态。吞吐 2,359.61 → 2,447.82 token/s（+3.74%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，730 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2447.823254177314,
+    "throughput_tok_s": 2447.823254177314,
+    "tpot_ms": 27.843629659766307
+  },
+  "decision": "平均 TPOT 27.84 ms，30 ms 门限达标。纳入后续关缓存配方。",
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。接受状态逐位验证来自独立同批诊断，正式配对关闭诊断。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-uncached-inline-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-uncached-inline-audit.json"
+  ]
+}

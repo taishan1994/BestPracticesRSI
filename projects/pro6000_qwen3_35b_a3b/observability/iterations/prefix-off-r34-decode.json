@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r34-decode",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T08:02:04.801290+00:00",
+  "title": "MoE 门控与 FP8 量化融合 · Decode",
+  "summary": "131,072 行批次融合 SiLU 门控和 FP8 块量化。吞吐 2,431.37 → 2,444.07 token/s（+0.52%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，730 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2444.0745365298785,
+    "throughput_tok_s": 2444.0745365298785,
+    "tpot_ms": 27.86218682077676
+  },
+  "decision": "平均 TPOT 27.86 ms，30 ms 门限达标。纳入后续关缓存配方。",
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。FP8 值与尺度的逐位比较来自独立同批校验，正式测试关闭校验。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-activation-quant-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-activation-quant-audit.json"
+  ]
+}

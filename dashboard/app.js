@@ -106,7 +106,7 @@
       if (project.trajectory) {
         const byId=new Map(owned.map(row=>[row.id,row]));
         project.trajectory.tracks.forEach((track,index)=>tracks.push({
-          metric:track.metric, description:`${project.title} · ${track.description}`,
+          metric:track.metric, description:`${project.trajectory.description} · ${track.description}`,
           stages:project.trajectory.stages, showStages:index===project.trajectory.tracks.length-1,
           series:track.points.map(point=>point ? {...byId.get(point.id),chartLabel:point.label,chartOperation:point.operation||""}:null),
         }));

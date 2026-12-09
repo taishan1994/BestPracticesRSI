@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-80",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:20:02.4570162+00:00",
+  "title": "GDN 接受后提交原型对比原生 CUDA",
+  "summary": "稠密 Triton 逐元素一致。原生 CUDA 对照第 8 步输出与状态相对 L2 分别为 2.44e-4 与 8.93e-5。",
+  "workload": "GPU 0，73 请求，MTP 四行，8 步重排和接受长度 1–4，第 5 步复用 11 个槽。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "优先沿用原生 CUDA 的计算和舍入次序，仅改写状态存储，并覆盖 prefix-cache 对齐复制的边界槽。",
+  "limitations": "隔离数值对照。接受数来自测试序列，未调用服务采样器。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-cuda-shadow.json"
+  ]
+}
