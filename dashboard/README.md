@@ -91,3 +91,7 @@ B300 使用项目 observability/chart-groups.json 显式归并配置的测点，
 ## 迭代轮次与优化操作
 
 迭代图横轴展示轮次，纵轴展示选中的吞吐、延迟等指标。B300绘图分组按记录顺序显示R1、R2…，仅为组内展示序号，不重写原始round；原始轮次、并发及配置在节点详情保留。点击节点显示本轮优化操作的标题、具体说明、实际指标、结果判定和原始证据。并发扫描只说明实际扫描或调整，不宣称每个点都进行了代码优化。DSV4.1保留历史轮次编号与Prefill/Decode两个场景。
+
+## 完整方法参考
+
+早先的InferRSI Dashboard参考版本与范围保留不变。新增 [InferRSI优化方法](../knowledge/methodologies/inferrsi-evidence-driven-optimization.md) 说明冻结协议、独立复测、内外循环与交付语义；新增 [WeaveProfiler方法](../knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md) 说明内部流水线观测、可信度与无探针确认。方法文档可作为经验卡展示，不代表本Dashboard已集成上述执行器或profiler。
