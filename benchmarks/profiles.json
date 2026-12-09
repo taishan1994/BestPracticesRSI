@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "B1": {
+      "version": 1,
+      "title": "固定长度吞吐矩阵",
+      "mode": "fixed_matrix",
+      "scenarios": [
+        {"id": "1k-1k", "input_tokens": 1024, "output_tokens": 1024},
+        {"id": "8k-1k", "input_tokens": 8192, "output_tokens": 1024}
+      ],
+      "concurrency": [1, 16, 64, 256],
+      "default_measured_requests_per_concurrency": 10
+    },
+    "B2": {
+      "version": 1,
+      "title": "SLA 并发搜索",
+      "mode": "sla_concurrency_search",
+      "measured_requests_per_concurrency": 10,
+      "scenarios": [
+        {"id": "prefill", "input_tokens": 8192, "output_tokens": 1, "sla_metric": "mean_ttft_ms", "limit_ms": 2000},
+        {"id": "decode", "input_tokens": 8192, "output_tokens": 1024, "sla_metric": "mean_tpot_ms", "limit_ms": 30}
+      ]
+    },
+    "B3": {
+      "version": 1,
+      "title": "Local Inference Lab · DeepSeek‑V4.1",
+      "mode": "cold_prefill_and_sustained_decode",
+      "source": "https://docker.local-inference-lab.ai/bench/runs/5OATR2K5GsBY.json",
+      "runner": "llm-inference-bench",
+      "runner_version": "0.7.9",
+      "local_reference_commit": "dcdfe05b19e489c4ae27321131aafb6fc5028f50",
+      "prefill": {"context_tokens": [32768, 131072], "concurrency": 1, "duration_seconds": 20},
+      "decode": {"context_tokens": [0, 65536, 131072], "concurrency": [1, 8, 16], "duration_seconds": 30, "max_tokens_per_request": 2048}
+    },
+    "B4": {
+      "version": 1,
+      "title": "Kimi‑K3.1‑Pro 2P2D · AgentX",
+      "mode": "agentx_trace_concurrency_search",
+      "runner_version": "1.0.14",
+      "endpoint": "/v1/chat/completions",
+      "dataset": "semianalysis_cc_traces_weka_062126",
+      "dataset_revision": "23f152f6f0f9399a85901b89a6458def0ef16729",
+      "dataset_traces": 393,
+      "seed": 42,
+      "warmup_requests_per_lane": 10,
+      "measured_duration_seconds": 900,
+      "reference_model_context_limit_tokens": 1048576,
+      "sla": {"mean_ttft_ms": 10000, "mean_tpot_ms": 50},
+      "historical_search": {"start_concurrency": 160, "gpu_count": 32, "last_measured_pass": 373, "adjacent_measured_fail": 374},
+      "reference_index": "projects/b300_kimi31pro/runs/rsi20261205-four/dynamo-2p2d-c640/search-points.json"
+    }
+  }
+}

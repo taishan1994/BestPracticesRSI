@@ -8,6 +8,7 @@
   const categories = {confirmed:"项目实测经验",methodologies:"外部方法论",failures:"失败与边界",hypotheses:"待验证假设",research:"项目调研"};
   const headings = {hardware:["硬件报告","先看规格，再看满载实测。","按设备、精度、方向和聚合口径对标；满载证据不齐全时禁止标为已打满。"],iterations:["迭代优化","每一轮，都有据可循。","追踪优化过程、审视真实结果，让实验转化为可复用的经验。"],knowledge:["经验沉淀","从一次发现，到下次起点。","保留适用条件、验证边界和原始来源，让经验能够被正确复用。"],changes:["框架演进","让优化器，也持续进化。","回看 RSI 流程的变化、依据与验证，区分文档实施和运行效果。"]};
   const deepseekProject = "projects/pro6000se/deepseek-v4.1-flash";
+  headings.benchmarks = ["测试基准", "测试基准", "在任务卡里填写基准编号和版本，例如 B2@1。点击下方运行说明查看完整协议。"];
   let state = {view:"iterations", project:"", search:"", status:"", category:"", chartGroup:"", chartMetric:"output_tok_s_per_gpu", evolutionOwner:"", evolutionFramework:"", scene:"", page:1, pageSize:10};
   try { Object.assign(state, JSON.parse(localStorage.getItem("bprsi-dashboard-v1") || "{}")); } catch (_) {}
   // Open the iteration overview even if a previous visit used another view or filter.
@@ -50,6 +51,12 @@
     const [crumb,title,description]=headings[state.view];
     $("crumb").textContent=crumb; $("page-title").textContent=title; $("page-description").textContent=description;
     document.querySelectorAll(".view").forEach(el=>el.hidden=el.id!==`view-${state.view}`);
+    const benchmarkView = state.view === "benchmarks";
+    document.querySelector(".filterbar").hidden = benchmarkView;
+    document.querySelector(".stats").hidden = benchmarkView;
+    $("export-review").hidden = benchmarkView;
+    $("nav-benchmarks").textContent = Object.keys(data.benchmarks || {}).length;
+    if (benchmarkView) renderBenchmarks();
     $("nav-rounds").textContent=data.iterations.length; $("nav-knowledge").textContent=data.knowledge.length; $("nav-changes").textContent=data.changes.length;
     const rows=rounds(), ks=knowledge(), cs=changes();
     $("stat-rounds").textContent=rows.length; $("stat-confirmed").textContent=rows.filter(r=>r.status==="confirmed").length;
@@ -185,6 +192,45 @@
     $("page-summary").textContent=visible.length?`共 ${visible.length} 条 · 显示 ${offset+1}–${offset+pageRows.length} 条`:"共 0 条";
     $("round-count").textContent=`${visible.length} RECORDS`; $("round-empty").hidden=visible.length>0;
     $("rounds-body").innerHTML=pageRows.map(row=>`<tr><td><span class="round-code">${esc(String(row.round).startsWith("Baseline")?"BASELINE":"R"+row.round)}</span><span class="cell-sub">${esc(scenarioLabel(row))}${!state.project?" · "+esc(projectTitle(row.project)):""}</span>${row.recorded_at?`<time class="cell-sub" datetime="${esc(row.recorded_at)}">${esc(date(row.recorded_at))}</time>`:""}</td><td><span class="change-title">${esc(row.title)}</span><span class="explanation">${esc(row.summary||row.hypothesis||"尚未记录优化意图")}</span></td><td><span class="metric-value">${num(row.metrics?.throughput_tok_s)}</span></td><td>${pill(row.status)}<span class="cell-sub">${esc(row.source_status||"")}</span></td><td><span class="link-count">${row.knowledge_refs?.length||0} 经验 · ${row.change_refs?.length||0} 变更</span></td><td><button class="text-button" data-round="${esc(row.uid)}">审阅 ↗</button></td></tr>`).join("");
+  }
+  function renderBenchmarks() {
+    const range = values => (Array.isArray(values) ? values : [values]).map(num).join(" / ");
+    const slaLabel = metric => ({mean_ttft_ms:"平均 TTFT", mean_tpot_ms:"平均 TPOT"}[metric] || metric);
+    const cards = Object.entries(data.benchmarks || {}).map(([id, profile]) => {
+      let lines = [];
+      switch (profile.mode) {
+        case "fixed_matrix":
+          lines = (profile.scenarios || []).map(s => `输入 ${num(s.input_tokens)} / 输出 ${num(s.output_tokens)} token`);
+          lines.push(`并发 ${range(profile.concurrency)}`, `每点默认 ${num(profile.default_measured_requests_per_concurrency)} × 并发条请求`);
+          break;
+        case "sla_concurrency_search":
+          lines = (profile.scenarios || []).map(s =>
+            `${num(s.input_tokens)} → ${num(s.output_tokens)} token · ${slaLabel(s.sla_metric)} ≤ ${num(s.limit_ms)} ms`);
+          lines.push(`独立搜索并发 · 每点 ${num(profile.measured_requests_per_concurrency)} × 并发条请求`);
+          break;
+        case "cold_prefill_and_sustained_decode": {
+          const {prefill = {}, decode = {}} = profile;
+          lines = [
+            `冷 Prefill · ${range(prefill.context_tokens)} token · C${num(prefill.concurrency)} · ${num(prefill.duration_seconds)} s`,
+            `持续 Decode · ${range(decode.context_tokens)} token · 并发 ${range(decode.concurrency)}`,
+            `每格 ${num(decode.duration_seconds)} s · 生成上限 ${num(decode.max_tokens_per_request)} token`,
+          ];
+          break;
+        }
+        case "agentx_trace_concurrency_search":
+          lines = [
+            `${num(profile.dataset_traces)} 条轨迹 · 种子 ${num(profile.seed)} · 每点 ${num(profile.measured_duration_seconds)} s`,
+            ...Object.entries(profile.sla || {}).map(([metric, threshold]) => `${slaLabel(metric)} ≤ ${num(threshold)} ms`),
+            `每 lane 追加 ${num(profile.warmup_requests_per_lane)} 条预热请求`,
+          ];
+          break;
+      }
+      return `<article class="knowledge-card"><div><span class="pill proposed">${esc(id)}@${esc(profile.version)}</span></div><h3>${esc(profile.title || id)}</h3><p>${lines.map(esc).join("<br>")}</p></article>`;
+    });
+    $("benchmark-grid").innerHTML = cards.join("") || '<div class="empty">当前快照没有测试基准。</div>';
+    const guide = data.benchmark_guide;
+    $("benchmark-guide").innerHTML = guide?.available
+      ? `<p><button class="outline-button" data-document="${esc(guide.path)}">查看运行说明 ↗</button></p>` : "";
   }
   function renderKnowledge(items) {
     options($("knowledge-filter"),[["","全部经验类别"],...Object.entries(categories)],state.category);
