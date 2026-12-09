@@ -7,9 +7,19 @@
   const labels = {baseline:"基线",planned:"计划中",running:"运行中",observed:"筛选观测",confirmed:"已确认",inconclusive:"证据不足",not_promoted:"未晋级",failed:"失败",cancelled:"已取消",completed:"已完成",skipped:"跳过",proposed:"提议",implemented:"已实施",validated:"已验证",reverted:"已撤回"};
   const categories = {confirmed:"项目实测经验",methodologies:"外部方法论",failures:"失败与边界",hypotheses:"待验证假设",research:"项目调研"};
   const headings = {hardware:["硬件报告","先看规格，再看满载实测。","按设备、精度、方向和聚合口径对标；满载证据不齐全时禁止标为已打满。"],iterations:["迭代优化","每一轮，都有据可循。","追踪优化过程、审视真实结果，让实验转化为可复用的经验。"],knowledge:["经验沉淀","从一次发现，到下次起点。","保留适用条件、验证边界和原始来源，让经验能够被正确复用。"],changes:["框架演进","让优化器，也持续进化。","回看 RSI 流程的变化、依据与验证，区分文档实施和运行效果。"]};
+  const deepseekProject = "projects/pro6000se/deepseek-v4.1-flash";
   let state = {view:"iterations", project:"", search:"", status:"", category:"", chartGroup:"", chartMetric:"output_tok_s_per_gpu", evolutionOwner:"", evolutionFramework:"", scene:"", page:1, pageSize:10};
   try { Object.assign(state, JSON.parse(localStorage.getItem("bprsi-dashboard-v1") || "{}")); } catch (_) {}
-  if (!headings[state.view]) state.view="iterations";
+  // Open the iteration overview even if a previous visit used another view or filter.
+  Object.assign(state, {
+    view: "iterations",
+    project: data.projects.some(project => project.id === deepseekProject) ? deepseekProject : "",
+    search: "",
+    status: "",
+    scene: "",
+    chartGroup: "",
+    page: 1,
+  });
   const num = value => typeof value === "number" && Number.isFinite(value) ? value.toLocaleString("zh-CN",{maximumFractionDigits:2}) : "—";
   const metricNumber = (value, metric) => metric==="relative_speedup"&&Number.isFinite(value)
     ? value.toLocaleString("zh-CN",{maximumFractionDigits:5}) : num(value);
@@ -23,7 +33,7 @@
   const projectTitle = id => data.projects.find(p=>p.id===id)?.title || id || "跨项目";
   const seriesKey = row => `${row.project}::${row.workload}::${row.comparison_key || row.source.path}`;
   const scenarioKey = row => `${row.project}::${row.workload}`;
-  const scenarioLabel = row => row.project==="projects/pro6000se/deepseek-v4.1-flash"
+  const scenarioLabel = row => row.project===deepseekProject
     ? ({"8192/1":"Prefill 场景 · 8192→1","8192/1024":"Decode 场景 · 8192→1024"}[row.workload]||row.workload) : row.workload;
   const filteredRounds = rows => rows.filter(row=>(!state.status||row.status===state.status)&&(!state.scene||scenarioKey(row)===state.scene));
   const persist = () => {try {localStorage.setItem("bprsi-dashboard-v1",JSON.stringify(state));} catch (_) {}};
