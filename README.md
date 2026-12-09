@@ -170,6 +170,10 @@ python -m dashboard check
 | [Together Compiler 与 SGLang 热替换](knowledge/methodologies/persistent-engine-forward-hot-reload.md) | 常驻实验引擎、forward 替换、重捕图与恢复 |
 | [智谱 Infra Agent](knowledge/methodologies/zhipu-infra-agent-dense-feedback.md) | 密集反馈、跨层归因与有适用条件的优化骨架 |
 | [SEIS](knowledge/methodologies/seis-self-evolving-inference-systems.md) | 跨轮继承、研究检查点与评估审计 |
+| [KDA Kernel Design Agents](knowledge/methodologies/kda-kernel-design-agents.md) | 算子任务契约、先规划后实现、候选谱系、验证加固 |
+| [AKO Agentic Kernel Optimization](knowledge/methodologies/ako-agentic-kernel-optimization.md) | 轻量harness、逐shape评估、独立审计、跨轮档案与工具演进 |
+| [WeaveProfiler](knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md) | 算子内部流水线、异步发起/等待、插桩可信度与无探针确认 |
+| [InferRSI](knowledge/methodologies/inferrsi-evidence-driven-optimization.md) | 冻结实验协议、独立最终复测、优化器对照与证据交付 |
 
 外部方法先作为候选依据。经过目标机可比测量与门禁确认后，再沉淀为注明适用条件的项目经验。
 

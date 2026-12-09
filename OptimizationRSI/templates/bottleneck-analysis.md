@@ -49,3 +49,7 @@ MFU/MBU与算子效率的测量约定：<工作量来源、FLOPs/字节口径、
 - 下一轮实验，或报告/归档/清理安排：
 
 在Dashboard轮次的 `summary/hypothesis/decision/limitations` 中概括结论，`evidence` 引用本报告、对应before/after及原始证据。若本轮还推动RSI流程改进，另创建框架变更并通过 `change_refs` 关联。
+
+瓶颈指向算子时，可进一步填写 [算子优化契约](operator-optimization.md)，参考KDA的任务/证据组织及AKO的评估/档案方法；在本诊断中引用其工作区和报告。
+
+需要算子内部时间线时，参考 [WeaveProfiler方法](../../knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md) 并填写 [profiling证据](profile-evidence.md)；独立最终复测和结果身份参考 [InferRSI方法](../../knowledge/methodologies/inferrsi-evidence-driven-optimization.md)。

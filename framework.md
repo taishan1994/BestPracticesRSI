@@ -168,6 +168,12 @@ SLA 未达标或功能组合失败时，参考 [DaoCloud vLLM 方法论](knowled
 
 硬件验收通过后，参考 [昇腾 DeepSeek 部署方法论](knowledge/methodologies/ascend-deepseek-deployment.md)，为当前项目建立 Prefill/Decode 成本账、模块并行候选和端到端剖析。在 `reports/optimization-plan.md` 记录首轮假设与验证计划。该方法论保留外部来源与迁移条件，候选通过本地测量和门禁后再归纳为确认经验。当前 NVIDIA 硬件验收技能需为昇腾项目适配 NPU 工具，完成验收后继续。
 
+当瓶颈证据指向具体算子时，可参考 [KDA算子方法](knowledge/methodologies/kda-kernel-design-agents.md) 与 [AKO算子方法](knowledge/methodologies/ako-agentic-kernel-optimization.md)，使用 [算子任务契约](OptimizationRSI/templates/operator-optimization.md) 锁定输入输出、真实shape、正确性、基线、计时与晋升条件。先规划，再逐候选实现、审计和局部测量；确认真实引擎命中后回到端到端门禁。跨轮算子档案和harness提案分层记录；这里提供方法参考，不自动安装外部工具或改变Agent执行方式。
+
+当热点已定位到算子内部的流水线、warp角色或异步等待时，可参考 [WeaveProfiler方法](knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md)，按 [profiling证据模板](OptimizationRSI/templates/profile-evidence.md) 先验证观测副本、事件完整性与扰动，再提出优化假设；收益须在无探针实例中确认。
+
+冻结协议、留存候选、独立最终复测和结果交付可参考 [InferRSI方法](knowledge/methodologies/inferrsi-evidence-driven-optimization.md)。其优化器对照用于独立评估知识/策略是否有效，不增加每轮强制检索步骤，也不自动启用上游运行器。
+
 主流程必须遵循以下闭环：
 
 **瓶颈证据 → 调度／计算／访存／通信／重叠分析 → 优化假设 → 局部验证 → 端到端确认 → 重新定位瓶颈。**

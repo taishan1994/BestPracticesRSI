@@ -61,6 +61,8 @@ budget:
 遇到 SLA 不达标、同步/日志开销或 PD/MTP 组合故障时，读取 knowledge/methodologies/daocloud-vllm-deepseek-v32-sla.md，用 profile 定位并设计最小复现、修复回归和端到端验证。
 需要外部方案时接入 DeepResearchRSI 查证配方，再用 ReproduceRSI 在目标机验证。
 每轮严格执行：瓶颈证据 → 调度／计算／访存／通信／重叠分析 → 优化假设 → 局部验证 → 端到端确认 → 重新定位瓶颈。按 OptimizationRSI/templates/bottleneck-analysis.md 保存 diagnosis-before.md 和 diagnosis-after.md；五个方向均填写证据或不适用原因，MFU/MBU及算子效率保留可核查口径，未测不补值。以请求关键路径选候选，局部改进仍需通过质量、SLA、稳定性和配对收益门禁。每次确认后检查瓶颈转移，再决定下一轮。轮次 evidence 引用前后诊断、原始profile和测量记录。
+需要细粒度算子流水线诊断时，可参考 knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md，按 OptimizationRSI/templates/profile-evidence.md 验证观测可信度，正式收益用无探针实例确认。实验身份、独立最终复测及结果交付可参考 knowledge/methodologies/inferrsi-evidence-driven-optimization.md；方法参考不自动执行上游工具。
+瓶颈指向算子实现时，可参考 knowledge/methodologies/kda-kernel-design-agents.md 和 knowledge/methodologies/ako-agentic-kernel-optimization.md，按 OptimizationRSI/templates/operator-optimization.md 建立契约、计划、真实workload与独立审计，保留父候选和失败原因；算子筛选胜出仍需引擎命中、质量/SLA及端到端确认。
 阅读 knowledge/methodologies/zhipu-infra-agent-dense-feedback.md，按可反驳假设选择最小诊断，保存正确性差分、系统时间线或性能证据。
 阅读 knowledge/methodologies/seis-self-evolving-inference-systems.md，每轮保存代码身份、父检查点、证据和恢复步骤，下一轮核对后继承。研究检查点与已确认最优分开；锁定评估版本，发现评测漏洞时独立修订并重跑基线与候选。
 新项目接入时先读 dashboard/DATA_GUIDE.md，按指南建立轮次记录与trajectory.json或chart-groups.json。统一轮次横轴、指标纵轴，逐点说明实际优化操作，完整展示Prefill/Decode，同配置测点归并并避免图过多。框架演进明确哪个项目推动了哪个框架的什么改变；同步核对场景筛选、分页、证据和实时/离线页面。修改Dashboard代码后主动重启本地服务并验证。
