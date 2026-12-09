@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-90",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T09:44:57.205132+00:00",
+  "title": "原生 CUDA GDN 延迟状态写回 · Decode",
+  "summary": "同种子对照吞吐 2,263.70 → 2,310.09 token/s（+2.05%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2310.0903598348505,
+    "throughput_tok_s": 2310.0903598348505,
+    "tpot_ms": 29.560650032369878
+  },
+  "decision": "平均 TPOT 进入 30 ms 目标，候选作为下一轮 Decode 优化对照。",
+  "limitations": "同种子单次配对，关闭逐元素诊断，前缀缓存新增命中为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-delta-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-v2-int64-audit.json"
+  ]
+}

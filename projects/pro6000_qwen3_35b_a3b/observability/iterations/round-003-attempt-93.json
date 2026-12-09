@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-93",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T10:04:56.5248420+00:00",
+  "title": "跨 30 层合并 GDN 提交通过隔离校验",
+  "summary": "GPU 每步 3.305→3.252 ms。主机入队 221.76→26.60 µs。30 层多步状态逐元素一致。",
+  "workload": "GPU 0，73 请求，30 个独立的 GDN 层，4 步含稀疏映射、重排和缓存边界。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "已接入 V2 的共享 metadata 层组，运行真实同批校验，并在通过后配对正式测量。",
+  "limitations": "主机入队和 CUDA Graph GPU 时间分别测量，尚无端到端收益数据。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-group-commit.json"
+  ]
+}

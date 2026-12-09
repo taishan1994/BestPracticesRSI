@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-119",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T05:05:15.005114+00:00",
+  "title": "GDN QKVZ cuTile 输入投影 · Decode",
+  "summary": "SM120 在 304 行采用 cuTile BF16 QKVZ 投影，使用 64 × 128 × 64 分块。与 R28 同种子对比，吞吐 2,444.91 → 2,433.61 token/s（-0.46%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2433.6145565761512,
+    "throughput_tok_s": 2433.6145565761512,
+    "tpot_ms": 28.045729195686775
+  },
+  "decision": "平均 TPOT达标，本轮吞吐较 R28 -0.46%。 未提升 Decode 服务吞吐，保留 R28 的投影配方。",
+  "limitations": "同种子每场景一次，前缀缓存新增命中为零。304 行前向投影经 73 路服务同批逐位校验。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-bf16-cutile-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-r26-gemm-shapes.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-bf16-cutile-tiles.json"
+  ]
+}

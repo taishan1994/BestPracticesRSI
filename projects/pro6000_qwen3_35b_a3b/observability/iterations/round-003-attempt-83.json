@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-83",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:43:55.0516571+00:00",
+  "title": "CUDA GDN 提交覆盖请求映射和前缀边界",
+  "summary": "43 个边界状态与内置 CUDA 逐元素一致，其中 26 个早于最后接受位置。计入设备映射的每层算子耗时 274.08→110.75 µs。",
+  "workload": "GPU 0，73 活跃请求及 3 个填充行，MTP 四行，8 步重排，含稀疏请求槽及缓存跨块。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "将提交算子接在 V2 post_update 与原 prefix-cache 对齐复制之间，验证实际采样及槽位调度。",
+  "limitations": "实验模拟 V2 worker 的张量契约。图计时使用不跨块的请求。未运行端到端 Prefill/Decode。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-cuda-boundary.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-cuda-worker-commit.json"
+  ]
+}

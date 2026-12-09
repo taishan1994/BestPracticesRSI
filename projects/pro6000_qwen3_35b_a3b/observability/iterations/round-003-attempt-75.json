@@ -1,0 +1,18 @@
+{
+  "workload": "73 请求、每请求四个 query token，GPU 0，BF16 GDN 隔离微基准。",
+  "limitations": "算子级诊断，保持原端到端部署配置。",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "schema_version": 1,
+  "round": 3,
+  "summary": "将四份状态写入屏蔽到两份或一份，耗时分别下降 38.85% 与 59.50%，当前输出和保留状态逐元素一致。",
+  "metrics": {},
+  "recorded_at": "2026-12-08T07:56:03.0042918+00:00",
+  "status": "observed",
+  "decision": "评估用增量重建被接受状态的额外开销。",
+  "id": "round-003-attempt-75",
+  "title": "BF16 GDN 状态写入隔离",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-state-write-traffic.json"
+  ]
+}

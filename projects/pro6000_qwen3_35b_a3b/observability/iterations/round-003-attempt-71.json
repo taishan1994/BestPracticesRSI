@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-71",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:45:27.5836329+00:00",
+  "title": "PLE UVA 组包 4 行/CTA · Prefill",
+  "summary": "Prefill 吞吐比同种子原版变化 -0.20%。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "throughput_tok_s": 33000.198500047794,
+    "ttft_ms": 1919.2148825561162,
+    "input_tok_s_per_gpu": 33000.198500047794
+  },
+  "decision": "平均 TTFT 达标，吞吐基本持平。",
+  "limitations": "GPU 0 同种子单次配对，CUDA kernel 归因使用独立画像。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-ple-pack4-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json"
+  ]
+}

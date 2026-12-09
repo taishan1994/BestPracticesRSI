@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-81",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T08:30:01.7166936+00:00",
+  "title": "GDN BF16 原生 CUDA 稠密对照复现",
+  "summary": "SM120 独立扩展与固定镜像 CUDA 对照，8 步合计 956.8 万输出元素和 3.06 亿接受状态元素逐元素相同。",
+  "workload": "GPU 0，73 请求，MTP 四行，8 步请求重排，接受长度 1–4，第 5 步复用 11 个槽。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "以可复现的 16-bit CUDA 内核为基线，仅改状态落盘，验证采样后提交和 prefix-cache 边界。",
+  "limitations": "隔离数值对照，未启用延迟写入，未调用服务采样器。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-upstream-cuda-control.json"
+  ]
+}

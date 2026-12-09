@@ -1,0 +1,18 @@
+{
+  "workload": "256 隐藏行，上下投影，两种路由；GPU 0，独立微基准。",
+  "limitations": "算子级诊断，保持原端到端部署配置。",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "schema_version": 1,
+  "round": 3,
+  "summary": "权重 TMA 四组通过 BF16 容差。有偏路由下投影耗时下降 2.28%，均匀路由上投影增加 0.56%。",
+  "metrics": {},
+  "recorded_at": "2026-12-08T07:56:02.0816589+00:00",
+  "status": "not_promoted",
+  "decision": "两种路由的合计耗时变化方向不同，保持原服务权重加载。",
+  "id": "round-003-attempt-74",
+  "title": "SM120 Triton MoE 权重 TMA",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-tma-weights.json"
+  ]
+}

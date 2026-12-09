@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-108",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T03:06:24.920539+00:00",
+  "title": "HC 上投影与四路门控融合 · Prefill",
+  "summary": "在 SM120 的大批次融合 BF16 上投影与四路门控混合，省去单独物化门控张量。与 R23 同种子对比，吞吐 33,052.71 → 35,241.89 token/s（+6.62%）。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "input_tok_s_per_gpu": 35241.88631602832,
+    "throughput_tok_s": 35241.88631602832,
+    "ttft_ms": 1795.2826355525758
+  },
+  "decision": "平均 TTFT 达标，本轮吞吐较 R23 +6.62%。",
+  "limitations": "同种子单次配对，关闭逐元素诊断，前缀缓存新增命中为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-sm120-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-sm120-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-sm120-replay.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-combine-shared-branches-service.json"
+  ]
+}

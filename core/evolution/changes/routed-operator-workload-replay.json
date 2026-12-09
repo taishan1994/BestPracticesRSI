@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "routed-operator-workload-replay",
+  "recorded_at": "2026-12-09T10:02:19+08:00",
+  "title": "算子优化契约补充真实路由回放",
+  "summary": "为数据依赖分派算子记录实际分派、图填充与硬件对齐，并按分布选取回放输入。",
+  "rationale": "Qwen4 的真实专家路由具有明显不均衡。与均匀或有偏合成路由相比，用真实路由更直接地验证了下投影分块，且揭示减少对齐行未必缩短核耗时。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "source_project": "projects/pro6000_qwen3_35b_a3b",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-r21-routing.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-r21-route-replay.json"
+  ],
+  "validation": "GPU 样本的 1,312 组对齐行数全部可由路由复算。三组真实路由均完成两个投影的 CUDA Graph 对照和 BF16 校验。"
+}

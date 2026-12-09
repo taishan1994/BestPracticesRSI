@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-120",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T05:23:45.492048+00:00",
+  "title": "GDN QKVZ 128×128×32 分块 · Prefill",
+  "summary": "SM120 在 304 行采用 cuTile BF16 QKVZ 投影，使用 128 × 128 × 32 分块。与 R28 同种子对比，吞吐 35,329.87 → 35,507.29 token/s（+0.50%）。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "input_tok_s_per_gpu": 35507.29493938162,
+    "throughput_tok_s": 35507.29493938162,
+    "ttft_ms": 1781.9563734461553
+  },
+  "decision": "平均 TTFT达标，本轮吞吐较 R28 +0.50%。",
+  "limitations": "同种子每场景一次，前缀缓存新增命中为零。304 行前向投影经 73 路服务同批逐位校验。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-bf16-cutile-cold-tile-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-r26-gemm-shapes.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-bf16-cutile-cache-tile-sweep.json"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-105",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T02:11:43.217735+00:00",
+  "title": "MoE Decode 下投影 K64 · Decode",
+  "summary": "将 304 行图形状的 FP8 MoE 下投影 K 分块从 128 改为 64。与 R21 同种子对比，吞吐 2,331.65 → 2,339.40 token/s（+0.33%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2339.395695279782,
+    "throughput_tok_s": 2339.395695279782,
+    "tpot_ms": 29.18481727012648
+  },
+  "decision": "平均 TPOT 达标，本轮吞吐较 R21 +0.33%。",
+  "limitations": "同种子单次配对，关闭逐元素诊断，前缀缓存新增命中为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-decode-down-k64-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-decode-down-k64-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-r21-routing.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-r21-route-replay.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-shared-prior-service.json"
+  ],
+  "change_refs": [
+    "routed-operator-workload-replay"
+  ]
+}

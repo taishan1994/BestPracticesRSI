@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-99",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T10:46:02.3262881+00:00",
+  "title": "GDN 跨步融合通过真实 V2 服务和缓存校验",
+  "summary": "抽查一层至少通过 50 步真实同批对照和 7 个较早缓存边界，验证批次切换提前物化，16 条续写全部命中缓存。",
+  "workload": "GPU 0，16 条冷请求及续写，1,120 输入 token，跨 1,152-token 缓存边界。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "关闭逐元素诊断，固定种子 1021，各运行一次 Prefill 和 Decode，完成后停止项目 GPU 服务。",
+  "limitations": "真实同批逐元素校验抽查一层，GPU 端到端吞吐另行记录。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-inline-audit.json"
+  ]
+}

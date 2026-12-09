@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-65",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:04:18.1608156+00:00",
+  "title": "混合步 token 上限 8,192 · Prefill",
+  "summary": "Prefill 吞吐比同配置同种子对照变化 -2.27%。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "ttft_ms": 1948.1372062291484,
+    "input_tok_s_per_gpu": 32315.32304740737,
+    "throughput_tok_s": 32315.32304740737
+  },
+  "decision": "平均 TTFT 达标，吞吐下降。",
+  "limitations": "GPU 0 单轮同种子、固定长度配对。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-mixed-cap8192.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json"
+  ]
+}

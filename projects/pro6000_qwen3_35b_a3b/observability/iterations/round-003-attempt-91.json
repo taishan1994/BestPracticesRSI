@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-91",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T09:55:46.7407629+00:00",
+  "title": "R18 稳态 Decode 时间线分解 GDN 记录及提交",
+  "summary": "32 步记录累计 68.49 ms，提交累计 107.63 ms。960 次提交 CUDA 启动 API 累计 3.75 ms。",
+  "workload": "GPU 0，Decode 8,192→1,024，73 活跃请求，32 个纯 Decode 步。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "补相同批形的稠密对照画像，并验证多层状态合并提交能否降低实测开销。",
+  "limitations": "独立诊断画像，CUDA API 时间不直接代表端到端阻塞。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-delta-profile.json"
+  ]
+}

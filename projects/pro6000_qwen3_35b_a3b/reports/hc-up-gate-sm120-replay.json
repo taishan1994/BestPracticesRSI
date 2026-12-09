@@ -1,0 +1,37 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "cuda_graph": true,
+  "cases": [
+    {
+      "rows": 8192,
+      "rank": 256,
+      "reference_median_ms": 0.3354879915714264,
+      "candidate_median_ms": 0.15212800353765488,
+      "kernel_time_change_pct": -54.65470974830215,
+      "max_abs_difference": 0.0,
+      "unequal_elements": 0
+    },
+    {
+      "rows": 15400,
+      "rank": 256,
+      "reference_median_ms": 0.6539520025253296,
+      "candidate_median_ms": 0.28019198775291443,
+      "kernel_time_change_pct": -57.15404392510264,
+      "max_abs_difference": 0.0,
+      "unequal_elements": 0
+    },
+    {
+      "rows": 16384,
+      "rank": 256,
+      "reference_median_ms": 0.6876640021800995,
+      "candidate_median_ms": 0.29553599655628204,
+      "kernel_time_change_pct": -57.02319801249666,
+      "max_abs_difference": 0.0,
+      "unequal_elements": 0
+    }
+  ],
+  "run": "runs/hc-combine-up-gate-triton-20261209T025129Z-zLkytP",
+  "reference": "BF16 F.linear followed by hc_gate_mix",
+  "candidate": "pinned hc_up_gate_mix_triton",
+  "seed": 1001
+}

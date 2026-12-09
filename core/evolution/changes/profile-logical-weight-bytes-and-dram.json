@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "profile-logical-weight-bytes-and-dram",
+  "recorded_at": "2026-12-09T10:39:38+08:00",
+  "title": "画像证据补充逻辑权重字节与实际 DRAM 读量对照",
+  "summary": "把活跃权重读取一次的逻辑字节、DRAM 实际读写、L2 命中和 Tensor Core 活跃度纳入同一归因链。",
+  "rationale": "Qwen4 上投影改用更小的 M 分块后，Tensor Core 活跃度和 L2 命中率提高，实际 DRAM 字节近乎相同，无探针耗时出现退化。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "source_project": "projects/pro6000_qwen3_35b_a3b",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/profile-evidence.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-r22-hardware-counters.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/moe-fp8-r22-combined-tiles.json"
+  ],
+  "validation": "在同一张 RTX PRO 6000 SE 上核对 Nsight Compute 计数器单位、真实路由的活跃权重字节，并用三组无探针回放确认组合分块的耗时变化。"
+}

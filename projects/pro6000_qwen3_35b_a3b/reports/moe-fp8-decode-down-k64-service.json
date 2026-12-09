@@ -1,0 +1,89 @@
+{
+  "seed": 1021,
+  "gpu": 0,
+  "input_tokens": 8192,
+  "control": {
+    "run": "runs/gdn-bf16-upper-frontier-20261209T013702Z-Is2RIP",
+    "recorded_at": "2026-12-09T01:44:50.851831+00:00",
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 19.80456446716562,
+      "mean_ttft_ms": 1917.1735857788008,
+      "mean_tpot_ms": null,
+      "input_tok_s": 33091.36139229592,
+      "output_tok_s": 4.039472826207998,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 1917.1735857788008,
+        "p50_ms": 1979.3630864005536,
+        "p95_ms": 1984.6062255324796
+      }
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 320.5963305821642,
+      "mean_ttft_ms": 1529.3050111883817,
+      "mean_tpot_ms": 29.224646910759787,
+      "input_tok_s": 18653.239072140193,
+      "output_tok_s": 2331.654884017524,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 29.224646910759787,
+        "p50_ms": 26.339454572276374,
+        "p95_ms": 44.893715232847406
+      }
+    }
+  },
+  "candidate": {
+    "run": "runs/gdn-bf16-upper-frontier-20261209T020356Z-FqyLFZ",
+    "recorded_at": "2026-12-09T02:11:43.217735+00:00",
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 19.794041520915926,
+      "mean_ttft_ms": 1913.148044073023,
+      "mean_tpot_ms": null,
+      "input_tok_s": 33108.95348519379,
+      "output_tok_s": 4.0416202984855705,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 1913.148044073023,
+        "p50_ms": 1976.53230256401,
+        "p95_ms": 1980.7159503223374
+      }
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 319.5355114606209,
+      "mean_ttft_ms": 1538.6133074243744,
+      "mean_tpot_ms": 29.18481727012648,
+      "input_tok_s": 18715.165562238257,
+      "output_tok_s": 2339.395695279782,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 29.18481727012648,
+        "p50_ms": 25.61286566182716,
+        "p95_ms": 44.8226976836326
+      }
+    }
+  },
+  "k64_dispatch": [
+    "(EngineCore pid=610) INFO 12-09 02:03:02 [fused_moe.py:979] RSI MoE Decode down-projection K64 selected for 304 rows",
+    "(EngineCore pid=209) INFO 12-09 02:05:28 [fused_moe.py:979] RSI MoE Decode down-projection K64 selected for 304 rows"
+  ]
+}

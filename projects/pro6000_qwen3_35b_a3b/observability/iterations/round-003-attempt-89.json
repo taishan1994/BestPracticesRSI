@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-89",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T09:44:57.205132+00:00",
+  "title": "原生 CUDA GDN 延迟状态写回 · Prefill",
+  "summary": "同种子对照吞吐 33,065.35 → 33,130.88 token/s（+0.20%）。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "input_tok_s_per_gpu": 33130.88323367699,
+    "throughput_tok_s": 33130.88323367699,
+    "ttft_ms": 1911.8750463298056
+  },
+  "decision": "平均 TTFT 达标，输入吞吐基本持平。",
+  "limitations": "同种子单次配对，关闭逐元素诊断，前缀缓存新增命中为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-delta-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-v2-int64-audit.json"
+  ]
+}

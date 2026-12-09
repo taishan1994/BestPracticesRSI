@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "operator-dispatch-physical-graph-shapes",
+  "recorded_at": "2026-12-09T11:12:56+08:00",
+  "title": "算子派发验证纳入 CUDA Graph 物理形状",
+  "summary": "把逻辑调度规模与算子实际物理尺寸分别记录，并用主路径及草稿路径时间线限定新派发范围。",
+  "rationale": "Qwen4 的稳态 Decode 每步调度 292 token，门控核主路径实际处理 304 行，草稿路径处理 80 行。局部回放中两个形状的收益方向不同。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "source_project": "projects/pro6000_qwen3_35b_a3b",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-decode-shape-evidence.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-sm120-shape-sweep.json"
+  ],
+  "validation": "核对 32 步 CUDA Graph 中 2,688 次 304 行和 192 次 80 行的门控派发。用同一脚本验证 5 档形状的 BF16 输出和耗时。"
+}

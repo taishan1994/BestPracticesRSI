@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-84",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T09:02:07.1442273+00:00",
+  "title": "V2 GDN 服务接入发现 sigmoid 分派缺口",
+  "summary": "镜像已跑通真实采样和缓存对照。权重使用 sigmoid，初版限定 SiLU，候选沿用稠密 CUDA。已补 sigmoid 分派。",
+  "workload": "GPU 0，16 路冷启动与续写，1120 个输入 token，1152-token 缓存边界。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "按权重的 sigmoid 配置重测并确认实际提交，再用各侧自己的生成前缀校验跨块缓存。",
+  "limitations": "该次候选未执行优化，不能据此判定吞吐、正确性或缓存收益。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-worker-initial-smoke.json"
+  ]
+}

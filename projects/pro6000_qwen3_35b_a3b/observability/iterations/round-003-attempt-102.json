@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-102",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T01:44:50.851831+00:00",
+  "title": "GDN 增量共享内存暂存 · Prefill",
+  "summary": "在 CTA 原有同步前暂存上一步 FP32 接受增量，减少各行重复读取。与 R20 同种子对比，吞吐 33,058.56 → 33,091.36 token/s（+0.10%）。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "input_tok_s_per_gpu": 33091.36139229592,
+    "throughput_tok_s": 33091.36139229592,
+    "ttft_ms": 1917.1735857788008
+  },
+  "decision": "平均 TTFT 达标，本轮吞吐较 R20 +0.10%。",
+  "limitations": "同种子单次配对，关闭逐元素诊断，前缀缓存新增命中为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-shared-prior-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-shared-prior-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-shared-prior-microbench.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-inline-profile.json"
+  ]
+}

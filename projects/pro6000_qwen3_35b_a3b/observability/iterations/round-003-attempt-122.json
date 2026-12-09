@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-122",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T05:49:05.080958+00:00",
+  "title": "QSA KV 头交错排布 · Prefill",
+  "summary": "SM120 将 8,192–16,384 行的 CAKE 单分片 CTA 改成交错 KV 头排列。与 R30 同种子对比，吞吐 35,507.29 → 35,714.51 token/s（+0.58%）。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "input_tok_s_per_gpu": 35714.51161346571,
+    "throughput_tok_s": 35714.51161346571,
+    "ttft_ms": 1771.3964035152458
+  },
+  "decision": "平均 TTFT达标，本轮吞吐较 R30 +0.58%。",
+  "limitations": "同种子每场景一次，前缀缓存新增命中为零。QSA 输出在同批服务诊断中逐位校验。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-cta-interleave-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-captured-route-locality.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-service-route-summary.json"
+  ]
+}

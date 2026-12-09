@@ -1,0 +1,101 @@
+{
+  "seed": 1021,
+  "gpu": 0,
+  "input_tokens": 8192,
+  "control": {
+    "run": "runs/gdn-bf16-upper-frontier-20261209T033908Z-Hj9jGY",
+    "recorded_at": "2026-12-09T03:46:41.791395+00:00",
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.413829893339425,
+      "mean_ttft_ms": 1777.909240219742,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35590.64050206384,
+      "output_tok_s": 4.34456060816209,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 1777.909240219742,
+        "p50_ms": 1838.0930081475526,
+        "p95_ms": 1841.6203092550859
+      }
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 307.2951636952348,
+      "mean_ttft_ms": 1431.2860730659115,
+      "mean_tpot_ms": 28.02320768954403,
+      "input_tok_s": 19460.638195825708,
+      "output_tok_s": 2432.5797744782135,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 28.02320768954403,
+        "p50_ms": 24.931875128073223,
+        "p95_ms": 43.00753472453459
+      }
+    }
+  },
+  "candidate": {
+    "run": "runs/gdn-bf16-upper-frontier-20261209T043742Z-LPCQvZ",
+    "recorded_at": "2026-12-09T04:45:14.415186+00:00",
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.549743082839996,
+      "mean_ttft_ms": 1790.9323274332564,
+      "mean_tpot_ms": null,
+      "input_tok_s": 35329.86937195161,
+      "output_tok_s": 4.312728194818312,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 1790.9323274332564,
+        "p50_ms": 1851.8134674523026,
+        "p95_ms": 1858.066686661914
+      }
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 305.7448281911202,
+      "mean_ttft_ms": 1455.9124757586787,
+      "mean_tpot_ms": 27.892077017010465,
+      "input_tok_s": 19559.316948647844,
+      "output_tok_s": 2444.9146185809805,
+      "valid": true,
+      "eligible": true,
+      "latency": {
+        "mean_ms": 27.892077017010465,
+        "p50_ms": 24.813621930590486,
+        "p95_ms": 43.1301886959362
+      }
+    }
+  },
+  "native_validation": "runs/gdn-native-worker-20261209T043226Z-aITpB3",
+  "mtp_audit": {
+    "requests": 73,
+    "prompt_tokens": 512,
+    "generated_tokens": 9344,
+    "concurrency": 73
+  },
+  "mtp_audit_dispatch": [
+    "RSI Qwen4 MTP fused greedy head same-batch audit for 80 rows",
+    "RSI Qwen4 MTP fused greedy head same-batch audit for 73 rows"
+  ],
+  "mtp_dispatch": [
+    "RSI Qwen4 MTP fused greedy head fast path for 80 rows",
+    "RSI Qwen4 MTP fused greedy head fast path for 73 rows"
+  ],
+  "scope": "sm_120a single-GPU BF16 greedy MTP draft head, 73 or 80 rows"
+}

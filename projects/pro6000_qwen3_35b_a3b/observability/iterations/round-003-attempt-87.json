@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-87",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T09:29:02.2602183+00:00",
+  "title": "修复 V2 int64 请求映射与 CUDA 提交类型",
+  "summary": "真实批次只有两个较早边界状态不匹配。修正 CUDA 对 V2 请求索引的读法后，8 步和 43 个边界状态的隔离回归通过。",
+  "workload": "GPU 0，Sigmoid CUDA，73 活跃请求加 3 个填充行，稀疏 int64 请求槽。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "已提交同批真实服务复测，校验通过才继续正式 Prefill 与 Decode 严格配对。",
+  "limitations": "本条的逐元素回归使用合成的设备张量，真实复测另行记录。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-v2-mapping-diagnosis.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-cuda-int64-mapping.json"
+  ]
+}

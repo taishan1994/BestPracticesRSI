@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-72",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:45:28.4638344+00:00",
+  "title": "PLE UVA 组包 4 行/CTA · Decode",
+  "summary": "Decode 吞吐比同种子原版变化 -1.11%。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2238.5906498686186,
+    "throughput_tok_s": 2238.5906498686186,
+    "tpot_ms": 30.52026448975957
+  },
+  "decision": "平均 TPOT 超出门限，服务暂沿用原 lookup。",
+  "limitations": "GPU 0 同种子单次配对，CUDA kernel 归因使用独立画像。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-ple-pack4-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json"
+  ]
+}

@@ -1,23 +1,86 @@
 {
-  "description": "FA4 PR3109 与 PR3132 · RTX PRO 6000 SE · 2026-11-23 归档",
-  "note": "按场景计算几何平均，基线为 PR3109 的对应耗时。两阶段使用不同精度口径。",
-  "stages": ["同精度", "FP8 跨精度"],
+  "description": "FA4 PR3109 · WeaveProfiler 优化",
+  "note": "两条曲线都以冻结的 PR3109 原版（0646438）为 1.00×，使用 RTX PRO 6000 Blackwell SE GPU 1。每个场景用前后两次原版的中位时延均值除以候选中位时延，Prefill 和 Decode 分别取几何平均。PR3109 与 PR3132 的历史对照可在轮次表查询。",
+  "stages": [
+    "R0 原版",
+    "R2 全量",
+    "R3 全量",
+    "R4 全量",
+    "R5 全量",
+    "R6 全量"
+  ],
   "tracks": [
     {
-      "metric": "relative_speedup",
-      "description": "Forward · 165 场景 · PR3109 / PR3132 耗时",
       "points": [
-        {"id": "archive-same-forward", "label": "165 项"},
-        {"id": "archive-fp8-forward", "label": "165 项"}
-      ]
+        {
+          "id": "weave-gpu1-baseline-prefill",
+          "operation": "冻结 PR #3109，候选前后测原版。",
+          "label": "原版"
+        },
+        {
+          "id": "weave-gpu1-r2-prefill",
+          "operation": "D128 连续 KV 使用单 QK 累加器，减少同时存活的 QK fragment。",
+          "label": "165 项"
+        },
+        {
+          "id": "weave-gpu1-r3-prefill",
+          "label": "165 项",
+          "operation": "D256 滑窗 GQA/MQA 使用 64×32 tile，恢复 D128 原版 QK 流水线。"
+        },
+        {
+          "id": "weave-gpu1-r4-prefill",
+          "label": "165 项",
+          "operation": "沿用 R3 的 D256 滑窗 64×32 tile。"
+        },
+        {
+          "id": "weave-gpu1-r5-prefill",
+          "label": "165 项",
+          "operation": "沿用 D256 滑窗分块，为已确认的 D96 MHA 1024 滑窗批次启用双 QK 流水。"
+        },
+        {
+          "id": "weave-gpu1-r6-prefill",
+          "label": "165 项",
+          "operation": "保留 D256 滑窗分块。D96 的 64×64 分块由计算 warp 搬运 K/V，省去独立的 DMA warp。"
+        }
+      ],
+      "metric": "relative_speedup",
+      "description": "Prefill · 165 场景 · 几何平均加速比"
     },
     {
-      "metric": "relative_speedup",
-      "description": "Decode · 120 场景 · PR3109 / PR3132 耗时",
       "points": [
-        {"id": "archive-same-decode", "label": "120 项"},
-        {"id": "archive-fp8-decode", "label": "120 项"}
-      ]
+        {
+          "id": "weave-gpu1-baseline-decode",
+          "operation": "冻结 PR #3109，候选前后测原版。",
+          "label": "原版"
+        },
+        {
+          "id": "weave-gpu1-r2-decode",
+          "operation": "D256 变长请求启用动态分片预算，并收紧 D64 单请求 4K 分页 KV 的分片粒度。",
+          "label": "120 项"
+        },
+        {
+          "id": "weave-gpu1-r3-decode",
+          "label": "120 项",
+          "operation": "保留动态分片，单请求 BF16 4K 的 D64/D128 使用按 query/head 并行的合并核。"
+        },
+        {
+          "id": "weave-gpu1-r4-decode",
+          "label": "120 项",
+          "operation": "沿用 R3 的动态分片与合并，连续 BF16 512 KV 的指定大批次使用单 CTA GQA。"
+        },
+        {
+          "id": "weave-gpu1-r5-decode",
+          "label": "120 项",
+          "operation": "沿用 R4 动态分片、合并与短 KV 数据流。"
+        },
+        {
+          "id": "weave-gpu1-r6-decode",
+          "label": "120 项",
+          "operation": "保留 R4 动态分片、合并与大批次短 KV 数据流。B1/B8 D64/D128 单 token GQA 在 512/4K KV 上使用 128-token 固定块。"
+        }
+      ],
+      "metric": "relative_speedup",
+      "description": "Decode · 120 场景 · 几何平均加速比"
     }
   ]
 }

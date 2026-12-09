@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-113",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-09T03:46:41.791395+00:00",
+  "title": "HC 融合上投影宽分块 · Decode",
+  "summary": "在不少于 8,192 行的 SM120 融合路径，将 N 分块从 128 增至 256，流水线阶段从 4 减至 3。与 R25 同种子对比，吞吐 2,416.16 → 2,432.58 token/s（+0.68%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，种子 1021，730 条正式请求。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2432.5797744782135,
+    "throughput_tok_s": 2432.5797744782135,
+    "tpot_ms": 28.02320768954403
+  },
+  "decision": "平均 TPOT 达标，本轮吞吐较 R25 +0.68%。",
+  "limitations": "同种子单次配对，关闭逐元素诊断，前缀缓存新增命中为零。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-large-tile-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-large-tile-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-sm120-tiles-r26.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-up-gate-decode-service.json"
+  ]
+}

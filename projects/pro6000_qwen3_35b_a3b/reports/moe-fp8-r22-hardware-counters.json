@@ -1,0 +1,105 @@
+{
+  "run": "runs/moe-real-routing-counters-20261209T021842Z-5b4ooV",
+  "route": "p50-step11-layer29",
+  "active_experts": 138,
+  "logical_model_rows": 292,
+  "counters": [
+    {
+      "projection": "up",
+      "variant": "reference",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 256,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "aligned_rows": 3728,
+      "ctas": 3136,
+      "duration_ns": 201504,
+      "dram_read_bytes": 289501696,
+      "dram_write_bytes": 6788608,
+      "dram_peak_sustained_pct": 92.12,
+      "tensor_active_pct": 8.42,
+      "active_warps_pct": 29.7,
+      "l2_read_hit_pct": 45.17,
+      "active_expert_weight_bytes_once": 289406976,
+      "observed_dram_gb_s": 1470.3941559472764,
+      "useful_tflop_s": 48.62381959663332
+    },
+    {
+      "projection": "up",
+      "variant": "candidate",
+      "config": {
+        "BLOCK_SIZE_M": 8,
+        "BLOCK_SIZE_N": 256,
+        "BLOCK_SIZE_K": 256,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "aligned_rows": 2920,
+      "ctas": 2112,
+      "duration_ns": 204352,
+      "dram_read_bytes": 289574144,
+      "dram_write_bytes": 7322880,
+      "dram_peak_sustained_pct": 91.04,
+      "tensor_active_pct": 13.17,
+      "active_warps_pct": 16.06,
+      "l2_read_hit_pct": 63.11,
+      "active_expert_weight_bytes_once": 289406976,
+      "observed_dram_gb_s": 1452.8706545568432,
+      "useful_tflop_s": 47.94616222987786
+    },
+    {
+      "projection": "down",
+      "variant": "reference",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 256,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "aligned_rows": 3728,
+      "ctas": 6272,
+      "duration_ns": 104800,
+      "dram_read_bytes": 145012736,
+      "dram_write_bytes": 6422784,
+      "dram_peak_sustained_pct": 90.58,
+      "tensor_active_pct": 8.17,
+      "active_warps_pct": 31.89,
+      "l2_read_hit_pct": 53.51,
+      "active_expert_weight_bytes_once": 144703488,
+      "observed_dram_gb_s": 1444.9954198473283,
+      "useful_tflop_s": 46.745678167938934
+    },
+    {
+      "projection": "down",
+      "variant": "candidate",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "aligned_rows": 3728,
+      "ctas": 6272,
+      "duration_ns": 103936,
+      "dram_read_bytes": 145026560,
+      "dram_write_bytes": 6384640,
+      "dram_peak_sustained_pct": 91.32,
+      "tensor_active_pct": 8.31,
+      "active_warps_pct": 47.24,
+      "l2_read_hit_pct": 54.95,
+      "active_expert_weight_bytes_once": 144703488,
+      "observed_dram_gb_s": 1456.7733990147783,
+      "useful_tflop_s": 47.13426600985222
+    }
+  ],
+  "capture": "one profiled graph replay per case, local GPU-cache and clocks uncontrolled"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-68",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T07:22:35.9190542+00:00",
+  "title": "共享专家辅助 stream 上限 384 · Prefill",
+  "summary": "Prefill 吞吐比同配置同种子对照变化 -0.85%。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，种子 1021，80 条正式请求。",
+  "metrics": {
+    "ttft_ms": 1931.807527539786,
+    "input_tok_s_per_gpu": 32784.364402313025,
+    "throughput_tok_s": 32784.364402313025
+  },
+  "decision": "平均 TTFT 达标，吞吐小幅下降。",
+  "limitations": "GPU 0，同种子单轮固定长度，stream 活动由另行画像确认。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-shared-stream384.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-c73-single.json"
+  ]
+}

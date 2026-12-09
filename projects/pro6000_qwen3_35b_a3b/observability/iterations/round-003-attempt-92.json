@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-92",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T10:02:29.0790740+00:00",
+  "title": "R18 匹配稳态稠密对照与增量写回",
+  "summary": "同形状 32 步中，GDN GPU 累计 242.97→176.12 ms，下降 27.51%。GPU 活动跨度下降 5.02%。",
+  "workload": "GPU 0，两个画像均为 73 请求与 292 调度 token 的纯 Decode，捕获 32 步。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "下一项隔离实验比较 30 层独立提交和合并提交，验证 GPU 及主机入队差异。",
+  "limitations": "GPU 时间线为独立诊断，同口径正式吞吐见 R18 Prefill 和 Decode。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-delta-profile.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-dense-profile.json"
+  ]
+}

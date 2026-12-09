@@ -1,0 +1,2586 @@
+{
+  "phases": [
+    {
+      "phase": "prefill",
+      "completed": 165,
+      "geomean_speedup": 1.0073482040866644,
+      "rows": [
+        {
+          "id": "bfloat16-d128-gqa-s2048-causal",
+          "baseline_us": 422.8448152542114,
+          "candidate_us": 421.5680122375488,
+          "baseline_first_us": 423.6480236053467,
+          "baseline_repeat_us": 422.0416069030762,
+          "speedup": 1.0030286999478109,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-s2048-global",
+          "baseline_us": 771.8143939971924,
+          "candidate_us": 773.5551834106445,
+          "baseline_first_us": 770.195198059082,
+          "baseline_repeat_us": 773.4335899353027,
+          "speedup": 0.9977496247833582,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-s2048-local1024",
+          "baseline_us": 327.83039808273315,
+          "candidate_us": 325.92639923095703,
+          "baseline_first_us": 327.2831916809082,
+          "baseline_repeat_us": 328.3776044845581,
+          "speedup": 1.0058418061754701,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-s512-causal",
+          "baseline_us": 151.66399478912354,
+          "candidate_us": 151.36640071868896,
+          "baseline_first_us": 152.28159427642822,
+          "baseline_repeat_us": 151.04639530181885,
+          "speedup": 1.0019660510458173,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-s512-global",
+          "baseline_us": 232.0896029472351,
+          "candidate_us": 231.38558864593506,
+          "baseline_first_us": 231.9551944732666,
+          "baseline_repeat_us": 232.2240114212036,
+          "speedup": 1.003042602201027,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-s512-local1024",
+          "baseline_us": 146.30720019340515,
+          "candidate_us": 146.27200365066528,
+          "baseline_first_us": 146.4576005935669,
+          "baseline_repeat_us": 146.1567997932434,
+          "speedup": 1.0002406239188733,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-s8192-causal",
+          "baseline_us": 1453.276777267456,
+          "candidate_us": 1439.3471717834473,
+          "baseline_first_us": 1445.2927589416504,
+          "baseline_repeat_us": 1461.2607955932617,
+          "speedup": 1.009677724566443,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-s8192-global",
+          "baseline_us": 2860.1344108581543,
+          "candidate_us": 2840.377616882324,
+          "baseline_first_us": 2842.451286315918,
+          "baseline_repeat_us": 2877.8175354003906,
+          "speedup": 1.006955692742543,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-s8192-local1024",
+          "baseline_us": 408.2144021987915,
+          "candidate_us": 407.9103946685791,
+          "baseline_first_us": 408.1791877746582,
+          "baseline_repeat_us": 408.2496166229248,
+          "speedup": 1.000745280174729,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-gqa-varlen-causal",
+          "baseline_us": 1012.8511905670166,
+          "candidate_us": 1016.6080474853516,
+          "baseline_first_us": 1009.7023963928223,
+          "baseline_repeat_us": 1015.9999847412109,
+          "speedup": 0.996304517825107,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s2048-causal",
+          "baseline_us": 426.48959159851074,
+          "candidate_us": 426.9887924194336,
+          "baseline_first_us": 425.3119945526123,
+          "baseline_repeat_us": 427.6671886444092,
+          "speedup": 0.9988308807402315,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s2048-global",
+          "baseline_us": 762.5887870788574,
+          "candidate_us": 761.1519813537598,
+          "baseline_first_us": 759.0015888214111,
+          "baseline_repeat_us": 766.1759853363037,
+          "speedup": 1.001887672580898,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s2048-local1024",
+          "baseline_us": 341.3375973701477,
+          "candidate_us": 341.2992000579834,
+          "baseline_first_us": 339.68000411987305,
+          "baseline_repeat_us": 342.99519062042236,
+          "speedup": 1.0001125033757998,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s512-causal",
+          "baseline_us": 196.3263988494873,
+          "candidate_us": 196.5567946434021,
+          "baseline_first_us": 195.74400186538696,
+          "baseline_repeat_us": 196.90879583358765,
+          "speedup": 0.9988278411116096,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s512-global",
+          "baseline_us": 233.67999792099,
+          "candidate_us": 232.94079303741455,
+          "baseline_first_us": 233.57439041137695,
+          "baseline_repeat_us": 233.78560543060303,
+          "speedup": 1.0031733595216905,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s512-local1024",
+          "baseline_us": 196.35519981384277,
+          "candidate_us": 196.76159620285034,
+          "baseline_first_us": 196.08960151672363,
+          "baseline_repeat_us": 196.6207981109619,
+          "speedup": 0.9979345746484564,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s8192-causal",
+          "baseline_us": 1463.2927894592285,
+          "candidate_us": 1447.6736068725586,
+          "baseline_first_us": 1451.5007972717285,
+          "baseline_repeat_us": 1475.0847816467285,
+          "speedup": 1.0107891602862142,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s8192-global",
+          "baseline_us": 2915.1488304138184,
+          "candidate_us": 2877.414321899414,
+          "baseline_first_us": 2893.484878540039,
+          "baseline_repeat_us": 2936.8127822875977,
+          "speedup": 1.0131140337445375,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-s8192-local1024",
+          "baseline_us": 410.1344108581543,
+          "candidate_us": 407.94239044189453,
+          "baseline_first_us": 408.6656093597412,
+          "baseline_repeat_us": 411.6032123565674,
+          "speedup": 1.0053733577770265,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mha-varlen-causal",
+          "baseline_us": 1020.806360244751,
+          "candidate_us": 1023.9551544189453,
+          "baseline_first_us": 1018.6623573303223,
+          "baseline_repeat_us": 1022.9503631591797,
+          "speedup": 0.9969248710154879,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s2048-causal",
+          "baseline_us": 412.23039627075195,
+          "candidate_us": 406.7840099334717,
+          "baseline_first_us": 417.5039768218994,
+          "baseline_repeat_us": 406.9568157196045,
+          "speedup": 1.0133888899373675,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s2048-global",
+          "baseline_us": 733.8719844818115,
+          "candidate_us": 729.0495872497559,
+          "baseline_first_us": 734.1695785522461,
+          "baseline_repeat_us": 733.574390411377,
+          "speedup": 1.0066146354327523,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s2048-local1024",
+          "baseline_us": 320.8288073539734,
+          "candidate_us": 317.2096014022827,
+          "baseline_first_us": 322.00961112976074,
+          "baseline_repeat_us": 319.64800357818604,
+          "speedup": 1.011409509471628,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s512-causal",
+          "baseline_us": 137.78240084648132,
+          "candidate_us": 134.15039777755737,
+          "baseline_first_us": 140.9983992576599,
+          "baseline_repeat_us": 134.56640243530273,
+          "speedup": 1.0270741133018957,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s512-global",
+          "baseline_us": 223.76320362091064,
+          "candidate_us": 220.33278942108154,
+          "baseline_first_us": 226.65600776672363,
+          "baseline_repeat_us": 220.87039947509766,
+          "speedup": 1.0155692405512697,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s512-local1024",
+          "baseline_us": 138.62719535827637,
+          "candidate_us": 135.37919521331787,
+          "baseline_first_us": 141.6767954826355,
+          "baseline_repeat_us": 135.57759523391724,
+          "speedup": 1.0239918706847133,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s8192-causal",
+          "baseline_us": 1441.536045074463,
+          "candidate_us": 1429.6640396118164,
+          "baseline_first_us": 1432.0704460144043,
+          "baseline_repeat_us": 1451.0016441345215,
+          "speedup": 1.0083040526541256,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s8192-global",
+          "baseline_us": 2825.1328468322754,
+          "candidate_us": 2804.4288635253906,
+          "baseline_first_us": 2783.942413330078,
+          "baseline_repeat_us": 2866.3232803344727,
+          "speedup": 1.0073826024172559,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-s8192-local1024",
+          "baseline_us": 400.0383973121643,
+          "candidate_us": 395.9104061126709,
+          "baseline_first_us": 403.41758728027344,
+          "baseline_repeat_us": 396.6592073440552,
+          "speedup": 1.0104265791849851,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d128-mqa-varlen-causal",
+          "baseline_us": 1006.9472312927246,
+          "candidate_us": 1012.889575958252,
+          "baseline_first_us": 1001.689624786377,
+          "baseline_repeat_us": 1012.2048377990723,
+          "speedup": 0.9941332749328519,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s2048-causal",
+          "baseline_us": 601.6799926757812,
+          "candidate_us": 597.9328155517578,
+          "baseline_first_us": 601.5552043914795,
+          "baseline_repeat_us": 601.804780960083,
+          "speedup": 1.0062668865574231,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s2048-global",
+          "baseline_us": 1107.2319984436035,
+          "candidate_us": 1099.392032623291,
+          "baseline_first_us": 1104.9792289733887,
+          "baseline_repeat_us": 1109.4847679138184,
+          "speedup": 1.0071311830426908,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s2048-local1024",
+          "baseline_us": 474.7551918029785,
+          "candidate_us": 474.6111869812012,
+          "baseline_first_us": 474.3743896484375,
+          "baseline_repeat_us": 475.13599395751953,
+          "speedup": 1.000303416408478,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s512-causal",
+          "baseline_us": 221.26080989837646,
+          "candidate_us": 221.779203414917,
+          "baseline_first_us": 221.3184118270874,
+          "baseline_repeat_us": 221.20320796966553,
+          "speedup": 0.997662569309663,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s512-global",
+          "baseline_us": 351.4303922653198,
+          "candidate_us": 349.8687982559204,
+          "baseline_first_us": 351.78239345550537,
+          "baseline_repeat_us": 351.0783910751343,
+          "speedup": 1.0044633703181989,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s512-local1024",
+          "baseline_us": 223.40799570083618,
+          "candidate_us": 223.44961166381836,
+          "baseline_first_us": 224.15359020233154,
+          "baseline_repeat_us": 222.66240119934082,
+          "speedup": 0.9998137568346067,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s8192-causal",
+          "baseline_us": 2093.3151245117188,
+          "candidate_us": 2084.012794494629,
+          "baseline_first_us": 2067.59033203125,
+          "baseline_repeat_us": 2119.0399169921875,
+          "speedup": 1.0044636626232162,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s8192-global",
+          "baseline_us": 4332.671928405762,
+          "candidate_us": 4309.280014038086,
+          "baseline_first_us": 4273.996734619141,
+          "baseline_repeat_us": 4391.347122192383,
+          "speedup": 1.0054282651142357,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-gqa-s8192-local1024",
+          "baseline_us": 574.8863935470581,
+          "candidate_us": 574.022388458252,
+          "baseline_first_us": 573.2863903045654,
+          "baseline_repeat_us": 576.4863967895508,
+          "speedup": 1.0015051766380172,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s2048-causal",
+          "baseline_us": 626.8448114395142,
+          "candidate_us": 626.0159969329834,
+          "baseline_first_us": 625.7152080535889,
+          "baseline_repeat_us": 627.9744148254395,
+          "speedup": 1.001323951002197,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s2048-global",
+          "baseline_us": 1092.0063972473145,
+          "candidate_us": 1087.5776290893555,
+          "baseline_first_us": 1083.8335990905762,
+          "baseline_repeat_us": 1100.1791954040527,
+          "speedup": 1.0040721398082335,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s2048-local1024",
+          "baseline_us": 519.3536043167114,
+          "candidate_us": 521.0559844970703,
+          "baseline_first_us": 517.523193359375,
+          "baseline_repeat_us": 521.1840152740479,
+          "speedup": 0.9967328267383743,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s512-causal",
+          "baseline_us": 292.8544044494629,
+          "candidate_us": 292.8447961807251,
+          "baseline_first_us": 292.6784038543701,
+          "baseline_repeat_us": 293.03040504455566,
+          "speedup": 1.0000328101057732,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s512-global",
+          "baseline_us": 343.3727979660034,
+          "candidate_us": 344.62080001831055,
+          "baseline_first_us": 342.70079135894775,
+          "baseline_repeat_us": 344.0448045730591,
+          "speedup": 0.9963786223807709,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s512-local1024",
+          "baseline_us": 293.0111885070801,
+          "candidate_us": 292.85120964050293,
+          "baseline_first_us": 292.61438846588135,
+          "baseline_repeat_us": 293.4079885482788,
+          "speedup": 1.0005462803680187,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s8192-causal",
+          "baseline_us": 2155.4368019104004,
+          "candidate_us": 2149.7472763061523,
+          "baseline_first_us": 2134.841537475586,
+          "baseline_repeat_us": 2176.032066345215,
+          "speedup": 1.002646602075954,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s8192-global",
+          "baseline_us": 4350.614356994629,
+          "candidate_us": 4324.652862548828,
+          "baseline_first_us": 4284.204864501953,
+          "baseline_repeat_us": 4417.023849487305,
+          "speedup": 1.0060031395052826,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mha-s8192-local1024",
+          "baseline_us": 630.1183938980103,
+          "candidate_us": 628.3135890960693,
+          "baseline_first_us": 627.5775909423828,
+          "baseline_repeat_us": 632.6591968536377,
+          "speedup": 1.0028724586468636,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s2048-causal",
+          "baseline_us": 599.1487979888916,
+          "candidate_us": 598.956823348999,
+          "baseline_first_us": 598.6176013946533,
+          "baseline_repeat_us": 599.6799945831299,
+          "speedup": 1.0003205149894097,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s2048-global",
+          "baseline_us": 1070.0255870819092,
+          "candidate_us": 1067.9424285888672,
+          "baseline_first_us": 1062.8479957580566,
+          "baseline_repeat_us": 1077.2031784057617,
+          "speedup": 1.0019506280837578,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s2048-local1024",
+          "baseline_us": 474.0959882736206,
+          "candidate_us": 474.6431827545166,
+          "baseline_first_us": 473.2351779937744,
+          "baseline_repeat_us": 474.9567985534668,
+          "speedup": 0.9988471456016277,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s512-causal",
+          "baseline_us": 216.97920560836792,
+          "candidate_us": 218.28479766845703,
+          "baseline_first_us": 216.46080017089844,
+          "baseline_repeat_us": 217.4976110458374,
+          "speedup": 0.9940188594256935,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s512-global",
+          "baseline_us": 362.6752018928528,
+          "candidate_us": 363.5200023651123,
+          "baseline_first_us": 362.4768018722534,
+          "baseline_repeat_us": 362.87360191345215,
+          "speedup": 0.9976760550540187,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s512-local1024",
+          "baseline_us": 215.75679779052734,
+          "candidate_us": 217.22240447998047,
+          "baseline_first_us": 215.14880657196045,
+          "baseline_repeat_us": 216.36478900909424,
+          "speedup": 0.9932529671929481,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s8192-causal",
+          "baseline_us": 2084.508800506592,
+          "candidate_us": 2078.4896850585938,
+          "baseline_first_us": 2057.734489440918,
+          "baseline_repeat_us": 2111.2831115722656,
+          "speedup": 1.0028959082603426,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s8192-global",
+          "baseline_us": 4304.323196411133,
+          "candidate_us": 4291.353607177734,
+          "baseline_first_us": 4241.408157348633,
+          "baseline_repeat_us": 4367.238235473633,
+          "speedup": 1.0030222606712496,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d192-mqa-s8192-local1024",
+          "baseline_us": 573.4303951263428,
+          "candidate_us": 572.8896141052246,
+          "baseline_first_us": 570.7776069641113,
+          "baseline_repeat_us": 576.0831832885742,
+          "speedup": 1.0009439532639508,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-gqa-s2048-causal",
+          "baseline_us": 454.0704011917114,
+          "candidate_us": 454.4384002685547,
+          "baseline_first_us": 453.6320209503174,
+          "baseline_repeat_us": 454.50878143310547,
+          "speedup": 0.999190211309991,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-gqa-s2048-global",
+          "baseline_us": 822.59521484375,
+          "candidate_us": 822.7007865905762,
+          "baseline_first_us": 821.3312149047852,
+          "baseline_repeat_us": 823.8592147827148,
+          "speedup": 0.9998716766185873,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-gqa-s2048-local1024",
+          "baseline_us": 387.7311944961548,
+          "candidate_us": 357.094407081604,
+          "baseline_first_us": 398.06079864501953,
+          "baseline_repeat_us": 377.40159034729004,
+          "speedup": 1.085794643676818,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bfloat16-d256-gqa-s512-causal",
+          "baseline_us": 170.415997505188,
+          "candidate_us": 166.20800495147705,
+          "baseline_first_us": 174.399995803833,
+          "baseline_repeat_us": 166.43199920654297,
+          "speedup": 1.0253176286842467,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-gqa-s512-global",
+          "baseline_us": 264.0511989593506,
+          "candidate_us": 258.93120765686035,
+          "baseline_first_us": 270.00958919525146,
+          "baseline_repeat_us": 258.0928087234497,
+          "speedup": 1.0197735581926275,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-gqa-s512-local1024",
+          "baseline_us": 176.37119889259338,
+          "candidate_us": 172.04480171203613,
+          "baseline_first_us": 180.67840337753296,
+          "baseline_repeat_us": 172.0639944076538,
+          "speedup": 1.0251469218337597,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-gqa-s8192-causal",
+          "baseline_us": 1577.510404586792,
+          "candidate_us": 1581.599998474121,
+          "baseline_first_us": 1568.0768013000488,
+          "baseline_repeat_us": 1586.9440078735352,
+          "speedup": 0.9974142678987894,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-gqa-s8192-global",
+          "baseline_us": 3204.6688079833984,
+          "candidate_us": 3232.0064544677734,
+          "baseline_first_us": 3175.270462036133,
+          "baseline_repeat_us": 3234.067153930664,
+          "speedup": 0.9915415866677542,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-gqa-s8192-local1024",
+          "baseline_us": 459.7055912017822,
+          "candidate_us": 437.6768112182617,
+          "baseline_first_us": 458.91199111938477,
+          "baseline_repeat_us": 460.4991912841797,
+          "speedup": 1.050331156275344,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bfloat16-d256-mha-s2048-causal",
+          "baseline_us": 476.98559761047363,
+          "candidate_us": 463.73119354248047,
+          "baseline_first_us": 489.69597816467285,
+          "baseline_repeat_us": 464.2752170562744,
+          "speedup": 1.0285820843034985,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mha-s2048-global",
+          "baseline_us": 828.8159847259521,
+          "candidate_us": 826.8671989440918,
+          "baseline_first_us": 824.4607925415039,
+          "baseline_repeat_us": 833.1711769104004,
+          "speedup": 1.0023568304370387,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mha-s2048-local1024",
+          "baseline_us": 389.22239542007446,
+          "candidate_us": 388.5184049606323,
+          "baseline_first_us": 391.19999408721924,
+          "baseline_repeat_us": 387.2447967529297,
+          "speedup": 1.0018119874128317,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mha-s512-causal",
+          "baseline_us": 200.7200062274933,
+          "candidate_us": 199.782395362854,
+          "baseline_first_us": 201.67040824890137,
+          "baseline_repeat_us": 199.7696042060852,
+          "speedup": 1.0046931605907334,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mha-s512-global",
+          "baseline_us": 262.6112103462219,
+          "candidate_us": 257.0175886154175,
+          "baseline_first_us": 268.2176113128662,
+          "baseline_repeat_us": 257.00480937957764,
+          "speedup": 1.0217635756406318,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mha-s512-local1024",
+          "baseline_us": 202.74879932403564,
+          "candidate_us": 201.44639015197754,
+          "baseline_first_us": 204.10239696502686,
+          "baseline_repeat_us": 201.39520168304443,
+          "speedup": 1.0064652892070964,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mha-s8192-causal",
+          "baseline_us": 1602.799940109253,
+          "candidate_us": 1604.640007019043,
+          "baseline_first_us": 1591.385555267334,
+          "baseline_repeat_us": 1614.2143249511719,
+          "speedup": 0.9988532836637868,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mha-s8192-global",
+          "baseline_us": 3247.305679321289,
+          "candidate_us": 3248.767852783203,
+          "baseline_first_us": 3210.553741455078,
+          "baseline_repeat_us": 3284.0576171875,
+          "speedup": 0.9995499298416594,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mha-s8192-local1024",
+          "baseline_us": 476.1120080947876,
+          "candidate_us": 476.14078521728516,
+          "baseline_first_us": 475.28319358825684,
+          "baseline_repeat_us": 476.94082260131836,
+          "speedup": 0.9999395617359592,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mqa-s2048-causal",
+          "baseline_us": 455.6256055831909,
+          "candidate_us": 450.9823799133301,
+          "baseline_first_us": 459.3088150024414,
+          "baseline_repeat_us": 451.94239616394043,
+          "speedup": 1.0102958028443443,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mqa-s2048-global",
+          "baseline_us": 826.2463569641113,
+          "candidate_us": 816.0767555236816,
+          "baseline_first_us": 835.5327606201172,
+          "baseline_repeat_us": 816.9599533081055,
+          "speedup": 1.0124615746884051,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mqa-s2048-local1024",
+          "baseline_us": 386.6688013076782,
+          "candidate_us": 353.3888101577759,
+          "baseline_first_us": 398.38719367980957,
+          "baseline_repeat_us": 374.9504089355469,
+          "speedup": 1.0941738679700808,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bfloat16-d256-mqa-s512-causal",
+          "baseline_us": 169.82719898223877,
+          "candidate_us": 164.60800170898438,
+          "baseline_first_us": 175.01440048217773,
+          "baseline_repeat_us": 164.6399974822998,
+          "speedup": 1.0317068260295241,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mqa-s512-global",
+          "baseline_us": 266.62399768829346,
+          "candidate_us": 261.31200790405273,
+          "baseline_first_us": 272.43518829345703,
+          "baseline_repeat_us": 260.8128070831299,
+          "speedup": 1.0203281503473471,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mqa-s512-local1024",
+          "baseline_us": 175.74399709701538,
+          "candidate_us": 170.36160230636597,
+          "baseline_first_us": 181.01119995117188,
+          "baseline_repeat_us": 170.4767942428589,
+          "speedup": 1.0315939432230163,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mqa-s8192-causal",
+          "baseline_us": 1571.8303680419922,
+          "candidate_us": 1578.3616065979004,
+          "baseline_first_us": 1567.3855781555176,
+          "baseline_repeat_us": 1576.2751579284668,
+          "speedup": 0.9958620137941735,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mqa-s8192-global",
+          "baseline_us": 3183.9552879333496,
+          "candidate_us": 3225.7022857666016,
+          "baseline_first_us": 3157.792091369629,
+          "baseline_repeat_us": 3210.1184844970703,
+          "speedup": 0.9870580127566452,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d256-mqa-s8192-local1024",
+          "baseline_us": 457.5488090515137,
+          "candidate_us": 434.42559242248535,
+          "baseline_first_us": 457.4079990386963,
+          "baseline_repeat_us": 457.68961906433105,
+          "speedup": 1.053227105014892,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bfloat16-d64-gqa-s2048-causal",
+          "baseline_us": 391.6896104812622,
+          "candidate_us": 390.42561054229736,
+          "baseline_first_us": 390.9248113632202,
+          "baseline_repeat_us": 392.4544095993042,
+          "speedup": 1.0032374923796858,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-gqa-s2048-global",
+          "baseline_us": 740.556812286377,
+          "candidate_us": 737.6832008361816,
+          "baseline_first_us": 739.1808032989502,
+          "baseline_repeat_us": 741.9328212738037,
+          "speedup": 1.0038954546435896,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-gqa-s2048-local1024",
+          "baseline_us": 308.57919454574585,
+          "candidate_us": 307.65440464019775,
+          "baseline_first_us": 308.3967924118042,
+          "baseline_repeat_us": 308.7615966796875,
+          "speedup": 1.0030059374791973,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-gqa-s512-causal",
+          "baseline_us": 146.07040286064148,
+          "candidate_us": 146.63039445877075,
+          "baseline_first_us": 146.4128017425537,
+          "baseline_repeat_us": 145.72800397872925,
+          "speedup": 0.9961809309713974,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-gqa-s512-global",
+          "baseline_us": 219.19680833816528,
+          "candidate_us": 219.44959163665771,
+          "baseline_first_us": 219.0272092819214,
+          "baseline_repeat_us": 219.36640739440918,
+          "speedup": 0.9988481031265214,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-gqa-s512-local1024",
+          "baseline_us": 135.87200045585632,
+          "candidate_us": 134.56000089645386,
+          "baseline_first_us": 137.2864007949829,
+          "baseline_repeat_us": 134.45760011672974,
+          "speedup": 1.0097502939258456,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-gqa-s8192-causal",
+          "baseline_us": 1441.3343906402588,
+          "candidate_us": 1425.5488395690918,
+          "baseline_first_us": 1436.2624168395996,
+          "baseline_repeat_us": 1446.406364440918,
+          "speedup": 1.0110733148055022,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-gqa-s8192-global",
+          "baseline_us": 2926.480007171631,
+          "candidate_us": 2900.7808685302734,
+          "baseline_first_us": 2901.919937133789,
+          "baseline_repeat_us": 2951.0400772094727,
+          "speedup": 1.0088593864225182,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-gqa-s8192-local1024",
+          "baseline_us": 380.8160066604614,
+          "candidate_us": 379.73759174346924,
+          "baseline_first_us": 380.6080102920532,
+          "baseline_repeat_us": 381.02400302886963,
+          "speedup": 1.0028398950760733,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s2048-causal",
+          "baseline_us": 417.139196395874,
+          "candidate_us": 414.18237686157227,
+          "baseline_first_us": 418.4895992279053,
+          "baseline_repeat_us": 415.7887935638428,
+          "speedup": 1.0071389313005221,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s2048-global",
+          "baseline_us": 744.755220413208,
+          "candidate_us": 739.5455837249756,
+          "baseline_first_us": 743.6672210693359,
+          "baseline_repeat_us": 745.8432197570801,
+          "speedup": 1.00704437536087,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s2048-local1024",
+          "baseline_us": 340.9183979034424,
+          "candidate_us": 338.80319595336914,
+          "baseline_first_us": 342.7648067474365,
+          "baseline_repeat_us": 339.07198905944824,
+          "speedup": 1.0062431581972573,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s512-causal",
+          "baseline_us": 190.5791997909546,
+          "candidate_us": 189.99040126800537,
+          "baseline_first_us": 190.9567952156067,
+          "baseline_repeat_us": 190.2016043663025,
+          "speedup": 1.0030990961596984,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s512-global",
+          "baseline_us": 221.12959623336792,
+          "candidate_us": 220.85120677947998,
+          "baseline_first_us": 221.75359725952148,
+          "baseline_repeat_us": 220.50559520721436,
+          "speedup": 1.0012605294666372,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s512-local1024",
+          "baseline_us": 190.80320000648499,
+          "candidate_us": 190.41919708251953,
+          "baseline_first_us": 191.046404838562,
+          "baseline_repeat_us": 190.55999517440796,
+          "speedup": 1.002016618754038,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s8192-causal",
+          "baseline_us": 1475.868844985962,
+          "candidate_us": 1458.6943626403809,
+          "baseline_first_us": 1471.3408470153809,
+          "baseline_repeat_us": 1480.396842956543,
+          "speedup": 1.0117738731193102,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s8192-global",
+          "baseline_us": 2965.5360221862793,
+          "candidate_us": 2905.683135986328,
+          "baseline_first_us": 2938.764762878418,
+          "baseline_repeat_us": 2992.3072814941406,
+          "speedup": 1.0205985592367883,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mha-s8192-local1024",
+          "baseline_us": 413.7727975845337,
+          "candidate_us": 411.7760181427002,
+          "baseline_first_us": 414.4320011138916,
+          "baseline_repeat_us": 413.1135940551758,
+          "speedup": 1.004849188281629,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s2048-causal",
+          "baseline_us": 383.785605430603,
+          "candidate_us": 381.9967985153198,
+          "baseline_first_us": 383.5776090621948,
+          "baseline_repeat_us": 383.99360179901123,
+          "speedup": 1.0046827798616,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s2048-global",
+          "baseline_us": 732.5407981872559,
+          "candidate_us": 730.9631824493408,
+          "baseline_first_us": 730.1248073577881,
+          "baseline_repeat_us": 734.9567890167236,
+          "speedup": 1.0021582697676081,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s2048-local1024",
+          "baseline_us": 302.1567940711975,
+          "candidate_us": 300.95999240875244,
+          "baseline_first_us": 302.1183967590332,
+          "baseline_repeat_us": 302.1951913833618,
+          "speedup": 1.0039766138112458,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s512-causal",
+          "baseline_us": 128.49920392036438,
+          "candidate_us": 128.51200103759766,
+          "baseline_first_us": 128.5312056541443,
+          "baseline_repeat_us": 128.46720218658447,
+          "speedup": 0.9999004208390659,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s512-global",
+          "baseline_us": 209.5039963722229,
+          "candidate_us": 209.83679294586182,
+          "baseline_first_us": 209.29279327392578,
+          "baseline_repeat_us": 209.71519947052002,
+          "speedup": 0.9984140218263592,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s512-local1024",
+          "baseline_us": 128.7455976009369,
+          "candidate_us": 128.76800298690796,
+          "baseline_first_us": 128.63999605178833,
+          "baseline_repeat_us": 128.85119915008545,
+          "speedup": 0.9998260019146733,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s8192-causal",
+          "baseline_us": 1432.6720237731934,
+          "candidate_us": 1419.6479797363281,
+          "baseline_first_us": 1428.1984329223633,
+          "baseline_repeat_us": 1437.1456146240234,
+          "speedup": 1.0091741362808013,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s8192-global",
+          "baseline_us": 2909.2639923095703,
+          "candidate_us": 2854.9184799194336,
+          "baseline_first_us": 2893.087959289551,
+          "baseline_repeat_us": 2925.44002532959,
+          "speedup": 1.0190357492770408,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d64-mqa-s8192-local1024",
+          "baseline_us": 373.9903926849365,
+          "candidate_us": 372.6144075393677,
+          "baseline_first_us": 373.94559383392334,
+          "baseline_repeat_us": 374.0351915359497,
+          "speedup": 1.0036927856726083,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s2048-causal",
+          "baseline_us": 277.9776096343994,
+          "candidate_us": 277.2671937942505,
+          "baseline_first_us": 277.13921070098877,
+          "baseline_repeat_us": 278.81600856781006,
+          "speedup": 1.0025622066225264,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s2048-global",
+          "baseline_us": 545.7920074462891,
+          "candidate_us": 544.601583480835,
+          "baseline_first_us": 544.9984073638916,
+          "baseline_repeat_us": 546.5856075286865,
+          "speedup": 1.0021858621083057,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s2048-local1024",
+          "baseline_us": 221.24160528182983,
+          "candidate_us": 221.20959758758545,
+          "baseline_first_us": 220.67201137542725,
+          "baseline_repeat_us": 221.81119918823242,
+          "speedup": 1.00014469396714,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s512-causal",
+          "baseline_us": 87.76319921016693,
+          "candidate_us": 88.14719915390015,
+          "baseline_first_us": 87.1999979019165,
+          "baseline_repeat_us": 88.32640051841736,
+          "speedup": 0.9956436512172919,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s512-global",
+          "baseline_us": 146.6816008090973,
+          "candidate_us": 147.2640037536621,
+          "baseline_first_us": 146.4128017425537,
+          "baseline_repeat_us": 146.95039987564087,
+          "speedup": 0.9960451778457753,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s512-local1024",
+          "baseline_us": 88.17600011825562,
+          "candidate_us": 88.4223997592926,
+          "baseline_first_us": 87.91679739952087,
+          "baseline_repeat_us": 88.43520283699036,
+          "speedup": 0.9972133798482313,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s8192-causal",
+          "baseline_us": 1049.5487689971924,
+          "candidate_us": 1042.796802520752,
+          "baseline_first_us": 1046.406364440918,
+          "baseline_repeat_us": 1052.6911735534668,
+          "speedup": 1.0064748630415044,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s8192-global",
+          "baseline_us": 2140.5664443969727,
+          "candidate_us": 2125.6256103515625,
+          "baseline_first_us": 2132.1664810180664,
+          "baseline_repeat_us": 2148.966407775879,
+          "speedup": 1.007028911381501,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-gqa-s8192-local1024",
+          "baseline_us": 283.53281021118164,
+          "candidate_us": 283.4304094314575,
+          "baseline_first_us": 283.7376117706299,
+          "baseline_repeat_us": 283.3280086517334,
+          "speedup": 1.0003612907306931,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s2048-causal",
+          "baseline_us": 327.79200077056885,
+          "candidate_us": 327.4303913116455,
+          "baseline_first_us": 328.70399951934814,
+          "baseline_repeat_us": 326.88000202178955,
+          "speedup": 1.0011043857519601,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s2048-global",
+          "baseline_us": 567.084789276123,
+          "candidate_us": 565.5168056488037,
+          "baseline_first_us": 566.815996170044,
+          "baseline_repeat_us": 567.3535823822021,
+          "speedup": 1.0027726561114667,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s2048-local1024",
+          "baseline_us": 333.8528037071228,
+          "candidate_us": 333.83679389953613,
+          "baseline_first_us": 334.59839820861816,
+          "baseline_repeat_us": 333.10720920562744,
+          "speedup": 1.000047956989401,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s512-causal",
+          "baseline_us": 149.35680031776428,
+          "candidate_us": 149.4271993637085,
+          "baseline_first_us": 149.3888020515442,
+          "baseline_repeat_us": 149.32479858398438,
+          "speedup": 0.9995288739517036,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s512-global",
+          "baseline_us": 176.7296016216278,
+          "candidate_us": 177.53599882125854,
+          "baseline_first_us": 176.66560411453247,
+          "baseline_repeat_us": 176.79359912872314,
+          "speedup": 0.9954578383821604,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s512-local1024",
+          "baseline_us": 156.01280331611633,
+          "candidate_us": 155.5840015411377,
+          "baseline_first_us": 156.7296028137207,
+          "baseline_repeat_us": 155.29600381851196,
+          "speedup": 1.0027560788431402,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s8192-causal",
+          "baseline_us": 1126.0607719421387,
+          "candidate_us": 1119.1295623779297,
+          "baseline_first_us": 1122.060775756836,
+          "baseline_repeat_us": 1130.0607681274414,
+          "speedup": 1.0061933933274727,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s8192-global",
+          "baseline_us": 2172.425651550293,
+          "candidate_us": 2152.3008346557617,
+          "baseline_first_us": 2165.542411804199,
+          "baseline_repeat_us": 2179.3088912963867,
+          "speedup": 1.0093503735957756,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mha-s8192-local1024",
+          "baseline_us": 383.8752031326294,
+          "candidate_us": 382.43839740753174,
+          "baseline_first_us": 384.14080142974854,
+          "baseline_repeat_us": 383.60960483551025,
+          "speedup": 1.0037569599047518,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s2048-causal",
+          "baseline_us": 277.22240686416626,
+          "candidate_us": 276.28159523010254,
+          "baseline_first_us": 276.9216060638428,
+          "baseline_repeat_us": 277.52320766448975,
+          "speedup": 1.0034052635076185,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s2048-global",
+          "baseline_us": 545.4271793365479,
+          "candidate_us": 544.8703765869141,
+          "baseline_first_us": 544.7231769561768,
+          "baseline_repeat_us": 546.131181716919,
+          "speedup": 1.0010218994710662,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s2048-local1024",
+          "baseline_us": 220.68480253219604,
+          "candidate_us": 220.1728105545044,
+          "baseline_first_us": 220.72319984436035,
+          "baseline_repeat_us": 220.64640522003174,
+          "speedup": 1.002325409647096,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s512-causal",
+          "baseline_us": 87.20960021018982,
+          "candidate_us": 87.2704029083252,
+          "baseline_first_us": 87.17439770698547,
+          "baseline_repeat_us": 87.24480271339417,
+          "speedup": 0.9993032838613195,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s512-global",
+          "baseline_us": 147.0080018043518,
+          "candidate_us": 146.99519872665405,
+          "baseline_first_us": 147.1552014350891,
+          "baseline_repeat_us": 146.8608021736145,
+          "speedup": 1.000087098611442,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s512-local1024",
+          "baseline_us": 87.69600093364716,
+          "candidate_us": 87.92319893836975,
+          "baseline_first_us": 87.57759928703308,
+          "baseline_repeat_us": 87.81440258026123,
+          "speedup": 0.9974159492890853,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s8192-causal",
+          "baseline_us": 1048.0191707611084,
+          "candidate_us": 1041.260814666748,
+          "baseline_first_us": 1043.8655853271484,
+          "baseline_repeat_us": 1052.1727561950684,
+          "speedup": 1.0064905506854431,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s8192-global",
+          "baseline_us": 2136.780834197998,
+          "candidate_us": 2121.286392211914,
+          "baseline_first_us": 2129.587173461914,
+          "baseline_repeat_us": 2143.974494934082,
+          "speedup": 1.0073042669028427,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bfloat16-d96-mqa-s8192-local1024",
+          "baseline_us": 283.2256078720093,
+          "candidate_us": 282.96959400177,
+          "baseline_first_us": 283.48801136016846,
+          "baseline_repeat_us": 282.9632043838501,
+          "speedup": 1.0009047398578013,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s2048-causal",
+          "baseline_us": 431.66399002075195,
+          "candidate_us": 419.76962089538574,
+          "baseline_first_us": 443.6927795410156,
+          "baseline_repeat_us": 419.6352005004883,
+          "speedup": 1.0283354691080193,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s2048-global",
+          "baseline_us": 781.603193283081,
+          "candidate_us": 773.1647968292236,
+          "baseline_first_us": 790.5727863311768,
+          "baseline_repeat_us": 772.6336002349854,
+          "speedup": 1.0109140981178444,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s2048-local1024",
+          "baseline_us": 344.31999921798706,
+          "candidate_us": 334.03520584106445,
+          "baseline_first_us": 355.37919998168945,
+          "baseline_repeat_us": 333.26079845428467,
+          "speedup": 1.0307895491166166,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s512-causal",
+          "baseline_us": 158.26239585876465,
+          "candidate_us": 154.29120063781738,
+          "baseline_first_us": 162.3039960861206,
+          "baseline_repeat_us": 154.2207956314087,
+          "speedup": 1.0257383130374962,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s512-global",
+          "baseline_us": 240.6399965286255,
+          "candidate_us": 234.604811668396,
+          "baseline_first_us": 247.4303960800171,
+          "baseline_repeat_us": 233.8495969772339,
+          "speedup": 1.0257248980415627,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s512-local1024",
+          "baseline_us": 151.38239860534668,
+          "candidate_us": 146.50239944458008,
+          "baseline_first_us": 156.72320127487183,
+          "baseline_repeat_us": 146.04159593582153,
+          "speedup": 1.0333100289092032,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s8192-causal",
+          "baseline_us": 1435.3375911712646,
+          "candidate_us": 1445.907211303711,
+          "baseline_first_us": 1429.1647911071777,
+          "baseline_repeat_us": 1441.5103912353516,
+          "speedup": 0.9926899734299575,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s8192-global",
+          "baseline_us": 2946.16641998291,
+          "candidate_us": 2965.260887145996,
+          "baseline_first_us": 2954.3487548828125,
+          "baseline_repeat_us": 2937.984085083008,
+          "speedup": 0.9935606113965021,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-gqa-s8192-local1024",
+          "baseline_us": 423.689603805542,
+          "candidate_us": 410.52160263061523,
+          "baseline_first_us": 437.3568058013916,
+          "baseline_repeat_us": 410.0224018096924,
+          "speedup": 1.032076268558211,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s2048-causal",
+          "baseline_us": 434.64958667755127,
+          "candidate_us": 429.84957695007324,
+          "baseline_first_us": 440.396785736084,
+          "baseline_repeat_us": 428.90238761901855,
+          "speedup": 1.0111667196732765,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s2048-global",
+          "baseline_us": 773.8719940185547,
+          "candidate_us": 773.4528064727783,
+          "baseline_first_us": 774.2527961730957,
+          "baseline_repeat_us": 773.4911918640137,
+          "speedup": 1.000541969131495,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s2048-local1024",
+          "baseline_us": 358.65920782089233,
+          "candidate_us": 349.3119955062866,
+          "baseline_first_us": 368.64640712738037,
+          "baseline_repeat_us": 348.6720085144043,
+          "speedup": 1.0267589216369681,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s512-causal",
+          "baseline_us": 197.16479778289795,
+          "candidate_us": 197.06239700317383,
+          "baseline_first_us": 196.9215989112854,
+          "baseline_repeat_us": 197.4079966545105,
+          "speedup": 1.0005196363247448,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s512-global",
+          "baseline_us": 241.50400161743164,
+          "candidate_us": 236.25600337982178,
+          "baseline_first_us": 246.82879447937012,
+          "baseline_repeat_us": 236.17920875549316,
+          "speedup": 1.0222131846917464,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s512-local1024",
+          "baseline_us": 197.1392035484314,
+          "candidate_us": 197.2991943359375,
+          "baseline_first_us": 196.79360389709473,
+          "baseline_repeat_us": 197.48480319976807,
+          "speedup": 0.9991890955863019,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s8192-causal",
+          "baseline_us": 1473.4432220458984,
+          "candidate_us": 1489.4720077514648,
+          "baseline_first_us": 1471.1872100830078,
+          "baseline_repeat_us": 1475.699234008789,
+          "speedup": 0.9892386123256094,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s8192-global",
+          "baseline_us": 2959.7023963928223,
+          "candidate_us": 2998.0159759521484,
+          "baseline_first_us": 2945.5039978027344,
+          "baseline_repeat_us": 2973.90079498291,
+          "speedup": 0.9872203551059604,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mha-s8192-local1024",
+          "baseline_us": 432.860803604126,
+          "candidate_us": 420.33281326293945,
+          "baseline_first_us": 445.6960201263428,
+          "baseline_repeat_us": 420.0255870819092,
+          "speedup": 1.0298049306308847,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s2048-causal",
+          "baseline_us": 423.92640113830566,
+          "candidate_us": 414.086389541626,
+          "baseline_first_us": 433.8496208190918,
+          "baseline_repeat_us": 414.00318145751953,
+          "speedup": 1.023763185280183,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s2048-global",
+          "baseline_us": 750.6175994873047,
+          "candidate_us": 752.7167797088623,
+          "baseline_first_us": 748.3967781066895,
+          "baseline_repeat_us": 752.8384208679199,
+          "speedup": 0.9972111951292363,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s2048-local1024",
+          "baseline_us": 338.3679986000061,
+          "candidate_us": 328.70399951934814,
+          "baseline_first_us": 348.48639965057373,
+          "baseline_repeat_us": 328.2495975494385,
+          "speedup": 1.0294003087726018,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s512-causal",
+          "baseline_us": 145.31840085983276,
+          "candidate_us": 142.9311990737915,
+          "baseline_first_us": 148.19200038909912,
+          "baseline_repeat_us": 142.4448013305664,
+          "speedup": 1.0167017544210821,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s512-global",
+          "baseline_us": 235.65760850906372,
+          "candidate_us": 229.84960079193115,
+          "baseline_first_us": 241.5424108505249,
+          "baseline_repeat_us": 229.77280616760254,
+          "speedup": 1.0252687309315374,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s512-local1024",
+          "baseline_us": 146.288001537323,
+          "candidate_us": 143.6735987663269,
+          "baseline_first_us": 148.97279739379883,
+          "baseline_repeat_us": 143.60320568084717,
+          "speedup": 1.0181968210822658,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s8192-causal",
+          "baseline_us": 1424.3360042572021,
+          "candidate_us": 1442.8352355957031,
+          "baseline_first_us": 1420.1600074768066,
+          "baseline_repeat_us": 1428.5120010375977,
+          "speedup": 0.9871785558862768,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s8192-global",
+          "baseline_us": 2894.0768241882324,
+          "candidate_us": 2947.091293334961,
+          "baseline_first_us": 2873.324775695801,
+          "baseline_repeat_us": 2914.828872680664,
+          "speedup": 0.9820112565679169,
+          "bitwise_equal": true
+        },
+        {
+          "id": "float16-d128-mqa-s8192-local1024",
+          "baseline_us": 415.98079204559326,
+          "candidate_us": 406.22081756591797,
+          "baseline_first_us": 426.2847900390625,
+          "baseline_repeat_us": 405.676794052124,
+          "speedup": 1.0240262784614467,
+          "bitwise_equal": true
+        }
+      ]
+    },
+    {
+      "phase": "decode",
+      "completed": 120,
+      "geomean_speedup": 1.058562991970487,
+      "rows": [
+        {
+          "id": "bf16-d128-h16-hk4-b1-dense-loguniform64to32768",
+          "baseline_us": 7.539200037717819,
+          "candidate_us": 7.340800017118454,
+          "baseline_first_us": 7.711999863386154,
+          "baseline_repeat_us": 7.366400212049484,
+          "speedup": 1.0270270297701483,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-dense-one_long_short128",
+          "baseline_us": 24.409600347280502,
+          "candidate_us": 23.686400055885315,
+          "baseline_first_us": 25.062400102615356,
+          "baseline_repeat_us": 23.756800591945648,
+          "speedup": 1.0305323008008342,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-dense-uniform32768",
+          "baseline_us": 24.342400580644608,
+          "candidate_us": 23.72480034828186,
+          "baseline_first_us": 25.030401349067688,
+          "baseline_repeat_us": 23.654399812221527,
+          "speedup": 1.026031841081751,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-dense-uniform4096",
+          "baseline_us": 10.82560010254383,
+          "candidate_us": 9.548799693584442,
+          "baseline_first_us": 11.03999987244606,
+          "baseline_repeat_us": 10.611200332641602,
+          "speedup": 1.1337131838483567,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-dense-uniform512",
+          "baseline_us": 7.11359977722168,
+          "candidate_us": 6.911999732255936,
+          "baseline_first_us": 7.315199822187424,
+          "baseline_repeat_us": 6.911999732255936,
+          "speedup": 1.0291666743019312,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-paged256-loguniform64to32768",
+          "baseline_us": 9.644800052046776,
+          "candidate_us": 9.337600320577621,
+          "baseline_first_us": 9.920000284910202,
+          "baseline_repeat_us": 9.36959981918335,
+          "speedup": 1.032899216171436,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-paged256-one_long_short128",
+          "baseline_us": 28.880000114440918,
+          "candidate_us": 28.147199749946594,
+          "baseline_first_us": 29.824000597000122,
+          "baseline_repeat_us": 27.935999631881714,
+          "speedup": 1.0260345743450274,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-paged256-uniform32768",
+          "baseline_us": 28.880000114440918,
+          "candidate_us": 28.10240089893341,
+          "baseline_first_us": 29.85599935054779,
+          "baseline_repeat_us": 27.904000878334045,
+          "speedup": 1.0276702057701064,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-paged256-uniform4096",
+          "baseline_us": 12.617599591612816,
+          "candidate_us": 8.300799876451492,
+          "baseline_first_us": 13.017599284648895,
+          "baseline_repeat_us": 12.217599898576736,
+          "speedup": 1.520046234027113,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b1-paged256-uniform512",
+          "baseline_us": 7.110400125384331,
+          "candidate_us": 7.206399738788605,
+          "baseline_first_us": 7.353600114583969,
+          "baseline_repeat_us": 6.867200136184692,
+          "speedup": 0.9866785611561965,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-dense-loguniform64to32768",
+          "baseline_us": 1075.4240036010742,
+          "candidate_us": 1067.5647735595703,
+          "baseline_first_us": 1074.4768142700195,
+          "baseline_repeat_us": 1076.371192932129,
+          "speedup": 1.0073618296857987,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-dense-one_long_short128",
+          "baseline_us": 42.422398924827576,
+          "candidate_us": 42.31039881706238,
+          "baseline_first_us": 42.559999227523804,
+          "baseline_repeat_us": 42.28479862213135,
+          "speedup": 1.0026471059336843,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-dense-uniform32768",
+          "baseline_us": 5635.359954833984,
+          "candidate_us": 5635.615921020508,
+          "baseline_first_us": 5636.332702636719,
+          "baseline_repeat_us": 5634.38720703125,
+          "speedup": 0.999954580619029,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-dense-uniform4096",
+          "baseline_us": 714.95680809021,
+          "candidate_us": 714.1056060791016,
+          "baseline_first_us": 715.3471946716309,
+          "baseline_repeat_us": 714.5664215087891,
+          "speedup": 1.001191983375935,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-dense-uniform512",
+          "baseline_us": 34.73280072212219,
+          "candidate_us": 33.57439935207367,
+          "baseline_first_us": 34.63680148124695,
+          "baseline_repeat_us": 34.82879996299744,
+          "speedup": 1.0345025195507176,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-paged256-loguniform64to32768",
+          "baseline_us": 1031.4623832702637,
+          "candidate_us": 1033.2736015319824,
+          "baseline_first_us": 1031.5648078918457,
+          "baseline_repeat_us": 1031.3599586486816,
+          "speedup": 0.9982471068078839,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-paged256-one_long_short128",
+          "baseline_us": 38.88320028781891,
+          "candidate_us": 38.72640132904053,
+          "baseline_first_us": 38.88640105724335,
+          "baseline_repeat_us": 38.87999951839447,
+          "speedup": 1.004048890508729,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-paged256-uniform32768",
+          "baseline_us": 5588.140869140625,
+          "candidate_us": 5587.488174438477,
+          "baseline_first_us": 5587.424087524414,
+          "baseline_repeat_us": 5588.857650756836,
+          "speedup": 1.00011681361674,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-paged256-uniform4096",
+          "baseline_us": 709.7599983215332,
+          "candidate_us": 709.4079971313477,
+          "baseline_first_us": 710.0287914276123,
+          "baseline_repeat_us": 709.4912052154541,
+          "speedup": 1.000496190050872,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b128-paged256-uniform512",
+          "baseline_us": 30.585598945617676,
+          "candidate_us": 29.715201258659363,
+          "baseline_first_us": 31.539198756217957,
+          "baseline_repeat_us": 29.631999135017395,
+          "speedup": 1.0292913273372049,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-dense-loguniform64to32768",
+          "baseline_us": 181.3759982585907,
+          "candidate_us": 181.76000118255615,
+          "baseline_first_us": 181.49759769439697,
+          "baseline_repeat_us": 181.25439882278442,
+          "speedup": 0.9978873078704497,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-dense-one_long_short128",
+          "baseline_us": 34.59839969873428,
+          "candidate_us": 34.252798557281494,
+          "baseline_first_us": 34.431999921798706,
+          "baseline_repeat_us": 34.76479947566986,
+          "speedup": 1.0100897198479954,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-dense-uniform32768",
+          "baseline_us": 1403.385591506958,
+          "candidate_us": 1403.609561920166,
+          "baseline_first_us": 1403.3727645874023,
+          "baseline_repeat_us": 1403.3984184265137,
+          "speedup": 0.9998404325395863,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-dense-uniform4096",
+          "baseline_us": 183.6896002292633,
+          "candidate_us": 183.34720134735107,
+          "baseline_first_us": 184.05120372772217,
+          "baseline_repeat_us": 183.32799673080444,
+          "speedup": 1.001867489001174,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-dense-uniform512",
+          "baseline_us": 14.284799993038177,
+          "candidate_us": 14.022399485111237,
+          "baseline_first_us": 14.764800667762756,
+          "baseline_repeat_us": 13.804799318313599,
+          "speedup": 1.0187129533861556,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-paged256-loguniform64to32768",
+          "baseline_us": 177.3631989955902,
+          "candidate_us": 177.38239765167236,
+          "baseline_first_us": 177.44640111923218,
+          "baseline_repeat_us": 177.27999687194824,
+          "speedup": 0.9998917668475772,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-paged256-one_long_short128",
+          "baseline_us": 30.819199979305267,
+          "candidate_us": 30.62399923801422,
+          "baseline_first_us": 30.70720136165619,
+          "baseline_repeat_us": 30.931198596954346,
+          "speedup": 1.0063741100492434,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-paged256-uniform32768",
+          "baseline_us": 1407.97438621521,
+          "candidate_us": 1407.64799118042,
+          "baseline_first_us": 1407.9872131347656,
+          "baseline_repeat_us": 1407.9615592956543,
+          "speedup": 1.0002318726249992,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-paged256-uniform4096",
+          "baseline_us": 186.3424003124237,
+          "candidate_us": 185.90079545974731,
+          "baseline_first_us": 186.70719861984253,
+          "baseline_repeat_us": 185.97760200500488,
+          "speedup": 1.0023754866222292,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b32-paged256-uniform512",
+          "baseline_us": 11.817599833011627,
+          "candidate_us": 11.468800157308578,
+          "baseline_first_us": 12.230399996042252,
+          "baseline_repeat_us": 11.404799669981003,
+          "speedup": 1.030412917734971,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-dense-loguniform64to32768",
+          "baseline_us": 147.88480401039124,
+          "candidate_us": 147.48799800872803,
+          "baseline_first_us": 148.0064034461975,
+          "baseline_repeat_us": 147.76320457458496,
+          "speedup": 1.002690429099456,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-dense-one_long_short128",
+          "baseline_us": 31.462399661540985,
+          "candidate_us": 31.097599864006042,
+          "baseline_first_us": 31.481599807739258,
+          "baseline_repeat_us": 31.443199515342712,
+          "speedup": 1.0117308023490643,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-dense-uniform32768",
+          "baseline_us": 359.61599349975586,
+          "candidate_us": 359.3087911605835,
+          "baseline_first_us": 359.87839698791504,
+          "baseline_repeat_us": 359.3535900115967,
+          "speedup": 1.000854981416347,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-dense-uniform4096",
+          "baseline_us": 26.441600918769836,
+          "candidate_us": 25.651198625564575,
+          "baseline_first_us": 27.14880108833313,
+          "baseline_repeat_us": 25.734400749206543,
+          "speedup": 1.030813464304063,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-dense-uniform512",
+          "baseline_us": 9.139199927449226,
+          "candidate_us": 8.857599645853043,
+          "baseline_first_us": 9.292799979448318,
+          "baseline_repeat_us": 8.985599875450134,
+          "speedup": 1.0317919405770415,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-paged256-loguniform64to32768",
+          "baseline_us": 145.31840085983276,
+          "candidate_us": 145.2288031578064,
+          "baseline_first_us": 145.3503966331482,
+          "baseline_repeat_us": 145.28640508651733,
+          "speedup": 1.0006169416815272,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-paged256-one_long_short128",
+          "baseline_us": 28.300799429416656,
+          "candidate_us": 28.15360128879547,
+          "baseline_first_us": 28.390398621559143,
+          "baseline_repeat_us": 28.21120023727417,
+          "speedup": 1.005228394730438,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-paged256-uniform32768",
+          "baseline_us": 359.7856044769287,
+          "candidate_us": 359.59041118621826,
+          "baseline_first_us": 359.7887992858887,
+          "baseline_repeat_us": 359.78240966796875,
+          "speedup": 1.0005428211783138,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-paged256-uniform4096",
+          "baseline_us": 19.436800479888916,
+          "candidate_us": 18.38719993829727,
+          "baseline_first_us": 20.057600736618042,
+          "baseline_repeat_us": 18.81600022315979,
+          "speedup": 1.0570832179512832,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d128-h16-hk4-b8-paged256-uniform512",
+          "baseline_us": 8.371200039982796,
+          "candidate_us": 8.166400343179703,
+          "baseline_first_us": 8.575999736785889,
+          "baseline_repeat_us": 8.166400343179703,
+          "speedup": 1.0250783317247156,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-dense-loguniform64to32768",
+          "baseline_us": 9.039999917149544,
+          "candidate_us": 8.8128000497818,
+          "baseline_first_us": 9.216000139713287,
+          "baseline_repeat_us": 8.8639996945858,
+          "speedup": 1.0257806674478414,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-dense-one_long_short128",
+          "baseline_us": 25.305599719285965,
+          "candidate_us": 24.460799992084503,
+          "baseline_first_us": 26.06079876422882,
+          "baseline_repeat_us": 24.55040067434311,
+          "speedup": 1.0345368805384467,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-dense-uniform32768",
+          "baseline_us": 25.148800760507584,
+          "candidate_us": 24.531200528144836,
+          "baseline_first_us": 25.77280104160309,
+          "baseline_repeat_us": 24.52480047941208,
+          "speedup": 1.0251761111998645,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-dense-uniform4096",
+          "baseline_us": 12.582400068640709,
+          "candidate_us": 12.204799801111221,
+          "baseline_first_us": 12.921600043773651,
+          "baseline_repeat_us": 12.243200093507767,
+          "speedup": 1.030938669513867,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-dense-uniform512",
+          "baseline_us": 8.320000022649765,
+          "candidate_us": 8.1216000020504,
+          "baseline_first_us": 8.524800091981888,
+          "baseline_repeat_us": 8.115199953317642,
+          "speedup": 1.0244286865333527,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-paged256-loguniform64to32768",
+          "baseline_us": 7.100800052285194,
+          "candidate_us": 6.924799829721451,
+          "baseline_first_us": 7.321599870920181,
+          "baseline_repeat_us": 6.8800002336502075,
+          "speedup": 1.0254159292530516,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-paged256-one_long_short128",
+          "baseline_us": 20.91519981622696,
+          "candidate_us": 20.19840031862259,
+          "baseline_first_us": 21.70879989862442,
+          "baseline_repeat_us": 20.1215997338295,
+          "speedup": 1.0354879340094816,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-paged256-uniform32768",
+          "baseline_us": 20.899199694395065,
+          "candidate_us": 20.102399587631226,
+          "baseline_first_us": 21.663999557495117,
+          "baseline_repeat_us": 20.134399831295013,
+          "speedup": 1.039637064385791,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-paged256-uniform4096",
+          "baseline_us": 9.967999905347824,
+          "candidate_us": 9.696000069379807,
+          "baseline_first_us": 10.156799852848053,
+          "baseline_repeat_us": 9.779199957847595,
+          "speedup": 1.0280527881623063,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b1-paged256-uniform512",
+          "baseline_us": 7.068800181150436,
+          "candidate_us": 7.001599669456482,
+          "baseline_first_us": 7.187200337648392,
+          "baseline_repeat_us": 6.950400024652481,
+          "speedup": 1.009597879751267,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-dense-loguniform64to32768",
+          "baseline_us": 1031.935977935791,
+          "candidate_us": 1032.4159622192383,
+          "baseline_first_us": 1031.7119598388672,
+          "baseline_repeat_us": 1032.1599960327148,
+          "speedup": 0.9995350863401845,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-dense-one_long_short128",
+          "baseline_us": 35.577599704265594,
+          "candidate_us": 35.47520041465759,
+          "baseline_first_us": 35.6224000453949,
+          "baseline_repeat_us": 35.53279936313629,
+          "speedup": 1.0028865034844368,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-dense-uniform32768",
+          "baseline_us": 5612.3552322387695,
+          "candidate_us": 5612.467193603516,
+          "baseline_first_us": 5612.960052490234,
+          "baseline_repeat_us": 5611.750411987305,
+          "speedup": 0.9999800513106119,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-dense-uniform4096",
+          "baseline_us": 712.3167991638184,
+          "candidate_us": 712.5311851501465,
+          "baseline_first_us": 712.172794342041,
+          "baseline_repeat_us": 712.4608039855957,
+          "speedup": 0.9996991205566912,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-dense-uniform512",
+          "baseline_us": 48.607999086380005,
+          "candidate_us": 42.713600397109985,
+          "baseline_first_us": 48.556798696517944,
+          "baseline_repeat_us": 48.659199476242065,
+          "speedup": 1.1379981700083712,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-paged256-loguniform64to32768",
+          "baseline_us": 1081.270408630371,
+          "candidate_us": 1081.9711685180664,
+          "baseline_first_us": 1080.851173400879,
+          "baseline_repeat_us": 1081.6896438598633,
+          "speedup": 0.9993523303503039,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-paged256-one_long_short128",
+          "baseline_us": 547.5807905197144,
+          "candidate_us": 56.60799741744995,
+          "baseline_first_us": 547.6223945617676,
+          "baseline_repeat_us": 547.5391864776611,
+          "speedup": 9.673205474513349,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-paged256-uniform32768",
+          "baseline_us": 5583.158302307129,
+          "candidate_us": 5589.574432373047,
+          "baseline_first_us": 5582.950210571289,
+          "baseline_repeat_us": 5583.366394042969,
+          "speedup": 0.9988521254804734,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-paged256-uniform4096",
+          "baseline_us": 703.0400037765503,
+          "candidate_us": 703.0975818634033,
+          "baseline_first_us": 702.9759883880615,
+          "baseline_repeat_us": 703.1040191650391,
+          "speedup": 0.9999181079720109,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b128-paged256-uniform512",
+          "baseline_us": 32.83520042896271,
+          "candidate_us": 32.46079981327057,
+          "baseline_first_us": 33.055999875068665,
+          "baseline_repeat_us": 32.61440098285675,
+          "speedup": 1.0115339307055238,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-dense-loguniform64to32768",
+          "baseline_us": 180.5791974067688,
+          "candidate_us": 180.49919605255127,
+          "baseline_first_us": 180.61439990997314,
+          "baseline_repeat_us": 180.54399490356445,
+          "speedup": 1.0004432227731044,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-dense-one_long_short128",
+          "baseline_us": 30.537600815296173,
+          "candidate_us": 30.31040132045746,
+          "baseline_first_us": 30.617600679397583,
+          "baseline_repeat_us": 30.457600951194763,
+          "speedup": 1.0074957600342087,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-dense-uniform32768",
+          "baseline_us": 1407.2319984436035,
+          "candidate_us": 1407.6800346374512,
+          "baseline_first_us": 1407.1616172790527,
+          "baseline_repeat_us": 1407.3023796081543,
+          "speedup": 0.9996817201474602,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-dense-uniform4096",
+          "baseline_us": 185.96799969673157,
+          "candidate_us": 186.03520393371582,
+          "baseline_first_us": 185.97760200500488,
+          "baseline_repeat_us": 185.95839738845825,
+          "speedup": 0.9996387552701681,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-dense-uniform512",
+          "baseline_us": 17.37919971346855,
+          "candidate_us": 17.126399278640747,
+          "baseline_first_us": 17.56799966096878,
+          "baseline_repeat_us": 17.190399765968323,
+          "speedup": 1.0147608630813065,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-paged256-loguniform64to32768",
+          "baseline_us": 288.4992003440857,
+          "candidate_us": 288.3136034011841,
+          "baseline_first_us": 288.54401111602783,
+          "baseline_repeat_us": 288.45438957214355,
+          "speedup": 1.0006437328683495,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-paged256-one_long_short128",
+          "baseline_us": 268.0191993713379,
+          "candidate_us": 48.67199957370758,
+          "baseline_first_us": 267.78879165649414,
+          "baseline_repeat_us": 268.24960708618164,
+          "speedup": 5.506640403492295,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-paged256-uniform32768",
+          "baseline_us": 1402.4287700653076,
+          "candidate_us": 1404.7679901123047,
+          "baseline_first_us": 1402.6047706604004,
+          "baseline_repeat_us": 1402.2527694702148,
+          "speedup": 0.9983347997224723,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-paged256-uniform4096",
+          "baseline_us": 182.40639567375183,
+          "candidate_us": 182.43839740753174,
+          "baseline_first_us": 182.42559432983398,
+          "baseline_repeat_us": 182.38719701766968,
+          "speedup": 0.9998245888243119,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b32-paged256-uniform512",
+          "baseline_us": 11.638399958610535,
+          "candidate_us": 11.353600025177002,
+          "baseline_first_us": 11.840000003576279,
+          "baseline_repeat_us": 11.43679991364479,
+          "speedup": 1.025084548760039,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-dense-loguniform64to32768",
+          "baseline_us": 148.78080487251282,
+          "candidate_us": 148.69760274887085,
+          "baseline_first_us": 148.85120391845703,
+          "baseline_repeat_us": 148.7104058265686,
+          "speedup": 1.0005595391055664,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-dense-one_long_short128",
+          "baseline_us": 30.249600112438202,
+          "candidate_us": 29.888001084327698,
+          "baseline_first_us": 30.4639995098114,
+          "baseline_repeat_us": 30.035200715065002,
+          "speedup": 1.012098468114019,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-dense-uniform32768",
+          "baseline_us": 361.0368013381958,
+          "candidate_us": 360.80639362335205,
+          "baseline_first_us": 361.3696098327637,
+          "baseline_repeat_us": 360.70399284362793,
+          "speedup": 1.000638590997598,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-dense-uniform4096",
+          "baseline_us": 23.06559979915619,
+          "candidate_us": 22.361600399017334,
+          "baseline_first_us": 23.705600202083588,
+          "baseline_repeat_us": 22.42559939622879,
+          "speedup": 1.0314825141124422,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-dense-uniform512",
+          "baseline_us": 8.72960016131401,
+          "candidate_us": 8.588799834251404,
+          "baseline_first_us": 8.921600133180618,
+          "baseline_repeat_us": 8.537600189447403,
+          "speedup": 1.0163934810194444,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-paged256-loguniform64to32768",
+          "baseline_us": 143.8655972480774,
+          "candidate_us": 143.75040531158447,
+          "baseline_first_us": 143.8271999359131,
+          "baseline_repeat_us": 143.9039945602417,
+          "speedup": 1.0008013329509802,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-paged256-one_long_short128",
+          "baseline_us": 71.43679857254028,
+          "candidate_us": 71.14239931106567,
+          "baseline_first_us": 71.58399820327759,
+          "baseline_repeat_us": 71.28959894180298,
+          "speedup": 1.0041381688602793,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-paged256-uniform32768",
+          "baseline_us": 357.2192072868347,
+          "candidate_us": 357.27360248565674,
+          "baseline_first_us": 357.25440979003906,
+          "baseline_repeat_us": 357.18400478363037,
+          "speedup": 0.999847749180338,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-paged256-uniform4096",
+          "baseline_us": 17.372799664735794,
+          "candidate_us": 18.252800405025482,
+          "baseline_first_us": 17.9967999458313,
+          "baseline_repeat_us": 16.74879938364029,
+          "speedup": 0.9517881793060422,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d256-h8-hk2-b8-paged256-uniform512",
+          "baseline_us": 7.548800110816956,
+          "candidate_us": 7.3472000658512115,
+          "baseline_first_us": 7.744000107049942,
+          "baseline_repeat_us": 7.353600114583969,
+          "speedup": 1.027439030264434,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-dense-loguniform64to32768",
+          "baseline_us": 6.732800230383873,
+          "candidate_us": 6.66240006685257,
+          "baseline_first_us": 6.8800002336502075,
+          "baseline_repeat_us": 6.5856002271175385,
+          "speedup": 1.0105667871675201,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-dense-one_long_short128",
+          "baseline_us": 24.12480041384697,
+          "candidate_us": 23.48800003528595,
+          "baseline_first_us": 24.556800723075867,
+          "baseline_repeat_us": 23.692800104618073,
+          "speedup": 1.0271117326977333,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-dense-uniform32768",
+          "baseline_us": 24.10239949822426,
+          "candidate_us": 23.494400084018707,
+          "baseline_first_us": 24.774399399757385,
+          "baseline_repeat_us": 23.43039959669113,
+          "speedup": 1.0258784821928322,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-dense-uniform4096",
+          "baseline_us": 9.276800230145454,
+          "candidate_us": 7.827199995517731,
+          "baseline_first_us": 9.440000355243683,
+          "baseline_repeat_us": 9.113600105047226,
+          "speedup": 1.1852003571465968,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-dense-uniform512",
+          "baseline_us": 6.579200178384781,
+          "candidate_us": 6.406400352716446,
+          "baseline_first_us": 6.758400052785873,
+          "baseline_repeat_us": 6.400000303983688,
+          "speedup": 1.026972998275867,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-paged256-loguniform64to32768",
+          "baseline_us": 8.447999879717827,
+          "candidate_us": 8.326400071382523,
+          "baseline_first_us": 8.582399785518646,
+          "baseline_repeat_us": 8.313599973917007,
+          "speedup": 1.0146041275092266,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-paged256-one_long_short128",
+          "baseline_us": 31.168000400066376,
+          "candidate_us": 30.425599217414856,
+          "baseline_first_us": 31.916800141334534,
+          "baseline_repeat_us": 30.419200658798218,
+          "speedup": 1.0244005443359219,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-paged256-uniform32768",
+          "baseline_us": 31.18080049753189,
+          "candidate_us": 30.444800853729248,
+          "baseline_first_us": 31.89760148525238,
+          "baseline_repeat_us": 30.4639995098114,
+          "speedup": 1.0241748877694659,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-paged256-uniform4096",
+          "baseline_us": 11.577599868178368,
+          "candidate_us": 7.699199765920639,
+          "baseline_first_us": 11.897599697113037,
+          "baseline_repeat_us": 11.257600039243698,
+          "speedup": 1.5037406769759227,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b1-paged256-uniform512",
+          "baseline_us": 6.697599962353706,
+          "candidate_us": 6.5856002271175385,
+          "baseline_first_us": 6.739199906587601,
+          "baseline_repeat_us": 6.656000018119812,
+          "speedup": 1.0170067619311276,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-dense-loguniform64to32768",
+          "baseline_us": 1089.0655994415283,
+          "candidate_us": 1086.2144470214844,
+          "baseline_first_us": 1085.8752250671387,
+          "baseline_repeat_us": 1092.255973815918,
+          "speedup": 1.0026248522360037,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-dense-one_long_short128",
+          "baseline_us": 44.11519914865494,
+          "candidate_us": 43.852800130844116,
+          "baseline_first_us": 44.31999921798706,
+          "baseline_repeat_us": 43.910399079322815,
+          "speedup": 1.005983631992208,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-dense-uniform32768",
+          "baseline_us": 5591.353607177734,
+          "candidate_us": 5592.620849609375,
+          "baseline_first_us": 5591.468811035156,
+          "baseline_repeat_us": 5591.2384033203125,
+          "speedup": 0.9997734081272952,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-dense-uniform4096",
+          "baseline_us": 709.5263957977295,
+          "candidate_us": 709.2351913452148,
+          "baseline_first_us": 709.6767902374268,
+          "baseline_repeat_us": 709.3760013580322,
+          "speedup": 1.0004105894011863,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-dense-uniform512",
+          "baseline_us": 35.85280030965805,
+          "candidate_us": 29.38239872455597,
+          "baseline_first_us": 35.9360009431839,
+          "baseline_repeat_us": 35.7695996761322,
+          "speedup": 1.2202135246260382,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-paged256-loguniform64to32768",
+          "baseline_us": 1019.5647716522217,
+          "candidate_us": 1019.5327758789062,
+          "baseline_first_us": 1019.8911666870117,
+          "baseline_repeat_us": 1019.2383766174316,
+          "speedup": 1.0000313827804974,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-paged256-one_long_short128",
+          "baseline_us": 48.42880070209503,
+          "candidate_us": 48.37760031223297,
+          "baseline_first_us": 48.50560128688812,
+          "baseline_repeat_us": 48.35200011730194,
+          "speedup": 1.0010583491023037,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-paged256-uniform32768",
+          "baseline_us": 5839.83039855957,
+          "candidate_us": 5840.544128417969,
+          "baseline_first_us": 5842.956924438477,
+          "baseline_repeat_us": 5836.703872680664,
+          "speedup": 0.9998777973690969,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-paged256-uniform4096",
+          "baseline_us": 740.1440143585205,
+          "candidate_us": 737.9839897155762,
+          "baseline_first_us": 742.3488140106201,
+          "baseline_repeat_us": 737.9392147064209,
+          "speedup": 1.0029269261569982,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b128-paged256-uniform512",
+          "baseline_us": 30.70399910211563,
+          "candidate_us": 29.574400186538696,
+          "baseline_first_us": 32.05119967460632,
+          "baseline_repeat_us": 29.35679852962494,
+          "speedup": 1.0381951589365146,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-dense-loguniform64to32768",
+          "baseline_us": 188.40959668159485,
+          "candidate_us": 188.0128026008606,
+          "baseline_first_us": 188.69119882583618,
+          "baseline_repeat_us": 188.12799453735352,
+          "speedup": 1.0021104630921152,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-dense-one_long_short128",
+          "baseline_us": 34.65279936790466,
+          "candidate_us": 34.329599142074585,
+          "baseline_first_us": 34.87359881401062,
+          "baseline_repeat_us": 34.431999921798706,
+          "speedup": 1.0094146227718097,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-dense-uniform32768",
+          "baseline_us": 1406.4735889434814,
+          "candidate_us": 1405.561637878418,
+          "baseline_first_us": 1406.4576148986816,
+          "baseline_repeat_us": 1406.4895629882812,
+          "speedup": 1.00064881613192,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-dense-uniform4096",
+          "baseline_us": 183.39840173721313,
+          "candidate_us": 183.44320058822632,
+          "baseline_first_us": 183.64160060882568,
+          "baseline_repeat_us": 183.1552028656006,
+          "speedup": 0.9997557889806243,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-dense-uniform512",
+          "baseline_us": 13.046399503946304,
+          "candidate_us": 11.948800086975098,
+          "baseline_first_us": 13.465599715709686,
+          "baseline_repeat_us": 12.627199292182922,
+          "speedup": 1.0918585472166076,
+          "bitwise_equal": false
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-paged256-loguniform64to32768",
+          "baseline_us": 184.00959968566895,
+          "candidate_us": 183.59040021896362,
+          "baseline_first_us": 184.24320220947266,
+          "baseline_repeat_us": 183.77599716186523,
+          "speedup": 1.0022833408838663,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-paged256-one_long_short128",
+          "baseline_us": 33.44320058822632,
+          "candidate_us": 32.761600613594055,
+          "baseline_first_us": 33.72800052165985,
+          "baseline_repeat_us": 33.158400654792786,
+          "speedup": 1.0208048435322614,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-paged256-uniform32768",
+          "baseline_us": 1403.110408782959,
+          "candidate_us": 1402.6944160461426,
+          "baseline_first_us": 1403.2832145690918,
+          "baseline_repeat_us": 1402.9376029968262,
+          "speedup": 1.00029656690157,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-paged256-uniform4096",
+          "baseline_us": 183.03680419921875,
+          "candidate_us": 182.8160047531128,
+          "baseline_first_us": 183.26400518417358,
+          "baseline_repeat_us": 182.80960321426392,
+          "speedup": 1.0012077686874523,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b32-paged256-uniform512",
+          "baseline_us": 9.132800251245499,
+          "candidate_us": 8.88959988951683,
+          "baseline_first_us": 9.337600320577621,
+          "baseline_repeat_us": 8.928000181913376,
+          "speedup": 1.0273578524063232,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-dense-loguniform64to32768",
+          "baseline_us": 159.225594997406,
+          "candidate_us": 158.38079452514648,
+          "baseline_first_us": 159.6735954284668,
+          "baseline_repeat_us": 158.77759456634521,
+          "speedup": 1.0053339830425299,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-dense-one_long_short128",
+          "baseline_us": 32.05120116472244,
+          "candidate_us": 30.752000212669373,
+          "baseline_first_us": 33.024001121520996,
+          "baseline_repeat_us": 31.07840120792389,
+          "speedup": 1.0422476893557584,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-dense-uniform32768",
+          "baseline_us": 359.44000482559204,
+          "candidate_us": 359.0336084365845,
+          "baseline_first_us": 359.8912000656128,
+          "baseline_repeat_us": 358.9888095855713,
+          "speedup": 1.0011319174012072,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-dense-uniform4096",
+          "baseline_us": 30.86080104112625,
+          "candidate_us": 29.977598786354065,
+          "baseline_first_us": 31.808000802993774,
+          "baseline_repeat_us": 29.913601279258728,
+          "speedup": 1.0294620747000665,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-dense-uniform512",
+          "baseline_us": 8.41279998421669,
+          "candidate_us": 8.345600217580795,
+          "baseline_first_us": 8.531200140714645,
+          "baseline_repeat_us": 8.294399827718735,
+          "speedup": 1.0080521190668026,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-paged256-loguniform64to32768",
+          "baseline_us": 145.49760222434998,
+          "candidate_us": 145.1904058456421,
+          "baseline_first_us": 145.72800397872925,
+          "baseline_repeat_us": 145.2672004699707,
+          "speedup": 1.0021158173428792,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-paged256-one_long_short128",
+          "baseline_us": 31.299200654029846,
+          "candidate_us": 30.30399978160858,
+          "baseline_first_us": 32.230401039123535,
+          "baseline_repeat_us": 30.368000268936157,
+          "speedup": 1.032840578128081,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-paged256-uniform32768",
+          "baseline_us": 359.81119871139526,
+          "candidate_us": 359.500789642334,
+          "baseline_first_us": 360.2047920227051,
+          "baseline_repeat_us": 359.41760540008545,
+          "speedup": 1.0008634447489535,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-paged256-uniform4096",
+          "baseline_us": 16.944000124931335,
+          "candidate_us": 16.3455992937088,
+          "baseline_first_us": 17.561599612236023,
+          "baseline_repeat_us": 16.326400637626648,
+          "speedup": 1.036609292842071,
+          "bitwise_equal": true
+        },
+        {
+          "id": "bf16-d64-h32-hk8-b8-paged256-uniform512",
+          "baseline_us": 7.967999950051308,
+          "candidate_us": 7.872000336647034,
+          "baseline_first_us": 8.128000050783157,
+          "baseline_repeat_us": 7.807999849319458,
+          "speedup": 1.0121950723194664,
+          "bitwise_equal": true
+        }
+      ]
+    }
+  ],
+  "overall_speedup": 1.0326381403347817,
+  "target_speedup": 1.2,
+  "target_met": false
+}

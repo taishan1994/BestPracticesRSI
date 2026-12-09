@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "round-003-attempt-86",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 3,
+  "recorded_at": "2026-12-08T09:21:49.6686075+00:00",
+  "title": "GDN 真实同批校验捕捉缓存边界附近差异",
+  "summary": "同批稠密 CUDA 抽查通过首个提交，后续批次报 1,258,391 个元素差异。按张量及请求行拆分定位。",
+  "workload": "GPU 0，16 路实际 MTP3 采样，1,120 输入 token，1,152-token 缓存边界。",
+  "status": "observed",
+  "metrics": {},
+  "decision": "暂停正式配对，区分算子输出、接受状态、边界状态和无效源槽误报。",
+  "limitations": "累计差异尚不能归因到具体状态。未启动正式 Prefill 或 Decode 测量。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/bf16-execution-diagnosis.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-bf16-native-real-batch-audit.json"
+  ]
+}
