@@ -348,6 +348,19 @@ def snapshot(root: Path):
         if "R" in entry[:2] or "C" in entry[:2]: index += 1
     from .hardware import collect
     data["hardware"], data["hardware_documents"] = collect(root, document, data["warnings"])
+    data["benchmarks"] = {}
+    registry_path = root / "benchmarks/profiles.json"
+    if registry_path.is_file():
+        try:
+            registry = read_json(registry_path)
+            profiles = registry.get("profiles") if isinstance(registry, dict) else None
+            if (not isinstance(profiles, dict) or registry.get("schema_version") != 1
+                    or any(not isinstance(profile, dict) for profile in profiles.values())):
+                raise ValueError("schema_version 或 profiles 无效")
+            data["benchmarks"] = profiles
+            data["benchmark_guide"] = document("benchmarks/README.md")
+        except (OSError, ValueError) as exc:
+            data["warnings"].append(f"benchmarks/profiles.json: {exc}")
     data["projects"] = list(project_map.values())
     data["changes"].sort(key=lambda r: datetime.fromisoformat(r["recorded_at"].replace("Z", "+00:00")), reverse=True)
     # Stable version prevents live refresh from destroying selections every poll.
