@@ -174,6 +174,8 @@ python -m dashboard check
 | [AKO Agentic Kernel Optimization](knowledge/methodologies/ako-agentic-kernel-optimization.md) | 轻量harness、逐shape评估、独立审计、跨轮档案与工具演进 |
 | [WeaveProfiler](knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md) | 算子内部流水线、异步发起/等待、插桩可信度与无探针确认 |
 | [InferRSI](knowledge/methodologies/inferrsi-evidence-driven-optimization.md) | 冻结实验协议、独立最终复测、优化器对照与证据交付 |
+| [Armil](knowledge/methodologies/armil-verifiable-infrastructure-rsi.md) | 独立算子参考、候选晋升与回滚、跨轮数值完整性 |
+| [TokenSpeed / Kimi K3.1 Pro](knowledge/methodologies/tokenspeed-kimi-k31-sparse-attention.md) | 稀疏 MLA 索引归因、KVP/DCP 容量与通信权衡、AgentX 对照 |
 
 外部方法先作为候选依据。经过目标机可比测量与门禁确认后，再沉淀为注明适用条件的项目经验。
 
