@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r35-interleave-matched-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 35,
+  "recorded_at": "2026-12-10T12:03:38+08:00",
+  "title": "交错复验 INT4 字节交错布局",
+  "summary": "同进程、每档 8 个种子配对。交错版 0.786 / 0.804 / 0.836 ms，原版 0.637 / 0.654 / 0.686 ms。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "确认字节交错在这些形状上退化。",
+  "limitations": "诊断计时协议，与原版墙钟计时分开。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r35/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "在同一加载器中同时加载原 MMA 布局和字节交错布局，对各自二进制返回的布局编号分别预打包，再用同一参考权重核对输出和状态。"
+    },
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "按种子交替执行 R33 和 R31，逐档比较 CUDA Event 和墙钟绝对时间，确认单轮观察到的布局回退。"
+    }
+  ],
+  "change_refs": []
+}

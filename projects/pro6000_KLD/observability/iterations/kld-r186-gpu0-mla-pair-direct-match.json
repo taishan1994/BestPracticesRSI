@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r186-gpu0-mla-pair-direct-match",
+  "project": "projects/pro6000_KLD",
+  "round": 186,
+  "recorded_at": "2026-12-10T16:38:54+08:00",
+  "title": "GPU 0 同网格比较直写和成对归并",
+  "summary": "三版的长短入口均使用 376 个线程块。长档两种改动分别快 1.83% 和 0.92%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "两版三档的所有有效状态在两种种子、连续三步均逐元素一致。",
+  "limitations": "三档各九组 CUDA Event 配对，需用独立窗口复验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r186/paired.json",
+    "projects/pro6000_KLD/runs/r186/runtime.txt",
+    "projects/pro6000_KLD/runs/r186/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "锁定网格并轮换同进程候选，保存绝对延迟和实际产物摘要。"
+    }
+  ],
+  "change_refs": [
+    "replay-paired-decode-length-boundaries"
+  ]
+}

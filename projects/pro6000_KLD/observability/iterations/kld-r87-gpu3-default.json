@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r87-gpu3-default",
+  "project": "projects/pro6000_KLD",
+  "round": 87,
+  "recorded_at": "2026-12-10T13:47:27+08:00",
+  "title": "GPU 3 复验 64 token 默认分块",
+  "summary": "使用支持分块声明的当前源码重建 R78。三档 0.394 / 0.424 / 0.450 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 29.518,
+    "throughput_tok_s": 2369.796
+  },
+  "decision": "保留为 GPU 3 筛选对照。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r87/check.log",
+    "projects/pro6000_KLD/runs/r87/benchmark.log",
+    "projects/pro6000_KLD/runs/r87/runtime.txt",
+    "projects/pro6000_KLD/runs/r87/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+    }
+  ],
+  "change_refs": []
+}

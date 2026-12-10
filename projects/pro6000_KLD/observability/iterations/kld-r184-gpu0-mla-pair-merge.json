@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "kld-r184-gpu0-mla-pair-merge",
+  "project": "projects/pro6000_KLD",
+  "round": 184,
+  "recorded_at": "2026-12-10T16:34:39+08:00",
+  "title": "GPU 0 MLA 长档成对归并 BF16 分片",
+  "summary": "每线程处理相邻两列，复用归一化因子，归并任务由 512 改为 256。三档 0.308 / 0.369 / 0.394 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 36.9546,
+    "throughput_tok_s": 2816.062
+  },
+  "decision": "原版检查通过。16k 的首轮绝对延迟改善在 R188 复验中没有复现。",
+  "limitations": "本轮倍率受 PyTorch 基线波动影响。首次编译的不可达分支诊断已从后续源码消除。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r184/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r184/check.log",
+    "projects/pro6000_KLD/runs/r184/benchmark.log",
+    "projects/pro6000_KLD/runs/r184/compile.log",
+    "projects/pro6000_KLD/runs/r184/runtime.txt",
+    "projects/pro6000_KLD/runs/r186/paired.json",
+    "projects/pro6000_KLD/runs/r188/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "用独立同卡配对拆开评分分母波动与绝对延迟。"
+    },
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "验证相邻 BF16 成对处理仍保持有效状态。"
+    }
+  ],
+  "change_refs": []
+}

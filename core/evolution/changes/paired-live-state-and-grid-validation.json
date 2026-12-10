@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "paired-live-state-and-grid-validation",
+  "recorded_at": "2026-12-10T16:12:41+08:00",
+  "title": "核对配对解码的有效状态与实际网格大小",
+  "summary": "添加多步逐元素断言并保存各编译入口准备的网格大小。",
+  "rationale": "预分配缓存的未使用空间可能触发假错误。编译资源变化会影响每个入口实际采用的网格大小。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md",
+    "projects/pro6000_KLD/benchmarks/compare_prefix.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r167/stderr.log",
+    "projects/pro6000_KLD/runs/r170/sass.json",
+    "projects/pro6000_KLD/runs/r171/paired.json"
+  ],
+  "validation": "三版在两个入口均使用 376 个线程块；两种注意力种子、三种长度及连续三步逐元素核对完整有效状态和输出。"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "verify-frozen-decode-launch-windows",
+  "recorded_at": "2026-12-10T16:28:30+08:00",
+  "title": "按冻结评分窗口核对整步启动",
+  "summary": "可从冻结 shapes.py 读取正式上下文与步数，按发射顺序核验每档实际入口。",
+  "rationale": "固定短窗口能筛选启动次数，正式验收应覆盖每档完整的评分步数。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md",
+    "projects/pro6000_KLD/benchmarks/profile_full_decode.py",
+    "projects/pro6000_KLD/benchmarks/audit_decode_launches.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r182/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r183/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r183/profile.log",
+    "projects/pro6000_KLD/runs/r183/launch-audit.json"
+  ],
+  "validation": "评分和捕获使用同一 SHA-256，三档分别核验 32、16、16 次整步 kernel，旧的 48 步采样依然可检。"
+}

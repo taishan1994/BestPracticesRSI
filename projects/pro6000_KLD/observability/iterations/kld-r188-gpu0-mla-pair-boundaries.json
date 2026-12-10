@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "kld-r188-gpu0-mla-pair-boundaries",
+  "project": "projects/pro6000_KLD",
+  "round": 188,
+  "recorded_at": "2026-12-10T16:40:01+08:00",
+  "title": "GPU 0 对照两个 MLA 容量切换边界",
+  "summary": "在 2k、8k、16k 和从 12287、32767 开始的输入上，逐元素对照两种种子的连续三步输出与有效状态。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "三版全部通过。成对归并的长档首轮收益未复现。",
+  "limitations": "边界只测正确性，性能仍为冻结的三档。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r188/paired.json",
+    "projects/pro6000_KLD/runs/r188/runtime.txt",
+    "projects/pro6000_KLD/runs/r188/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "从阈值前一步起回放并核对所有有效状态。"
+    },
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "统一 376 线程块并交错复测三档绝对延迟。"
+    }
+  ],
+  "change_refs": [
+    "replay-paired-decode-length-boundaries"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r48-default-shared-router-replay",
+  "project": "projects/pro6000_KLD",
+  "round": 48,
+  "recorded_at": "2026-12-10T12:24:15+08:00",
+  "title": "默认构建复验共享内存路由",
+  "summary": "从当前入口按默认编译选项重建 R39 路径。三档 0.473 / 0.504 / 0.535 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 24.1609,
+    "throughput_tok_s": 1986.839
+  },
+  "decision": "原版检查通过，绝对延迟较 R39 高 1.5%–3.1%，本轮倍率使用新的同轮基线。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r48/check.log",
+    "projects/pro6000_KLD/runs/r48/benchmark.log",
+    "projects/pro6000_KLD/runs/r48/runtime.txt",
+    "projects/pro6000_KLD/runs/r48/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "在同卡重建默认候选，重新运行冻结检查和配对基线，分别保留 R39 与 R48 的绝对时延和分母。"
+    }
+  ],
+  "change_refs": []
+}

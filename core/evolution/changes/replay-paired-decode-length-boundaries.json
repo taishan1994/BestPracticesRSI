@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "replay-paired-decode-length-boundaries",
+  "recorded_at": "2026-12-10T16:40:01+08:00",
+  "title": "配对解码支持长度分派与容量边界回放",
+  "summary": "将隔离 GPU 的配对过程封装为统一入口，附加的长度只用于多步状态检查，仍按固定形状计时。",
+  "rationale": "固定评分形状可能避开两种布局或暂存容量之间的切换。连续在边界两侧运行可同时核对旧状态与新的分派路径。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "projects/pro6000_KLD/benchmarks/compare_prefix.py",
+    "projects/pro6000_KLD/benchmarks/run-paired-native.sh"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r188/paired.json",
+    "projects/pro6000_KLD/runs/r188/runtime.txt",
+    "projects/pro6000_KLD/runs/r188/binary-sha256.txt"
+  ],
+  "validation": "三种正式长度、两个边界长度、两种注意力种子，每个场景三步，覆盖每候选 30 个输出和有效状态断言；原版三档整步配对独立记录。"
+}

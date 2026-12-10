@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "kld-r161-gpu0-register16-default",
+  "project": "projects/pro6000_KLD",
+  "round": 161,
+  "recorded_at": "2026-12-10T15:52:09+08:00",
+  "title": "GPU 0 从默认入口重建 16 行状态暂存",
+  "summary": "固定题面七个文件校验通过，原版检查成功，重新测量三档 PyTorch 基线和候选。三档 0.313 / 0.370 / 0.398 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 36.9367,
+    "throughput_tok_s": 2788.716
+  },
+  "decision": "本地单轮 36.9367 倍。不同 CPU 主机的基线不可直接比较，尚未在榜单宿主机验证。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r161/check.log",
+    "projects/pro6000_KLD/runs/r161/benchmark.log",
+    "projects/pro6000_KLD/runs/r161/runtime.txt",
+    "projects/pro6000_KLD/runs/r161/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r161/profile.log",
+    "projects/pro6000_KLD/runs/r161/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r161/upstream-sha256.log",
+    "projects/pro6000_KLD/runs/r161/transition.json",
+    "projects/pro6000_KLD/runs/r161/upstream-manifest.sha256"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对重建后散列不同的二进制重新捕获三档发射，三档各 16 步各启动一次。"
+    },
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "重新构建后复验跨长度阈值的分片布局与完整输出和状态。"
+    }
+  ],
+  "change_refs": [
+    "locked-kld-fixture-allowlist"
+  ]
+}

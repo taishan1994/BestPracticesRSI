@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r80-routing-mla-paired",
+  "project": "projects/pro6000_KLD",
+  "round": 80,
+  "recorded_at": "2026-12-10T13:31:38+08:00",
+  "title": "交错复测六个专家路由与 MLA 候选",
+  "summary": "三档各 12 个独立种子。R78 中位数 0.394 / 0.411 / 0.438 ms，旧默认 R65 为 0.443 / 0.461 / 0.494 ms。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "R78 比 R65 快 11.2% / 10.7% / 11.4%，36 个配对样本全部领先。R78 三档中位数亦略低于 R79。",
+  "limitations": "交错诊断的每个种子计 16 步，与原版倍率分开记录。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r80/paired.json",
+    "projects/pro6000_KLD/runs/r80/candidates.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "以同进程、同输入的轮转顺序复验六版，防止较慢 PyTorch 分母掩盖候选绝对时间排序。"
+    }
+  ],
+  "change_refs": []
+}

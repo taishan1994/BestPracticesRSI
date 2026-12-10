@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r209-gpu0-mla-colocate-default-digest",
+  "project": "projects/pro6000_KLD",
+  "round": 209,
+  "recorded_at": "2026-12-10T16:56:15+08:00",
+  "title": "核对同线程块排布关闭时的产物",
+  "summary": "在最新代码上重编默认，库摘要与 R203 一致。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "默认模式继续沿用。",
+  "limitations": "未计算可比较的评分结果。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r203/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r209/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "用同构建流程验证默认二进制。"
+    }
+  ],
+  "change_refs": []
+}

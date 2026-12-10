@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r163-gpu0-kda-prefetch-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 163,
+  "recorded_at": "2026-12-10T15:54:58+08:00",
+  "title": "GPU 0 比较寄存器默认和 L2 预取",
+  "summary": "R145 对 R144 三档均快，相比之下 R162 的短档慢 1.26%，长档快 0.16%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留不额外预取的 16 行默认方案。",
+  "limitations": "CUDA Event 配对。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r163/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "三版交错，避免把单次原版基准分母变化当成优化收益。"
+    }
+  ],
+  "change_refs": []
+}

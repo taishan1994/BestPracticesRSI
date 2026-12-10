@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "kld-r50-int4-dense-diagnostic",
+  "project": "projects/pro6000_KLD",
+  "round": 50,
+  "recorded_at": "2026-12-10T12:35:01+08:00",
+  "title": "稠密投影整数指令诊断",
+  "summary": "将动态量化激活切成两组有符号四位数，与中心化 INT4 权重做整数 MMA。三档 0.620 / 0.659 / 0.694 ms/步。",
+  "workload": "Decode · 临时整数激活诊断 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-actint8-diagnostic",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 18.6393,
+    "throughput_tok_s": 1522.009
+  },
+  "decision": "原版检查通过，三档均比 R39 慢。反汇编显示 S8 IMMA，整步寄存器预算从 R48 的 101 增到 138。",
+  "limitations": "本地同轮 PyTorch 基线。动态降低激活精度的诊断，未作为 W4A16 榜单候选。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r50/check.log",
+    "projects/pro6000_KLD/runs/r50/benchmark.log",
+    "projects/pro6000_KLD/runs/r50/runtime.txt",
+    "projects/pro6000_KLD/runs/r50/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r50/resources.log",
+    "projects/pro6000_KLD/runs/r48/resources.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "使用稠密库声明的布局 4 打包有符号权重和分组元数据，MoE 继续按自己的布局编号准备。"
+    },
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "在计时二进制中定位整步 kernel，核对 S8 IMMA 与寄存器差异。"
+    }
+  ],
+  "change_refs": [
+    "native-tensor-instruction-resource-audit"
+  ]
+}

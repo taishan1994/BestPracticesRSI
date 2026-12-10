@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r109-gpu0-mla-pairs-confirmation",
+  "project": "projects/pro6000_KLD",
+  "round": 109,
+  "recorded_at": "2026-12-10T14:24:35+08:00",
+  "title": "GPU 0 二次复核成对 MLA latent 投影",
+  "summary": "R106 三档中位数 0.375 / 0.392 / 0.417 ms/步，较 R99 的 8k 与 16k 低 0.26% 与 0.27%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "对照 R107 的同向结果及 R106 的单启动记录，将 R106 作为本地最佳候选。",
+  "limitations": "CUDA Event 配对诊断，正式超榜待榜单等效环境评分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r109/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "第二次同卡交错核对小幅差异，区分独立运行时钟波动。"
+    }
+  ],
+  "change_refs": []
+}

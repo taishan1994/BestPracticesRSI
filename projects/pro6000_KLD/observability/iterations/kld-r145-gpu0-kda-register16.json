@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "kld-r145-gpu0-kda-register16",
+  "project": "projects/pro6000_KLD",
+  "round": 145,
+  "recorded_at": "2026-12-10T15:31:22+08:00",
+  "title": "GPU 0 用寄存器保留 16 行衰减后的 KDA 状态",
+  "summary": "每条状态条带第一次读入时保留靠前 16 行，更新时直接复用，保持 FP32 运算顺序。三档 0.316 / 0.376 / 0.404 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 36.458,
+    "throughput_tok_s": 2753.713
+  },
+  "decision": "R147 对 R144 三档更快，待独立交错复验。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r145/check.log",
+    "projects/pro6000_KLD/runs/r145/benchmark.log",
+    "projects/pro6000_KLD/runs/r145/runtime.txt",
+    "projects/pro6000_KLD/runs/r145/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r145/profile.log",
+    "projects/pro6000_KLD/runs/r145/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "减少递归阶段重复读取，未改动原版权重布局。"
+    },
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "按三档窗口核验 32 次普通入口和 16 次长上下文入口。"
+    }
+  ],
+  "change_refs": []
+}

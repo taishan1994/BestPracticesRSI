@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r183-gpu0-frozen-windows-launch-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 183,
+  "recorded_at": "2026-12-10T16:28:30+08:00",
+  "title": "GPU 0 按正式评分步数复核整步发射",
+  "summary": "同一评分二进制的 2k、8k、16k 分别回放 32、16、16 步，按窗口确认名称和次数。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留默认调度。正式超榜仍待官方宿主机复测。",
+  "limitations": "独立 Nsight 捕获只验证发射约束。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r182/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r183/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r183/profile.log",
+    "projects/pro6000_KLD/runs/r183/launch-audit.json",
+    "projects/pro6000_KLD/runs/r183/reproduce.sh"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "以冻结 shapes.py 驱动每档回放，验证真实启动每步一次。"
+    }
+  ],
+  "change_refs": [
+    "verify-frozen-decode-launch-windows"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r170-gpu0-router-binary-resource-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 170,
+  "recorded_at": "2026-12-10T16:11:17+08:00",
+  "title": "审计三版路由内核的静态资源",
+  "summary": "实际评分二进制的两个入口分别是 100、84、102 寄存器，三版栈均是 32 字节。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "静态资源变化提示需固定真正的网格大小复测。",
+  "limitations": "静态审计未测运行时占用率或访存计数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r170/sass.json",
+    "projects/pro6000_KLD/runs/r170/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "记录相同评分二进制两个入口的实际机器指令及资源。"
+    }
+  ],
+  "change_refs": []
+}

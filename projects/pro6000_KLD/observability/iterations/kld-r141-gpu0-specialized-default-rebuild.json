@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "kld-r141-gpu0-specialized-default-rebuild",
+  "project": "projects/pro6000_KLD",
+  "round": 141,
+  "recorded_at": "2026-12-10T15:21:49+08:00",
+  "title": "GPU 0 从默认入口重建专用 MLA 候选",
+  "summary": "不传编译模式运行默认入口。与 R135 已审计的二进制 SHA-256 一致，重新执行原版正确性和评分。三档 0.322 / 0.378 / 0.411 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 33.3396,
+    "throughput_tok_s": 2712.025
+  },
+  "decision": "通过原版正确性、三档计时与发射证据关联。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r141/check.log",
+    "projects/pro6000_KLD/runs/r141/benchmark.log",
+    "projects/pro6000_KLD/runs/r141/runtime.txt",
+    "projects/pro6000_KLD/runs/r141/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r141/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r141/compile-flags.txt",
+    "projects/pro6000_KLD/runs/r135/profile.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "通过可复验二进制哈希关联原版评分与 R135 的分窗口实际发射。"
+    }
+  ],
+  "change_refs": [
+    "shape-specialized-kernel-audit"
+  ]
+}

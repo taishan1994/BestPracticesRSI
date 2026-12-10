@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r196-gpu0-mla-combined-reverse",
+  "project": "projects/pro6000_KLD",
+  "round": 196,
+  "recorded_at": "2026-12-10T16:44:11+08:00",
+  "title": "GPU 0 反转顺序复验 MLA 组合改动",
+  "summary": "相对默认三档分别慢 1.58%、1.02%、1.84%，五种起始长度的多步有效状态再次逐元素相同。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "未复现整步下降，保留默认。",
+  "limitations": "固定 376 线程块，每档八次配对。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r196/paired.json",
+    "projects/pro6000_KLD/runs/r196/runtime.txt",
+    "projects/pro6000_KLD/runs/r196/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r184/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "反转顺序，用同设备独立进程重新执行逐步对照与交错计时。"
+    }
+  ],
+  "change_refs": [
+    "replay-paired-decode-length-boundaries"
+  ]
+}

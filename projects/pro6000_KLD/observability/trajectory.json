@@ -1,0 +1,2596 @@
+{
+  "description": "Kimi-Linear Decode · RTX PRO 6000 SE · 本地优化轨迹",
+  "note": "三档 W4A16、batch 1，各取三次中最快。吞吐是三档每秒 Decode 步数的几何平均。候选倍率各用同一轮的隔离 PyTorch 基线。PyTorch 2.11 单独展示；R16 与后续采用整步协作启动。 临时整数激活的诊断采用独立指标轨迹。 GPU 0 与 GPU 3 使用各自的实测轨迹。 最终复验使用计时窗外 L2 扫描，R239–R248 各保留同轮重测的 PyTorch 基线。",
+  "stages": [
+    "基线 R0",
+    "R1",
+    "R2",
+    "R3",
+    "R6",
+    "R7",
+    "R9",
+    "R12",
+    "R13",
+    "R14",
+    "R16",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R25",
+    "R26",
+    "R27",
+    "R30",
+    "R31",
+    "R33",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "R42",
+    "R44",
+    "R45",
+    "R47",
+    "R48",
+    "R49",
+    "R50",
+    "R51",
+    "R52",
+    "R53",
+    "R54",
+    "R55",
+    "R56",
+    "R57",
+    "R60",
+    "R61",
+    "R63",
+    "R64",
+    "R65",
+    "R67",
+    "R68",
+    "R70",
+    "R71",
+    "R72",
+    "R74",
+    "R75",
+    "R76",
+    "R77",
+    "R78",
+    "R79",
+    "R81",
+    "R87",
+    "R88",
+    "R89",
+    "R90",
+    "R91",
+    "R92",
+    "R93",
+    "R94",
+    "R99",
+    "R100",
+    "R101",
+    "R104",
+    "R105",
+    "R106",
+    "R108",
+    "R110",
+    "R112",
+    "R115",
+    "R118",
+    "R119",
+    "R121",
+    "R123",
+    "R124",
+    "R125",
+    "R126",
+    "R129",
+    "R130",
+    "R131",
+    "R133",
+    "R134",
+    "R135",
+    "R137",
+    "R139",
+    "R140",
+    "R141",
+    "R144",
+    "R145",
+    "R146",
+    "R148",
+    "R149",
+    "R152",
+    "R153",
+    "R156",
+    "R159",
+    "R161",
+    "R162",
+    "R164",
+    "R165",
+    "R166",
+    "R168",
+    "R172",
+    "R182",
+    "R184",
+    "R185",
+    "R187",
+    "R194",
+    "R201",
+    "R202",
+    "R207",
+    "R212",
+    "R223",
+    "R224",
+    "R232",
+    "R239",
+    "R240",
+    "R241",
+    "R242",
+    "R243",
+    "R244",
+    "R245",
+    "R246",
+    "R247",
+    "R248"
+  ],
+  "tracks": [
+    {
+      "metric": "relative_speedup",
+      "description": "Decode · 每轮配对基准的加速比",
+      "comparison_key": "kld-se-gpu3-v3-omp4",
+      "points": [
+        {
+          "id": "kld-r0-server-edition",
+          "label": "batch 1",
+          "operation": "运行冻结的 PyTorch eager 基线"
+        },
+        {
+          "id": "kld-r1-int4-projections",
+          "label": "诊断",
+          "operation": "普通投影换成融合 INT4 Split-K GEMV"
+        },
+        {
+          "id": "kld-r2-indexed-moe",
+          "label": "诊断",
+          "operation": "按 MoE 路由索引直接读取 INT4 专家分片"
+        },
+        {
+          "id": "kld-r3-absorb-mla",
+          "label": "诊断",
+          "operation": "在 MLA 查询和压缩上下文上吸收 KV 投影"
+        },
+        {
+          "id": "kld-r6-native-kda",
+          "label": "诊断",
+          "operation": "KDA 投影、卷积和状态递推合进一次启动"
+        },
+        {
+          "id": "kld-r7-native-moe",
+          "label": "诊断",
+          "operation": "每个 MoE 块合并路由与两段专家投影"
+        },
+        {
+          "id": "kld-r9-kda-prefix",
+          "label": "诊断",
+          "operation": "合并前三个 KDA+MoE 块的协作启动"
+        },
+        {
+          "id": "kld-r12-split-latent-integrated",
+          "label": "诊断",
+          "operation": "将分片压缩注意力接入四层 Decode"
+        },
+        {
+          "id": "kld-r13-packed-mla-integrated",
+          "label": "诊断",
+          "operation": "MLA 两侧吸收投影改为直接读取 INT4 权重"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group_label": "GPU 3 · 早期运行"
+    },
+    {
+      "metric": "throughput_tok_s",
+      "description": "Decode · 三档几何平均步数每秒",
+      "comparison_key": "kld-se-gpu3-v3-omp4",
+      "points": [
+        {
+          "id": "kld-r0-server-edition",
+          "label": "batch 1",
+          "operation": "运行冻结的 PyTorch eager 基线"
+        },
+        {
+          "id": "kld-r1-int4-projections",
+          "label": "诊断",
+          "operation": "普通投影换成融合 INT4 Split-K GEMV"
+        },
+        {
+          "id": "kld-r2-indexed-moe",
+          "label": "诊断",
+          "operation": "按 MoE 路由索引直接读取 INT4 专家分片"
+        },
+        {
+          "id": "kld-r3-absorb-mla",
+          "label": "诊断",
+          "operation": "在 MLA 查询和压缩上下文上吸收 KV 投影"
+        },
+        {
+          "id": "kld-r6-native-kda",
+          "label": "诊断",
+          "operation": "KDA 投影、卷积和状态递推合进一次启动"
+        },
+        {
+          "id": "kld-r7-native-moe",
+          "label": "诊断",
+          "operation": "每个 MoE 块合并路由与两段专家投影"
+        },
+        {
+          "id": "kld-r9-kda-prefix",
+          "label": "诊断",
+          "operation": "合并前三个 KDA+MoE 块的协作启动"
+        },
+        {
+          "id": "kld-r12-split-latent-integrated",
+          "label": "诊断",
+          "operation": "将分片压缩注意力接入四层 Decode"
+        },
+        {
+          "id": "kld-r13-packed-mla-integrated",
+          "label": "诊断",
+          "operation": "MLA 两侧吸收投影改为直接读取 INT4 权重"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group_label": "GPU 3 · 早期运行"
+    },
+    {
+      "metric": "relative_speedup",
+      "description": "Decode · PyTorch 2.11 同环境完整正确性复测",
+      "comparison_key": "kld-se-gpu3-v3-torch211",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r14-torch211-replay",
+          "label": "check.py PASS",
+          "operation": "在 PyTorch 2.11 上完整复验 R13"
+        },
+        {
+          "id": "kld-r16-native-single-launch",
+          "label": "check.py PASS",
+          "operation": "四层 Decode 合并成一次协作 kernel 启动"
+        },
+        {
+          "id": "kld-r19-resident-grid-three",
+          "label": "check.py PASS",
+          "operation": "以 3 CTA 上限复验原版全流程"
+        },
+        {
+          "id": "kld-r20-parallel-mla-normalize",
+          "label": "check.py PASS",
+          "operation": "并行 MLA 跨分片最大值及归一化"
+        },
+        {
+          "id": "kld-r21-paired-bf16-dequant",
+          "label": "check.py PASS",
+          "operation": "INT4 解包使用 BF16 成对计算"
+        },
+        {
+          "id": "kld-r22-striped-mla-merge",
+          "label": "check.py PASS",
+          "operation": "将 MLA 分片加权累加分给同 CTA 的多个 warp"
+        },
+        {
+          "id": "kld-r23-combined-native",
+          "label": "check.py PASS",
+          "operation": "合并成对解包与多 warp MLA，复验整步一次启动"
+        },
+        {
+          "id": "kld-r25-moe-mma",
+          "label": "check.py PASS",
+          "operation": "MoE 投影选择 Tensor Core 和 8 列权重分块"
+        },
+        {
+          "id": "kld-r26-parallel-router",
+          "label": "check.py PASS",
+          "operation": "按专家并行计算 MoE 路由打分"
+        },
+        {
+          "id": "kld-r27-dense-mma",
+          "label": "check.py PASS",
+          "operation": "KDA 和 MLA 的 INT4 投影也走 Tensor Core"
+        },
+        {
+          "id": "kld-r30-wide-kda-recurrent",
+          "label": "check.py PASS",
+          "operation": "分块并行更新 KDA 循环状态"
+        },
+        {
+          "id": "kld-r31-interleaved-mma-input",
+          "label": "check.py PASS",
+          "operation": "相邻存放 MMA 子矩阵的两组 INT4 字节"
+        },
+        {
+          "id": "kld-r33-all-mma-parallel-router",
+          "label": "check.py PASS",
+          "operation": "组合全投影 Tensor Core 与并行路由"
+        },
+        {
+          "id": "kld-r36-register-residency-limit",
+          "label": "check.py PASS",
+          "operation": "限制全 Tensor Core 候选的寄存器预算"
+        },
+        {
+          "id": "kld-r37-dense-unroll-two",
+          "label": "check.py PASS",
+          "operation": "减少稠密 MMA 循环展开倍数"
+        },
+        {
+          "id": "kld-r38-resident-direct-router",
+          "label": "check.py PASS",
+          "operation": "保留共享内存路由并约束寄存器驻留位置"
+        },
+        {
+          "id": "kld-r39-shared-parallel-router",
+          "label": "check.py PASS",
+          "operation": "并行路由结果在共享内存做 Top-8"
+        },
+        {
+          "id": "kld-r40-warp-top8",
+          "label": "check.py PASS",
+          "operation": "Warp 并行 Top-8"
+        },
+        {
+          "id": "kld-r41-group-affine-mma",
+          "label": "check.py PASS",
+          "operation": "INT4 分组仿射 MMA"
+        },
+        {
+          "id": "kld-r42-shared-router-resident",
+          "label": "check.py PASS",
+          "operation": "共享 Top-8 约束寄存器"
+        },
+        {
+          "id": "kld-r44-moe-residual-fused",
+          "label": "check.py PASS",
+          "operation": "合并 MoE 输出与残差"
+        },
+        {
+          "id": "kld-r45-moe-gate-activation-fused",
+          "label": "check.py PASS",
+          "operation": "同 CTA 融合 gate/up 和激活"
+        },
+        {
+          "id": "kld-r47-kda-fused-projection-finish",
+          "label": "check.py PASS",
+          "operation": "融合 KDA 投影规约与状态更新"
+        },
+        {
+          "id": "kld-r48-default-shared-router-replay",
+          "label": "check.py PASS",
+          "operation": "默认构建复验共享内存路由"
+        },
+        {
+          "id": "kld-r49-tiled-quant-parameters",
+          "label": "check.py PASS",
+          "operation": "按投影 tile 打包比例与偏置"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r55-bf16-weight-rows-dense",
+          "label": "check.py PASS",
+          "operation": "将稠密权重映射到 MMA 的 16 个输出行"
+        },
+        {
+          "id": "kld-r56-bf16-weight-rows-full",
+          "label": "check.py PASS",
+          "operation": "稠密与专家投影采用 16 个权重输出行"
+        },
+        {
+          "id": "kld-r57-bf16-weight-rows-vector-load",
+          "label": "check.py PASS",
+          "operation": "每个 lane 一次 32 位读取两行 INT4 权重"
+        },
+        {
+          "id": "kld-r60-vector-weight-global-cache",
+          "label": "check.py PASS",
+          "operation": "向量权重读取绕过 L1"
+        },
+        {
+          "id": "kld-r61-vector-weight-rows-default-recheck",
+          "label": "check.py PASS",
+          "operation": "从默认运行入口复验 R57"
+        },
+        {
+          "id": "kld-r63-w4a16-split-k-128",
+          "label": "check.py PASS",
+          "operation": "将 256 K 工作分片缩到 128"
+        },
+        {
+          "id": "kld-r64-w4a16-128bit-weight-load",
+          "label": "check.py PASS",
+          "operation": "将同一线程的四组权重合并为 128 位读"
+        },
+        {
+          "id": "kld-r65-kda-local-two-stripes",
+          "label": "check.py PASS",
+          "operation": "KDA 每个 head 在同一 CTA 内分两条带"
+        },
+        {
+          "id": "kld-r67-w4a16-128bit-weight-residency",
+          "label": "check.py PASS",
+          "operation": "在 128 位权重读版约束寄存器"
+        },
+        {
+          "id": "kld-r68-kda-two-stripes-default-replay",
+          "label": "check.py PASS",
+          "operation": "默认入口重建双条带 KDA"
+        },
+        {
+          "id": "kld-r70-warp-bitonic-top8",
+          "label": "check.py PASS",
+          "operation": "用单 warp 双调排序替换串行 Top-8"
+        },
+        {
+          "id": "kld-r71-mla-warp-softmax",
+          "label": "check.py PASS",
+          "operation": "用 warp 归约 MLA 分片 softmax"
+        },
+        {
+          "id": "kld-r72-kda-wide-current",
+          "label": "check.py PASS",
+          "operation": "复测 KDA 多线程块递归行划分"
+        },
+        {
+          "id": "kld-r74-cta-local-bitonic-top8",
+          "label": "check.py PASS",
+          "operation": "在每个 CTA 内重建同一份 Top-8 路由"
+        },
+        {
+          "id": "kld-r75-warp-bitonic-mla-warp-softmax",
+          "label": "check.py PASS",
+          "operation": "组合单 warp 路由与 MLA warp softmax"
+        },
+        {
+          "id": "kld-r76-warp-redux-top8",
+          "label": "check.py PASS",
+          "operation": "用 warp 整数最大值归约找 Top-8"
+        },
+        {
+          "id": "kld-r77-cta-local-bitonic-mla",
+          "label": "check.py PASS",
+          "operation": "组合 CTA 内双调路由与 MLA warp softmax"
+        },
+        {
+          "id": "kld-r78-cta-local-redux-mla",
+          "label": "check.py PASS",
+          "operation": "组合 CTA 内原生归约路由与 MLA warp softmax"
+        },
+        {
+          "id": "kld-r79-cta-local-redux-parallel-weights",
+          "label": "check.py PASS",
+          "operation": "先完成专家选择再并行计算权重"
+        },
+        {
+          "id": "kld-r81-redux-local-mla-default-replay",
+          "label": "check.py PASS",
+          "operation": "从默认入口重建 R78"
+        },
+        {
+          "id": "kld-r87-gpu3-default",
+          "label": "check.py PASS",
+          "operation": "GPU 3 复验 64 token 默认分块"
+        },
+        {
+          "id": "kld-r88-gpu3-kda-fused",
+          "label": "check.py PASS",
+          "operation": "GPU 3 融合 KDA 递归准备"
+        },
+        {
+          "id": "kld-r89-gpu3-mla32",
+          "label": "check.py PASS",
+          "operation": "GPU 3 缩小 MLA 分块到 32 token"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group_label": "GPU 3 · PyTorch 2.11"
+    },
+    {
+      "metric": "throughput_tok_s",
+      "description": "Decode · PyTorch 2.11 三档几何平均步数每秒",
+      "comparison_key": "kld-se-gpu3-v3-torch211",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r14-torch211-replay",
+          "label": "check.py PASS",
+          "operation": "在 PyTorch 2.11 上完整复验 R13"
+        },
+        {
+          "id": "kld-r16-native-single-launch",
+          "label": "check.py PASS",
+          "operation": "四层 Decode 合并成一次协作 kernel 启动"
+        },
+        {
+          "id": "kld-r19-resident-grid-three",
+          "label": "check.py PASS",
+          "operation": "以 3 CTA 上限复验原版全流程"
+        },
+        {
+          "id": "kld-r20-parallel-mla-normalize",
+          "label": "check.py PASS",
+          "operation": "并行 MLA 跨分片最大值及归一化"
+        },
+        {
+          "id": "kld-r21-paired-bf16-dequant",
+          "label": "check.py PASS",
+          "operation": "INT4 解包使用 BF16 成对计算"
+        },
+        {
+          "id": "kld-r22-striped-mla-merge",
+          "label": "check.py PASS",
+          "operation": "将 MLA 分片加权累加分给同 CTA 的多个 warp"
+        },
+        {
+          "id": "kld-r23-combined-native",
+          "label": "check.py PASS",
+          "operation": "合并成对解包与多 warp MLA，复验整步一次启动"
+        },
+        {
+          "id": "kld-r25-moe-mma",
+          "label": "check.py PASS",
+          "operation": "MoE 投影选择 Tensor Core 和 8 列权重分块"
+        },
+        {
+          "id": "kld-r26-parallel-router",
+          "label": "check.py PASS",
+          "operation": "按专家并行计算 MoE 路由打分"
+        },
+        {
+          "id": "kld-r27-dense-mma",
+          "label": "check.py PASS",
+          "operation": "KDA 和 MLA 的 INT4 投影也走 Tensor Core"
+        },
+        {
+          "id": "kld-r30-wide-kda-recurrent",
+          "label": "check.py PASS",
+          "operation": "分块并行更新 KDA 循环状态"
+        },
+        {
+          "id": "kld-r31-interleaved-mma-input",
+          "label": "check.py PASS",
+          "operation": "相邻存放 MMA 子矩阵的两组 INT4 字节"
+        },
+        {
+          "id": "kld-r33-all-mma-parallel-router",
+          "label": "check.py PASS",
+          "operation": "组合全投影 Tensor Core 与并行路由"
+        },
+        {
+          "id": "kld-r36-register-residency-limit",
+          "label": "check.py PASS",
+          "operation": "限制全 Tensor Core 候选的寄存器预算"
+        },
+        {
+          "id": "kld-r37-dense-unroll-two",
+          "label": "check.py PASS",
+          "operation": "减少稠密 MMA 循环展开倍数"
+        },
+        {
+          "id": "kld-r38-resident-direct-router",
+          "label": "check.py PASS",
+          "operation": "保留共享内存路由并约束寄存器驻留位置"
+        },
+        {
+          "id": "kld-r39-shared-parallel-router",
+          "label": "check.py PASS",
+          "operation": "并行路由结果在共享内存做 Top-8"
+        },
+        {
+          "id": "kld-r40-warp-top8",
+          "label": "check.py PASS",
+          "operation": "Warp 并行 Top-8"
+        },
+        {
+          "id": "kld-r41-group-affine-mma",
+          "label": "check.py PASS",
+          "operation": "INT4 分组仿射 MMA"
+        },
+        {
+          "id": "kld-r42-shared-router-resident",
+          "label": "check.py PASS",
+          "operation": "共享 Top-8 约束寄存器"
+        },
+        {
+          "id": "kld-r44-moe-residual-fused",
+          "label": "check.py PASS",
+          "operation": "合并 MoE 输出与残差"
+        },
+        {
+          "id": "kld-r45-moe-gate-activation-fused",
+          "label": "check.py PASS",
+          "operation": "同 CTA 融合 gate/up 和激活"
+        },
+        {
+          "id": "kld-r47-kda-fused-projection-finish",
+          "label": "check.py PASS",
+          "operation": "融合 KDA 投影规约与状态更新"
+        },
+        {
+          "id": "kld-r48-default-shared-router-replay",
+          "label": "check.py PASS",
+          "operation": "默认构建复验共享内存路由"
+        },
+        {
+          "id": "kld-r49-tiled-quant-parameters",
+          "label": "check.py PASS",
+          "operation": "按投影 tile 打包比例与偏置"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r55-bf16-weight-rows-dense",
+          "label": "check.py PASS",
+          "operation": "将稠密权重映射到 MMA 的 16 个输出行"
+        },
+        {
+          "id": "kld-r56-bf16-weight-rows-full",
+          "label": "check.py PASS",
+          "operation": "稠密与专家投影采用 16 个权重输出行"
+        },
+        {
+          "id": "kld-r57-bf16-weight-rows-vector-load",
+          "label": "check.py PASS",
+          "operation": "每个 lane 一次 32 位读取两行 INT4 权重"
+        },
+        {
+          "id": "kld-r60-vector-weight-global-cache",
+          "label": "check.py PASS",
+          "operation": "向量权重读取绕过 L1"
+        },
+        {
+          "id": "kld-r61-vector-weight-rows-default-recheck",
+          "label": "check.py PASS",
+          "operation": "从默认运行入口复验 R57"
+        },
+        {
+          "id": "kld-r63-w4a16-split-k-128",
+          "label": "check.py PASS",
+          "operation": "将 256 K 工作分片缩到 128"
+        },
+        {
+          "id": "kld-r64-w4a16-128bit-weight-load",
+          "label": "check.py PASS",
+          "operation": "将同一线程的四组权重合并为 128 位读"
+        },
+        {
+          "id": "kld-r65-kda-local-two-stripes",
+          "label": "check.py PASS",
+          "operation": "KDA 每个 head 在同一 CTA 内分两条带"
+        },
+        {
+          "id": "kld-r67-w4a16-128bit-weight-residency",
+          "label": "check.py PASS",
+          "operation": "在 128 位权重读版约束寄存器"
+        },
+        {
+          "id": "kld-r68-kda-two-stripes-default-replay",
+          "label": "check.py PASS",
+          "operation": "默认入口重建双条带 KDA"
+        },
+        {
+          "id": "kld-r70-warp-bitonic-top8",
+          "label": "check.py PASS",
+          "operation": "用单 warp 双调排序替换串行 Top-8"
+        },
+        {
+          "id": "kld-r71-mla-warp-softmax",
+          "label": "check.py PASS",
+          "operation": "用 warp 归约 MLA 分片 softmax"
+        },
+        {
+          "id": "kld-r72-kda-wide-current",
+          "label": "check.py PASS",
+          "operation": "复测 KDA 多线程块递归行划分"
+        },
+        {
+          "id": "kld-r74-cta-local-bitonic-top8",
+          "label": "check.py PASS",
+          "operation": "在每个 CTA 内重建同一份 Top-8 路由"
+        },
+        {
+          "id": "kld-r75-warp-bitonic-mla-warp-softmax",
+          "label": "check.py PASS",
+          "operation": "组合单 warp 路由与 MLA warp softmax"
+        },
+        {
+          "id": "kld-r76-warp-redux-top8",
+          "label": "check.py PASS",
+          "operation": "用 warp 整数最大值归约找 Top-8"
+        },
+        {
+          "id": "kld-r77-cta-local-bitonic-mla",
+          "label": "check.py PASS",
+          "operation": "组合 CTA 内双调路由与 MLA warp softmax"
+        },
+        {
+          "id": "kld-r78-cta-local-redux-mla",
+          "label": "check.py PASS",
+          "operation": "组合 CTA 内原生归约路由与 MLA warp softmax"
+        },
+        {
+          "id": "kld-r79-cta-local-redux-parallel-weights",
+          "label": "check.py PASS",
+          "operation": "先完成专家选择再并行计算权重"
+        },
+        {
+          "id": "kld-r81-redux-local-mla-default-replay",
+          "label": "check.py PASS",
+          "operation": "从默认入口重建 R78"
+        },
+        {
+          "id": "kld-r87-gpu3-default",
+          "label": "check.py PASS",
+          "operation": "GPU 3 复验 64 token 默认分块"
+        },
+        {
+          "id": "kld-r88-gpu3-kda-fused",
+          "label": "check.py PASS",
+          "operation": "GPU 3 融合 KDA 递归准备"
+        },
+        {
+          "id": "kld-r89-gpu3-mla32",
+          "label": "check.py PASS",
+          "operation": "GPU 3 缩小 MLA 分块到 32 token"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group_label": "GPU 3 · PyTorch 2.11"
+    },
+    {
+      "metric": "relative_speedup",
+      "description": "临时整数激活诊断 · 配对基线加速比",
+      "comparison_key": "kld-se-gpu3-v3-actint8-diagnostic",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r50-int4-dense-diagnostic",
+          "label": "check.py PASS",
+          "operation": "稠密投影整数指令诊断"
+        },
+        {
+          "id": "kld-r51-int4-full-diagnostic",
+          "label": "check.py PASS",
+          "operation": "稠密与专家整数投影诊断"
+        },
+        {
+          "id": "kld-r52-int4-moe-diagnostic",
+          "label": "check.py PASS",
+          "operation": "只替换 MoE 的整数投影"
+        },
+        {
+          "id": "kld-r53-int4-dual-rows-diagnostic",
+          "label": "check.py PASS",
+          "operation": "为整数 MMA 的 A 行分配高低位"
+        },
+        {
+          "id": "kld-r54-native-int8-diagnostic",
+          "label": "check.py PASS",
+          "operation": "直接使用 SM120 的 S8 MMA"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group_label": "GPU 3 · 整数激活诊断"
+    },
+    {
+      "metric": "throughput_tok_s",
+      "description": "临时整数激活诊断 · 三档几何平均步数每秒",
+      "comparison_key": "kld-se-gpu3-v3-actint8-diagnostic",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r50-int4-dense-diagnostic",
+          "label": "check.py PASS",
+          "operation": "稠密投影整数指令诊断"
+        },
+        {
+          "id": "kld-r51-int4-full-diagnostic",
+          "label": "check.py PASS",
+          "operation": "稠密与专家整数投影诊断"
+        },
+        {
+          "id": "kld-r52-int4-moe-diagnostic",
+          "label": "check.py PASS",
+          "operation": "只替换 MoE 的整数投影"
+        },
+        {
+          "id": "kld-r53-int4-dual-rows-diagnostic",
+          "label": "check.py PASS",
+          "operation": "为整数 MMA 的 A 行分配高低位"
+        },
+        {
+          "id": "kld-r54-native-int8-diagnostic",
+          "label": "check.py PASS",
+          "operation": "直接使用 SM120 的 S8 MMA"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group_label": "GPU 3 · 整数激活诊断"
+    },
+    {
+      "metric": "relative_speedup",
+      "comparison_key": "kld-se-gpu0-v3-torch211",
+      "description": "GPU 0 · 配对基准的加速比",
+      "group_label": "GPU 0 · PyTorch 2.11",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r90-gpu0-default",
+          "label": "check.py PASS",
+          "operation": "GPU 0 复测默认 64 token 分块"
+        },
+        {
+          "id": "kld-r91-gpu0-mla32",
+          "label": "check.py PASS",
+          "operation": "GPU 0 缩小 MLA 分块到 32 token"
+        },
+        {
+          "id": "kld-r92-gpu0-mla128",
+          "label": "check.py PASS",
+          "operation": "GPU 0 扩大 MLA 分块到 128 token"
+        },
+        {
+          "id": "kld-r93-gpu0-kda-fused",
+          "label": "check.py PASS",
+          "operation": "GPU 0 融合 KDA 递归准备"
+        },
+        {
+          "id": "kld-r94-gpu0-residual",
+          "label": "check.py PASS",
+          "operation": "GPU 0 合并 MoE 输出与残差"
+        },
+        {
+          "id": "kld-r99-gpu0-prmt",
+          "label": "check.py PASS",
+          "operation": "GPU 0 用字节置换提取 INT4 权重"
+        },
+        {
+          "id": "kld-r100-gpu0-kda-component-warps",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将 KDA 四个分量分配给独立 warp"
+        },
+        {
+          "id": "kld-r101-gpu0-moe-tile-silu",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在线程块内融合 16 行 MoE 投影与激活"
+        },
+        {
+          "id": "kld-r104-gpu0-prmt-resident",
+          "label": "check.py PASS",
+          "operation": "GPU 0 对字节置换版限制寄存器以提高驻留"
+        },
+        {
+          "id": "kld-r105-gpu0-specialized-kda-components",
+          "label": "check.py PASS",
+          "operation": "GPU 0 为 KDA 分量分别生成专用路径"
+        },
+        {
+          "id": "kld-r106-gpu0-prmt-mla-latent-pairs",
+          "label": "check.py PASS",
+          "operation": "GPU 0 每个 warp 处理同一权重字节的两个 MLA latent 值"
+        },
+        {
+          "id": "kld-r108-gpu0-kda-ilp",
+          "label": "check.py PASS",
+          "operation": "GPU 0 交错累加 KDA 偶数与奇数状态行"
+        },
+        {
+          "id": "kld-r110-gpu0-prmt-dense-l2",
+          "label": "check.py PASS",
+          "operation": "GPU 0 提高固定 INT4 投影权重的 L2 优先级"
+        },
+        {
+          "id": "kld-r112-gpu0-prmt-l2-mla-pairs",
+          "label": "check.py PASS",
+          "operation": "GPU 0 合并 MLA 成对读取与稠密权重 L2 提示"
+        },
+        {
+          "id": "kld-r115-gpu0-default-promotion",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从默认入口复验 R112"
+        },
+        {
+          "id": "kld-r118-gpu0-expert-stream",
+          "label": "check.py PASS",
+          "operation": "GPU 0 降低动态专家权重的 L2 保留优先级"
+        },
+        {
+          "id": "kld-r119-gpu0-fused-projection-norm",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将投影分片归约并入 RMSNorm"
+        },
+        {
+          "id": "kld-r121-gpu0-shared-expert-retain",
+          "label": "check.py PASS",
+          "operation": "GPU 0 单独提高共享专家权重的 L2 保留优先级"
+        },
+        {
+          "id": "kld-r123-gpu0-expert-bypass-l1",
+          "label": "check.py PASS",
+          "operation": "GPU 0 让专家权重绕过 L1"
+        },
+        {
+          "id": "kld-r124-gpu0-prepared-launch",
+          "label": "check.py PASS",
+          "operation": "GPU 0 复用已验证的启动网格参数"
+        },
+        {
+          "id": "kld-r125-gpu0-expert-stream-tile128",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在专家缓存策略下试 128 token 分块"
+        },
+        {
+          "id": "kld-r126-gpu0-bf16-tile-output",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将 MLA 分片输出压缩为 BF16"
+        },
+        {
+          "id": "kld-r129-gpu0-expert-l2-residency",
+          "label": "check.py PASS",
+          "operation": "GPU 0 对专家缓存版提高目标驻留"
+        },
+        {
+          "id": "kld-r130-gpu0-direct-bf16-tiles",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从 MMA 寄存器直接写 BF16 分片"
+        },
+        {
+          "id": "kld-r131-gpu0-adaptive-bf16-tiles",
+          "label": "check.py PASS",
+          "operation": "GPU 0 按上下文切换 MLA 分片存储精度"
+        },
+        {
+          "id": "kld-r133-gpu0-bf16-tile128",
+          "label": "check.py PASS",
+          "operation": "GPU 0 同时扩大 MLA 分块并使用 BF16 暂存"
+        },
+        {
+          "id": "kld-r134-gpu0-half-dense-retain",
+          "label": "check.py PASS",
+          "operation": "GPU 0 降低固定投影高优先级比例"
+        },
+        {
+          "id": "kld-r135-gpu0-specialized-mla-tiles",
+          "label": "check.py PASS",
+          "operation": "GPU 0 给 FP32 和 BF16 暂存使用独立的整步 kernel"
+        },
+        {
+          "id": "kld-r137-gpu0-packed-tile-store-stream",
+          "label": "check.py PASS",
+          "operation": "GPU 0 降低 BF16 分片暂存写入的 L2 保留优先级"
+        },
+        {
+          "id": "kld-r139-gpu0-specialized-wide-kda",
+          "label": "check.py PASS",
+          "operation": "GPU 0 组合专用 MLA 与多线程块 KDA"
+        },
+        {
+          "id": "kld-r140-gpu0-specialized-kda-fused-reduce",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在 KDA 递归块内归约输入投影"
+        },
+        {
+          "id": "kld-r141-gpu0-specialized-default-rebuild",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从默认入口重建专用 MLA 候选"
+        },
+        {
+          "id": "kld-r144-gpu0-kda-specialized-default",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从默认入口复验 KDA 块内归约"
+        },
+        {
+          "id": "kld-r145-gpu0-kda-register16",
+          "label": "check.py PASS",
+          "operation": "GPU 0 用寄存器保留 16 行衰减后的 KDA 状态"
+        },
+        {
+          "id": "kld-r146-gpu0-kda-state-l1",
+          "label": "check.py PASS",
+          "operation": "GPU 0 为 KDA 首次状态读取加 L1 保留提示"
+        },
+        {
+          "id": "kld-r148-gpu0-kda-beta-early",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将 KDA beta 提前到输入投影阶段"
+        },
+        {
+          "id": "kld-r149-gpu0-tiled-qkvg-wide",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在线程块内完成 QKVG 分片和卷积准备"
+        },
+        {
+          "id": "kld-r152-gpu0-kda-register24",
+          "label": "check.py PASS",
+          "operation": "GPU 0 验证 24 行递归状态暂存"
+        },
+        {
+          "id": "kld-r153-gpu0-kda-register8",
+          "label": "check.py PASS",
+          "operation": "GPU 0 验证 8 行递归状态暂存"
+        },
+        {
+          "id": "kld-r156-gpu0-kda-state-plus-beta",
+          "label": "check.py PASS",
+          "operation": "GPU 0 组合 KDA 暂存和提前 beta"
+        },
+        {
+          "id": "kld-r159-gpu0-kda-long-only-registers",
+          "label": "check.py PASS",
+          "operation": "GPU 0 仅在长上下文保留 KDA 状态寄存器"
+        },
+        {
+          "id": "kld-r161-gpu0-register16-default",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从默认入口重建 16 行状态暂存"
+        },
+        {
+          "id": "kld-r162-gpu0-kda-state-prefetch",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在 QKVG 之前预取 KDA 状态"
+        },
+        {
+          "id": "kld-r164-gpu0-register16-repeat2",
+          "label": "check.py PASS",
+          "operation": "GPU 0 独立复测同一默认二进制"
+        },
+        {
+          "id": "kld-r165-gpu0-register16-repeat3",
+          "label": "check.py PASS",
+          "operation": "GPU 0 独立复测同一默认二进制"
+        },
+        {
+          "id": "kld-r166-gpu0-router-vector-pairs",
+          "label": "check.py PASS",
+          "operation": "GPU 0 向量化读取并保留路由归约顺序"
+        },
+        {
+          "id": "kld-r168-gpu0-router-scalar-unroll",
+          "label": "check.py PASS",
+          "operation": "GPU 0 展开原标量路由点积"
+        },
+        {
+          "id": "kld-r172-gpu0-early-shared-gate",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在路由阶段提前计算共享专家"
+        },
+        {
+          "id": "kld-r182-gpu0-early-shared-default-regrade",
+          "label": "check.py PASS",
+          "operation": "GPU 0 重建并核验保留的默认调度"
+        },
+        {
+          "id": "kld-r184-gpu0-mla-pair-merge",
+          "label": "check.py PASS",
+          "operation": "GPU 0 MLA 长档成对归并 BF16 分片"
+        },
+        {
+          "id": "kld-r185-gpu0-mla-direct-tiles",
+          "label": "check.py PASS",
+          "operation": "GPU 0 MLA 长档累加寄存器直写 BF16"
+        },
+        {
+          "id": "kld-r187-gpu0-mla-local-pair-factors",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在线程块内归一化 MLA 长档分片"
+        },
+        {
+          "id": "kld-r194-gpu0-mla-direct-pair",
+          "label": "check.py PASS",
+          "operation": "GPU 0 组合 MLA 寄存器直写与成对归并"
+        },
+        {
+          "id": "kld-r201-gpu0-mla-scratch64-fixed",
+          "label": "check.py PASS",
+          "operation": "GPU 0 修正 64 列分组暂存"
+        },
+        {
+          "id": "kld-r202-gpu0-mla-scratch128-fixed",
+          "label": "check.py PASS",
+          "operation": "GPU 0 修正 128 列分组暂存"
+        },
+        {
+          "id": "kld-r207-gpu0-mla-colocate-head-groups",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将两组 MLA 注意力头安排在同一线程块"
+        },
+        {
+          "id": "kld-r212-gpu0-mla-direct-local",
+          "label": "check.py PASS",
+          "operation": "GPU 0 组合 MLA 寄存器直写与块内因子"
+        },
+        {
+          "id": "kld-r223-gpu0-mla-direct-local-default-rebuild",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从新默认入口重建 R212"
+        },
+        {
+          "id": "kld-r224-gpu0-packed-residency-three",
+          "label": "check.py PASS",
+          "operation": "GPU 0 仅在长档入口增加驻留目标"
+        },
+        {
+          "id": "kld-r232-gpu0-packed-no-kda-register-cache",
+          "label": "check.py PASS",
+          "operation": "GPU 0 取消长档 KDA 状态的寄存器暂存"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "metric": "throughput_tok_s",
+      "comparison_key": "kld-se-gpu0-v3-torch211",
+      "description": "GPU 0 · 三档几何平均步数每秒",
+      "group_label": "GPU 0 · PyTorch 2.11",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r90-gpu0-default",
+          "label": "check.py PASS",
+          "operation": "GPU 0 复测默认 64 token 分块"
+        },
+        {
+          "id": "kld-r91-gpu0-mla32",
+          "label": "check.py PASS",
+          "operation": "GPU 0 缩小 MLA 分块到 32 token"
+        },
+        {
+          "id": "kld-r92-gpu0-mla128",
+          "label": "check.py PASS",
+          "operation": "GPU 0 扩大 MLA 分块到 128 token"
+        },
+        {
+          "id": "kld-r93-gpu0-kda-fused",
+          "label": "check.py PASS",
+          "operation": "GPU 0 融合 KDA 递归准备"
+        },
+        {
+          "id": "kld-r94-gpu0-residual",
+          "label": "check.py PASS",
+          "operation": "GPU 0 合并 MoE 输出与残差"
+        },
+        {
+          "id": "kld-r99-gpu0-prmt",
+          "label": "check.py PASS",
+          "operation": "GPU 0 用字节置换提取 INT4 权重"
+        },
+        {
+          "id": "kld-r100-gpu0-kda-component-warps",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将 KDA 四个分量分配给独立 warp"
+        },
+        {
+          "id": "kld-r101-gpu0-moe-tile-silu",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在线程块内融合 16 行 MoE 投影与激活"
+        },
+        {
+          "id": "kld-r104-gpu0-prmt-resident",
+          "label": "check.py PASS",
+          "operation": "GPU 0 对字节置换版限制寄存器以提高驻留"
+        },
+        {
+          "id": "kld-r105-gpu0-specialized-kda-components",
+          "label": "check.py PASS",
+          "operation": "GPU 0 为 KDA 分量分别生成专用路径"
+        },
+        {
+          "id": "kld-r106-gpu0-prmt-mla-latent-pairs",
+          "label": "check.py PASS",
+          "operation": "GPU 0 每个 warp 处理同一权重字节的两个 MLA latent 值"
+        },
+        {
+          "id": "kld-r108-gpu0-kda-ilp",
+          "label": "check.py PASS",
+          "operation": "GPU 0 交错累加 KDA 偶数与奇数状态行"
+        },
+        {
+          "id": "kld-r110-gpu0-prmt-dense-l2",
+          "label": "check.py PASS",
+          "operation": "GPU 0 提高固定 INT4 投影权重的 L2 优先级"
+        },
+        {
+          "id": "kld-r112-gpu0-prmt-l2-mla-pairs",
+          "label": "check.py PASS",
+          "operation": "GPU 0 合并 MLA 成对读取与稠密权重 L2 提示"
+        },
+        {
+          "id": "kld-r115-gpu0-default-promotion",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从默认入口复验 R112"
+        },
+        {
+          "id": "kld-r118-gpu0-expert-stream",
+          "label": "check.py PASS",
+          "operation": "GPU 0 降低动态专家权重的 L2 保留优先级"
+        },
+        {
+          "id": "kld-r119-gpu0-fused-projection-norm",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将投影分片归约并入 RMSNorm"
+        },
+        {
+          "id": "kld-r121-gpu0-shared-expert-retain",
+          "label": "check.py PASS",
+          "operation": "GPU 0 单独提高共享专家权重的 L2 保留优先级"
+        },
+        {
+          "id": "kld-r123-gpu0-expert-bypass-l1",
+          "label": "check.py PASS",
+          "operation": "GPU 0 让专家权重绕过 L1"
+        },
+        {
+          "id": "kld-r124-gpu0-prepared-launch",
+          "label": "check.py PASS",
+          "operation": "GPU 0 复用已验证的启动网格参数"
+        },
+        {
+          "id": "kld-r125-gpu0-expert-stream-tile128",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在专家缓存策略下试 128 token 分块"
+        },
+        {
+          "id": "kld-r126-gpu0-bf16-tile-output",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将 MLA 分片输出压缩为 BF16"
+        },
+        {
+          "id": "kld-r129-gpu0-expert-l2-residency",
+          "label": "check.py PASS",
+          "operation": "GPU 0 对专家缓存版提高目标驻留"
+        },
+        {
+          "id": "kld-r130-gpu0-direct-bf16-tiles",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从 MMA 寄存器直接写 BF16 分片"
+        },
+        {
+          "id": "kld-r131-gpu0-adaptive-bf16-tiles",
+          "label": "check.py PASS",
+          "operation": "GPU 0 按上下文切换 MLA 分片存储精度"
+        },
+        {
+          "id": "kld-r133-gpu0-bf16-tile128",
+          "label": "check.py PASS",
+          "operation": "GPU 0 同时扩大 MLA 分块并使用 BF16 暂存"
+        },
+        {
+          "id": "kld-r134-gpu0-half-dense-retain",
+          "label": "check.py PASS",
+          "operation": "GPU 0 降低固定投影高优先级比例"
+        },
+        {
+          "id": "kld-r135-gpu0-specialized-mla-tiles",
+          "label": "check.py PASS",
+          "operation": "GPU 0 给 FP32 和 BF16 暂存使用独立的整步 kernel"
+        },
+        {
+          "id": "kld-r137-gpu0-packed-tile-store-stream",
+          "label": "check.py PASS",
+          "operation": "GPU 0 降低 BF16 分片暂存写入的 L2 保留优先级"
+        },
+        {
+          "id": "kld-r139-gpu0-specialized-wide-kda",
+          "label": "check.py PASS",
+          "operation": "GPU 0 组合专用 MLA 与多线程块 KDA"
+        },
+        {
+          "id": "kld-r140-gpu0-specialized-kda-fused-reduce",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在 KDA 递归块内归约输入投影"
+        },
+        {
+          "id": "kld-r141-gpu0-specialized-default-rebuild",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从默认入口重建专用 MLA 候选"
+        },
+        {
+          "id": "kld-r144-gpu0-kda-specialized-default",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从默认入口复验 KDA 块内归约"
+        },
+        {
+          "id": "kld-r145-gpu0-kda-register16",
+          "label": "check.py PASS",
+          "operation": "GPU 0 用寄存器保留 16 行衰减后的 KDA 状态"
+        },
+        {
+          "id": "kld-r146-gpu0-kda-state-l1",
+          "label": "check.py PASS",
+          "operation": "GPU 0 为 KDA 首次状态读取加 L1 保留提示"
+        },
+        {
+          "id": "kld-r148-gpu0-kda-beta-early",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将 KDA beta 提前到输入投影阶段"
+        },
+        {
+          "id": "kld-r149-gpu0-tiled-qkvg-wide",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在线程块内完成 QKVG 分片和卷积准备"
+        },
+        {
+          "id": "kld-r152-gpu0-kda-register24",
+          "label": "check.py PASS",
+          "operation": "GPU 0 验证 24 行递归状态暂存"
+        },
+        {
+          "id": "kld-r153-gpu0-kda-register8",
+          "label": "check.py PASS",
+          "operation": "GPU 0 验证 8 行递归状态暂存"
+        },
+        {
+          "id": "kld-r156-gpu0-kda-state-plus-beta",
+          "label": "check.py PASS",
+          "operation": "GPU 0 组合 KDA 暂存和提前 beta"
+        },
+        {
+          "id": "kld-r159-gpu0-kda-long-only-registers",
+          "label": "check.py PASS",
+          "operation": "GPU 0 仅在长上下文保留 KDA 状态寄存器"
+        },
+        {
+          "id": "kld-r161-gpu0-register16-default",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从默认入口重建 16 行状态暂存"
+        },
+        {
+          "id": "kld-r162-gpu0-kda-state-prefetch",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在 QKVG 之前预取 KDA 状态"
+        },
+        {
+          "id": "kld-r164-gpu0-register16-repeat2",
+          "label": "check.py PASS",
+          "operation": "GPU 0 独立复测同一默认二进制"
+        },
+        {
+          "id": "kld-r165-gpu0-register16-repeat3",
+          "label": "check.py PASS",
+          "operation": "GPU 0 独立复测同一默认二进制"
+        },
+        {
+          "id": "kld-r166-gpu0-router-vector-pairs",
+          "label": "check.py PASS",
+          "operation": "GPU 0 向量化读取并保留路由归约顺序"
+        },
+        {
+          "id": "kld-r168-gpu0-router-scalar-unroll",
+          "label": "check.py PASS",
+          "operation": "GPU 0 展开原标量路由点积"
+        },
+        {
+          "id": "kld-r172-gpu0-early-shared-gate",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在路由阶段提前计算共享专家"
+        },
+        {
+          "id": "kld-r182-gpu0-early-shared-default-regrade",
+          "label": "check.py PASS",
+          "operation": "GPU 0 重建并核验保留的默认调度"
+        },
+        {
+          "id": "kld-r184-gpu0-mla-pair-merge",
+          "label": "check.py PASS",
+          "operation": "GPU 0 MLA 长档成对归并 BF16 分片"
+        },
+        {
+          "id": "kld-r185-gpu0-mla-direct-tiles",
+          "label": "check.py PASS",
+          "operation": "GPU 0 MLA 长档累加寄存器直写 BF16"
+        },
+        {
+          "id": "kld-r187-gpu0-mla-local-pair-factors",
+          "label": "check.py PASS",
+          "operation": "GPU 0 在线程块内归一化 MLA 长档分片"
+        },
+        {
+          "id": "kld-r194-gpu0-mla-direct-pair",
+          "label": "check.py PASS",
+          "operation": "GPU 0 组合 MLA 寄存器直写与成对归并"
+        },
+        {
+          "id": "kld-r201-gpu0-mla-scratch64-fixed",
+          "label": "check.py PASS",
+          "operation": "GPU 0 修正 64 列分组暂存"
+        },
+        {
+          "id": "kld-r202-gpu0-mla-scratch128-fixed",
+          "label": "check.py PASS",
+          "operation": "GPU 0 修正 128 列分组暂存"
+        },
+        {
+          "id": "kld-r207-gpu0-mla-colocate-head-groups",
+          "label": "check.py PASS",
+          "operation": "GPU 0 将两组 MLA 注意力头安排在同一线程块"
+        },
+        {
+          "id": "kld-r212-gpu0-mla-direct-local",
+          "label": "check.py PASS",
+          "operation": "GPU 0 组合 MLA 寄存器直写与块内因子"
+        },
+        {
+          "id": "kld-r223-gpu0-mla-direct-local-default-rebuild",
+          "label": "check.py PASS",
+          "operation": "GPU 0 从新默认入口重建 R212"
+        },
+        {
+          "id": "kld-r224-gpu0-packed-residency-three",
+          "label": "check.py PASS",
+          "operation": "GPU 0 仅在长档入口增加驻留目标"
+        },
+        {
+          "id": "kld-r232-gpu0-packed-no-kda-register-cache",
+          "label": "check.py PASS",
+          "operation": "GPU 0 取消长档 KDA 状态的寄存器暂存"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "metric": "relative_speedup",
+      "comparison_key": "kld-se-gpu0-v3-l2-sweep",
+      "description": "GPU 0 · L2 扫描复验的加速比",
+      "group_label": "GPU 0 · 最终五轮复验（L2 扫描）",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r239-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 1 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r240-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 1 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r241-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 2 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r242-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 2 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r243-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 3 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r244-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 3 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r245-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 4 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r246-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 4 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r247-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 5 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r248-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 5 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        }
+      ]
+    },
+    {
+      "metric": "throughput_tok_s",
+      "comparison_key": "kld-se-gpu0-v3-l2-sweep",
+      "description": "GPU 0 · L2 扫描复验的Decode 吞吐",
+      "group_label": "GPU 0 · 最终五轮复验（L2 扫描）",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "kld-r239-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 1 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r240-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 1 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r241-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 2 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r242-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 2 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r243-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 3 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r244-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 3 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r245-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 4 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r246-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 4 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r247-gpu0-r184-l2-sweep",
+          "label": "R184 · 第 5 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        },
+        {
+          "id": "kld-r248-gpu0-r223-l2-sweep",
+          "label": "R223 · 第 5 轮",
+          "operation": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。"
+        }
+      ]
+    }
+  ]
+}

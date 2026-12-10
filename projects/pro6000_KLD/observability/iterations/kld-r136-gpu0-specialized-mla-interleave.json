@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r136-gpu0-specialized-mla-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 136,
+  "recorded_at": "2026-12-10T15:12:10+08:00",
+  "title": "GPU 0 配对验证两个专用整步入口",
+  "summary": "五版各档十个种子。R135 对 R124 的 2k 快 0.91%，8k 慢 0.65%，16k 快 2.97%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "R135 三档几何平均更低，保留正式 GPU 启动核查和第二轮配对。",
+  "limitations": "CUDA Event 诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r136/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "同设备同输入轮转候选并分开报告三档差异。"
+    }
+  ],
+  "change_refs": []
+}

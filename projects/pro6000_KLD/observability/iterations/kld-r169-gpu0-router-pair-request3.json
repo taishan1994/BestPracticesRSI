@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r169-gpu0-router-pair-request3",
+  "project": "projects/pro6000_KLD",
+  "round": 169,
+  "recorded_at": "2026-12-10T16:12:10+08:00",
+  "title": "GPU 0 交错复测三版路由计算",
+  "summary": "每 SM 请求最多三个线程块，三档各九个种子。R166 回退 12.46%–15.17%。R168 在 16k 快 0.99%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "两候选三档的三步输出和有效状态与父版本逐元素相同。",
+  "limitations": "各二进制占用率可能决定不同网格，另固定线程块数复验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r169/paired.json",
+    "projects/pro6000_KLD/runs/r166/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "相同种子建立独立状态，轮换顺序，比较完整有效状态和无插桩延迟。"
+    }
+  ],
+  "change_refs": [
+    "paired-live-state-and-grid-validation"
+  ]
+}

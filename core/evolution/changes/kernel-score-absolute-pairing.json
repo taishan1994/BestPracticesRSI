@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "kernel-score-absolute-pairing",
+  "recorded_at": "2026-12-10T11:11:06+08:00",
+  "title": "榜单候选倍率与绝对延迟冲突时增加交错配对",
+  "summary": "算子契约将同轮评分保留为外部标尺，再用固定种子、独立状态和交错顺序确定优化链的父候选。",
+  "rationale": "本项目 R9 诊断倍率比 R7 高，但配对测量确认两档长上下文退化。",
+  "status": "implemented",
+  "project": "projects/pro6000_KLD",
+  "source_project": "projects/pro6000_KLD",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r11/prefix-pair.json",
+    "projects/pro6000_KLD/benchmarks/compare_prefix.py"
+  ],
+  "validation": "R7 与 R9 三档上下文各八个配对种子，记录绝对延迟及隐藏向量、三个 KDA 状态和 MLA latent cache 的正确性。"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r102-gpu0-static-decode",
+  "project": "projects/pro6000_KLD",
+  "round": 102,
+  "recorded_at": "2026-12-10T14:12:46+08:00",
+  "title": "审计默认与两个候选的实际 Decode 入口",
+  "summary": "R99 静态 SHF 924→348，LOP3 1468→892，寄存器 96→102。R100 栈 32→176 B。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "结合无插桩配对结果解释不同指令与资源取舍。",
+  "limitations": "静态计数不等同于动态执行量。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r102/sass.json",
+    "projects/pro6000_KLD/runs/r102/command.sh"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "限定同一评分入口，绑定二进制哈希、指令与编译资源。"
+    }
+  ],
+  "change_refs": [
+    "kernel-entry-static-resource-comparison"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "barrier-fusion-marker-validation",
+  "recorded_at": "2026-12-10T15:38:53+08:00",
+  "title": "校验融合移除的同步标记和专用入口资源",
+  "summary": "从编译选项确定明确移除的阶段标记，校验其余记录，并按上下文入口记录静态资源。",
+  "rationale": "融合会使标记序号出现已知空缺，同一动态库的长短上下文入口也可能具有不同的编译资源。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "projects/pro6000_KLD/benchmarks/profile_grid_spans.py",
+    "projects/pro6000_KLD/benchmarks/audit_decode_binary.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r151/grid-spans.json",
+    "projects/pro6000_KLD/runs/r154/sass.json"
+  ],
+  "validation": "三档各识别 37 处有效同步标记及 3 处刻意移除的标记。三个评分二进制的六个整步入口均完成静态核对。"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "kld-r57-bf16-weight-rows-vector-load",
+  "project": "projects/pro6000_KLD",
+  "round": 57,
+  "recorded_at": "2026-12-10T12:47:12+08:00",
+  "title": "每个 lane 一次 32 位读取两行 INT4 权重",
+  "summary": "在 16 输出的 MMA 中，把每个 lane 所需的四个字节离线重排为一个对齐的 32 位读。三档 0.452 / 0.475 / 0.507 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 26.6017,
+    "throughput_tok_s": 2095.008
+  },
+  "decision": "原版检查通过。与 R39/R56 同进程交错复测后选为当前本地候选。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r57/check.log",
+    "projects/pro6000_KLD/runs/r57/benchmark.log",
+    "projects/pro6000_KLD/runs/r57/runtime.txt",
+    "projects/pro6000_KLD/runs/r57/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r57/resources.log",
+    "projects/pro6000_KLD/runs/r56/resources.log",
+    "projects/pro6000_KLD/runs/r57/profile.log",
+    "projects/pro6000_KLD/runs/r57/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r57/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/tensor-instruction-resource-audit.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "用布局编号 6 声明同一 lane 的两行及两个 K 半片的合并顺序，保持逻辑权重不变。"
+    },
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "在同一计时产物核对向量读取编译效果，比较 R56/R57 的字节读、32 位读及寄存器。"
+    },
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对最终向量读取二进制重复实际发射计数，三档共 48 步、48 次同名 kernel。"
+    }
+  ],
+  "change_refs": []
+}

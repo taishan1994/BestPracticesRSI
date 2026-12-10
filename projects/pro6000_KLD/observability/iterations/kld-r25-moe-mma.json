@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r25-moe-mma",
+  "project": "projects/pro6000_KLD",
+  "round": 25,
+  "recorded_at": "2026-12-10T11:49:06+08:00",
+  "title": "MoE 投影选择 Tensor Core 和 8 列权重分块",
+  "summary": "在 2k/8k/16k 测得 0.865 / 0.892 / 0.922 ms/步，原版检查通过。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 13.5642,
+    "throughput_tok_s": 1120.201
+  },
+  "decision": "并入后续候选。",
+  "limitations": "本地同轮 PyTorch 基线，尚需同榜环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r25/check.log",
+    "projects/pro6000_KLD/runs/r25/benchmark.log",
+    "projects/pro6000_KLD/runs/r25/runtime.txt",
+    "projects/pro6000_KLD/runs/r25/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "由编译库报告投影布局，加载时只重排列打包 INT4 字节，保留同一套参考权重对照。"
+    }
+  ],
+  "change_refs": []
+}

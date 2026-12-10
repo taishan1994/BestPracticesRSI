@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r148-gpu0-kda-beta-early",
+  "project": "projects/pro6000_KLD",
+  "round": 148,
+  "recorded_at": "2026-12-10T15:35:34+08:00",
+  "title": "GPU 0 将 KDA beta 提前到输入投影阶段",
+  "summary": "由最后一组线程块提前计算 beta 并写入该头自己的输出暂存槽，省去递归块内部的一次同步。三档 0.316 / 0.369 / 0.403 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 33.5436,
+    "throughput_tok_s": 2772.554
+  },
+  "decision": "R150 三档分别快 1.99%、1.54%、1.01%，进入与寄存器复用叠加筛选。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r148/check.log",
+    "projects/pro6000_KLD/runs/r148/benchmark.log",
+    "projects/pro6000_KLD/runs/r148/runtime.txt",
+    "projects/pro6000_KLD/runs/r148/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "将 beta 点积提前到已有全网格同步之前，变更后同卡验证。"
+    }
+  ],
+  "change_refs": []
+}

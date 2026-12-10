@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "kld-r212-gpu0-mla-direct-local",
+  "project": "projects/pro6000_KLD",
+  "round": 212,
+  "recorded_at": "2026-12-10T17:08:08+08:00",
+  "title": "GPU 0 组合 MLA 寄存器直写与块内因子",
+  "summary": "保持 16 行 KDA 状态暂存，长档启用直写、成对归并及块内因子。原版三档 0.306 / 0.362 / 0.385 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 28.4625,
+    "throughput_tok_s": 2862.221
+  },
+  "decision": "共用存储的两轮分别快 1.382%、1.523%，采用为本地默认。",
+  "limitations": "本地评分为 28.4625×，同榜宿主机未验证。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r212/check.log",
+    "projects/pro6000_KLD/runs/r212/benchmark.log",
+    "projects/pro6000_KLD/runs/r212/runtime.txt",
+    "projects/pro6000_KLD/runs/r212/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r212/shared-storage-summary.json",
+    "projects/pro6000_KLD/runs/r222/launch-audit.json",
+    "projects/pro6000_KLD/runs/r210/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "利用 A/A 定界准备偏差，以两个方向的共用存储配对选出候选。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

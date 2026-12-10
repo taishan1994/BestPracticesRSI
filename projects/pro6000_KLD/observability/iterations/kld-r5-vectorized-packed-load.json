@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kld-r5-vectorized-packed-load",
+  "project": "projects/pro6000_KLD",
+  "round": 5,
+  "recorded_at": "2026-12-10T10:55:13+08:00",
+  "title": "每个线程向量化读取四组 INT4 权重",
+  "summary": "同个 CUDA 原型中，将每线程每次 1 字节读取改为 4 字节对齐读取，合并 q/k/v/g 的平均耗时由 49.208 降到 32.813 µs；其它两档由 16.451 / 16.456 降到 12.339 / 12.342 µs。3 档 CPU 参考最大差为 0。",
+  "workload": "Decode · 独立投影 · 合成 W4A16 · batch 1 · 200 次热循环 CUDA Event 均值",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留 4 字节向量化路径，为 KDA 递归状态和输出投影的同次启动实现提供基础。",
+  "limitations": "固定地址热循环的独立 CUDA 投影微基准，未测轮换权重和整个四层模块。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r5/cooperative-projection.log",
+    "projects/pro6000_KLD/runs/r5/cooperative-profile.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

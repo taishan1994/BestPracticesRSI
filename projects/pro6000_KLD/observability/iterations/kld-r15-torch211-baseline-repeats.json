@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r15-torch211-baseline-repeats",
+  "project": "projects/pro6000_KLD",
+  "round": 15,
+  "recorded_at": "2026-12-10T11:27:12+08:00",
+  "title": "独立重跑 PyTorch 2.11 的三档基线",
+  "summary": "每轮单独启动冻结的 baseline 子进程，共三轮。2k/8k/16k 中位数分别是 14.191、14.180、14.238 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · RTX PRO 6000 Server Edition · 独立三次启动",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "记录基线重复性。每份诊断倍率仍使用同一计时运行生成的隔离基线。",
+  "limitations": "没有采集每个窗口的主机 CPU 负载，不能归因于具体背景进程。原始协议的每轮仍为每档三次取最快。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r15/baseline-1.json",
+    "projects/pro6000_KLD/runs/r15/baseline-2.json",
+    "projects/pro6000_KLD/runs/r15/baseline-3.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "把冻结基线作为独立子进程重启三次，记录三档重复性，候选得分仍取同轮实测的分母。"
+    }
+  ],
+  "change_refs": []
+}

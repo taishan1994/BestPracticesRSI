@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "kld-r249-gpu0-r184-final-launch-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 249,
+  "recorded_at": "2026-12-10T17:49:46+08:00",
+  "title": "核对 R184 一步一次 CUDA 启动",
+  "summary": "用 Nsight Systems 捕获与最终计时同一二进制在三个冻结窗口中的实际 GPU 启动。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "32 / 16 / 16 步均为每步一次启动，长档运行 packed 入口。",
+  "limitations": "该时段只验证启动次数与网格，计时来自单独的十个评分进程组。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r249/profile.log",
+    "projects/pro6000_KLD/runs/r249/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r249/launch-audit.json",
+    "projects/pro6000_KLD/runs/r222/launch-audit.json",
+    "projects/pro6000_KLD/runs/r222/binary-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

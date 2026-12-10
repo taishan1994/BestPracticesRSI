@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r205-gpu0-mla-scratch-baseline-window",
+  "project": "projects/pro6000_KLD",
+  "round": 205,
+  "recorded_at": "2026-12-10T16:56:35+08:00",
+  "title": "GPU 0 记录直写与成对归并的完整窗口",
+  "summary": "16k 分片准备放行到归并到达的全网格包络为 42.272 微秒。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "作为分组布局的插桩对照。",
+  "limitations": "未计算可比较的评分结果。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r205/grid-spans.json",
+    "projects/pro6000_KLD/runs/r205/runtime.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "比较生产和消费共同区间，不叠加每段最大值。"
+    }
+  ],
+  "change_refs": []
+}

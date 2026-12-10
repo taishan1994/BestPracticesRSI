@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r137-gpu0-packed-tile-store-stream",
+  "project": "projects/pro6000_KLD",
+  "round": 137,
+  "recorded_at": "2026-12-10T15:14:31+08:00",
+  "title": "GPU 0 降低 BF16 分片暂存写入的 L2 保留优先级",
+  "summary": "16k 专用路径直接从 MMA 累加器写 BF16 对，并添加低保留优先级。三档 0.321 / 0.377 / 0.405 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.317,
+    "throughput_tok_s": 2732.778
+  },
+  "decision": "R138 配对中 2k 慢 1.23%，8k 快 0.57%，16k 慢 0.50%，保留 R135。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r137/check.log",
+    "projects/pro6000_KLD/runs/r137/benchmark.log",
+    "projects/pro6000_KLD/runs/r137/runtime.txt",
+    "projects/pro6000_KLD/runs/r137/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "对短期 MLA 暂存的写入使用低保留提示，并检验整步结果。"
+    }
+  ],
+  "change_refs": []
+}

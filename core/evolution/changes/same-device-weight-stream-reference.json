@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "same-device-weight-stream-reference",
+  "recorded_at": "2026-12-10T13:01:38+08:00",
+  "title": "用同卡同字节对照量化权重读流与同步成本",
+  "summary": "在算子模板中补充连续读、分段读、分段加同步和仅同步四类对照。",
+  "rationale": "KLD 的理论显存带宽无法回答多阶段网格的实际读取成本。带同步的分段读比同字节量连续读慢约 59 µs。",
+  "status": "implemented",
+  "project": "projects/pro6000_KLD",
+  "source_project": "projects/pro6000_KLD",
+  "frameworks": ["OptimizationRSI"],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r62/stream.json",
+    "projects/pro6000_KLD/runs/r62/runtime.txt",
+    "projects/pro6000_KLD/runs/r62/source-sha256.txt"
+  ],
+  "validation": "在同一张 RTX PRO 6000 Server Edition、同一协作网格上轮转测试 31 次，并核对读流校验和。"
+}

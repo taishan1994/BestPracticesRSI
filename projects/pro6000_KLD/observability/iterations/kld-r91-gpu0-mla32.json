@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "kld-r91-gpu0-mla32",
+  "project": "projects/pro6000_KLD",
+  "round": 91,
+  "recorded_at": "2026-12-10T13:53:31+08:00",
+  "title": "GPU 0 缩小 MLA 分块到 32 token",
+  "summary": "增加分块数并减少每个分块的 token 工作量。三档 0.396 / 0.437 / 0.470 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 23.0125,
+    "throughput_tok_s": 2307.542
+  },
+  "decision": "长上下文筛选结果变慢。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r91/check.log",
+    "projects/pro6000_KLD/runs/r91/benchmark.log",
+    "projects/pro6000_KLD/runs/r91/runtime.txt",
+    "projects/pro6000_KLD/runs/r91/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r82/grid-spans.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+    },
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "依据 R82 中 MLA 分块或 KDA 递归的线程块到达分布选择单因素。"
+    }
+  ],
+  "change_refs": []
+}

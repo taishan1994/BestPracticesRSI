@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r208-gpu0-mla-colocate-head-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 208,
+  "recorded_at": "2026-12-10T17:01:58+08:00",
+  "title": "GPU 0 三版交错复验注意力头同块排布",
+  "summary": "长档相对布局父版 R194 慢 1.12%，相对默认慢 2.77%。三档及两处边界的有效状态逐元素一致。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "沿用原调度。",
+  "limitations": "等网格，未检测单 SM 缓存命中率。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r208/paired.json",
+    "projects/pro6000_KLD/runs/r208/runtime.txt",
+    "projects/pro6000_KLD/runs/r208/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r207/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "独立保存三档配对和注意力敏感种子的多步状态。"
+    }
+  ],
+  "change_refs": []
+}

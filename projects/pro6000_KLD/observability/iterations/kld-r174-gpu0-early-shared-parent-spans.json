@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r174-gpu0-early-shared-parent-spans",
+  "project": "projects/pro6000_KLD",
+  "round": 174,
+  "recorded_at": "2026-12-10T16:20:21+08:00",
+  "title": "GPU 0 采集父版路由至 gate/up 的完整窗口",
+  "summary": "使用与候选共同的起止阶段和 376 个线程块，三档各 12 样本，保留四层直接窗口。",
+  "workload": "Decode · GPU 0 · 配对及构建诊断",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留为位置移动前的对照。",
+  "limitations": "独立插桩，不计官方分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r174/grid-spans.json",
+    "projects/pro6000_KLD/runs/r174/runtime.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "记录起始放行至结束到达的直接窗口。"
+    }
+  ],
+  "change_refs": [
+    "measure-relocated-work-window"
+  ]
+}

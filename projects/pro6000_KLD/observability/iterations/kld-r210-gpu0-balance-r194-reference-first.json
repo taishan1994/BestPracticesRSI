@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r210-gpu0-balance-r194-reference-first",
+  "project": "projects/pro6000_KLD",
+  "round": 210,
+  "recorded_at": "2026-12-10T17:08:37+08:00",
+  "title": "GPU 0 按冻结步数测 R194 两种执行顺序",
+  "summary": "先准备 R182，每个种子两种顺序。16k R194 慢 1.606%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "复验反向准备。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r210/paired.json",
+    "projects/pro6000_KLD/runs/r210/runtime.txt",
+    "projects/pro6000_KLD/runs/r210/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r210/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r210/loader-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "固定单种子运行顺序和模型准备顺序两项。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

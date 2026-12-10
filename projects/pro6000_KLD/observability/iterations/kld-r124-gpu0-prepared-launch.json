@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r124-gpu0-prepared-launch",
+  "project": "projects/pro6000_KLD",
+  "round": 124,
+  "recorded_at": "2026-12-10T14:52:43+08:00",
+  "title": "GPU 0 复用已验证的启动网格参数",
+  "summary": "按设备与期望驻留缓存合作网格大小，仍然每步按当前流启动。三档 0.321 / 0.377 / 0.420 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.358,
+    "throughput_tok_s": 2700.133
+  },
+  "decision": "R128 和 R132 的交错测试确认各档均比 R118 快，保留作为短中上下文候选。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r124/check.log",
+    "projects/pro6000_KLD/runs/r124/benchmark.log",
+    "projects/pro6000_KLD/runs/r124/runtime.txt",
+    "projects/pro6000_KLD/runs/r124/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r124/profile.log",
+    "projects/pro6000_KLD/runs/r124/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "通过可选原生 ABI 提前准备网格参数，保持旧库调用路径。"
+    }
+  ],
+  "change_refs": []
+}

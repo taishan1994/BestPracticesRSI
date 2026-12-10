@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kld-r96-pair-startup",
+  "project": "projects/pro6000_KLD",
+  "round": 96,
+  "recorded_at": "2026-12-10T14:00:06+08:00",
+  "title": "配对脚本检查发现旧参数接口",
+  "summary": "服务器上的旧脚本只接受两版候选，随后同步支持多版本的本地脚本。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "更正启动入口后重新运行。",
+  "limitations": "启动阶段退出，无性能样本。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r96/stderr.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

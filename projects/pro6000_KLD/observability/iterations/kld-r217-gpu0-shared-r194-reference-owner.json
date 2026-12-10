@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r217-gpu0-shared-r194-reference-owner",
+  "project": "projects/pro6000_KLD",
+  "round": 217,
+  "recorded_at": "2026-12-10T17:11:42+08:00",
+  "title": "GPU 0 用默认版存储配对 R194",
+  "summary": "固定同网格，16k R194 快 0.511%，八个种子均快。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "反向准备和交换所有者验证效果。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r217/paired.json",
+    "projects/pro6000_KLD/runs/r217/runtime.txt",
+    "projects/pro6000_KLD/runs/r217/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "记录实际 launcher 及共享的 ABI。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kld-r9-kda-prefix",
+  "project": "projects/pro6000_KLD",
+  "round": 9,
+  "recorded_at": "2026-12-10T11:09:01+08:00",
+  "title": "合并前三个 KDA+MoE 块的协作启动",
+  "summary": "将 RMSNorm、KDA、残差和 MoE 合入前三层单次启动。三档 1.784 / 2.223 / 2.769 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · 每档三次取最快 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-omp4",
+  "baseline_id": "kld-r0-server-edition",
+  "metrics": {
+    "relative_speedup": 5.7764,
+    "throughput_tok_s": 449.898
+  },
+  "decision": "交错配对确认两档长上下文实际退化。保留作为协作启动正确性证据，下一轮整段从 R7 继续。",
+  "limitations": "原版计时的逐形状输出门禁，完整检查尚未完成；整段保留多次启动。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r9/diagnostic-benchmark.log",
+    "projects/pro6000_KLD/runs/r11/prefix-pair.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

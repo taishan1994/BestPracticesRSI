@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r233-gpu0-packed-no-kda-register-resource",
+  "project": "projects/pro6000_KLD",
+  "round": 233,
+  "recorded_at": "2026-12-10T17:27:36+08:00",
+  "title": "核对取消状态暂存的寄存器分配",
+  "summary": "长档寄存器 101 降到 100，栈仍为 32 字节。本地加载与写入指令数不变。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "配对确认实际网格仍是 376。",
+  "limitations": "静态资源核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r233/sass.json",
+    "projects/pro6000_KLD/runs/r234/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "按实际二进制验证模板改变的资源效果。"
+    }
+  ],
+  "change_refs": []
+}

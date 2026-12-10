@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "counterbalance-native-decode-storage",
+  "recorded_at": "2026-12-10T17:13:43+08:00",
+  "title": "分离模型准备、配对执行与工作缓冲区偏差",
+  "summary": "按冻结步数为每个种子执行两种顺序，记录实际的准备顺序；支持相容二进制在同步回放中共用存储并重复边界校验。",
+  "rationale": "原有交错不能消除两个模型实例分别分配权重和暂存产生的百分比量级差异。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md",
+    "projects/pro6000_KLD/benchmarks/compare_prefix.py",
+    "projects/pro6000_KLD/benchmarks/run-paired-native.sh",
+    "projects/pro6000_KLD/benchmarks/summarize_balanced_pairs.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r210/loader-sha256.txt",
+    "projects/pro6000_KLD/runs/r213/a-a-summary.json",
+    "projects/pro6000_KLD/runs/r212/shared-storage-summary.json",
+    "projects/pro6000_KLD/runs/r220/paired.json"
+  ],
+  "validation": "相同二进制的 16k A/A 差异由 1.785% 降至约 0.020%，交换所有者的复验同样约 0.020%。R212 两种准备方向均重复了长档收益，且所有长度和边界的有效输出与状态逐元素相同。"
+}

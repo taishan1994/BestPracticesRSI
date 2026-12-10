@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r227-gpu0-packed-single-binary-grid-switch",
+  "project": "projects/pro6000_KLD",
+  "round": 227,
+  "recorded_at": "2026-12-10T17:29:02+08:00",
+  "title": "GPU 0 固定二进制切换实际网格",
+  "summary": "同一 SHA-256、同工作存储，长档 376 对 564 块；更多线程块时 16k 慢 3.667%，短中档无实质变化。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留 R223 默认。",
+  "limitations": "GPU 0 同存储配对，每档八个种子的正反顺序，非官方评分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r227/paired.json",
+    "projects/pro6000_KLD/runs/r227/runtime.txt",
+    "projects/pro6000_KLD/runs/r227/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r227/summary.json",
+    "projects/pro6000_KLD/runs/r229/launch-audit.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "使用同一二进制只改一侧网格请求，并在两侧记录实际块数。"
+    }
+  ],
+  "change_refs": [
+    "audit-native-decode-geometry-intervention"
+  ]
+}

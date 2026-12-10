@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r58-bf16-three-way-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 58,
+  "recorded_at": "2026-12-10T12:47:52+08:00",
+  "title": "交错复测 R39、R56、R57 三个 BF16 候选",
+  "summary": "三档各 9 种子和独立状态。R39 为 0.483 / 0.500 / 0.533，R56 为 0.468 / 0.487 / 0.521，R57 为 0.462 / 0.480 / 0.513 ms。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "按 CUDA Event 中位数，R57 比 R39 快 4.4% / 4.0% / 3.7%，三档同时改善。",
+  "limitations": "交错诊断的每个种子计 16 步，和原版倍率分开记录。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r58/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "在同进程对三个候选轮换首发顺序，九种子让每版各先运行三次，独立状态复位，用绝对时间确认 R57。"
+    }
+  ],
+  "change_refs": []
+}

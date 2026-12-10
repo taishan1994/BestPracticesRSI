@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r225-gpu0-packed-residency-fixed-grid",
+  "project": "projects/pro6000_KLD",
+  "round": 225,
+  "recorded_at": "2026-12-10T17:24:30+08:00",
+  "title": "GPU 0 固定 376 块核对编译约束的影响",
+  "summary": "两版长短入口都使用 376 块。长档多驻留版慢 3.189%，三档和阈值的逐元素对照通过。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留 R223 默认。",
+  "limitations": "GPU 0 同存储配对，每档八个种子的正反顺序，非官方评分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r225/paired.json",
+    "projects/pro6000_KLD/runs/r225/runtime.txt",
+    "projects/pro6000_KLD/runs/r225/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r225/summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "将编译变化和实际网格分开，以共用缓冲区量化。"
+    }
+  ],
+  "change_refs": [
+    "audit-native-decode-geometry-intervention"
+  ]
+}

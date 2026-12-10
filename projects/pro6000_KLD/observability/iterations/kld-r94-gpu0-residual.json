@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r94-gpu0-residual",
+  "project": "projects/pro6000_KLD",
+  "round": 94,
+  "recorded_at": "2026-12-10T13:58:38+08:00",
+  "title": "GPU 0 合并 MoE 输出与残差",
+  "summary": "在 R90 的同一 kernel 内合并专家输出与残差，去掉一处网格同步。三档 0.528 / 0.559 / 0.584 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 19.2273,
+    "throughput_tok_s": 1795.476
+  },
+  "decision": "三档筛选均显著慢于 R90。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r94/check.log",
+    "projects/pro6000_KLD/runs/r94/benchmark.log",
+    "projects/pro6000_KLD/runs/r94/runtime.txt",
+    "projects/pro6000_KLD/runs/r94/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "尝试去掉一次网格同步并用无插桩运行筛选收益。"
+    }
+  ],
+  "change_refs": []
+}

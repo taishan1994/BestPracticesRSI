@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "kld-r106-gpu0-prmt-mla-latent-pairs",
+  "project": "projects/pro6000_KLD",
+  "round": 106,
+  "recorded_at": "2026-12-10T14:21:02+08:00",
+  "title": "GPU 0 每个 warp 处理同一权重字节的两个 MLA latent 值",
+  "summary": "共享两个 latent 通道的 packed 权重字节、分组参数和 BF16 query，分别累加各自结果。三档 0.391 / 0.423 / 0.448 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 26.2715,
+    "throughput_tok_s": 2381.204
+  },
+  "decision": "R107 交错复测三档中位数低 0.28%–0.43%，追加独立配对确认。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r106/check.log",
+    "projects/pro6000_KLD/runs/r106/benchmark.log",
+    "projects/pro6000_KLD/runs/r106/runtime.txt",
+    "projects/pro6000_KLD/runs/r106/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r106/profile.log",
+    "projects/pro6000_KLD/runs/r106/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "用原始 MLA 打包约定识别同一字节的高低位，维持分组参数和状态布局。"
+    },
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "以原版计时同一二进制捕获三个 16 步窗口，确认每步只发射一次完整 Decode。"
+    }
+  ],
+  "change_refs": []
+}

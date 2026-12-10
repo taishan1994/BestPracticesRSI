@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "kld-r2-indexed-moe",
+  "project": "projects/pro6000_KLD",
+  "round": 2,
+  "recorded_at": "2026-12-10T10:48:27+08:00",
+  "title": "按 MoE 路由索引直接读取 INT4 专家分片",
+  "summary": "用路由槽 ID 直接读专家，取消完整的 BF16 权重物化。局部两种投影由 0.247 / 0.381 ms 降至 0.070 / 0.084 ms，完整四层三档 7.635 / 7.711 / 7.667 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 初始上下文 2048/8192/16384，32/16/16 步 · 每档三次取最快 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-omp4",
+  "baseline_id": "kld-r0-server-edition",
+  "metrics": {
+    "relative_speedup": 1.617,
+    "throughput_tok_s": 130.362
+  },
+  "decision": "原版计时的逐形状输出门禁通过。保留此路径作为内部参考，继续消除 MLA 历史缓存展开。",
+  "limitations": "诊断性运行，完整 check.py 尚未通过。当前候选有多次 kernel launch，暂不具备榜单提交条件。每档绝对耗时采用上游保留的小数位。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r2/screen.json",
+    "projects/pro6000_KLD/runs/r2/diagnostic-benchmark.log",
+    "projects/pro6000_KLD/runs/r2/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r2/profile-8192.json",
+    "projects/pro6000_KLD/benchmarks/indexed_moe.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "取消选择专家时的显存整块收集复制和完整 BF16 权重写回"
+}

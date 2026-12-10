@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r192-gpu0-mla-local-factors-spans",
+  "project": "projects/pro6000_KLD",
+  "round": 192,
+  "recorded_at": "2026-12-10T16:42:28+08:00",
+  "title": "GPU 0 插桩测量块内归一化",
+  "summary": "16k 归并的最大线程块间隔中位数由 10.800 降到 7.200 µs，分片阶段由 34.208 降到 34.128 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "局部有效，整步收益待配对复现。",
+  "limitations": "独立插桩，不计入评分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r191/grid-spans.json",
+    "projects/pro6000_KLD/runs/r192/grid-spans.json",
+    "projects/pro6000_KLD/runs/r192/runtime.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "以相同阶段标记和线程块数比较归并区间。"
+    }
+  ],
+  "change_refs": []
+}

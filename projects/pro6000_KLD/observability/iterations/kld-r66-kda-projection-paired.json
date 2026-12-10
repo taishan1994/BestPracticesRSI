@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r66-kda-projection-paired",
+  "project": "projects/pro6000_KLD",
+  "round": 66,
+  "recorded_at": "2026-12-10T13:05:17+08:00",
+  "title": "交错复测 R57 与三个投影和状态变体",
+  "summary": "每档八个独立种子。R65 的 CUDA Event 中位数为 0.443 / 0.461 / 0.493 ms，R57 为 0.452 / 0.468 / 0.500 ms。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "R65 在三档的 24 个配对样本中均快于 R57，中位数改善 1.83% / 1.57% / 1.42%。128 K 分片与 128 位读的两版三档均慢于 R57。",
+  "limitations": "交错诊断的每个种子计 16 步，和原版倍率分开记录。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r66/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "四版轮转顺序，每个种子复位独立状态，按绝对时间验证改动方向并拒绝更慢的两版。"
+    }
+  ],
+  "change_refs": []
+}

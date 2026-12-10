@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r222-gpu0-mla-direct-local-launch-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 222,
+  "recorded_at": "2026-12-10T17:14:13+08:00",
+  "title": "GPU 0 核验 R212 的正式窗口启动次数",
+  "summary": "评分产物同一 SHA-256，三档 32、16、16 步，每步一发，376 × 256。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "通过本地融合启动约束。",
+  "limitations": "独立 Nsight 捕获。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r222/profile.log",
+    "projects/pro6000_KLD/runs/r222/launch-audit.json",
+    "projects/pro6000_KLD/runs/r222/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r220/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "按固定窗口验证实际启动次数和产物身份。"
+    }
+  ],
+  "change_refs": []
+}

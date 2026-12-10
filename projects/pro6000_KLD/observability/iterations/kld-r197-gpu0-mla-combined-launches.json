@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r197-gpu0-mla-combined-launches",
+  "project": "projects/pro6000_KLD",
+  "round": 197,
+  "recorded_at": "2026-12-10T16:44:40+08:00",
+  "title": "GPU 0 核验 MLA 组合版正式窗口的单次启动",
+  "summary": "同一评分二进制在三档 32、16、16 步回放内各步启动一个完整内核。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "组合版满足单次真实启动约束。",
+  "limitations": "独立 Nsight 捕获，用于发射数校验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r197/profile.log",
+    "projects/pro6000_KLD/runs/r197/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r197/launch-audit.json",
+    "projects/pro6000_KLD/runs/r196/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "按冻结形状回放并逐一核对三档实际内核名称和次数。"
+    }
+  ],
+  "change_refs": []
+}

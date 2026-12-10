@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r46-gate-activation-matched-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 46,
+  "recorded_at": "2026-12-10T12:20:38+08:00",
+  "title": "交错复测 CTA 内 gate/up 激活融合",
+  "summary": "同进程交替测 8 个种子，R39 的 CUDA Event 中位数为 0.483 / 0.500 / 0.532 ms，R45 为 0.713 / 0.730 / 0.764 ms。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "R45 的 CUDA Event 中位数慢约 43%–48%。保留 R39。",
+  "limitations": "双候选诊断使用每个种子 16 步，不用于排行榜比分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r46/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "在同进程每档用八个相同种子交错运行 R39 和 R45，根据绝对时间放弃 CTA 内 gate/up 激活融合。"
+    }
+  ],
+  "change_refs": []
+}

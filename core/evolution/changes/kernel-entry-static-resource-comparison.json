@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "kernel-entry-static-resource-comparison",
+  "recorded_at": "2026-12-10T14:12:46+08:00",
+  "title": "按计时入口核对编译资源和静态指令",
+  "summary": "从原版计时二进制提取目标入口的操作码计数、寄存器、栈及共享内存，并保存产物校验和。",
+  "rationale": "不同候选在同一个动态库内包含多个入口，整库计数会混入未参评的投影或独立层。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/tensor-instruction-resource-audit.md",
+    "projects/pro6000_KLD/benchmarks/audit_decode_binary.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r102/sass.json",
+    "projects/pro6000_KLD/runs/r102/command.sh"
+  ],
+  "validation": "同一 SM120 镜像对 R90、R99、R100 的 Decode 入口完成反汇编和内核资源核对，三版 HMMA 静态计数相同。"
+}

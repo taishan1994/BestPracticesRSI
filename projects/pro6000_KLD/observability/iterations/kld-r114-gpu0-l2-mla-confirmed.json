@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r114-gpu0-l2-mla-confirmed",
+  "project": "projects/pro6000_KLD",
+  "round": 114,
+  "recorded_at": "2026-12-10T14:31:45+08:00",
+  "title": "GPU 0 复验组合的绝对延迟和实际启动",
+  "summary": "R112 相对 R106 的三档 CUDA Event 中位数下降 0.27%、0.62%、0.58%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "两轮共 42/48 个样本快于 R106。原版检查与单步一次发射通过，切换本地默认候选。",
+  "limitations": "GPU 0 本地配对，超榜目标仍待等效平台验证。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r114/paired.json",
+    "projects/pro6000_KLD/runs/r112/profile.log",
+    "projects/pro6000_KLD/runs/r112/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "独立交错复验小幅差异，保留原版评分与同轮基线。"
+    },
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "用 R112 的 48 次实际发射和二进制哈希复核一次启动约束。"
+    }
+  ],
+  "change_refs": []
+}

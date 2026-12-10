@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r157-gpu0-kda-register-capacity-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 157,
+  "recorded_at": "2026-12-10T15:43:12+08:00",
+  "title": "静态审计 8、16、24 行暂存",
+  "summary": "两个入口分别归档。8、16、24 行的静态寄存器分别为每线程 87、100、84，栈均为 32 B。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "以原版和交错时序判定容量设置，不用静态寄存器数直接判断整步性能。",
+  "limitations": "CPU 静态检查。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r157/sass.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "逐个入口核对寄存器、栈和实际二进制摘要。"
+    }
+  ],
+  "change_refs": [
+    "barrier-fusion-marker-validation"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r231-gpu0-packed-residency-phase-564",
+  "project": "projects/pro6000_KLD",
+  "round": 231,
+  "recorded_at": "2026-12-10T17:25:32+08:00",
+  "title": "GPU 0 插桩测 564 块的驻留版",
+  "summary": "16k 分片 45.808 微秒、准备到归并包络 53.872 微秒。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "更多线程块时完成窗口更长。",
+  "limitations": "独立插桩，无正式评分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r231/grid-spans.json",
+    "projects/pro6000_KLD/runs/r231/runtime.txt",
+    "projects/pro6000_KLD/runs/r230/grid-spans.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "用相同阶段标记比较网格规模。"
+    }
+  ],
+  "change_refs": []
+}

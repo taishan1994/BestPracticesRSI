@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r59-weight-rows-phase-profile",
+  "project": "projects/pro6000_KLD",
+  "round": 59,
+  "recorded_at": "2026-12-10T12:48:57+08:00",
+  "title": "测量 16 输出权重行的各阶段耗时",
+  "summary": "8k、请求三块驻留时，三层 KDA 约 159 µs，四层 MoE gate/up 与 down 两段合计约 139 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "分段版本的总和慢于 R43。保留带插桩阶段观察，正式候选排序由无插桩配对 R58 决定。",
+  "limitations": "各档分开运行独立插桩二进制。阶段绝对值无法分离时钟及插桩影响。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r59/phases.json",
+    "projects/pro6000_KLD/runs/r59/runtime.txt",
+    "projects/pro6000_KLD/runs/r59/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "独立构建并以 GPU 时间戳测量 KDA 和专家投影，将阶段观察与无插桩多候选配对结论分开。"
+    }
+  ],
+  "change_refs": []
+}

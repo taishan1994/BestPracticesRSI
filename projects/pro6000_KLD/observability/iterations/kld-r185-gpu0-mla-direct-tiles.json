@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r185-gpu0-mla-direct-tiles",
+  "project": "projects/pro6000_KLD",
+  "round": 185,
+  "recorded_at": "2026-12-10T16:36:25+08:00",
+  "title": "GPU 0 MLA 长档累加寄存器直写 BF16",
+  "summary": "在当前父版上启用既有直写路径，省去 FP32 共享暂存。三档 0.305 / 0.362 / 0.388 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.4813,
+    "throughput_tok_s": 2857.941
+  },
+  "decision": "R186 的 16k 快 0.92%，8k 慢 1.31%。作为组合实验候选。",
+  "limitations": "单轮配对中的收益接近 1%。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r185/check.log",
+    "projects/pro6000_KLD/runs/r185/benchmark.log",
+    "projects/pro6000_KLD/runs/r185/runtime.txt",
+    "projects/pro6000_KLD/runs/r185/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r186/paired.json",
+    "projects/pro6000_KLD/runs/r190/sass.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "核对正式产物的两个入口共享内存和寄存器资源。"
+    }
+  ],
+  "change_refs": []
+}

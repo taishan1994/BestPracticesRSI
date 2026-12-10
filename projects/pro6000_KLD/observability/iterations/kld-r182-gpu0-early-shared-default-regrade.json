@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r182-gpu0-early-shared-default-regrade",
+  "project": "projects/pro6000_KLD",
+  "round": 182,
+  "recorded_at": "2026-12-10T16:27:02+08:00",
+  "title": "GPU 0 重建并核验保留的默认调度",
+  "summary": "隔离提前共享专家实验分支后，从默认入口重建并使用原版评分器。产物 SHA-256 与 R161 相同，三档 0.306 / 0.362 / 0.389 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 32.1829,
+    "throughput_tok_s": 2852.376
+  },
+  "decision": "保留默认调度。正式超榜仍待官方宿主机复测。",
+  "limitations": "本地 PyTorch 基线，未在榜单宿主机复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r182/benchmark.log",
+    "projects/pro6000_KLD/runs/r182/check.log",
+    "projects/pro6000_KLD/runs/r182/runtime.txt",
+    "projects/pro6000_KLD/runs/r182/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r182/profile.log",
+    "projects/pro6000_KLD/runs/r183/launch-audit.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对重建与评分同一二进制另行捕获三档发射。"
+    }
+  ],
+  "change_refs": [
+    "verify-frozen-decode-launch-windows"
+  ]
+}

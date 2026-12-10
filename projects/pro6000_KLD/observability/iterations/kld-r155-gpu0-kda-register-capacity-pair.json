@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r155-gpu0-kda-register-capacity-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 155,
+  "recorded_at": "2026-12-10T15:43:37+08:00",
+  "title": "GPU 0 复核状态暂存行数并检查跨阈值状态",
+  "summary": "第二轮中 16 行只对 16k 稳定改善 1.35%，8 行与 24 行三档回退。两种随机种子跨阈值的连续状态检查通过。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "进一步验证只在长上下文使用寄存器复用。",
+  "limitations": "CUDA Event 诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r155/paired.json",
+    "projects/pro6000_KLD/runs/r145/transition.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "独立同卡交错，分开记录各档的中位时间和相对变化。"
+    },
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "跨 12288 token 连续解码以核对原始状态、真实输出和暂存位宽。"
+    }
+  ],
+  "change_refs": []
+}

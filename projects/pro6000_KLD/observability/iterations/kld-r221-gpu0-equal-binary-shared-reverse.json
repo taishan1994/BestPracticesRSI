@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r221-gpu0-equal-binary-shared-reverse",
+  "project": "projects/pro6000_KLD",
+  "round": 221,
+  "recorded_at": "2026-12-10T17:13:14+08:00",
+  "title": "GPU 0 反转同二进制共用存储顺序",
+  "summary": "新所有者方向下，16k 同二进制差异同为 0.020%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "作为双向 A/A。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r221/paired.json",
+    "projects/pro6000_KLD/runs/r221/runtime.txt",
+    "projects/pro6000_KLD/runs/r221/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r213/a-a-summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "校验绑定源码一致后比较同二进制。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

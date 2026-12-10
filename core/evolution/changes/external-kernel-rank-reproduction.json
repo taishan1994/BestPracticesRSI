@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "external-kernel-rank-reproduction",
+  "recorded_at": "2026-12-10T10:43:34+08:00",
+  "title": "外部算子榜单同时验收本地倍率和逐形状延迟",
+  "summary": "算子契约增加公开成绩与本地基线双记录，明确正式排名复测和中间候选的边界。",
+  "rationale": "Kimi-Linear Decode 的墙钟基线对主机敏感。Server Edition 本地已经取得基线，需要独立保留每档绝对延迟与外部对照。",
+  "status": "implemented",
+  "project": "projects/pro6000_KLD",
+  "source_project": "projects/pro6000_KLD",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r0/baseline.json",
+    "projects/pro6000_KLD/task.yaml",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "validation": "R0 原始子进程输出包含全部三个上下文；榜单同环境最终复测待完成。"
+}

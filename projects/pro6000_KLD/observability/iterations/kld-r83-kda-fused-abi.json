@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r83-kda-fused-abi",
+  "project": "projects/pro6000_KLD",
+  "round": 83,
+  "recorded_at": "2026-12-10T13:46:57+08:00",
+  "title": "检查 KDA 融合缓冲区声明",
+  "summary": "无 GPU 容器编译，通过 6 个缓存尺寸检查。二进制声明每块 64 token，KDA 额外暂存 4128 个 FP32 元素。",
+  "workload": "CUDA 原生扩展 · CPU 布局预检",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "布局声明可供加载端分配，随后上卡核对输出和状态。",
+  "limitations": "本轮没有设备发射或延迟测量。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r83/layout-check.json",
+    "projects/pro6000_KLD/runs/r83/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r83/runtime.txt",
+    "projects/pro6000_KLD/runs/r83/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "读取二进制提供的分块与暂存尺寸并检查六种缓存边界。"
+    }
+  ],
+  "change_refs": [
+    "native-abi-cpu-preflight"
+  ]
+}

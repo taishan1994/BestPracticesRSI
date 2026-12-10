@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r236-gpu0-packed-residency-current-default-digest",
+  "project": "projects/pro6000_KLD",
+  "round": 236,
+  "recorded_at": "2026-12-10T17:27:15+08:00",
+  "title": "重建最新代码的默认方案",
+  "summary": "关闭实验模式后，同口径 CPU 编译 SHA-256 与 R235 一致。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "默认路径不受实验开关影响。",
+  "limitations": "编译阶段，无 GPU 计时。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r235/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r236/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "保存实验后的默认路径产物身份。"
+    }
+  ],
+  "change_refs": []
+}

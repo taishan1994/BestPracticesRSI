@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r18-cooperative-phase-timing",
+  "project": "projects/pro6000_KLD",
+  "round": 18,
+  "recorded_at": "2026-12-10T11:33:00+08:00",
+  "title": "在协作 kernel 内对各阶段打时间标记",
+  "summary": "3 CTA 时，前三层 KDA+MoE 各约 0.33 ms，8k 的 MLA 合并约 0.139 ms，16k 约 0.273 ms。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "注意力跨分片归一化走串行线程。先并行该部分，再针对重复的 INT4 投影减指令。",
+  "limitations": "诊断性短序列回放；与官方三次取最快的计时结果独立。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r18/phases.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "单独构建 GPU 时间标记诊断版本，标记前三层、MLA 分片及末层各阶段，不混入正常计时。"
+    }
+  ],
+  "change_refs": []
+}

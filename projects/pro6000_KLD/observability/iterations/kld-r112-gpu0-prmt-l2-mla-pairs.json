@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "kld-r112-gpu0-prmt-l2-mla-pairs",
+  "project": "projects/pro6000_KLD",
+  "round": 112,
+  "recorded_at": "2026-12-10T14:29:14+08:00",
+  "title": "GPU 0 合并 MLA 成对读取与稠密权重 L2 提示",
+  "summary": "保留 R106 对 MLA 权重字节的复用，叠加 R110 的固定稠密权重缓存提示。三档 0.390 / 0.423 / 0.448 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 23.8184,
+    "throughput_tok_s": 2383.09
+  },
+  "decision": "R113 相对 R106 三档中位数分别低 0.23%、0.40%、0.38%，继续验证小差异。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r112/check.log",
+    "projects/pro6000_KLD/runs/r112/benchmark.log",
+    "projects/pro6000_KLD/runs/r112/runtime.txt",
+    "projects/pro6000_KLD/runs/r112/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r112/sass.json",
+    "projects/pro6000_KLD/runs/r112/profile.log",
+    "projects/pro6000_KLD/runs/r112/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md",
+    "knowledge/methodologies/tensor-instruction-resource-audit.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "把缓存优先级和已验证的 MLA 成对读取合并，用同卡配对检查收益。"
+    },
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "按实际计时二进制入口核对三个变体的寄存器和栈。"
+    },
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对齐评分二进制、静态资源哈希和 Nsight 真实发射窗口，确认 48 步各一次。"
+    }
+  ],
+  "change_refs": [
+    "kernel-entry-static-resource-comparison"
+  ]
+}

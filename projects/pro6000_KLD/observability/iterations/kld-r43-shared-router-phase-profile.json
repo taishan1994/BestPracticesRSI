@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r43-shared-router-phase-profile",
+  "project": "projects/pro6000_KLD",
+  "round": 43,
+  "recorded_at": "2026-12-10T12:14:32+08:00",
+  "title": "测量共享 Top-8 后的 KDA 和 MoE 阶段",
+  "summary": "8k 的插桩中，三层 KDA 合计约 152 µs，四层 MoE 的 gate/up 与 down 投影合计约 128 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "在保持单次整步启动的条件下，检测 MoE 阶段间的额外同步与中间张量读写。",
+  "limitations": "诊断计时协议，与原版墙钟计时分开。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r43/phases.json",
+    "projects/pro6000_KLD/runs/r43/runtime.txt",
+    "projects/pro6000_KLD/runs/r43/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "用独立插桩构建的设备时间戳划分整步 kernel，正式成绩继续取无插桩 R39。"
+    }
+  ],
+  "change_refs": []
+}

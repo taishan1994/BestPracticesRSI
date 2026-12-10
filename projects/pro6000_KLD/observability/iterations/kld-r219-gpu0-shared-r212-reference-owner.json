@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r219-gpu0-shared-r212-reference-owner",
+  "project": "projects/pro6000_KLD",
+  "round": 219,
+  "recorded_at": "2026-12-10T17:12:44+08:00",
+  "title": "GPU 0 用默认版存储配对 R212",
+  "summary": "16k R212 快 1.382%，八种子均快，短中档差异低于 0.09%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "交换所有者复验。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r219/paired.json",
+    "projects/pro6000_KLD/runs/r219/runtime.txt",
+    "projects/pro6000_KLD/runs/r219/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "共享前后均按两处边界逐元素校验。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

@@ -1,0 +1,11 @@
+/out/source/cooperative_mla.cuh(372): warning #128-D: loop is not reachable
+    for (int task = blockIdx.x; task < kHeads*kRank/32; task += gridDim.x) {
+    ^
+          detected during:
+            instantiation of "void kld_mla::combine<PackedTiles>(const kld_mla::Args &, int) [with PackedTiles=true]" at line 403
+            instantiation of "void kld_mla::weighted_attention<PackedTiles>(const kld_mla::Args &, int, unsigned long long *) [with PackedTiles=true]" at line 423
+            instantiation of "void kld_mla::attention(const kld_mla::Args &, unsigned long long *) [with Finish=true, PackedTiles=true]" at line 41 of /out/source/cooperative_decode.cu
+            instantiation of "void <unnamed>::decode_body<PackedTiles>(<unnamed>::DecodeArgs) [with PackedTiles=true]" at line 82 of /out/source/cooperative_decode.cu
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+

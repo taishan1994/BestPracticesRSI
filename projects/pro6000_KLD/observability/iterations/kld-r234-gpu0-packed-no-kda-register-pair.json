@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r234-gpu0-packed-no-kda-register-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 234,
+  "recorded_at": "2026-12-10T17:28:32+08:00",
+  "title": "GPU 0 复测长档取消状态暂存",
+  "summary": "两版实际均为 376 块，长档慢 0.406%，且两处边界输出与状态一致。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留 R223 默认。",
+  "limitations": "GPU 0 同存储配对，每档八个种子的正反顺序，非官方评分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r234/paired.json",
+    "projects/pro6000_KLD/runs/r234/runtime.txt",
+    "projects/pro6000_KLD/runs/r234/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r234/summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "用同一存储和种子内正反顺序复验。"
+    }
+  ],
+  "change_refs": []
+}

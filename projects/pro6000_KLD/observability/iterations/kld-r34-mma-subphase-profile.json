@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r34-mma-subphase-profile",
+  "project": "projects/pro6000_KLD",
+  "round": 34,
+  "recorded_at": "2026-12-10T12:01:12+08:00",
+  "title": "拆解全 Tensor Core 与并行路由的阶段耗时",
+  "summary": "8k 分段回放中，每层 MoE gate/up 约 20–22 µs，down 约 11 µs，KDA 各约 50–52 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "缩小范围到路由与阶段同步，并复验二进制资源。",
+  "limitations": "诊断计时协议，与原版墙钟计时分开。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r34/phases.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对全 Tensor Core 候选重新构建独立插桩版本，量化 KDA、gate/up 与 down，确定下一轮观察路由同步。"
+    }
+  ],
+  "change_refs": []
+}

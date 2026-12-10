@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r108-gpu0-kda-ilp",
+  "project": "projects/pro6000_KLD",
+  "round": 108,
+  "recorded_at": "2026-12-10T14:23:33+08:00",
+  "title": "GPU 0 交错累加 KDA 偶数与奇数状态行",
+  "summary": "在同一线程内使用两条独立 FP32 累加链，并保留状态精度与布局。三档 0.385 / 0.417 / 0.444 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 29.4341,
+    "throughput_tok_s": 2411.908
+  },
+  "decision": "R109 三档交错中位数慢于 R99 0.76%–0.81%，保留现有累加方式。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r108/check.log",
+    "projects/pro6000_KLD/runs/r108/benchmark.log",
+    "projects/pro6000_KLD/runs/r108/runtime.txt",
+    "projects/pro6000_KLD/runs/r108/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "针对 KDA 递归阶段的到达长尾尝试缩短每个线程的依赖链。"
+    }
+  ],
+  "change_refs": []
+}

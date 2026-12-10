@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "kld-r162-gpu0-kda-state-prefetch",
+  "project": "projects/pro6000_KLD",
+  "round": 162,
+  "recorded_at": "2026-12-10T15:53:57+08:00",
+  "title": "GPU 0 在 QKVG 之前预取 KDA 状态",
+  "summary": "将状态缓存行的 L2 预取分摊至协作网格，保留默认 16 行寄存器复用。三档 0.300 / 0.358 / 0.384 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 32.7612,
+    "throughput_tok_s": 2895.683
+  },
+  "decision": "R163 中短档回退 1.26%，中长档分别快 0.46% 与 0.16%，保留统一默认。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r162/check.log",
+    "projects/pro6000_KLD/runs/r162/benchmark.log",
+    "projects/pro6000_KLD/runs/r162/runtime.txt",
+    "projects/pro6000_KLD/runs/r162/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r162/profile.log",
+    "projects/pro6000_KLD/runs/r162/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "在相同 GPU 变更预取位置，按实际配对结果解释是否降低整步延迟。"
+    },
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "确认新增 L2 预取仍然只使用一个整步启动。"
+    }
+  ],
+  "change_refs": []
+}

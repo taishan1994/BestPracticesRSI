@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "cache-controlled-kernel-score-repeats",
+  "recorded_at": "2026-12-10T17:49:10+08:00",
+  "title": "外部算子榜单加入计时试次间 L2 缓存控制的配对复验",
+  "summary": "保留冻结评分器，在独立副本的计时窗口之外对两侧实施同等 L2 扫描，并用交错顺序复测候选。",
+  "rationale": "单轮比分受同轮 PyTorch baseline 波动影响。用户要求重测五轮且控制试次间的 L2 缓存残留。",
+  "status": "implemented",
+  "project": "projects/pro6000_KLD",
+  "source_project": "projects/pro6000_KLD",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/final-validation/README.md",
+    "projects/pro6000_KLD/runs/final-validation/summary.json",
+    "projects/pro6000_KLD/runs/final-validation/run_final.sh",
+    "projects/pro6000_KLD/runs/final-validation/prepare_cache_control.py",
+    "projects/pro6000_KLD/runs/final-validation/summarize.py"
+  ],
+  "validation": "10 次配对评分覆盖 2k、8k、16k。每次核对了两侧 512 MiB 扫描和 128 MiB L2 报告值。"
+}

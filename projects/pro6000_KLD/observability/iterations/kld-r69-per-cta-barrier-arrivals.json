@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r69-per-cta-barrier-arrivals",
+  "project": "projects/pro6000_KLD",
+  "round": 69,
+  "recorded_at": "2026-12-10T13:14:27+08:00",
+  "title": "记录网格同步前后各线程块的到达与放行",
+  "summary": "三个上下文档分别采集 12 步和 376 CTA。8k 前三层 Top-8 的等待中位数约 12.7 µs，最后到达至中位放行约 0.8 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "单线程专家排序是明显的到达长尾，优先测试 warp 内位序排序。KDA 状态更新和 MLA tile 另外记录。",
+  "limitations": "每块只采代表线程，插桩构建仅用于诊断，不与原版绝对延迟合并。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r69/grid-spans.json",
+    "projects/pro6000_KLD/runs/r69/runtime.txt",
+    "projects/pro6000_KLD/runs/r69/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "在 40 个同步点分别统计 376 个线程块的到达差与等待时长。"
+    }
+  ],
+  "change_refs": [
+    "cooperative-grid-arrival-profile"
+  ]
+}

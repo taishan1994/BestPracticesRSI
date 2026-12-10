@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r194-gpu0-mla-direct-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 194,
+  "recorded_at": "2026-12-10T16:41:51+08:00",
+  "title": "GPU 0 组合 MLA 寄存器直写与成对归并",
+  "summary": "长档同时启用 BF16 寄存器直写和成对归并。原版三档 0.304 / 0.362 / 0.385 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 35.3949,
+    "throughput_tok_s": 2868.484
+  },
+  "decision": "反转顺序后整步收益未复现，保持默认。",
+  "limitations": "同卡本地筛选。多步状态和启动计数分别核查。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r194/check.log",
+    "projects/pro6000_KLD/runs/r194/benchmark.log",
+    "projects/pro6000_KLD/runs/r194/runtime.txt",
+    "projects/pro6000_KLD/runs/r194/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r195/paired.json",
+    "projects/pro6000_KLD/runs/r196/paired.json",
+    "projects/pro6000_KLD/runs/r197/launch-audit.json",
+    "projects/pro6000_KLD/runs/r184/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "两轮对照报告同卡绝对延迟，避免独立评分分母造成误判。"
+    }
+  ],
+  "change_refs": []
+}

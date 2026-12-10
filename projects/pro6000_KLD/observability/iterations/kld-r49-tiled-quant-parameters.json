@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r49-tiled-quant-parameters",
+  "project": "projects/pro6000_KLD",
+  "round": 49,
+  "recorded_at": "2026-12-10T12:32:08+08:00",
+  "title": "按投影 tile 打包比例与偏置",
+  "summary": "权重字节保持现有顺序，将比例和预转换偏置按 tile、K 组、输出列排列。三档 0.475 / 0.508 / 0.541 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 22.3862,
+    "throughput_tok_s": 1970.834
+  },
+  "decision": "原版检查通过。与默认 R48 的三档时间相近，暂保留 R39。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r49/check.log",
+    "projects/pro6000_KLD/runs/r49/benchmark.log",
+    "projects/pro6000_KLD/runs/r49/runtime.txt",
+    "projects/pro6000_KLD/runs/r49/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r49/resources.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "加载端根据二进制声明的新布局打包 BF16 比例与偏置，复用原布局的 INT4 字节。"
+    }
+  ],
+  "change_refs": []
+}

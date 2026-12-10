@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r128-gpu0-l2-layout-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 128,
+  "recorded_at": "2026-12-10T14:57:19+08:00",
+  "title": "GPU 0 配对比较启动和 MLA 分片变体",
+  "summary": "R124 三档均低于 R118，R126 的 16k 中位数为 0.389 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "验证按上下文选择暂存方案，以保住短中档。",
+  "limitations": "CUDA Event 配对。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r128/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "同卡交错四版功能和绝对耗时。"
+    }
+  ],
+  "change_refs": []
+}

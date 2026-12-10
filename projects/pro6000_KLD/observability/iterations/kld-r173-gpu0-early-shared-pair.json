@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r173-gpu0-early-shared-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 173,
+  "recorded_at": "2026-12-10T16:20:54+08:00",
+  "title": "GPU 0 同网格交错筛选提前共享专家",
+  "summary": "使用原版通过的两份二进制，两个入口都固定 376 个线程块，每档八组交错配对。提前版本三档分别慢 0.29%、0.93%、2.36%。",
+  "workload": "Decode · GPU 0 · 配对及构建诊断",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "18 组连续解码输出与有效状态逐元素一致，交换顺序复验。",
+  "limitations": "单轮 GPU 0 绝对延迟筛选。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r173/paired.json",
+    "projects/pro6000_KLD/runs/r173/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r173/reproduce.sh"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "使用相同种子和独立状态交错复测，不受评分分母波动影响。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r202-gpu0-mla-scratch128-fixed",
+  "project": "projects/pro6000_KLD",
+  "round": 202,
+  "recorded_at": "2026-12-10T16:58:20+08:00",
+  "title": "GPU 0 修正 128 列分组暂存",
+  "summary": "以 128 列连续块组织分片，延用修正后的 BF16 成对地址。三档 0.305 / 0.364 / 0.388 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 29.7408,
+    "throughput_tok_s": 2852.697
+  },
+  "decision": "长档配对相对 R194 慢 1.18%。保留默认。",
+  "limitations": "本地正式评分和隔离配对。没有硬件访存计数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r202/check.log",
+    "projects/pro6000_KLD/runs/r202/benchmark.log",
+    "projects/pro6000_KLD/runs/r202/runtime.txt",
+    "projects/pro6000_KLD/runs/r202/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r204/paired.json",
+    "projects/pro6000_KLD/runs/r198/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "使用相同地址规则在两种组宽下核对分片写入与消费。"
+    }
+  ],
+  "change_refs": [
+    "audit-paired-scratch-layout-addresses"
+  ]
+}

@@ -1,0 +1,1088 @@
+[
+  {
+    "context": 2048,
+    "blocks": 376,
+    "samples": 12,
+    "top8_scope": "cta",
+    "barriers": {
+      "kda.0.qkvg": {
+        "arrival_span_us": 3.744,
+        "arrival_p95_minus_p05_us": 2.184,
+        "wait_p50_us": 3.048,
+        "wait_max_us": 4.416,
+        "latest_to_release_p50_us": 0.64
+      },
+      "kda.0.projection_finish": {
+        "arrival_span_us": 0.64,
+        "arrival_p95_minus_p05_us": 0.512,
+        "wait_p50_us": 1.664,
+        "wait_max_us": 1.904,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.0.qkvg"
+      },
+      "kda.0.recurrent": {
+        "arrival_span_us": 11.84,
+        "arrival_p95_minus_p05_us": 11.168,
+        "wait_p50_us": 12.448,
+        "wait_max_us": 12.8,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.0.projection_finish"
+      },
+      "kda.0.output_projection": {
+        "arrival_span_us": 4.608,
+        "arrival_p95_minus_p05_us": 4.196,
+        "wait_p50_us": 1.456,
+        "wait_max_us": 5.44,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.776,
+        "from_previous_release": "kda.0.recurrent"
+      },
+      "kda.1.qkvg": {
+        "arrival_span_us": 3.936,
+        "arrival_p95_minus_p05_us": 2.148,
+        "wait_p50_us": 3.024,
+        "wait_max_us": 4.592,
+        "latest_to_release_p50_us": 0.512,
+        "between_barriers_p50_us": 23.408,
+        "from_previous_release": "moe.0.down"
+      },
+      "kda.1.projection_finish": {
+        "arrival_span_us": 0.64,
+        "arrival_p95_minus_p05_us": 0.532,
+        "wait_p50_us": 1.664,
+        "wait_max_us": 1.92,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.1.qkvg"
+      },
+      "kda.1.recurrent": {
+        "arrival_span_us": 11.808,
+        "arrival_p95_minus_p05_us": 11.22,
+        "wait_p50_us": 12.368,
+        "wait_max_us": 12.752,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.1.projection_finish"
+      },
+      "kda.1.output_projection": {
+        "arrival_span_us": 4.592,
+        "arrival_p95_minus_p05_us": 4.18,
+        "wait_p50_us": 1.512,
+        "wait_max_us": 5.488,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.76,
+        "from_previous_release": "kda.1.recurrent"
+      },
+      "kda.2.qkvg": {
+        "arrival_span_us": 3.616,
+        "arrival_p95_minus_p05_us": 2.012,
+        "wait_p50_us": 2.848,
+        "wait_max_us": 4.224,
+        "latest_to_release_p50_us": 0.512,
+        "between_barriers_p50_us": 23.36,
+        "from_previous_release": "moe.1.down"
+      },
+      "kda.2.projection_finish": {
+        "arrival_span_us": 0.64,
+        "arrival_p95_minus_p05_us": 0.512,
+        "wait_p50_us": 1.664,
+        "wait_max_us": 1.92,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.2.qkvg"
+      },
+      "kda.2.recurrent": {
+        "arrival_span_us": 11.456,
+        "arrival_p95_minus_p05_us": 10.916,
+        "wait_p50_us": 12.048,
+        "wait_max_us": 12.432,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.2.projection_finish"
+      },
+      "kda.2.output_projection": {
+        "arrival_span_us": 4.448,
+        "arrival_p95_minus_p05_us": 4.116,
+        "wait_p50_us": 1.376,
+        "wait_max_us": 5.392,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.76,
+        "from_previous_release": "kda.2.recurrent"
+      },
+      "moe.0.router_logits": {
+        "arrival_span_us": 3.68,
+        "arrival_p95_minus_p05_us": 3.396,
+        "wait_p50_us": 4.208,
+        "wait_max_us": 4.464,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.816,
+        "from_previous_release": "kda.0.output_projection"
+      },
+      "moe.0.router_top8": {
+        "arrival_span_us": 0.544,
+        "arrival_p95_minus_p05_us": 0.352,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.336,
+        "between_barriers_p50_us": 1.696,
+        "from_previous_release": "moe.0.router_logits"
+      },
+      "moe.0.gate_up": {
+        "arrival_span_us": 4.928,
+        "arrival_p95_minus_p05_us": 3.5,
+        "wait_p50_us": 3.408,
+        "wait_max_us": 5.696,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 14.912,
+        "from_previous_release": "moe.0.router_top8"
+      },
+      "moe.0.activation": {
+        "arrival_span_us": 0.8,
+        "arrival_p95_minus_p05_us": 0.576,
+        "wait_p50_us": 1.824,
+        "wait_max_us": 2.192,
+        "latest_to_release_p50_us": 1.152,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.0.gate_up"
+      },
+      "moe.0.down": {
+        "arrival_span_us": 4.704,
+        "arrival_p95_minus_p05_us": 3.984,
+        "wait_p50_us": 1.728,
+        "wait_max_us": 5.472,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.144,
+        "from_previous_release": "moe.0.activation"
+      },
+      "moe.1.router_logits": {
+        "arrival_span_us": 3.776,
+        "arrival_p95_minus_p05_us": 3.46,
+        "wait_p50_us": 4.304,
+        "wait_max_us": 4.56,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.608,
+        "from_previous_release": "kda.1.output_projection"
+      },
+      "moe.1.router_top8": {
+        "arrival_span_us": 0.528,
+        "arrival_p95_minus_p05_us": 0.32,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.352,
+        "between_barriers_p50_us": 1.632,
+        "from_previous_release": "moe.1.router_logits"
+      },
+      "moe.1.gate_up": {
+        "arrival_span_us": 4.4,
+        "arrival_p95_minus_p05_us": 3.284,
+        "wait_p50_us": 3.264,
+        "wait_max_us": 5.36,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 14.144,
+        "from_previous_release": "moe.1.router_top8"
+      },
+      "moe.1.activation": {
+        "arrival_span_us": 0.8,
+        "arrival_p95_minus_p05_us": 0.576,
+        "wait_p50_us": 1.824,
+        "wait_max_us": 2.208,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.1.gate_up"
+      },
+      "moe.1.down": {
+        "arrival_span_us": 4.96,
+        "arrival_p95_minus_p05_us": 3.496,
+        "wait_p50_us": 1.792,
+        "wait_max_us": 5.696,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.272,
+        "from_previous_release": "moe.1.activation"
+      },
+      "moe.2.router_logits": {
+        "arrival_span_us": 3.664,
+        "arrival_p95_minus_p05_us": 3.36,
+        "wait_p50_us": 4.208,
+        "wait_max_us": 4.464,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.832,
+        "from_previous_release": "kda.2.output_projection"
+      },
+      "moe.2.router_top8": {
+        "arrival_span_us": 0.48,
+        "arrival_p95_minus_p05_us": 0.32,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.352,
+        "between_barriers_p50_us": 1.632,
+        "from_previous_release": "moe.2.router_logits"
+      },
+      "moe.2.gate_up": {
+        "arrival_span_us": 4.64,
+        "arrival_p95_minus_p05_us": 3.576,
+        "wait_p50_us": 3.536,
+        "wait_max_us": 5.792,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 14.688,
+        "from_previous_release": "moe.2.router_top8"
+      },
+      "moe.2.activation": {
+        "arrival_span_us": 0.8,
+        "arrival_p95_minus_p05_us": 0.576,
+        "wait_p50_us": 1.76,
+        "wait_max_us": 2.144,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.2.gate_up"
+      },
+      "moe.2.down": {
+        "arrival_span_us": 4.688,
+        "arrival_p95_minus_p05_us": 3.32,
+        "wait_p50_us": 1.616,
+        "wait_max_us": 5.376,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.144,
+        "from_previous_release": "moe.2.activation"
+      },
+      "moe.3.router_logits": {
+        "arrival_span_us": 3.408,
+        "arrival_p95_minus_p05_us": 3.152,
+        "wait_p50_us": 4.032,
+        "wait_max_us": 4.192,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.288,
+        "from_previous_release": "mla.output"
+      },
+      "moe.3.router_top8": {
+        "arrival_span_us": 0.192,
+        "arrival_p95_minus_p05_us": 0.176,
+        "wait_p50_us": 0.224,
+        "wait_max_us": 0.224,
+        "between_barriers_p50_us": 2.016,
+        "from_previous_release": "moe.3.router_logits"
+      },
+      "moe.3.gate_up": {
+        "arrival_span_us": 4.208,
+        "arrival_p95_minus_p05_us": 2.836,
+        "wait_p50_us": 2.256,
+        "wait_max_us": 5.024,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 16.144,
+        "from_previous_release": "moe.3.router_top8"
+      },
+      "moe.3.activation": {
+        "arrival_span_us": 0.832,
+        "arrival_p95_minus_p05_us": 0.608,
+        "wait_p50_us": 1.776,
+        "wait_max_us": 2.256,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.3.gate_up"
+      },
+      "moe.3.down": {
+        "arrival_span_us": 4.416,
+        "arrival_p95_minus_p05_us": 3.972,
+        "wait_p50_us": 1.704,
+        "wait_max_us": 5.232,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.608,
+        "from_previous_release": "moe.3.activation"
+      },
+      "mla.qkv": {
+        "arrival_span_us": 2.304,
+        "arrival_p95_minus_p05_us": 2.052,
+        "wait_p50_us": 3.024,
+        "wait_max_us": 3.232,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 17.392,
+        "from_previous_release": "moe.2.down"
+      },
+      "mla.qkv_finish": {
+        "arrival_span_us": 0.256,
+        "arrival_p95_minus_p05_us": 0.096,
+        "wait_p50_us": 1.36,
+        "wait_max_us": 1.504,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.32,
+        "from_previous_release": "mla.qkv"
+      },
+      "mla.prepare": {
+        "arrival_span_us": 3.6,
+        "arrival_p95_minus_p05_us": 1.824,
+        "wait_p50_us": 1.76,
+        "wait_max_us": 4.768,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 5.856,
+        "from_previous_release": "mla.qkv_finish"
+      },
+      "mla.tiles": {
+        "arrival_span_us": 10.64,
+        "arrival_p95_minus_p05_us": 10.368,
+        "wait_p50_us": 11.312,
+        "wait_max_us": 11.472,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.288,
+        "from_previous_release": "mla.prepare"
+      },
+      "mla.combine": {
+        "arrival_span_us": 1.376,
+        "arrival_p95_minus_p05_us": 1.032,
+        "wait_p50_us": 1.536,
+        "wait_max_us": 2.272,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.984,
+        "from_previous_release": "mla.tiles"
+      },
+      "mla.value": {
+        "arrival_span_us": 1.696,
+        "arrival_p95_minus_p05_us": 1.696,
+        "wait_p50_us": 2.4,
+        "wait_max_us": 2.56,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.288,
+        "from_previous_release": "mla.combine"
+      },
+      "mla.value_finish": {
+        "arrival_span_us": 0.064,
+        "arrival_p95_minus_p05_us": 0.032,
+        "wait_p50_us": 1.088,
+        "wait_max_us": 1.44,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.32,
+        "from_previous_release": "mla.value"
+      },
+      "mla.output": {
+        "arrival_span_us": 4.224,
+        "arrival_p95_minus_p05_us": 4.016,
+        "wait_p50_us": 0.992,
+        "wait_max_us": 5.104,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 4.176,
+        "from_previous_release": "mla.value_finish"
+      }
+    }
+  },
+  {
+    "context": 8192,
+    "blocks": 376,
+    "samples": 12,
+    "top8_scope": "cta",
+    "barriers": {
+      "kda.0.qkvg": {
+        "arrival_span_us": 3.44,
+        "arrival_p95_minus_p05_us": 1.98,
+        "wait_p50_us": 2.944,
+        "wait_max_us": 4.16,
+        "latest_to_release_p50_us": 0.512
+      },
+      "kda.0.projection_finish": {
+        "arrival_span_us": 0.608,
+        "arrival_p95_minus_p05_us": 0.512,
+        "wait_p50_us": 1.664,
+        "wait_max_us": 1.888,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.0.qkvg"
+      },
+      "kda.0.recurrent": {
+        "arrival_span_us": 11.792,
+        "arrival_p95_minus_p05_us": 11.216,
+        "wait_p50_us": 12.384,
+        "wait_max_us": 12.736,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.0.projection_finish"
+      },
+      "kda.0.output_projection": {
+        "arrival_span_us": 4.448,
+        "arrival_p95_minus_p05_us": 4.048,
+        "wait_p50_us": 1.408,
+        "wait_max_us": 5.296,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.632,
+        "from_previous_release": "kda.0.recurrent"
+      },
+      "kda.1.qkvg": {
+        "arrival_span_us": 4.448,
+        "arrival_p95_minus_p05_us": 2.512,
+        "wait_p50_us": 3.344,
+        "wait_max_us": 5.152,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 24.24,
+        "from_previous_release": "moe.0.down"
+      },
+      "kda.1.projection_finish": {
+        "arrival_span_us": 0.64,
+        "arrival_p95_minus_p05_us": 0.512,
+        "wait_p50_us": 1.696,
+        "wait_max_us": 1.92,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.1.qkvg"
+      },
+      "kda.1.recurrent": {
+        "arrival_span_us": 11.712,
+        "arrival_p95_minus_p05_us": 11.172,
+        "wait_p50_us": 12.272,
+        "wait_max_us": 12.624,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.1.projection_finish"
+      },
+      "kda.1.output_projection": {
+        "arrival_span_us": 4.704,
+        "arrival_p95_minus_p05_us": 4.256,
+        "wait_p50_us": 1.504,
+        "wait_max_us": 5.568,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.824,
+        "from_previous_release": "kda.1.recurrent"
+      },
+      "kda.2.qkvg": {
+        "arrival_span_us": 3.6,
+        "arrival_p95_minus_p05_us": 2.096,
+        "wait_p50_us": 2.768,
+        "wait_max_us": 4.24,
+        "latest_to_release_p50_us": 0.512,
+        "between_barriers_p50_us": 23.968,
+        "from_previous_release": "moe.1.down"
+      },
+      "kda.2.projection_finish": {
+        "arrival_span_us": 0.64,
+        "arrival_p95_minus_p05_us": 0.512,
+        "wait_p50_us": 1.664,
+        "wait_max_us": 1.904,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.2.qkvg"
+      },
+      "kda.2.recurrent": {
+        "arrival_span_us": 11.6,
+        "arrival_p95_minus_p05_us": 11.076,
+        "wait_p50_us": 12.16,
+        "wait_max_us": 12.512,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.2.projection_finish"
+      },
+      "kda.2.output_projection": {
+        "arrival_span_us": 4.496,
+        "arrival_p95_minus_p05_us": 4.096,
+        "wait_p50_us": 1.408,
+        "wait_max_us": 5.36,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.664,
+        "from_previous_release": "kda.2.recurrent"
+      },
+      "moe.0.router_logits": {
+        "arrival_span_us": 3.712,
+        "arrival_p95_minus_p05_us": 3.408,
+        "wait_p50_us": 4.256,
+        "wait_max_us": 4.512,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.864,
+        "from_previous_release": "kda.0.output_projection"
+      },
+      "moe.0.router_top8": {
+        "arrival_span_us": 0.544,
+        "arrival_p95_minus_p05_us": 0.352,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.336,
+        "between_barriers_p50_us": 1.696,
+        "from_previous_release": "moe.0.router_logits"
+      },
+      "moe.0.gate_up": {
+        "arrival_span_us": 4.72,
+        "arrival_p95_minus_p05_us": 3.436,
+        "wait_p50_us": 3.416,
+        "wait_max_us": 5.44,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 14.224,
+        "from_previous_release": "moe.0.router_top8"
+      },
+      "moe.0.activation": {
+        "arrival_span_us": 0.816,
+        "arrival_p95_minus_p05_us": 0.576,
+        "wait_p50_us": 1.792,
+        "wait_max_us": 2.176,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.0.gate_up"
+      },
+      "moe.0.down": {
+        "arrival_span_us": 4.928,
+        "arrival_p95_minus_p05_us": 4.256,
+        "wait_p50_us": 1.824,
+        "wait_max_us": 5.744,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.464,
+        "from_previous_release": "moe.0.activation"
+      },
+      "moe.1.router_logits": {
+        "arrival_span_us": 3.856,
+        "arrival_p95_minus_p05_us": 3.56,
+        "wait_p50_us": 4.368,
+        "wait_max_us": 4.64,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.624,
+        "from_previous_release": "kda.1.output_projection"
+      },
+      "moe.1.router_top8": {
+        "arrival_span_us": 0.544,
+        "arrival_p95_minus_p05_us": 0.324,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.352,
+        "between_barriers_p50_us": 1.664,
+        "from_previous_release": "moe.1.router_logits"
+      },
+      "moe.1.gate_up": {
+        "arrival_span_us": 4.8,
+        "arrival_p95_minus_p05_us": 3.756,
+        "wait_p50_us": 3.52,
+        "wait_max_us": 5.664,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 15.504,
+        "from_previous_release": "moe.1.router_top8"
+      },
+      "moe.1.activation": {
+        "arrival_span_us": 0.8,
+        "arrival_p95_minus_p05_us": 0.576,
+        "wait_p50_us": 1.824,
+        "wait_max_us": 2.192,
+        "latest_to_release_p50_us": 1.152,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.1.gate_up"
+      },
+      "moe.1.down": {
+        "arrival_span_us": 5.168,
+        "arrival_p95_minus_p05_us": 3.608,
+        "wait_p50_us": 1.84,
+        "wait_max_us": 5.872,
+        "latest_to_release_p50_us": 0.512,
+        "between_barriers_p50_us": 8.448,
+        "from_previous_release": "moe.1.activation"
+      },
+      "moe.2.router_logits": {
+        "arrival_span_us": 3.664,
+        "arrival_p95_minus_p05_us": 3.38,
+        "wait_p50_us": 4.192,
+        "wait_max_us": 4.448,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.896,
+        "from_previous_release": "kda.2.output_projection"
+      },
+      "moe.2.router_top8": {
+        "arrival_span_us": 0.512,
+        "arrival_p95_minus_p05_us": 0.32,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.352,
+        "between_barriers_p50_us": 1.632,
+        "from_previous_release": "moe.2.router_logits"
+      },
+      "moe.2.gate_up": {
+        "arrival_span_us": 4.72,
+        "arrival_p95_minus_p05_us": 3.544,
+        "wait_p50_us": 3.408,
+        "wait_max_us": 5.632,
+        "latest_to_release_p50_us": 0.896,
+        "between_barriers_p50_us": 14.576,
+        "from_previous_release": "moe.2.router_top8"
+      },
+      "moe.2.activation": {
+        "arrival_span_us": 0.784,
+        "arrival_p95_minus_p05_us": 0.576,
+        "wait_p50_us": 1.792,
+        "wait_max_us": 2.144,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.2.gate_up"
+      },
+      "moe.2.down": {
+        "arrival_span_us": 4.8,
+        "arrival_p95_minus_p05_us": 3.46,
+        "wait_p50_us": 1.616,
+        "wait_max_us": 5.552,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.4,
+        "from_previous_release": "moe.2.activation"
+      },
+      "moe.3.router_logits": {
+        "arrival_span_us": 3.664,
+        "arrival_p95_minus_p05_us": 3.232,
+        "wait_p50_us": 4.256,
+        "wait_max_us": 4.416,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.272,
+        "from_previous_release": "mla.output"
+      },
+      "moe.3.router_top8": {
+        "arrival_span_us": 0.192,
+        "arrival_p95_minus_p05_us": 0.176,
+        "wait_p50_us": 0.224,
+        "wait_max_us": 0.224,
+        "between_barriers_p50_us": 2.048,
+        "from_previous_release": "moe.3.router_logits"
+      },
+      "moe.3.gate_up": {
+        "arrival_span_us": 4.624,
+        "arrival_p95_minus_p05_us": 3.14,
+        "wait_p50_us": 2.496,
+        "wait_max_us": 5.552,
+        "latest_to_release_p50_us": 0.896,
+        "between_barriers_p50_us": 16.288,
+        "from_previous_release": "moe.3.router_top8"
+      },
+      "moe.3.activation": {
+        "arrival_span_us": 0.832,
+        "arrival_p95_minus_p05_us": 0.608,
+        "wait_p50_us": 1.824,
+        "wait_max_us": 2.272,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.3.gate_up"
+      },
+      "moe.3.down": {
+        "arrival_span_us": 4.192,
+        "arrival_p95_minus_p05_us": 3.936,
+        "wait_p50_us": 1.648,
+        "wait_max_us": 5.12,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.672,
+        "from_previous_release": "moe.3.activation"
+      },
+      "mla.qkv": {
+        "arrival_span_us": 2.304,
+        "arrival_p95_minus_p05_us": 2.004,
+        "wait_p50_us": 2.944,
+        "wait_max_us": 3.168,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 17.424,
+        "from_previous_release": "moe.2.down"
+      },
+      "mla.qkv_finish": {
+        "arrival_span_us": 0.256,
+        "arrival_p95_minus_p05_us": 0.096,
+        "wait_p50_us": 1.36,
+        "wait_max_us": 1.504,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.32,
+        "from_previous_release": "mla.qkv"
+      },
+      "mla.prepare": {
+        "arrival_span_us": 3.68,
+        "arrival_p95_minus_p05_us": 1.86,
+        "wait_p50_us": 1.792,
+        "wait_max_us": 4.8,
+        "latest_to_release_p50_us": 1.152,
+        "between_barriers_p50_us": 5.92,
+        "from_previous_release": "mla.qkv_finish"
+      },
+      "mla.tiles": {
+        "arrival_span_us": 20.576,
+        "arrival_p95_minus_p05_us": 20.288,
+        "wait_p50_us": 5.088,
+        "wait_max_us": 21.376,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 16.336,
+        "from_previous_release": "mla.prepare"
+      },
+      "mla.combine": {
+        "arrival_span_us": 1.488,
+        "arrival_p95_minus_p05_us": 1.216,
+        "wait_p50_us": 1.824,
+        "wait_max_us": 2.368,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 6.048,
+        "from_previous_release": "mla.tiles"
+      },
+      "mla.value": {
+        "arrival_span_us": 1.952,
+        "arrival_p95_minus_p05_us": 1.892,
+        "wait_p50_us": 2.512,
+        "wait_max_us": 2.784,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.256,
+        "from_previous_release": "mla.combine"
+      },
+      "mla.value_finish": {
+        "arrival_span_us": 0.064,
+        "arrival_p95_minus_p05_us": 0.032,
+        "wait_p50_us": 1.088,
+        "wait_max_us": 1.44,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.304,
+        "from_previous_release": "mla.value"
+      },
+      "mla.output": {
+        "arrival_span_us": 4.032,
+        "arrival_p95_minus_p05_us": 3.856,
+        "wait_p50_us": 1.008,
+        "wait_max_us": 5.04,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 4.048,
+        "from_previous_release": "mla.value_finish"
+      }
+    }
+  },
+  {
+    "context": 16384,
+    "blocks": 376,
+    "samples": 12,
+    "top8_scope": "cta",
+    "barriers": {
+      "kda.0.qkvg": {
+        "arrival_span_us": 3.504,
+        "arrival_p95_minus_p05_us": 2.084,
+        "wait_p50_us": 3.04,
+        "wait_max_us": 4.192,
+        "latest_to_release_p50_us": 0.768
+      },
+      "kda.0.projection_finish": {
+        "arrival_span_us": 0.608,
+        "arrival_p95_minus_p05_us": 0.512,
+        "wait_p50_us": 1.664,
+        "wait_max_us": 1.888,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.0.qkvg"
+      },
+      "kda.0.recurrent": {
+        "arrival_span_us": 11.568,
+        "arrival_p95_minus_p05_us": 11.088,
+        "wait_p50_us": 12.144,
+        "wait_max_us": 12.512,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.0.projection_finish"
+      },
+      "kda.0.output_projection": {
+        "arrival_span_us": 4.496,
+        "arrival_p95_minus_p05_us": 4.1,
+        "wait_p50_us": 1.4,
+        "wait_max_us": 5.376,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.664,
+        "from_previous_release": "kda.0.recurrent"
+      },
+      "kda.1.qkvg": {
+        "arrival_span_us": 4.544,
+        "arrival_p95_minus_p05_us": 2.66,
+        "wait_p50_us": 3.28,
+        "wait_max_us": 5.184,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 25.056,
+        "from_previous_release": "moe.0.down"
+      },
+      "kda.1.projection_finish": {
+        "arrival_span_us": 0.64,
+        "arrival_p95_minus_p05_us": 0.516,
+        "wait_p50_us": 1.688,
+        "wait_max_us": 1.952,
+        "latest_to_release_p50_us": 1.152,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.1.qkvg"
+      },
+      "kda.1.recurrent": {
+        "arrival_span_us": 12.208,
+        "arrival_p95_minus_p05_us": 11.56,
+        "wait_p50_us": 12.8,
+        "wait_max_us": 13.168,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.1.projection_finish"
+      },
+      "kda.1.output_projection": {
+        "arrival_span_us": 5.168,
+        "arrival_p95_minus_p05_us": 4.752,
+        "wait_p50_us": 1.632,
+        "wait_max_us": 6.064,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 4.176,
+        "from_previous_release": "kda.1.recurrent"
+      },
+      "kda.2.qkvg": {
+        "arrival_span_us": 3.744,
+        "arrival_p95_minus_p05_us": 2.208,
+        "wait_p50_us": 2.912,
+        "wait_max_us": 4.432,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 23.92,
+        "from_previous_release": "moe.1.down"
+      },
+      "kda.2.projection_finish": {
+        "arrival_span_us": 0.64,
+        "arrival_p95_minus_p05_us": 0.512,
+        "wait_p50_us": 1.664,
+        "wait_max_us": 1.888,
+        "latest_to_release_p50_us": 1.152,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.2.qkvg"
+      },
+      "kda.2.recurrent": {
+        "arrival_span_us": 11.584,
+        "arrival_p95_minus_p05_us": 10.984,
+        "wait_p50_us": 12.176,
+        "wait_max_us": 12.528,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "kda.2.projection_finish"
+      },
+      "kda.2.output_projection": {
+        "arrival_span_us": 4.64,
+        "arrival_p95_minus_p05_us": 4.324,
+        "wait_p50_us": 1.392,
+        "wait_max_us": 5.568,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 3.888,
+        "from_previous_release": "kda.2.recurrent"
+      },
+      "moe.0.router_logits": {
+        "arrival_span_us": 3.648,
+        "arrival_p95_minus_p05_us": 3.392,
+        "wait_p50_us": 4.192,
+        "wait_max_us": 4.448,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.944,
+        "from_previous_release": "kda.0.output_projection"
+      },
+      "moe.0.router_top8": {
+        "arrival_span_us": 0.544,
+        "arrival_p95_minus_p05_us": 0.352,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.352,
+        "between_barriers_p50_us": 1.696,
+        "from_previous_release": "moe.0.router_logits"
+      },
+      "moe.0.gate_up": {
+        "arrival_span_us": 4.848,
+        "arrival_p95_minus_p05_us": 3.62,
+        "wait_p50_us": 3.528,
+        "wait_max_us": 5.712,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 14.944,
+        "from_previous_release": "moe.0.router_top8"
+      },
+      "moe.0.activation": {
+        "arrival_span_us": 0.8,
+        "arrival_p95_minus_p05_us": 0.564,
+        "wait_p50_us": 1.792,
+        "wait_max_us": 2.16,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.0.gate_up"
+      },
+      "moe.0.down": {
+        "arrival_span_us": 5.376,
+        "arrival_p95_minus_p05_us": 4.632,
+        "wait_p50_us": 1.888,
+        "wait_max_us": 6.064,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.784,
+        "from_previous_release": "moe.0.activation"
+      },
+      "moe.1.router_logits": {
+        "arrival_span_us": 3.728,
+        "arrival_p95_minus_p05_us": 3.424,
+        "wait_p50_us": 4.272,
+        "wait_max_us": 4.512,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.688,
+        "from_previous_release": "kda.1.output_projection"
+      },
+      "moe.1.router_top8": {
+        "arrival_span_us": 0.512,
+        "arrival_p95_minus_p05_us": 0.352,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.352,
+        "between_barriers_p50_us": 1.664,
+        "from_previous_release": "moe.1.router_logits"
+      },
+      "moe.1.gate_up": {
+        "arrival_span_us": 5.36,
+        "arrival_p95_minus_p05_us": 4.26,
+        "wait_p50_us": 3.704,
+        "wait_max_us": 6.368,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 16.64,
+        "from_previous_release": "moe.1.router_top8"
+      },
+      "moe.1.activation": {
+        "arrival_span_us": 0.8,
+        "arrival_p95_minus_p05_us": 0.576,
+        "wait_p50_us": 1.824,
+        "wait_max_us": 2.208,
+        "latest_to_release_p50_us": 1.28,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.1.gate_up"
+      },
+      "moe.1.down": {
+        "arrival_span_us": 5.536,
+        "arrival_p95_minus_p05_us": 3.7,
+        "wait_p50_us": 1.792,
+        "wait_max_us": 6.208,
+        "latest_to_release_p50_us": 0.64,
+        "between_barriers_p50_us": 9.12,
+        "from_previous_release": "moe.1.activation"
+      },
+      "moe.2.router_logits": {
+        "arrival_span_us": 3.808,
+        "arrival_p95_minus_p05_us": 3.44,
+        "wait_p50_us": 4.304,
+        "wait_max_us": 4.576,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 10.8,
+        "from_previous_release": "kda.2.output_projection"
+      },
+      "moe.2.router_top8": {
+        "arrival_span_us": 0.496,
+        "arrival_p95_minus_p05_us": 0.32,
+        "wait_p50_us": 0.192,
+        "wait_max_us": 0.352,
+        "between_barriers_p50_us": 1.632,
+        "from_previous_release": "moe.2.router_logits"
+      },
+      "moe.2.gate_up": {
+        "arrival_span_us": 4.88,
+        "arrival_p95_minus_p05_us": 3.596,
+        "wait_p50_us": 3.384,
+        "wait_max_us": 5.808,
+        "latest_to_release_p50_us": 0.896,
+        "between_barriers_p50_us": 14.544,
+        "from_previous_release": "moe.2.router_top8"
+      },
+      "moe.2.activation": {
+        "arrival_span_us": 0.768,
+        "arrival_p95_minus_p05_us": 0.548,
+        "wait_p50_us": 1.76,
+        "wait_max_us": 2.144,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.2.gate_up"
+      },
+      "moe.2.down": {
+        "arrival_span_us": 4.72,
+        "arrival_p95_minus_p05_us": 3.352,
+        "wait_p50_us": 1.6,
+        "wait_max_us": 5.376,
+        "latest_to_release_p50_us": 0.64,
+        "between_barriers_p50_us": 8.224,
+        "from_previous_release": "moe.2.activation"
+      },
+      "moe.3.router_logits": {
+        "arrival_span_us": 3.6,
+        "arrival_p95_minus_p05_us": 3.28,
+        "wait_p50_us": 4.208,
+        "wait_max_us": 4.352,
+        "latest_to_release_p50_us": 0.64,
+        "between_barriers_p50_us": 8.336,
+        "from_previous_release": "mla.output"
+      },
+      "moe.3.router_top8": {
+        "arrival_span_us": 0.192,
+        "arrival_p95_minus_p05_us": 0.176,
+        "wait_p50_us": 0.224,
+        "wait_max_us": 0.224,
+        "between_barriers_p50_us": 2.032,
+        "from_previous_release": "moe.3.router_logits"
+      },
+      "moe.3.gate_up": {
+        "arrival_span_us": 4.656,
+        "arrival_p95_minus_p05_us": 2.964,
+        "wait_p50_us": 2.304,
+        "wait_max_us": 5.424,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 16.384,
+        "from_previous_release": "moe.3.router_top8"
+      },
+      "moe.3.activation": {
+        "arrival_span_us": 0.832,
+        "arrival_p95_minus_p05_us": 0.608,
+        "wait_p50_us": 1.792,
+        "wait_max_us": 2.24,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.032,
+        "from_previous_release": "moe.3.gate_up"
+      },
+      "moe.3.down": {
+        "arrival_span_us": 4.32,
+        "arrival_p95_minus_p05_us": 4.004,
+        "wait_p50_us": 1.72,
+        "wait_max_us": 5.168,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 8.8,
+        "from_previous_release": "moe.3.activation"
+      },
+      "mla.qkv": {
+        "arrival_span_us": 2.256,
+        "arrival_p95_minus_p05_us": 2.048,
+        "wait_p50_us": 2.992,
+        "wait_max_us": 3.184,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 17.456,
+        "from_previous_release": "moe.2.down"
+      },
+      "mla.qkv_finish": {
+        "arrival_span_us": 0.256,
+        "arrival_p95_minus_p05_us": 0.096,
+        "wait_p50_us": 1.344,
+        "wait_max_us": 1.488,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.304,
+        "from_previous_release": "mla.qkv"
+      },
+      "mla.prepare": {
+        "arrival_span_us": 3.664,
+        "arrival_p95_minus_p05_us": 1.828,
+        "wait_p50_us": 1.76,
+        "wait_max_us": 4.8,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 5.92,
+        "from_previous_release": "mla.qkv_finish"
+      },
+      "mla.tiles": {
+        "arrival_span_us": 13.936,
+        "arrival_p95_minus_p05_us": 12.52,
+        "wait_p50_us": 12.424,
+        "wait_max_us": 14.608,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 24.272,
+        "from_previous_release": "mla.prepare"
+      },
+      "mla.combine": {
+        "arrival_span_us": 2.48,
+        "arrival_p95_minus_p05_us": 2.02,
+        "wait_p50_us": 2.488,
+        "wait_max_us": 3.264,
+        "latest_to_release_p50_us": 0.512,
+        "between_barriers_p50_us": 10.0,
+        "from_previous_release": "mla.tiles"
+      },
+      "mla.value": {
+        "arrival_span_us": 1.84,
+        "arrival_p95_minus_p05_us": 1.808,
+        "wait_p50_us": 2.56,
+        "wait_max_us": 2.704,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 0.256,
+        "from_previous_release": "mla.combine"
+      },
+      "mla.value_finish": {
+        "arrival_span_us": 0.064,
+        "arrival_p95_minus_p05_us": 0.032,
+        "wait_p50_us": 1.064,
+        "wait_max_us": 1.44,
+        "latest_to_release_p50_us": 1.024,
+        "between_barriers_p50_us": 0.304,
+        "from_previous_release": "mla.value"
+      },
+      "mla.output": {
+        "arrival_span_us": 4.16,
+        "arrival_p95_minus_p05_us": 3.92,
+        "wait_p50_us": 0.976,
+        "wait_max_us": 5.024,
+        "latest_to_release_p50_us": 0.768,
+        "between_barriers_p50_us": 4.128,
+        "from_previous_release": "mla.value_finish"
+      }
+    }
+  }
+]

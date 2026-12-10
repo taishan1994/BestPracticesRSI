@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kld-r95-pair-startup",
+  "project": "projects/pro6000_KLD",
+  "round": 95,
+  "recorded_at": "2026-12-10T13:59:03+08:00",
+  "title": "配对运行命中镜像默认入口",
+  "summary": "容器尝试用默认 sleep 处理参数，改为显式调用 Python。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "更正启动入口后重新运行。",
+  "limitations": "启动阶段退出，无性能样本。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r95/stderr.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

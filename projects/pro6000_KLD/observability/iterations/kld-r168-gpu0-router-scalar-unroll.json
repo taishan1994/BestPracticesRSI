@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r168-gpu0-router-scalar-unroll",
+  "project": "projects/pro6000_KLD",
+  "round": 168,
+  "recorded_at": "2026-12-10T16:10:40+08:00",
+  "title": "GPU 0 展开原标量路由点积",
+  "summary": "固定 256 线程的标量循环步长并展开 FMA，保留原访问和归约顺序。三档 0.306 / 0.361 / 0.391 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.5201,
+    "throughput_tok_s": 2850.131
+  },
+  "decision": "两轮配对的 16k 快 0.99%–1.52%，8k 均略慢。保留父版本。",
+  "limitations": "只测 GPU 0，原版独立评分随 PyTorch 基线波动。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r168/benchmark.log",
+    "projects/pro6000_KLD/runs/r168/check.log",
+    "projects/pro6000_KLD/runs/r168/runtime.txt",
+    "projects/pro6000_KLD/runs/r166/diagnosis-after.md",
+    "projects/pro6000_KLD/runs/r171/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "以原标量循环为控制，配对计算三档中位数。"
+    }
+  ],
+  "change_refs": []
+}

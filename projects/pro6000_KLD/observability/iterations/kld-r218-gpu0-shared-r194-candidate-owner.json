@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r218-gpu0-shared-r194-candidate-owner",
+  "project": "projects/pro6000_KLD",
+  "round": 218,
+  "recorded_at": "2026-12-10T17:12:12+08:00",
+  "title": "GPU 0 反向共用 R194 存储",
+  "summary": "换用 R194 所有者，16k R194 快 0.401%，八个种子均快。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "将此作为仅直写归并方案的比较。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r218/paired.json",
+    "projects/pro6000_KLD/runs/r218/runtime.txt",
+    "projects/pro6000_KLD/runs/r218/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r210/shared-storage-summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "反转准备顺序及所有者，两个阈值状态校验。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

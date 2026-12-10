@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r191-gpu0-mla-spans-parent",
+  "project": "projects/pro6000_KLD",
+  "round": 191,
+  "recorded_at": "2026-12-10T16:39:31+08:00",
+  "title": "GPU 0 复测 MLA 父版分片与归并阶段",
+  "summary": "同网格插桩三档各 12 个窗口，16k 分片 34.208 µs、归并 10.800 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "作为独立阶段对照。",
+  "limitations": "插桩窗口，非端到端分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r191/grid-spans.json",
+    "projects/pro6000_KLD/runs/r191/runtime.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "同一线程块前一屏障放行至当前到达，报每轮最大值的中位数。"
+    }
+  ],
+  "change_refs": []
+}

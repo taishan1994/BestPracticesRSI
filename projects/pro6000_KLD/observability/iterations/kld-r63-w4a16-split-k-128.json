@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r63-w4a16-split-k-128",
+  "project": "projects/pro6000_KLD",
+  "round": 63,
+  "recorded_at": "2026-12-10T13:00:40+08:00",
+  "title": "将 256 K 工作分片缩到 128",
+  "summary": "增加 warp 工作份数，用编译产物返回的分片长度分配并归约部分和。三档 0.513 / 0.547 / 0.572 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 22.5135,
+    "throughput_tok_s": 1839.84
+  },
+  "decision": "原版检查通过，三档较当前默认 R57 慢。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r63/check.log",
+    "projects/pro6000_KLD/runs/r63/benchmark.log",
+    "projects/pro6000_KLD/runs/r63/runtime.txt",
+    "projects/pro6000_KLD/runs/r63/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r63/resources.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "由所加载的二进制返回 K 分片长度，按实际分片数为 KDA、MLA、MoE 分配暂存，保留旧二进制的默认长度。"
+    }
+  ],
+  "change_refs": []
+}

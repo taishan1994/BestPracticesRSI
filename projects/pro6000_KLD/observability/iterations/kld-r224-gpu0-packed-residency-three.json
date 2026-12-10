@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "kld-r224-gpu0-packed-residency-three",
+  "project": "projects/pro6000_KLD",
+  "round": 224,
+  "recorded_at": "2026-12-10T17:23:25+08:00",
+  "title": "GPU 0 仅在长档入口增加驻留目标",
+  "summary": "每 SM 三个线程块的编译目标只应用到长上下文，实测长档网格为 564 块。三档 0.308 / 0.367 / 0.413 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.5669,
+    "throughput_tok_s": 2777.225
+  },
+  "decision": "原版通过；两组配对均回退，不晋级。",
+  "limitations": "成绩来自本机评分，实际发射独立核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r224/check.log",
+    "projects/pro6000_KLD/runs/r224/benchmark.log",
+    "projects/pro6000_KLD/runs/r224/runtime.txt",
+    "projects/pro6000_KLD/runs/r224/compile-flags.txt",
+    "projects/pro6000_KLD/runs/r224/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r224/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r224/diagnosis-after.md",
+    "projects/pro6000_KLD/runs/r229/launch-audit.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "将冻结步骤的实际网格与编译目标分开记录。"
+    }
+  ],
+  "change_refs": [
+    "audit-native-decode-geometry-intervention"
+  ]
+}

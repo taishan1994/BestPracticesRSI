@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "barrier-execution-interval",
+  "recorded_at": "2026-12-10T14:45:26+08:00",
+  "title": "按执行顺序计算同步标记间隔",
+  "summary": "在独立 GPU 插桩中，根据实际执行顺序计算同一个线程块从上个标记放行到下个标记抵达的时间。",
+  "rationale": "按定义编号排序会把 KDA、MoE 和 MLA 的标记错接。多数线程块提前抵达时，需要结合到达跨度解释中位数。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/grid-barrier-arrival-profile.md",
+    "projects/pro6000_KLD/benchmarks/profile_grid_spans.py"
+  ],
+  "evidence": ["projects/pro6000_KLD/runs/r120/grid-spans.json"],
+  "validation": "GPU 0 的三档实测覆盖全部 40 个标记，所有相邻阶段的线程块内间隔均为非负。"
+}

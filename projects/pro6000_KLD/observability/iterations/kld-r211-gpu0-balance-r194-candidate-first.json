@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r211-gpu0-balance-r194-candidate-first",
+  "project": "projects/pro6000_KLD",
+  "round": 211,
+  "recorded_at": "2026-12-10T17:09:37+08:00",
+  "title": "GPU 0 反向准备并复验 R194",
+  "summary": "先准备 R194，16k R194 快 1.910%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "准备顺序反转后结果反向，用 A/A 隔离。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r211/paired.json",
+    "projects/pro6000_KLD/runs/r211/runtime.txt",
+    "projects/pro6000_KLD/runs/r211/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r210/independent-storage-summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "独立容器反向准备，保留种子内两种执行顺序。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

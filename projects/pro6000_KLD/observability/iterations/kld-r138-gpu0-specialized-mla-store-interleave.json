@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r138-gpu0-specialized-mla-store-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 138,
+  "recorded_at": "2026-12-10T15:16:13+08:00",
+  "title": "GPU 0 复核低保留写入与专用入口",
+  "summary": "R135 三档 CUDA Event 中位数为 0.318 / 0.358 / 0.394 ms，R137 仅 8k 轻微领先。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "结合 R136 两轮结果保留 R135。",
+  "limitations": "CUDA Event 诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r138/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "以独立同卡配对区分缓存写提示的微小收益与噪声。"
+    }
+  ],
+  "change_refs": []
+}

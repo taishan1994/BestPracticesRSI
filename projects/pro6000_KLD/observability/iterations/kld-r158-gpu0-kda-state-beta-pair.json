@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r158-gpu0-kda-state-beta-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 158,
+  "recorded_at": "2026-12-10T15:46:00+08:00",
+  "title": "GPU 0 配对验证暂存与提前 beta 的组合",
+  "summary": "第三轮对照下 R145 仍降低 16k 中位数 1.26%。叠加提前 beta 的 R156 在三档都高于 R145。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "验证按上下文分派，只对长上下文启用寄存器复用。",
+  "limitations": "CUDA Event 诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r158/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "用固定种子和轮转顺序区分可复现的改进与单轮波动。"
+    }
+  ],
+  "change_refs": []
+}

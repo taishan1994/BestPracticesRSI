@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "native-kernel-packed-layout-contract",
+  "recorded_at": "2026-12-10T11:52:23+08:00",
+  "title": "持久算子的预打包布局绑定到实际加载的二进制",
+  "summary": "原始参考权重键不变，Native 实现主动声明布局；加载端仅在对应候选预打包。同次归档源码哈希、编译模式、正确性、计时。",
+  "rationale": "KLD 的标量和 Tensor Core 变体共用宿主绑定。若只根据外部启动开关判断布局，编译产物与打包权重可能不一致。",
+  "status": "implemented",
+  "project": "projects/pro6000_KLD",
+  "source_project": "projects/pro6000_KLD",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r27/runtime.txt",
+    "projects/pro6000_KLD/runs/r27/check.log",
+    "projects/pro6000_KLD/benchmarks/cooperative_kda.py"
+  ],
+  "validation": "采用两种原生投影变体完成原版正确性检查，保留运行模式与源码哈希。"
+}

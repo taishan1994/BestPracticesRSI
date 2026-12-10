@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r160-gpu0-kda-long-only-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 160,
+  "recorded_at": "2026-12-10T15:49:43+08:00",
+  "title": "GPU 0 核对按上下文选择状态暂存",
+  "summary": "长档仅开启暂存的 R159 在 16k 比 R144 快 1.03%，全档暂存的 R145 在该轮短中档更快。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "结合 R147、R155、R158 和 R160 复验，R145 的 16k 均有收益，采用 R145 作为默认。",
+  "limitations": "CUDA Event 配对；短中档会随运行条件波动。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r160/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "使用实际分派和同卡交错结果选择单一默认配置。"
+    }
+  ],
+  "change_refs": []
+}

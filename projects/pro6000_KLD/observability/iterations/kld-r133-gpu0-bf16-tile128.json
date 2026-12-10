@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r133-gpu0-bf16-tile128",
+  "project": "projects/pro6000_KLD",
+  "round": 133,
+  "recorded_at": "2026-12-10T15:08:02+08:00",
+  "title": "GPU 0 同时扩大 MLA 分块并使用 BF16 暂存",
+  "summary": "将两项已分别筛选的分片改动叠加，测试长上下文缓存占用。三档 0.335 / 0.363 / 0.414 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 28.6176,
+    "throughput_tok_s": 2706.069
+  },
+  "decision": "原版绝对时延长档没有延续较小 BF16 分片的收益。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r133/check.log",
+    "projects/pro6000_KLD/runs/r133/benchmark.log",
+    "projects/pro6000_KLD/runs/r133/runtime.txt",
+    "projects/pro6000_KLD/runs/r133/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "由原生二进制声明分块数和暂存元素宽度，保持外部 KV 格式。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r190-gpu0-mla-binary-resource-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 190,
+  "recorded_at": "2026-12-10T16:37:15+08:00",
+  "title": "核对三个 MLA 变体的实际资源",
+  "summary": "仅 BF16 直写版的长档入口由 20,736 B 降到 12,544 B 共享内存。三版仍为每线程 100 个寄存器、32 B 栈。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "将资源差异与实际阶段和整步时间联读。",
+  "limitations": "反汇编不等同于运行时硬件计数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r190/sass.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "对每份已评分二进制按长短入口反汇编。"
+    }
+  ],
+  "change_refs": []
+}

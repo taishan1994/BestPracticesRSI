@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r181-gpu0-early-shared-code-digest-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 181,
+  "recorded_at": "2026-12-10T16:24:26+08:00",
+  "title": "比较重建二进制的主机与设备代码段",
+  "summary": "分别保存动态库、设备 SASS 机器码和主机 .text 的摘要，确认隔离后的默认及实验路径各自重建出相同指令编码。",
+  "workload": "Decode · GPU 0 · 配对及构建诊断",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "动态库整体变化保留为构建差异，单独核验重建默认的运行时行为。",
+  "limitations": "静态代码摘要。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r181/code-sha256.txt",
+    "projects/pro6000_KLD/runs/r173/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "将整库摘要和主机、设备代码段分别核对，保留差异。"
+    }
+  ],
+  "change_refs": []
+}

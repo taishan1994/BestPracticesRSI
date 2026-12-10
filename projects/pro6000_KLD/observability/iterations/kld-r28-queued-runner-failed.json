@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kld-r28-queued-runner-failed",
+  "project": "projects/pro6000_KLD",
+  "round": 28,
+  "recorded_at": "2026-12-10T11:51:21+08:00",
+  "title": "等待 GPU 锁时原启动脚本被覆盖",
+  "summary": "脚本在等待期间被同步覆盖，读取偏移失效，报 KLD_COMPILE_FLAGS 未定义。没有 CUDA 编译和 kernel 启动。",
+  "workload": "Decode · 运行准备",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "用版本化运行脚本重做，结果归 R33。",
+  "limitations": "未取得当前尝试的性能数据。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r28/runtime.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "locked-kld-fixture-allowlist",
+  "recorded_at": "2026-12-10T15:52:09+08:00",
+  "title": "在每轮评分前核验固定上游文件",
+  "summary": "将冻结的七个公开上游文件逐项核验，按显式清单复制评分文件，并保存本轮校验结果。",
+  "rationale": "可审计评分需要区分官方题面和评分代码、本地实现及设备测量记录。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "projects/pro6000_KLD/benchmarks/run-native-decode.sh"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/task.yaml",
+    "projects/pro6000_KLD/runs/r161/upstream-sha256.log",
+    "projects/pro6000_KLD/runs/r161/check.log",
+    "projects/pro6000_KLD/runs/r161/benchmark.log"
+  ],
+  "validation": "默认入口先核验七个上游文件，通过后执行冻结的原版正确性检查和评分。"
+}

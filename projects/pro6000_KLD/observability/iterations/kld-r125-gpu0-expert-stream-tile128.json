@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r125-gpu0-expert-stream-tile128",
+  "project": "projects/pro6000_KLD",
+  "round": 125,
+  "recorded_at": "2026-12-10T14:54:36+08:00",
+  "title": "GPU 0 在专家缓存策略下试 128 token 分块",
+  "summary": "增加每块处理的 MLA token 数，减少分块和后续合并。三档 0.326 / 0.366 / 0.408 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 26.9661,
+    "throughput_tok_s": 2741.437
+  },
+  "decision": "R128 在 8k、16k 变快，2k 相对 R118 慢 3.35%。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r125/check.log",
+    "projects/pro6000_KLD/runs/r125/benchmark.log",
+    "projects/pro6000_KLD/runs/r125/runtime.txt",
+    "projects/pro6000_KLD/runs/r125/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "按编译库的分块声明分配缓存和临时张量。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r195-gpu0-mla-combined-four-variants",
+  "project": "projects/pro6000_KLD",
+  "round": 195,
+  "recorded_at": "2026-12-10T16:43:02+08:00",
+  "title": "GPU 0 四版交错筛选 MLA 组合改动",
+  "summary": "组合版相对默认三档快 1.69%、1.50%、1.15%，24 组全部更快。五种初始长度的输出与状态逐元素一致。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "收窄到两版并反转候选顺序独立复验。",
+  "limitations": "同卡筛选，不能据此晋级。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r195/paired.json",
+    "projects/pro6000_KLD/runs/r195/runtime.txt",
+    "projects/pro6000_KLD/runs/r195/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "统一同卡同网格，覆盖正式输入和额外边界。"
+    }
+  ],
+  "change_refs": [
+    "replay-paired-decode-length-boundaries"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r147-gpu0-kda-state-read-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 147,
+  "recorded_at": "2026-12-10T15:33:44+08:00",
+  "title": "GPU 0 配对复测 KDA 状态重读",
+  "summary": "R145 三档绝对中位数 0.305 / 0.348 / 0.389 ms，胜过 R144 共 27/27 个样本。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "继续复验寄存器容量与发射资源。",
+  "limitations": "本地同卡诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r147/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "三版本同卡交错，保留各档的 CUDA Event 与墙钟结果。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r130-gpu0-direct-bf16-tiles",
+  "project": "projects/pro6000_KLD",
+  "round": 130,
+  "recorded_at": "2026-12-10T15:01:29+08:00",
+  "title": "GPU 0 从 MMA 寄存器直接写 BF16 分片",
+  "summary": "根据 PTX 的 m16n8k16 片段映射直接并行写 BF16 元素对。三档 0.326 / 0.371 / 0.415 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 33.8536,
+    "throughput_tok_s": 2710.42
+  },
+  "decision": "R132 的 16k 中位数较 R118 低 3.49%，短档仍落后 R124。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r130/check.log",
+    "projects/pro6000_KLD/runs/r130/benchmark.log",
+    "projects/pro6000_KLD/runs/r130/runtime.txt",
+    "projects/pro6000_KLD/runs/r130/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "根据原生 MMA 片段布局实现成对 BF16 写回，核对原版输出。"
+    }
+  ],
+  "change_refs": []
+}

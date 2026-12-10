@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kld-r26-parallel-router",
+  "project": "projects/pro6000_KLD",
+  "round": 26,
+  "recorded_at": "2026-12-10T11:50:45+08:00",
+  "title": "按专家并行计算 MoE 路由打分",
+  "summary": "每个专家由一个 CTA 累积路由点积，再执行 Top-8。三档 1.083 / 1.101 / 1.143 ms/步，原版检查通过。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 11.0343,
+    "throughput_tok_s": 901.943
+  },
+  "decision": "与两组 Tensor Core 投影继续组合。",
+  "limitations": "本地同轮 PyTorch 基线，尚需同榜环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r26/check.log",
+    "projects/pro6000_KLD/runs/r26/benchmark.log",
+    "projects/pro6000_KLD/runs/r26/runtime.txt",
+    "projects/pro6000_KLD/runs/r26/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

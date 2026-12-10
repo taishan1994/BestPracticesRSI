@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "kld-r140-gpu0-specialized-kda-fused-reduce",
+  "project": "projects/pro6000_KLD",
+  "round": 140,
+  "recorded_at": "2026-12-10T15:19:39+08:00",
+  "title": "GPU 0 在 KDA 递归块内归约输入投影",
+  "summary": "每个负责 KDA head 的线程块直接读取 Q/K/V/decay 分片，省去一次全网格同步。三档 0.317 / 0.367 / 0.397 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 32.4536,
+    "throughput_tok_s": 2787.224
+  },
+  "decision": "原版三档时间都略短于 R135，等待同卡交错复验。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r140/check.log",
+    "projects/pro6000_KLD/runs/r140/benchmark.log",
+    "projects/pro6000_KLD/runs/r140/runtime.txt",
+    "projects/pro6000_KLD/runs/r140/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r140/profile.log",
+    "projects/pro6000_KLD/runs/r140/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "用线程块内归约取代 KDA 投影完成标记处的网格同步，交错核对实际收益。"
+    },
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对两个形状专用入口逐窗口检查实际发射；三档各 16 次。"
+    }
+  ],
+  "change_refs": [
+    "shape-specialized-kernel-audit"
+  ]
+}

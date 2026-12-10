@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r24-decode-subphase-profile",
+  "project": "projects/pro6000_KLD",
+  "round": 24,
+  "recorded_at": "2026-12-10T11:45:51+08:00",
+  "title": "量化整步中的 KDA 与两段 MoE 投影",
+  "summary": "R23 的单步 GPU 分段显示，3 CTA 时每层 MoE gate/up 约 59 µs，down 约 29 µs，三层 KDA 各约 88 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "优先改用 MMA 批量计算 INT4 投影的多个输出列。",
+  "limitations": "为诊断独立编译的时间标记，不作为正式耗时。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r24/phases.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对 R23 的独立插桩构建增加 KDA 和 MoE 投影的设备时间戳，按阶段耗时选出优先改造的投影。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r165-gpu0-register16-repeat3",
+  "project": "projects/pro6000_KLD",
+  "round": 165,
+  "recorded_at": "2026-12-10T15:59:10+08:00",
+  "title": "GPU 0 独立复测同一默认二进制",
+  "summary": "保持设备、冻结评分器和二进制摘要一致，从默认入口重新运行独立 PyTorch 基线与原版检查。三档 0.305 / 0.363 / 0.389 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 35.2302,
+    "throughput_tok_s": 2853.686
+  },
+  "decision": "与 R161 并列解释单次评分波动，不用于宣称正式榜单成绩。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r165/check.log",
+    "projects/pro6000_KLD/runs/r165/benchmark.log",
+    "projects/pro6000_KLD/runs/r165/runtime.txt",
+    "projects/pro6000_KLD/runs/r165/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r165/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r165/upstream-sha256.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "核对相同二进制散列并保留所有预先安排的独立复测及对应分母。"
+    }
+  ],
+  "change_refs": []
+}

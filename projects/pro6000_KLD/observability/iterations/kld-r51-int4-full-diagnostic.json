@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r51-int4-full-diagnostic",
+  "project": "projects/pro6000_KLD",
+  "round": 51,
+  "recorded_at": "2026-12-10T12:36:39+08:00",
+  "title": "稠密与专家整数投影诊断",
+  "summary": "将 R50 的整数投影扩展到最终入选专家及共享专家。三档 0.635 / 0.660 / 0.686 ms/步。",
+  "workload": "Decode · 临时整数激活诊断 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-actint8-diagnostic",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 16.3685,
+    "throughput_tok_s": 1515.581
+  },
+  "decision": "原版检查通过，保留为精度与延迟诊断。",
+  "limitations": "本地同轮 PyTorch 基线。动态降低激活精度的诊断，未作为 W4A16 榜单候选。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r51/check.log",
+    "projects/pro6000_KLD/runs/r51/benchmark.log",
+    "projects/pro6000_KLD/runs/r51/runtime.txt",
+    "projects/pro6000_KLD/runs/r51/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "将整数布局用于稠密与 MoE 权重，分别扩展两条路径的暂存区，检查输出及状态。"
+    }
+  ],
+  "change_refs": []
+}
