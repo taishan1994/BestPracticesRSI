@@ -203,7 +203,7 @@ BestPracticesRSI/
 
 ### 项目与证据入口
 
-- **Kimi-Linear Decode / RTX PRO 6000**：[算子归档与复现](projects/pro6000_KLD/README.md) · [外部榜单复测经验](knowledge/methodologies/external-kernel-score-reproduction.md)
+- **Kimi-Linear Decode / RTX PRO 6000**：[算子归档与复现](projects/pro6000_KLD/README.md) · [项目经验](knowledge/confirmed/kimi-linear-decode-sm120.md)
 - **DeepSeek-V4.1-Flash / PRO 6000**：[四卡优化结项](projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/README.md) · [确认经验](knowledge/confirmed/dsv41-sm120-tp4-optimization-and-measurement.md)
 - **FA4**：[PR 测试归档](projects/FA4/archive/2026-11-23/README.md) · [算子测量与归档经验](knowledge/confirmed/fa4-sm120-operator-measurement-and-archiving.md)
 - **B300 / Kimi-K3.1-Pro**：[项目与调研入口](projects/b300_kimi31pro/README.md)；部署实验状态以项目实际记录为准。

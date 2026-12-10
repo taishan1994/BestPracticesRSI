@@ -1,5 +1,7 @@
 # Kimi-Linear Decode Megakernel
 
+[项目经验](../../knowledge/confirmed/kimi-linear-decode-sm120.md)记录默认版本选择、有效的 MLA 优化、未晋级的驻留与 KDA 试验，以及复测和验收边界。
+
 ## 归档结论
 
 | 测量 | R184 | R223 |
