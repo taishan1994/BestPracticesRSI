@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-r15-locked-prefill",
+  "project": "projects/FA4",
+  "round": 15,
+  "recorded_at": "2026-12-10T17:26:13+08:00",
+  "title": "WeaveProfiler R15 同频验收 · Prefill",
+  "status": "observed",
+  "summary": "冻结 PR3109 原版对 R15，165 个场景的输出和 LSE 均通过容差校验。",
+  "workload": "Prefill · 165 场景 · RTX PRO 6000 Blackwell SE GPU 1",
+  "comparison_key": "fa4-pr3109-gpu1-r15-locked-prefill",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 1.0406134663567768
+  },
+  "decision": "Prefill +4.06%。两阶段等权 +12.21%，低于 +20% 目标，项目已结项。",
+  "limitations": "样本前后核验 SM 2422 MHz 和显存 12481 MHz。每个实现每场景取各 5 次的均值，计时前冲刷 256 MiB L2。轨迹主线使用历史 A/B/A 口径。",
+  "evidence": [
+    "projects/FA4/archive/2026-12-10-pr3109-weaveprofiler/README.md",
+    "projects/FA4/archive/2026-12-10-pr3109-weaveprofiler/acceptance.json",
+    "projects/FA4/archive/2026-12-10-pr3109-weaveprofiler/attention-compare-r15-2422mhz.csv"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}

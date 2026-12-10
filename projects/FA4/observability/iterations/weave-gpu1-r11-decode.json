@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-r11-decode",
+  "project": "projects/FA4",
+  "round": 11,
+  "recorded_at": "2026-12-10T03:13:43.810894+00:00",
+  "title": "WeaveProfiler R11 · Decode",
+  "status": "observed",
+  "summary": "保留 R6 固定块，单请求 D64 及分页 D128 新增长容量和短尾固定块。D256 分页变长的原生动态分片扩展到 8K–32K。 B8 D256 在 16K–32K 使用 64 分片及 96 额外预算。B32/B128 分页 D64/D128 的长容量场景收紧分片粒度。 将用户自动分片请求与内部拆分数量分开，D64/D128 B8/B32/B128 的 16K–32K 分页路径启用经验证的四 warp 转置 MMA 与子页 TMA。",
+  "workload": "Decode · 120 个归档算子场景 · RTX PRO 6000 Blackwell SE GPU 1 · CUDA Graph 回放 · 自动 SplitKV",
+  "comparison_key": "fa4-pr3109-gpu1-archive-aba-decode",
+  "baseline_id": "weave-gpu1-baseline-decode",
+  "metrics": {
+    "relative_speedup": 1.1223874181021465
+  },
+  "decision": "总体尚未达到 1.20×。两阶段等权几何平均 1.0628×。",
+  "limitations": "GPU 1 固定 285 个归档算子场景，前后原版包夹对照，关闭探针计时，独立 FP32 抽样验证。",
+  "evidence": [
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r11.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/README.md",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r11-audit.json"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}

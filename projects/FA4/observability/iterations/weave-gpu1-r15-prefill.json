@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-r15-prefill",
+  "project": "projects/FA4",
+  "round": 15,
+  "recorded_at": "2026-12-10T15:55:17.196357+08:00",
+  "title": "WeaveProfiler R15 · Prefill",
+  "status": "observed",
+  "summary": "D64/D96/D192 折叠 DMA 路径提前搬首块 K，保留 V 搬运顺序。与冻结 PR #3109 对照 165 个场景。",
+  "workload": "Prefill · 165 个归档算子场景 · RTX PRO 6000 Blackwell SE GPU 1 · CUDA Graph 回放 · 自动 SplitKV",
+  "comparison_key": "fa4-pr3109-gpu1-archive-aba-prefill",
+  "baseline_id": "weave-gpu1-baseline-prefill",
+  "metrics": {
+    "relative_speedup": 1.0083034393849666
+  },
+  "decision": "总体尚未达到 1.20×。两阶段等权几何平均 1.0689×。",
+  "limitations": "GPU 1 固定 285 个归档算子场景，前后原版包夹对照，关闭探针计时，独立 FP32 验证。三个计时臂的 P0 核心频率中位数为 2310／2310／2422 MHz。165 个场景中 10 个三臂窗口频率完全一致。",
+  "evidence": [
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r15.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/README.md",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r15-audit.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r15-delta.json"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}
