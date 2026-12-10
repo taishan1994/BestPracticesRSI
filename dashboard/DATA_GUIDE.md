@@ -40,10 +40,30 @@ python -m dashboard record iteration --input path/to/round.json
 | `comparison_key`、`baseline_id` | 只用于严格的同协议基准比较；不能为了画连线而放宽比较协议 |
 | `evidence` | 仓库相对路径，指向实际命令、配方、逐请求结果、汇总及报告 |
 | `knowledge_refs`、`change_refs` | 分别引用知识路径与框架变更 ID，建立可追溯关联 |
+| `knowledge_uses` | 登记实际用过的知识文档路径和用法，供经验卡计算使用次数 |
 
 基线写清原始配方；复验写清沿用哪个候选以及没有新增优化；并发扫描写清实际并发调整，不把它说成代码改进。单点更快不自动成为已确认收益。
 
-**轮次记录与图上测点同批更新。** 新增或更新影响轨迹的实测结果后，立即把对应轮次 ID 补到项目的 `trajectory.json` 或 `chart-groups.json`，并刷新看板确认新点可见、可以点开证据。单条优化链同时更新 `stages` 和各指标的 `points`。若同一份 Prefill 实测对应多个 Decode 测点，可在该轨迹重复引用同一记录 ID，用 `reuse_from` 填写原始阶段，并在 `operation` 说明共享条件。没有对应实测时填 `null`。多配置项目将测点放进对应配置组。计划、启动进度以及与该图指标口径不同的记录保留在轮次表；确需新图时为它们建立独立的实测指标或场景。
+**轮次记录与图上测点同批更新。** 新增或更新影响轨迹的实测结果后，立即把对应轮次 ID 补到项目的 `trajectory.json` 或 `chart-groups.json`，并刷新看板确认新点可见、可以点开证据。单条优化链同时更新 `stages` 和各指标的 `points`。图的标题使用轨迹自己的 `description`，在 `note` 说明冻结基线与测量口径。若同一份 Prefill 实测对应多个 Decode 测点，可在该轨迹重复引用同一记录 ID，用 `reuse_from` 填写原始阶段，并在 `operation` 说明共享条件。没有对应实测时填 `null`。多配置项目将测点放进对应配置组。计划、启动进度以及与该图指标口径不同的记录保留在轮次表。确需新图时为它们建立独立的实测指标或场景。
+
+## 记录知识的实际使用
+
+在迭代记录保存以下字段。每个条目说明使用了什么、影响了本轮哪一步，可把依据加入同一记录的 `evidence`。
+
+```json
+{
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md",
+      "usage": "用独立插桩副本配对 K/V 发起和等待，核对输出后关闭探针进行候选计时。"
+    }
+  ]
+}
+```
+
+- 每个「项目 × 轮次记录 ID × 知识路径」累计一次。同一记录中多处使用写到同一个 `usage`。同一实测点在多条曲线展示时仍计一次。
+- 实际用过但试验失败也可登记。仅阅读、搜索命中和历史关联可保留在 `knowledge_refs`，不计次数。旧记录缺少用法时继续展示关联，不自动补造使用数据。
+- 「经验沉淀」每张卡显示跨项目的总使用次数。点击次数按项目查看轮次、场景、时间、具体用法，并能进入轮次详情核对证据。
 
 ## 每轮诊断必须闭环
 
@@ -58,6 +78,7 @@ python -m dashboard record iteration --input path/to/round.json
 - 原始编号重复或旧数据统一记为0时，可使用图内 R1、R2… 的展示序号，但必须说明编号含义，保留原始 `round` 和运行身份。
 - Prefill 和 Decode 都有优化时必须都展示，分别使用对应指标和纵轴，不只选择记录最多的一条。场景标签不证明这是纯阶段计时。
 - 共用迭代步骤时，对齐同一列的操作；某场景没有测量填 `null`，保留断点，不能用0或另一场景的值补齐。
+- 分别记录前缀缓存启动设置和正式测量窗口的命中增量。变更缓存设置时重建可比基线，在图注写明适用轮次，并在两种设置之间用空点断开连线。
 - 涉及共享状态或共享服务配方、可能同时影响两个场景的改动，在同组种子下同步安排 Prefill 与 Decode 对照，并分别验算各自的门限。
 
 ### 一条优化链：使用 trajectory.json
@@ -69,8 +90,11 @@ python -m dashboard record iteration --input path/to/round.json
 3. 每个 `points` 数组与 `stages` 等长；点的 `id` 引用本项目实际轮次，`label` 填并发等简短附注。
 4. `operation` 填该点真实操作，例如“将批 token 预算设为16,384”。点击节点时与轮次的 `title/summary` 一起展示，二者须一致。
 5. `note` 写明计量/SLA、并发与重复差异、编号和确认边界。不要把不同版本的最终Prefill与旧Decode拼成联合确认。
+6. 同一项目下有多套对照时，为每条 `track` 填写对应的 `comparison_key`。Dashboard 校验每个测点的对照键。FA4 的 WeaveProfiler 两条曲线以 PR3109 原版为基线，PR3109 与 PR3132 的历史对照保存在轮次表。
 
 可以参考 [Qwen4 双指标轨迹](../projects/pro6000_qwen3_35b_a3b/observability/trajectory.json)。从 R0 开始的编号用于展示优化链，原始运行轮次保留在详情。
+
+图上优先显示首个和最新实测点的数值，拥挤时自动省略相邻标签。悬停或点击任何测点都能查看数值。
 
 ### 多个部署配置：使用 chart-groups.json
 
@@ -116,7 +140,7 @@ python -m dashboard record change --input path/to/change.json
 
 硬件报告按 [HARDWARE.md](HARDWARE.md) 和 [hardware.json](templates/hardware.json) 填写，分为规格分析和算力/带宽/通信的实测官标对比。实测要求充分施压目标资源，保留负载扫描、稳态平台、至少三轮重复、全目标覆盖和遥测。口径不符不计算达成率，材料齐全不等于已通过硬件验收。
 
-经验写入 `knowledge/` 并在轮次中引用。区分外部方法、待验证假设、失败边界与确认经验，保留来源和适用条件，不把外部倍率写成本项目性能。
+按 [主流程分类与标签规则](../framework.md#44-跨项目的改进循环) 选择知识目录或项目调研位置，在摘要后填写一行 `**标签**`，并在轮次中关联文档。Dashboard 分类读取归档路径。文档标签用于记录技术主题和适用范围。保留来源和适用条件，外部倍率按外部证据记录。
 
 ## 7. 新增或更新数据后的验收
 

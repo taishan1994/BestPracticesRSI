@@ -4,18 +4,19 @@
 
 **硬件先验收，优化有对照，结论可追溯。**
 
-[提示词模板](template.md) · [开始新项目](OptimizationRSI/README.md) · [整体框架](framework.md) · [Dashboard 使用说明](dashboard/README.md) · [硬件报告规范](dashboard/HARDWARE.md)
+[提示词模板](template.md) · [开始新项目](OptimizationRSI/README.md) · [测试基准](benchmarks/README.md) · [整体框架](framework.md) · [Dashboard 使用说明](dashboard/README.md) · [硬件报告规范](dashboard/HARDWARE.md)
 
-## Dashboard：看见每一轮优化
+## Dashboard
 
-Dashboard 把项目记录、指标、经验和框架变更放在同一个观察台中。下面是基于仓库已提交记录生成的实际界面快照；截图中的历史观测不代表新的 GPU 测试结果。
+打开 [在线 Dashboard](https://taishan1994.github.io/BestPracticesRSI/) 查看已发布的项目记录。首页默认展示 DeepSeek‑V4.1‑Flash，切换项目可查看 Qwen4、FA4、Kimi‑Linear Decode 等轨迹。下方截图为历史界面示例。
 
 ![Dashboard：优化趋势与逐轮记录](assets/dashboard-overview.png)
 
 | 页面 | 可以查看什么 |
 | --- | --- |
 | 迭代优化 | 按项目、场景、状态和指标筛选；查看趋势、每轮改动、门禁判定及原始证据 |
-| 经验沉淀 | 查看确认经验、外部方法论、失败边界与待验证假设，追溯关联轮次 |
+| 测试基准 | 查看 B1–B4 的负载、并发、SLA 和运行说明 |
+| 经验沉淀 | 按证据分类浏览知识，点击使用次数查看项目、轮次和具体做法 |
 | 框架演进 | 查看 RSI 修改了什么、为什么修改、如何验证；分别展示 Git 提交和工作区变化 |
 | 硬件报告 | 分析设备规格，比较算力、带宽、通信实测与官标，列出满载验证的材料缺口 |
 
@@ -31,10 +32,10 @@ Dashboard 把项目记录、指标、经验和框架变更放在同一个观察�
 在仓库根目录使用 **Python 3.10+**，Dashboard 无需安装第三方包：
 
 ```bash
-python -m dashboard serve --port 8765
+python -m dashboard serve --host 0.0.0.0 --port 8765
 ```
 
-打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)。实时页面每 3 秒检查落盘记录；`Ctrl-C` 停止服务。更新 Dashboard 代码后，重启服务以加载新版本。
+本机打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)，同局域网设备打开 `http://<运行服务机器的局域网IPv4>:8765`。默认监听 `0.0.0.0`；仅限本机访问时使用 `--host 127.0.0.1`。实时页面每 3 秒检查落盘记录；`Ctrl-C` 停止服务。更新 Dashboard 代码后，重启服务以加载新版本。
 
 也可以导出独立的离线 HTML：
 
@@ -119,7 +120,8 @@ flowchart LR
 | --- | --- | --- |
 | 硬件验收与复测后 | `projects/<项目>/hardware/reports/*.json`，使用 [硬件模板](dashboard/templates/hardware.json) | 规格、实测/官标及满载证据缺口；已有验收原文另列 |
 | 每次筛选、重试或确认后 | 使用 [轮次模板](dashboard/templates/iteration.json)，执行 `dashboard record iteration` | 本次改动、实际指标、判定、证据及关联经验 |
-| 提炼经验后 | `knowledge/` 下按类别保存 Markdown，由轮次 `knowledge_refs` 引用 | 经验卡及关联轮次 |
+| 使用已有知识后 | 在轮次的 `knowledge_uses` 填写知识路径和具体用法 | 知识使用次数、来源项目及轮次详情 |
+| 提炼经验后 | 按分类归档 Markdown，在摘要后填写技术标签，并登记来源与证据 | 经验卡及关联轮次 |
 | 修改 RSI 流程或技能后 | 使用 [变更模板](dashboard/templates/change.json)，执行 `dashboard record change` | 原因、影响文件、验证情况和关联轮次 |
 
 填写模板后，使用以下命令创建记录；参数路径替换为实际文件：
@@ -173,6 +175,7 @@ python -m dashboard check
 | [KDA Kernel Design Agents](knowledge/methodologies/kda-kernel-design-agents.md) | 算子任务契约、先规划后实现、候选谱系、验证加固 |
 | [AKO Agentic Kernel Optimization](knowledge/methodologies/ako-agentic-kernel-optimization.md) | 轻量harness、逐shape评估、独立审计、跨轮档案与工具演进 |
 | [WeaveProfiler](knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md) | 算子内部流水线、异步发起/等待、插桩可信度与无探针确认 |
+| [Weave](knowledge/methodologies/weave-routing-adaptive-moe.md) | MoE 真实路由回放、通信与计算 warp 调度、层级到服务验证 |
 | [InferRSI](knowledge/methodologies/inferrsi-evidence-driven-optimization.md) | 冻结实验协议、独立最终复测、优化器对照与证据交付 |
 | [Armil](knowledge/methodologies/armil-verifiable-infrastructure-rsi.md) | 独立算子参考、候选晋升与回滚、跨轮数值完整性 |
 | [TokenSpeed / Kimi K3.1 Pro](knowledge/methodologies/tokenspeed-kimi-k31-sparse-attention.md) | 稀疏 MLA 索引归因、KVP/DCP 容量与通信权衡、AgentX 对照 |
@@ -201,12 +204,13 @@ BestPracticesRSI/
 ### 项目与证据入口
 
 - **Kimi-Linear Decode / RTX PRO 6000**：[算子归档与复现](projects/pro6000_KLD/README.md) · [外部榜单复测经验](knowledge/methodologies/external-kernel-score-reproduction.md)
-
 - **DeepSeek-V4.1-Flash / PRO 6000**：[四卡优化结项](projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/README.md) · [确认经验](knowledge/confirmed/dsv41-sm120-tp4-optimization-and-measurement.md)
 - **FA4**：[PR 测试归档](projects/FA4/archive/2026-11-23/README.md) · [算子测量与归档经验](knowledge/confirmed/fa4-sm120-operator-measurement-and-archiving.md)
 - **B300 / Kimi-K3.1-Pro**：[项目与调研入口](projects/b300_kimi31pro/README.md)；部署实验状态以项目实际记录为准。
 
 ### 软件验证与更新记录
+
+最新发布见 [2026-12-10 更新记录](docs/updates/2026-12-10.md)。
 
 ```bash
 python -m unittest discover -s tests -p "test_dashboard*.py"

@@ -6,6 +6,8 @@
 
 ## 新项目如何填写数据
 
+长轨迹可用「放大横轴」展开，横向滚动时保持纵轴可见。包含多种测量口径的项目可在「选择优化轨迹」切换，默认显示最近有实测的口径。
+
 先阅读 [Dashboard 数据填写指南](DATA_GUIDE.md)。指南统一规定轮次记录、优化操作说明、Prefill/Decode轨迹、多配置归并、分页、项目推动的框架演进、硬件报告与更新后验收。模板位于 [templates/](templates/)，新项目由harness按指南填写并验证，不需要重新摸索项目专属规则。
 
 ## 启动与导出
@@ -13,8 +15,8 @@
 在仓库根目录使用 Python 3.10+，不需要安装第三方包：
 
 ```powershell
-python -m dashboard serve --port 8765
-# 打开 http://127.0.0.1:8765；Ctrl-C 停止
+python -m dashboard serve --host 0.0.0.0 --port 8765
+# 本机打开 http://127.0.0.1:8765；局域网设备使用 http://<本机局域网IPv4>:8765；Ctrl-C 停止
 
 python -m dashboard export --output dashboard/artifacts/dashboard.html
 # 用浏览器打开该 HTML；离线文件不依赖 CDN 或服务
@@ -26,6 +28,8 @@ python -m unittest discover -s tests -p "test_dashboard*.py"
 实时模式在上一轮更新完成后等 3 秒再检查落盘数据。服务端短时复用快照，并在同一次构建内复用项目路径解析和证据预览。刷新失败或新增不完整记录时保留旧视图和筛选并显示提示；首次载入的无效文件显示在数据提示中。离线快照需要重新导出才更新，导出内容包括来源文档预览，分享前自行查看内容。服务固定监听 loopback，只有页面与快照 API，不提供任意仓库文件访问或记录写入 API。
 
 已有的 `optimization-iterations.csv` 会导入历史观测（当前为 DSV4.1 / PRO 6000 TP4，35 条记录），保留来源行、原始判定和证据 manifest。不会从文件 mtime 补造运行时间、耗时、延迟指标或样本进度；不会将 B300 的外部调研数值当成本地实验成绩。
+
+修改 Python 服务端代码后，使用原监听地址和端口重启 Dashboard，再检查 `/api/snapshot` 是否返回新字段。核对经验计数时，`usage_count` 应与对应卡片的 `uses` 条数一致，并包含刚登记的轮次。更新页面样式或脚本后刷新浏览器。
 
 ## 每轮如何记录
 
@@ -95,3 +99,5 @@ B300 使用项目 observability/chart-groups.json 显式归并配置的测点，
 ## 完整方法参考
 
 早先的InferRSI Dashboard参考版本与范围保留不变。新增 [InferRSI优化方法](../knowledge/methodologies/inferrsi-evidence-driven-optimization.md) 说明冻结协议、独立复测、内外循环与交付语义；新增 [WeaveProfiler方法](../knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md) 说明内部流水线观测、可信度与无探针确认。方法文档可作为经验卡展示，不代表本Dashboard已集成上述执行器或profiler。
+
+默认监听 `0.0.0.0` 以供局域网访问；`0.0.0.0` 是监听地址，浏览器需使用服务器实际IP。仅本机访问可设置 `--host 127.0.0.1`。Windows防火墙需允许对应TCP端口的局域网入站访问；页面保持只读且没有登录验证，应仅向可信网络开放。

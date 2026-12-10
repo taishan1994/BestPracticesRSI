@@ -25,7 +25,7 @@ def render(data, live=False):
             .replace("__DASHBOARD_DATA__", payload))
 
 
-def server(root: Path, port: int):
+def server(root: Path, port: int, host: str = "127.0.0.1"):
     snapshot_lock = Lock()
     cached_snapshot = None
     expires_at = 0.0
@@ -57,7 +57,7 @@ def server(root: Path, port: int):
                 self.send_error(503, "Snapshot unavailable")
 
         def log_message(self, fmt, *args): pass
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return ThreadingHTTPServer((host, port), Handler)
 
 
 def main():
@@ -66,6 +66,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     serve = sub.add_parser("serve", help="启动本地只读实时视图")
     serve.add_argument("--port", type=int, default=8765)
+    serve.add_argument("--host", default="0.0.0.0", help="监听地址，默认0.0.0.0允许局域网访问；仅本机使用127.0.0.1")
     export = sub.add_parser("export", help="导出无外部依赖的离线 HTML")
     export.add_argument("--output", type=Path, default=ROOT / "dashboard/artifacts/dashboard.html")
     record = sub.add_parser("record", help="校验并创建一条不可覆盖的记录")
@@ -78,8 +79,10 @@ def main():
         try: print(record_file(root, args.kind, args.input))
         except (OSError, ValueError) as exc: parser.exit(1, f"记录失败: {exc}\n")
     elif args.command == "serve":
-        with server(root, args.port) as httpd:
-            print(f"Dashboard: http://127.0.0.1:{httpd.server_port}  (Ctrl-C 停止)", flush=True)
+        with server(root, args.port, args.host) as httpd:
+            print(f"Dashboard listening: {args.host}:{httpd.server_port}  (Ctrl-C 停止)", flush=True)
+            if args.host == "0.0.0.0":
+                print(f"本机: http://127.0.0.1:{httpd.server_port}；局域网: http://<本机局域网IPv4>:{httpd.server_port}", flush=True)
             try: httpd.serve_forever()
             except KeyboardInterrupt: pass
     else:

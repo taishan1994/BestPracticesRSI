@@ -88,6 +88,19 @@ def validate_record(record: dict, kind: str, root: Path, *, resolve_ref=None):
             raise ValueError("confirmed 记录需要证据文件与明确 decision；页面不执行自动门禁")
         if not isinstance(record.get("workload"), str) or not record["workload"].strip():
             raise ValueError("workload 不能为空")
+        uses = record.get("knowledge_uses", [])
+        if not isinstance(uses, list):
+            raise ValueError("knowledge_uses 必须为数组")
+        used_refs = set()
+        for use in uses:
+            if (not isinstance(use, dict) or not isinstance(use.get("ref"), str)
+                    or not use["ref"].endswith(".md") or not isinstance(use.get("usage"), str)
+                    or not use["usage"].strip()):
+                raise ValueError("knowledge_uses 需要知识文档路径 ref 和具体用法 usage")
+            resolve_ref(use["ref"])
+            if use["ref"] in used_refs:
+                raise ValueError(f"同一轮次重复登记知识使用: {use['ref']}")
+            used_refs.add(use["ref"])
         metrics = record.get("metrics", {})
         if not isinstance(metrics, dict):
             raise ValueError("metrics 必须为对象")
@@ -269,7 +282,8 @@ def snapshot(root: Path):
         except (OSError, ValueError, TypeError, KeyError) as exc: data["warnings"].append(f"dashboard/associations.json: {exc}")
 
     # Referential integrity is shown rather than silently inventing relations.
-    known = {k["id"] for k in data["knowledge"]}
+    known = {k["id"]: k for k in data["knowledge"]}
+    usage_index = {ref: {} for ref in known}
     changes = {c["id"] for c in data["changes"]}
     seen = set()
     for row in data["iterations"]:
@@ -277,10 +291,27 @@ def snapshot(root: Path):
         if key in seen: data["warnings"].append(f"重复轮次身份: {key}")
         seen.add(key)
         row["uid"] = "::".join(key)
+        uses = row.get("knowledge_uses", [])
+        if uses:
+            row["knowledge_refs"] = list(dict.fromkeys(
+                row.get("knowledge_refs", []) + [use["ref"] for use in uses]
+            ))
+            for use in uses:
+                if use["ref"] in usage_index:
+                    usage_index[use["ref"]].setdefault(row["uid"], {
+                        "uid": row["uid"], "project": row["project"], "round": row["round"],
+                        "title": row["title"], "workload": row["workload"],
+                        "recorded_at": row["recorded_at"], "usage": use["usage"],
+                    })
         for ref in row.get("knowledge_refs", []):
             if ref not in known: data["warnings"].append(f"{row['uid']}: 经验引用不存在: {ref}")
         for ref in row.get("change_refs", []):
             if ref not in changes: data["warnings"].append(f"{row['uid']}: 框架变更不存在: {ref}")
+    for ref, card in known.items():
+        records = list(usage_index[ref].values())
+        records.sort(key=lambda use: datetime.fromisoformat(use["recorded_at"].replace("Z", "+00:00")), reverse=True)
+        card["uses"] = records
+        card["usage_count"] = len(records)
     iterations = {(row["project"], row["id"]): row for row in data["iterations"]}
     for pid, info in project_map.items():
         ref = f"{pid}/observability/trajectory.json"
@@ -303,6 +334,7 @@ def snapshot(root: Path):
             for track in tracks:
                 metric = track["metric"]
                 points = track["points"]
+                comparison_key = track.get("comparison_key")
                 if (metric not in METRICS or not isinstance(track["description"], str)
                         or not track["description"].strip() or not isinstance(points, list)
                         or len(points) != len(stages)):
@@ -316,6 +348,8 @@ def snapshot(root: Path):
                     if (row is None or row["metrics"].get(metric) is None
                             or not isinstance(point["label"], str) or not point["label"].strip()):
                         raise ValueError(f"主轨迹点需引用本项目实测记录并填写标签: {row_id}")
+                    if comparison_key is not None and row.get("comparison_key") != comparison_key:
+                        raise ValueError(f"主轨迹点的对照口径与轨迹配置不一致: {row_id}")
                     if point.get("reuse_from") != sources.get(row_id):
                         raise ValueError(f"复用主轨迹实测记录时需通过 reuse_from 标明原始阶段: {row_id}")
                     sources.setdefault(row_id, stage)

@@ -86,6 +86,7 @@
     const rows=data.iterations.filter(row=>!state.project||row.project===state.project);
     const configured=data.projects.find(p=>p.id===state.project&&p.chart_groups);
     $("chart-group-controls").hidden=!configured;
+    $("chart-track-filter").hidden=true;
     if(configured){
       const config=configured.chart_groups, byId=new Map(rows.map(r=>[r.id,r]));
       const choices=config.groups.map(g=>[g.id,`${g.title}（${g.points.length}条）`]);
@@ -111,9 +112,19 @@
       }
       if (project.trajectory) {
         const byId=new Map(owned.map(row=>[row.id,row]));
-        project.trajectory.tracks.forEach((track,index)=>tracks.push({
-          metric:track.metric, description:`${project.trajectory.description} · ${track.description}`,
-          stages:project.trajectory.stages, showStages:index===project.trajectory.tracks.length-1,
+        let {stages, tracks:projectTracks} = project.trajectory;
+        const groups = Map.groupBy(projectTracks, track=>track.comparison_key || "");
+        if (state.project && groups.size > 2) {
+          const lastStage = group=>Math.max(...group.map(track=>track.points.findLastIndex(Boolean)));
+          const sorted = [...groups].sort((a,b)=>lastStage(b[1])-lastStage(a[1]));
+          const filter = $("chart-track-filter");
+          filter.hidden = false;
+          chartTrack = options(filter, sorted.map(([key,group])=>[key,group[0].group_label||group[0].description]), chartTrack);
+          projectTracks = groups.get(chartTrack);
+        }
+        projectTracks.forEach(track=>tracks.push({
+          metric:track.metric, description:state.project?track.description:`${project.title} · ${track.description}`,
+          stages, showStages:true,
           series:track.points.map(point=>point ? {...byId.get(point.id),chartLabel:point.label,chartOperation:point.operation||""}:null),
         }));
         continue;
@@ -135,52 +146,103 @@
     const selectedTrajectory=data.projects.find(project=>project.id===state.project)?.trajectory;
     return tracks.length?{description:selectedTrajectory?.description||"按项目展示轨迹；有配置分组的项目展示默认组，选中项目后可切换",note:selectedTrajectory?.note||"不同场景独立纵轴；历史筛选记录的配置/并发可能变化。Prefill/Decode 为负载场景标签，非拆分阶段计时或局部算子吞吐。",tracks}:null;
   }
+  let chartScope = "", chartWidth = 0, chartZoom = false, chartTrack;
+  function pinChartAxes() {
+    const chart = $("chart");
+    chart.querySelectorAll(".chart-axis").forEach(axis=>axis.setAttribute("transform", `translate(${chart.scrollLeft} 0)`));
+  }
   function renderChart() {
+    const chart = $("chart"), zoom = $("chart-zoom"), hint = $("chart-scroll-hint");
+    chartWidth = chart.clientWidth;
     const trace=chartSeries();
     $("chart-description").textContent=trace?.description||"";
+    zoom.hidden = !trace;
     if (!trace) {
-      $("chart").classList.remove("chart-stacked");
-      $("chart").innerHTML='<div class="empty">当前筛选范围没有实测指标。</div>';
+      chartScope = "";
+      hint.hidden = true;
+      chart.innerHTML='<div class="empty">当前筛选范围没有实测指标。</div>';
       $("chart-note").textContent="计划和未完成的记录仍可在下方查看。";
       return;
     }
-    const {tracks,stages,note}=trace;
-    const W=1000,H=230;
-    $("chart").classList.toggle("chart-stacked",tracks.length>1);
+    let {tracks,stages,note}=trace;
+    if (!$("chart-track-filter").hidden) {
+      const first = Math.min(...tracks.map(track=>track.series.findIndex(Boolean)));
+      const end = Math.max(...tracks.map(track=>track.series.findLastIndex(Boolean)))+1;
+      tracks = tracks.map(track=>({...track, stages:track.stages.slice(first,end), series:track.series.slice(first,end)}));
+    }
+    const scope = JSON.stringify([state.project, state.chartGroup, state.chartMetric, chartTrack]);
+    const previousOffset = chart.scrollLeft;
+    const previousOverflow = chart.scrollWidth - chart.clientWidth;
+    const showLatest = scope !== chartScope ? Boolean(state.project) : previousOverflow - previousOffset < 4;
+    chartScope = scope;
+    const longest = Math.max(...tracks.map(track=>track.series.length));
+    const W = Math.max(360, Math.ceil(chartWidth * (chartZoom ? 1.4 : 1)), 145 + (longest-1) * (chartZoom ? 78 : 32));
+    const H = 335;
     const panels=tracks.map((track,index)=>renderTrack(track,track.stages||stages,track.showStages??(index===tracks.length-1),W,H));
-    $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H*tracks.length}" role="group" aria-label="优化轨迹">${panels.map((panel,index)=>`<g transform="translate(0 ${H*index})">${panel}</g>`).join("")}</svg>`;
+    chart.innerHTML=`<svg width="${W}" height="${H*tracks.length}" viewBox="0 0 ${W} ${H*tracks.length}" role="group" aria-label="优化轨迹">${panels.map((panel,index)=>`<g class="chart-track" transform="translate(0 ${H*index})">${panel}</g>`).join("")}</svg>`;
+    chart.querySelectorAll(".chart-track").forEach(track=>spaceChartLabels(track,H));
+    hint.hidden = W <= chartWidth;
+    chart.scrollLeft = showLatest ? chart.scrollWidth-chart.clientWidth : previousOffset;
+    pinChartAxes();
     $("chart-note").textContent=note;
+  }
+  function spaceChartLabels(track,height) {
+    const occupied=Array.from(track.querySelectorAll(".chart-point"),point=>point.getBBox());
+    const labels=Array.from(track.querySelectorAll("[data-label-priority]"))
+      .sort((a,b)=>Number(b.dataset.labelPriority)-Number(a.dataset.labelPriority));
+    for(const label of labels) {
+      const box=label.getBBox();
+      const endpoint=label.classList.contains("chart-value")&&Number(label.dataset.labelPriority)>1;
+      const offsets=endpoint?[0,-16,32,-32,48]:[0];
+      const next=offsets.map(offset=>({x:box.x,y:box.y+offset,width:box.width,height:box.height}))
+        .find(candidate=>(!endpoint||(candidate.y>=35&&candidate.y+candidate.height<=height-42))
+          &&!occupied.some(other=>candidate.x<other.x+other.width+7&&other.x<candidate.x+candidate.width+7
+            &&candidate.y<other.y+other.height+3&&other.y<candidate.y+candidate.height+3));
+      if(!next) label.remove();
+      else {
+        if(next.y!==box.y) label.setAttribute("transform",`translate(0 ${next.y-box.y})`);
+        occupied.push(next);
+      }
+    }
   }
   function renderTrack({series,metric,description},stages,showStages,W,H) {
     const values=series.map(row=>row?.metrics?.[metric]).filter(Number.isFinite);
     let low=Math.min(...values),high=Math.max(...values),pad=(high-low)*.25 || Math.abs(high)*.1 || 1;
     low=Math.max(0,low-pad);
     high=Math.min(data.metrics[metric].maximum ?? Infinity,high+pad);
-    const L=75,R=25,T=44,B=50,w=W-L-R,h=H-T-B;
+    const L=105,R=40,T=60,B=58,w=W-L-R,h=H-T-B;
     const x=index=>L+(series.length>1?index*w/(series.length-1):w/2), y=value=>T+h-(value-low)/(high-low)*h;
-    let svg=description?`<text class="chart-track-title" x="${L}" y="20">${esc(description)}</text>`:"";
-    for(let i=0;i<4;i++) {const v=low+(high-low)*i/3,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="chart-gridline" stroke-dasharray="3 5"/><text class="chart-label" x="${L-13}" y="${yy+3}" text-anchor="end">${esc(metricNumber(v,metric))}</text>`;}
+    let svg="", ticks="";
+    for(let i=0;i<5;i++) {
+      const v=low+(high-low)*i/4, yy=y(v);
+      svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="chart-gridline" stroke-dasharray="3 5"/>`;
+      ticks+=`<text class="chart-label" x="${L-13}" y="${yy+5}" text-anchor="end">${esc(num(v))}</text>`;
+    }
     let segment=[];const segments=[];
     series.forEach((row,i)=>{if(Number.isFinite(row?.metrics?.[metric]))segment.push(`${x(i)},${y(row.metrics[metric])}`);else{if(segment.length)segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);
     segments.forEach(points=>{svg+=`<polyline points="${points.join(" ")}" fill="none" class="chart-line" stroke-width="2"/>`;});
+    const last = series.length-1;
+    const labelEvery = Math.max(1, Math.ceil(72 * last/w));
+    const firstPoint = series.findIndex(row=>Number.isFinite(row?.metrics?.[metric]));
+    const lastPoint = series.findLastIndex(row=>Number.isFinite(row?.metrics?.[metric]));
     series.forEach((row,i)=>{
       const value=row?.metrics?.[metric],xx=x(i);
       const anchor=series.length===1?"middle":i===0?"start":i===series.length-1?"end":"middle";
-      const showLabel=i===0||i===series.length-1||i%Math.max(1,Math.ceil(series.length/8))===0;
-      if(showStages&&showLabel) svg+=`<text class="chart-stage" x="${xx}" y="${H-24}" text-anchor="${anchor}">${esc(stages[i])}</text>`;
+      const showLabel=i===0||i===last||(last-i>=labelEvery&&i%labelEvery===0);
+      if(showStages&&showLabel) svg+=`<text class="chart-stage" data-label-priority="${i===last?3:i===0?2:1}" x="${xx}" y="${H-24}" text-anchor="${anchor}">${esc(stages[i])}</text>`;
       if(!Number.isFinite(value)) return;
       const display=metricNumber(value,metric);
       const withUnit=metric==="relative_speedup"?display+"×":display;
       const status=["confirmed","baseline","not_promoted"].includes(row.status)?row.status:"observed";
       const step=row.chartStep||stages[i], meta=data.metrics[metric];
       const description=`${step} · ${meta.label} ${display} ${meta.unit}`;
-      svg+=`<circle class="chart-point point-${status}" tabindex="0" role="button" data-round="${esc(row.uid)}" data-chart-step="${esc(step)}" data-chart-operation="${esc(row.chartOperation||"")}" data-chart-label="${esc(row.chartLabel||"")}" cx="${xx}" cy="${y(value)}" r="${row.status==="confirmed"?5.5:4.5}" aria-label="${esc(description)}，查看详情"><title>${esc(description)}</title></circle>`;
-      if((row.chartLabel&&showLabel)||i===0||i===series.length-1) {
-        svg+=`<text class="chart-value" x="${xx}" y="${y(value)-14}" text-anchor="${anchor}">${esc(withUnit)}</text>`;
+      svg+=`<circle class="chart-point point-${status}" tabindex="0" role="button" data-round="${esc(row.uid)}" data-chart-step="${esc(step)}" data-chart-operation="${esc(row.chartOperation||"")}" data-chart-label="${esc(row.chartLabel||"")}" cx="${xx}" cy="${y(value)}" r="${row.status==="confirmed"?7:6}" aria-label="${esc(description)}，查看详情"><title>${esc(description)}</title></circle>`;
+      if((row.chartLabel&&showLabel)||i===firstPoint||i===lastPoint) {
+        svg+=`<text class="chart-value" aria-hidden="true" data-label-priority="${i===lastPoint?3:i===firstPoint?2:1}" x="${xx}" y="${y(value)-14}" text-anchor="${anchor}">${esc(withUnit)}</text>`;
       }
     });
     if(showStages)svg+=`<text class="chart-stage" x="${W-R}" y="${H-5}" text-anchor="end">迭代轮次</text>`;
-    return svg;
+    return `${svg}<g class="chart-axis" pointer-events="none"><rect width="${L-7}" height="${H}"/><rect width="100%" height="35"/>${ticks}${description?`<text class="chart-track-title" x="16" y="26">${esc(description)}</text>`:""}</g>`;
   }
   function renderRounds(rows) {
     const scenarios=new Map();
@@ -242,8 +304,7 @@
     options($("knowledge-filter"),[["","全部经验类别"],...Object.entries(categories)],state.category);
     const filtered=items.filter(item=>!state.category||item.category===state.category);
     $("knowledge-grid").innerHTML=filtered.map(item=>{
-      const count=data.iterations.filter(r=>r.knowledge_refs?.includes(item.id)).length;
-      return `<article class="knowledge-card"><div><span class="pill ${item.category==="confirmed"?"confirmed":"proposed"}">${esc(categories[item.category]||item.category)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p><footer><span>${count} 个显式关联轮次 · ${item.project?"项目内":"跨项目"}</span><button class="text-button" data-knowledge="${esc(item.id)}">查看来源 ↗</button></footer></article>`;
+      return `<article class="knowledge-card"><div><span class="pill ${item.category==="confirmed"?"confirmed":"proposed"}">${esc(categories[item.category]||item.category)}</span></div><h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p><footer>${usageButton(item)}<button class="text-button" data-knowledge="${esc(item.id)}">查看来源 ↗</button></footer></article>`;
     }).join("") || '<div class="empty">尚无匹配的经验记录。</div>';
   }
   const evolutionOwner = item => item.source_project||item.project||"__global__";
@@ -304,7 +365,14 @@
       }
       return `<div><small>${esc(meta.label)} · ${esc(meta.unit)}</small><strong>${metricNumber(value,key)}</strong>${difference}</div>`;
     }).join("");
-    const relatedK=(row.knowledge_refs||[]).map(ref=>{const k=data.knowledge.find(k=>k.id===ref);return k?`<button class="source-button" data-knowledge="${esc(ref)}">◇ ${esc(k.title)}</button>`:`<p class="missing">经验引用不可用：${esc(ref)}</p>`;}).join("");
+    const uses = new Map((row.knowledge_uses || []).map(use => [use.ref, use.usage]));
+    const relatedK = (row.knowledge_refs || []).map(ref => {
+      const item = data.knowledge.find(k => k.id === ref);
+      const usage = uses.get(ref);
+      const link = item ? `<button class="source-button" data-knowledge="${esc(ref)}">◇ ${esc(item.title)}</button>`
+        : `<p class="missing">经验引用不可用：${esc(ref)}</p>`;
+      return link + (usage ? `<p class="knowledge-use-note">实际用法：${esc(usage)}</p>` : "");
+    }).join("");
     const relatedC=(row.change_refs||[]).map(ref=>{const c=data.changes.find(c=>c.id===ref);return c?`<button class="source-button" data-change="${esc(ref)}">⌘ ${esc(c.title)}</button>`:`<p class="missing">变更引用不可用：${esc(ref)}</p>`;}).join("");
     dialog(`${chartStep?"图内迭代 "+chartStep+" · 原始记录 ":""}ROUND ${row.round} · ${row.workload}`,row.title,
       `${pill(row.status)}<span class="muted"> · ${esc(projectTitle(row.project))} · ${esc(date(row.recorded_at))}</span>`+
@@ -319,6 +387,24 @@
     const item=data.knowledge.find(k=>k.id===id);if(!item)return;
     const related=data.iterations.filter(row=>row.knowledge_refs?.includes(id));
     dialog(categories[item.category]||item.category,item.title,section("证据级别",`<p>${item.category==="confirmed"?"归档于 confirmed；仍以文中的适用条件和来源为准。":"外部方法或待验证资料，不能视为本项目已确认收益。"}</p>`)+section("关联轮次",related.map(row=>`<button class="source-button" data-round="${esc(row.uid)}">R${esc(row.round)} · ${esc(row.title)}</button>`).join("")||'<p class="missing">暂无显式关联轮次。</p>')+section("文档",sourceButtons([item.source]))+documentPreview(item.source.path));
+  }
+  function usageButton(item) {
+    if (!Number.isInteger(item.usage_count)) return '<span class="muted">使用次数待同步</span>';
+    return `<button class="usage-button" data-knowledge-usage="${esc(item.id)}" aria-label="查看 ${esc(item.title)} 的使用记录"><span aria-hidden="true">↗</span> 使用 ${num(item.usage_count)} 次</button>`;
+  }
+  function openKnowledgeUsage(id) {
+    const item = data.knowledge.find(k => k.id === id);
+    if (!item) return;
+    const grouped = new Map();
+    for (const use of item.uses || []) {
+      if (!grouped.has(use.project)) grouped.set(use.project, []);
+      grouped.get(use.project).push(use);
+    }
+    const groups = [...grouped].map(([project, uses]) => section(
+      `${projectTitle(project)} · ${uses.length} 次`,
+      uses.map(use => `<article class="knowledge-use-row"><button class="source-button" data-round="${esc(use.uid)}">R${esc(use.round)} · ${esc(use.title)}</button><p class="cell-sub">${esc(use.workload)} · ${esc(date(use.recorded_at))}</p><p class="knowledge-use-note">${esc(use.usage)}</p></article>`).join("")
+    )).join("");
+    dialog(`使用记录 · ${num(item.usage_count ?? 0)} 次`, item.title, groups || '<p class="missing">暂无登记的实际使用记录。</p>');
   }
   function openChange(id) {
     const item=data.changes.find(c=>c.id===id);if(!item)return;
@@ -355,14 +441,21 @@
     return metadata + `<div class="document-content markdown-content">${markdown.render(doc.text, {sourceUrl})}</div>`;
   }
   document.addEventListener("click",event=>{
-    const node=event.target.closest("[data-round],[data-knowledge],[data-change],[data-document],[data-view]");if(!node)return;
+    const node=event.target.closest("[data-round],[data-knowledge],[data-knowledge-usage],[data-change],[data-document],[data-view]");if(!node)return;
     if(node.dataset.view){state.view=node.dataset.view;render();}
     else if(node.dataset.round)openRound(node.dataset.round,node.dataset.chartStep||null,node.dataset.chartOperation||"",node.dataset.chartLabel||"");
     else if(node.dataset.knowledge)openKnowledge(node.dataset.knowledge);
+    else if(node.dataset.knowledgeUsage)openKnowledgeUsage(node.dataset.knowledgeUsage);
     else if(node.dataset.change)openChange(node.dataset.change);
     else if(node.dataset.document)dialog("SOURCE / 原始记录",node.dataset.document,documentPreview(node.dataset.document));
   });
-  document.addEventListener("keydown",event=>{if(event.key==="Enter"&&event.target.matches(".chart-point"))openRound(event.target.dataset.round,event.target.dataset.chartStep||null,event.target.dataset.chartOperation||"",event.target.dataset.chartLabel||"");});
+  $("chart").addEventListener("keydown",event=>{
+    const point=event.target.closest(".chart-point");
+    if(!point||(event.key!=="Enter"&&event.key!==" ")) return;
+    event.preventDefault();
+    const {round,chartStep,chartOperation,chartLabel}=point.dataset;
+    openRound(round,chartStep,chartOperation,chartLabel);
+  });
   $("close-dialog").onclick=()=>$("detail-dialog").close();
   $("detail-dialog").addEventListener("click",event=>{if(event.target===$("detail-dialog")){const rect=event.target.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)event.target.close();}});
   [["project-filter","project"],["status-filter","status"],["knowledge-filter","category"],["scenario-filter","scene"],["evolution-owner-filter","evolutionOwner"],["evolution-framework-filter","evolutionFramework"],["chart-group-filter","chartGroup"],["chart-metric-filter","chartMetric"]].forEach(([id,key])=>$(id).addEventListener("change",()=>{state[key]=$(id).value;state.page=1;if(key==="project"){state.scene="";state.chartGroup="";state.evolutionOwner="";state.evolutionFramework="";}render();}));
@@ -370,6 +463,16 @@
   $("page-prev").onclick=()=>{state.page--;render();};
   $("page-next").onclick=()=>{state.page++;render();};
   $("page-size").onchange=()=>{state.pageSize=Number($("page-size").value);state.page=1;render();};
+  $("chart-zoom").onclick=event=>{
+    chartZoom = !chartZoom;
+    event.currentTarget.setAttribute("aria-pressed", String(chartZoom));
+    renderChart();
+  };
+  $("chart-track-filter").onchange=event=>{chartTrack=event.currentTarget.value;renderChart();};
+  $("chart").addEventListener("scroll", pinChartAxes, {passive:true});
+  new ResizeObserver(()=>{
+    if ($("chart").clientWidth && $("chart").clientWidth!==chartWidth) renderChart();
+  }).observe($("chart"));
   $("export-review").onclick=()=>{
     const rows=filteredRounds(rounds());
     let text=`# BestPracticesRSI 视图摘要\n\n快照：${data.generated_at}\n项目：${projectTitle(state.project)}\n筛选：${state.search||"无"}\n场景：${state.scene||"全部"}\n状态：${state.status||"全部"}\n轮次导出包含全部筛选结果，不受分页限制。\n\n`;
