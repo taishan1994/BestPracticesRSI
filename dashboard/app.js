@@ -6,15 +6,22 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const labels = {baseline:"基线",planned:"计划中",running:"运行中",observed:"筛选观测",confirmed:"已确认",inconclusive:"证据不足",not_promoted:"未晋级",failed:"失败",cancelled:"已取消",completed:"已完成",skipped:"跳过",proposed:"提议",implemented:"已实施",validated:"已验证",reverted:"已撤回"};
   const categories = {confirmed:"项目实测经验",methodologies:"外部方法论",failures:"失败与边界",hypotheses:"待验证假设",research:"项目调研"};
-  const headings = {hardware:["硬件报告","先看规格，再看满载实测。","按设备、精度、方向和聚合口径对标；满载证据不齐全时禁止标为已打满。"],iterations:["迭代优化","每一轮，都有据可循。","追踪优化过程、审视真实结果，让实验转化为可复用的经验。"],knowledge:["经验沉淀","从一次发现，到下次起点。","保留适用条件、验证边界和原始来源，让经验能够被正确复用。"],changes:["框架演进","让优化器，也持续进化。","回看 RSI 流程的变化、依据与验证，区分文档实施和运行效果。"]};
+  const headings = {
+    iterations: ["迭代优化", "按项目查看性能变化，点击测点查看该轮操作与证据。"],
+    benchmarks: ["测试基准", "在任务卡里填写基准编号和版本，例如 B2@1。"],
+    knowledge: ["经验沉淀", "查看实测经验、失败边界和外部方法论。"],
+    changes: ["框架演进", "按来源项目追踪流程、工具和验收规则的变更。"],
+    hardware: ["硬件报告", "查看硬件规格、满载测试和官标对比。"],
+  };
   const deepseekProject = "projects/pro6000se/deepseek-v4.1-flash";
-  headings.benchmarks = ["测试基准", "测试基准", "在任务卡里填写基准编号和版本，例如 B2@1。点击下方运行说明查看完整协议。"];
   let state = {view:"iterations", project:"", search:"", status:"", category:"", chartGroup:"", chartMetric:"output_tok_s_per_gpu", evolutionOwner:"", evolutionFramework:"", scene:"", page:1, pageSize:10};
   try { Object.assign(state, JSON.parse(localStorage.getItem("bprsi-dashboard-v1") || "{}")); } catch (_) {}
+  const linkedProject = new URLSearchParams(location.search).get("project");
   // Open the iteration overview even if a previous visit used another view or filter.
   Object.assign(state, {
     view: "iterations",
-    project: data.projects.some(project => project.id === deepseekProject) ? deepseekProject : "",
+    project: data.projects.find(project => project.id === linkedProject)?.id
+      ?? data.projects.find(project => project.id === deepseekProject)?.id ?? "",
     search: "",
     status: "",
     scene: "",
@@ -48,8 +55,8 @@
     options($("project-filter"),[["","全部项目"],...data.projects.map(p=>[p.id,p.title])],state.project);
     $("search").value=state.search;
     document.querySelectorAll(".nav").forEach(button=>{button.classList.toggle("active",button.dataset.view===state.view);button.setAttribute("aria-current",button.dataset.view===state.view?"page":"false");});
-    const [crumb,title,description]=headings[state.view];
-    $("crumb").textContent=crumb; $("page-title").textContent=title; $("page-description").textContent=description;
+    const [title,description]=headings[state.view];
+    $("page-title").textContent=title; $("page-description").textContent=description;
     document.querySelectorAll(".view").forEach(el=>el.hidden=el.id!==`view-${state.view}`);
     const benchmarkView = state.view === "benchmarks";
     document.querySelector(".filterbar").hidden = benchmarkView;
@@ -61,7 +68,6 @@
     const rows=rounds(), ks=knowledge(), cs=changes();
     $("stat-rounds").textContent=rows.length; $("stat-confirmed").textContent=rows.filter(r=>r.status==="confirmed").length;
     $("stat-knowledge").textContent=ks.length; $("stat-changes").textContent=cs.length;
-    $("source-caption").textContent="来自仓库记录 · 不推断缺失结果";
     $("snapshot-time").textContent=`快照：${date(data.generated_at)} · 上海时间`;
     $("warnings").hidden=!data.warnings.length;
     $("warnings").textContent=data.warnings.length ? `数据提示（${data.warnings.length}）：${data.warnings.join("；")}` : "";
@@ -153,10 +159,10 @@
     const L=75,R=25,T=44,B=50,w=W-L-R,h=H-T-B;
     const x=index=>L+(series.length>1?index*w/(series.length-1):w/2), y=value=>T+h-(value-low)/(high-low)*h;
     let svg=description?`<text class="chart-track-title" x="${L}" y="20">${esc(description)}</text>`:"";
-    for(let i=0;i<4;i++) {const v=low+(high-low)*i/3,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#eaf0e7" stroke-dasharray="3 5"/><text class="chart-label" x="${L-13}" y="${yy+3}" text-anchor="end">${esc(metricNumber(v,metric))}</text>`;}
+    for(let i=0;i<4;i++) {const v=low+(high-low)*i/3,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="chart-gridline" stroke-dasharray="3 5"/><text class="chart-label" x="${L-13}" y="${yy+3}" text-anchor="end">${esc(metricNumber(v,metric))}</text>`;}
     let segment=[];const segments=[];
     series.forEach((row,i)=>{if(Number.isFinite(row?.metrics?.[metric]))segment.push(`${x(i)},${y(row.metrics[metric])}`);else{if(segment.length)segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);
-    segments.forEach(points=>{svg+=`<polyline points="${points.join(" ")}" fill="none" stroke="#80af97" stroke-width="2"/>`;});
+    segments.forEach(points=>{svg+=`<polyline points="${points.join(" ")}" fill="none" class="chart-line" stroke-width="2"/>`;});
     series.forEach((row,i)=>{
       const value=row?.metrics?.[metric],xx=x(i);
       const anchor=series.length===1?"middle":i===0?"start":i===series.length-1?"end":"middle";
@@ -165,10 +171,10 @@
       if(!Number.isFinite(value)) return;
       const display=metricNumber(value,metric);
       const withUnit=metric==="relative_speedup"?display+"×":display;
-      const color=row.status==="confirmed"?"#15816b":row.status==="baseline"?"#657b73":row.status==="not_promoted"?"#c38a46":"#92b8a4";
+      const status=["confirmed","baseline","not_promoted"].includes(row.status)?row.status:"observed";
       const step=row.chartStep||stages[i], meta=data.metrics[metric];
       const description=`${step} · ${meta.label} ${display} ${meta.unit}`;
-      svg+=`<circle class="chart-point" tabindex="0" role="button" data-round="${esc(row.uid)}" data-chart-step="${esc(step)}" data-chart-operation="${esc(row.chartOperation||"")}" data-chart-label="${esc(row.chartLabel||"")}" cx="${xx}" cy="${y(value)}" r="${row.status==="confirmed"?5.5:4.5}" fill="${color}" aria-label="${esc(description)}，查看详情"><title>${esc(description)}</title></circle>`;
+      svg+=`<circle class="chart-point point-${status}" tabindex="0" role="button" data-round="${esc(row.uid)}" data-chart-step="${esc(step)}" data-chart-operation="${esc(row.chartOperation||"")}" data-chart-label="${esc(row.chartLabel||"")}" cx="${xx}" cy="${y(value)}" r="${row.status==="confirmed"?5.5:4.5}" aria-label="${esc(description)}，查看详情"><title>${esc(description)}</title></circle>`;
       if((row.chartLabel&&showLabel)||i===0||i===series.length-1) {
         svg+=`<text class="chart-value" x="${xx}" y="${y(value)-14}" text-anchor="${anchor}">${esc(withUnit)}</text>`;
       }
@@ -225,7 +231,7 @@
           ];
           break;
       }
-      return `<article class="knowledge-card"><div><span class="pill proposed">${esc(id)}@${esc(profile.version)}</span></div><h3>${esc(profile.title || id)}</h3><p>${lines.map(esc).join("<br>")}</p></article>`;
+      return `<article class="knowledge-card"><h3>${esc(profile.title || id)}</h3><p class="profile-id">${esc(id)}@${esc(profile.version)}</p><p>${lines.map(esc).join("<br>")}</p></article>`;
     });
     $("benchmark-grid").innerHTML = cards.join("") || '<div class="empty">当前快照没有测试基准。</div>';
     const guide = data.benchmark_guide;
@@ -319,9 +325,34 @@
     const related=data.iterations.filter(row=>row.change_refs?.includes(id));
     dialog("FRAMEWORK EVOLUTION",item.title,pill(item.status)+section("来源项目与涉及框架",`<p>来源项目：${esc(evolutionOwnerLabel(item))}</p><p>涉及框架：${esc(frameworkLabels(item).join(" / "))}${item.frameworks?.length?"":"（按变更文件分类）"}</p>`)+section("变更与原因",`<p>${esc(item.summary||"未记录")}</p><p>${esc(item.rationale||"")}</p>`)+section("验证与影响范围",`<p>${esc(item.validation||"尚未记录验证")}</p><p class="note">文档实施、代码实现和目标机效果是不同状态。Git 是否提交请查看框架演进页面。</p>`)+section("关联轮次",related.map(row=>`<button class="source-button" data-round="${esc(row.uid)}">R${esc(row.round)} · ${esc(row.title)}</button>`).join("")||'<p class="missing">尚无显式关联轮次。</p>')+section("文件与证据",sourceButtons([...(item.file_links||[]),...(item.evidence_links||[]),item.source])));
   }
+  const markdown = typeof window.markdownit === "function" ? window.markdownit({html: false}) : null;
+  if (markdown) {
+    markdown.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
+      const token = tokens[index];
+      let href;
+      try { href = new URL(token.attrGet("href"), env.sourceUrl); } catch (_) {}
+      if (href && ["http:", "https:", "mailto:"].includes(href.protocol)) {
+        token.attrSet("href", href.href);
+        token.attrSet("target", "_blank");
+        token.attrSet("rel", "noopener noreferrer");
+      } else {
+        token.attrs = token.attrs.filter(([name]) => name !== "href");
+      }
+      return renderer.renderToken(tokens, index, options);
+    };
+    markdown.renderer.rules.image = (tokens, index, options, env, renderer) =>
+      esc(renderer.renderInlineAsText(tokens[index].children, options, env));
+    markdown.renderer.rules.table_open = () => '<div class="table-scroll"><table>\n';
+    markdown.renderer.rules.table_close = () => '</table></div>\n';
+  }
+
   function documentPreview(path) {
     const doc=data.documents[path];if(!doc)return '<p class="missing">该来源在当前快照中不可用。</p>';
-    return `<p class="muted">SHA256 ${esc(doc.sha256)}${doc.truncated?" · 仅显示前 120 KB":""}</p><pre class="document-content">${esc(doc.text)}</pre>`;
+    const metadata = `<p class="muted">SHA256 ${esc(doc.sha256)}${doc.truncated?" · 仅显示前 120 KB":""}</p>`;
+    if (!markdown || !/\.md$/i.test(path)) return metadata + `<pre class="document-content">${esc(doc.text)}</pre>`;
+    const repoPath = path.split("/").map(encodeURIComponent).join("/");
+    const sourceUrl = `https://github.com/taishan1994/BestPracticesRSI/blob/main/${repoPath}`;
+    return metadata + `<div class="document-content markdown-content">${markdown.render(doc.text, {sourceUrl})}</div>`;
   }
   document.addEventListener("click",event=>{
     const node=event.target.closest("[data-round],[data-knowledge],[data-change],[data-document],[data-view]");if(!node)return;

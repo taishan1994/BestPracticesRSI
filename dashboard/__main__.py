@@ -16,7 +16,13 @@ ROOT = HERE.parent
 
 def render(data, live=False):
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    return (HERE / "template.html").read_text(encoding="utf-8").replace("/* DASHBOARD_CSS */", (HERE / "style.css").read_text(encoding="utf-8")).replace("/* DASHBOARD_JS */", (HERE / "app.js").read_text(encoding="utf-8")).replace("__DASHBOARD_MODE__", "live" if live else "offline").replace("__DASHBOARD_DATA__", payload)
+    template = (HERE / "template.html").read_text(encoding="utf-8")
+    return (template
+            .replace("/* DASHBOARD_CSS */", (HERE / "style.css").read_text(encoding="utf-8"))
+            .replace("/* MARKDOWN_JS */", (HERE / "vendor/markdown-it.min.js").read_text(encoding="utf-8"))
+            .replace("/* DASHBOARD_JS */", (HERE / "app.js").read_text(encoding="utf-8"))
+            .replace("__DASHBOARD_MODE__", "live" if live else "offline")
+            .replace("__DASHBOARD_DATA__", payload))
 
 
 def server(root: Path, port: int):
