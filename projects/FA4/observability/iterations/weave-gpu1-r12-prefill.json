@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-r12-prefill",
+  "project": "projects/FA4",
+  "round": 12,
+  "recorded_at": "2026-12-10T03:57:31.225953+00:00",
+  "title": "WeaveProfiler R12 · Prefill",
+  "status": "observed",
+  "summary": "沿用 R11 的 Prefill 实现，对冻结原版独立复跑全部 165 个场景。",
+  "workload": "Prefill · 165 个归档算子场景 · RTX PRO 6000 Blackwell SE GPU 1 · CUDA Graph 回放 · 自动 SplitKV",
+  "comparison_key": "fa4-pr3109-gpu1-archive-aba-prefill",
+  "baseline_id": "weave-gpu1-baseline-prefill",
+  "metrics": {
+    "relative_speedup": 1.0104381837157153
+  },
+  "decision": "总体尚未达到 1.20×。两阶段等权几何平均 1.0751×。",
+  "limitations": "GPU 1 固定 285 个归档算子场景，前后原版包夹对照，关闭探针计时，独立 FP32 抽样验证。",
+  "evidence": [
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r12.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/README.md",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r12-audit.json"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}

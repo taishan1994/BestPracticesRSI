@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-r10-prefill",
+  "project": "projects/FA4",
+  "round": 10,
+  "recorded_at": "2026-12-10T02:28:12+00:00",
+  "title": "WeaveProfiler R10 · Prefill",
+  "status": "observed",
+  "summary": "保留 R6 的 D96 DMA 折叠和 D256 滑窗分块。512-token BF16 GQA 的四个已验证头维使用 K 的 L2 保留提示。 D96 MHA 因果路径的每个 warp 使用连续查询行。 D96 MHA 的 LPT 调度采用约四分之三 L2 容量作为 KV 头分组预算。",
+  "workload": "Prefill · 165 个归档算子场景 · RTX PRO 6000 Blackwell SE GPU 1 · CUDA Graph 回放 · 自动 SplitKV",
+  "comparison_key": "fa4-pr3109-gpu1-archive-aba-prefill",
+  "baseline_id": "weave-gpu1-baseline-prefill",
+  "metrics": {
+    "relative_speedup": 1.0201672860756699
+  },
+  "decision": "总体尚未达到 1.20×。两阶段等权几何平均 1.0562×。",
+  "limitations": "GPU 1 固定 285 个归档算子场景，前后原版包夹对照，关闭探针计时，独立 FP32 抽样验证。",
+  "evidence": [
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r10.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/README.md",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r10-audit.json"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}

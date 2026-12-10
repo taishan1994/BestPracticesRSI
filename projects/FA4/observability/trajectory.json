@@ -1,13 +1,22 @@
 {
   "description": "FA4 PR3109 · WeaveProfiler 优化",
-  "note": "两条曲线都以冻结的 PR3109 原版（0646438）为 1.00×，使用 RTX PRO 6000 Blackwell SE GPU 1。每个场景用前后两次原版的中位时延均值除以候选中位时延，Prefill 和 Decode 分别取几何平均。PR3109 与 PR3132 的历史对照可在轮次表查询。",
+  "note": "两条曲线都以冻结的 PR3109 原版（0646438）为 1.00×，使用 RTX PRO 6000 Blackwell SE GPU 1。每个场景用前后两次原版的中位时延均值除以候选中位时延，Prefill 和 Decode 分别取几何平均。PR3109 与 PR3132 的历史对照可在轮次表查询。 R15 同频验收（SM 2422 MHz、显存 12481 MHz）采用 A/B 各 5 次均值并在计时前冲刷 L2。Prefill +4.06%、Decode +21.00%，两阶段等权 +12.21%。验收详情和原始 CSV 可在轮次表搜索「同频验收」。",
   "stages": [
     "R0 原版",
     "R2 全量",
     "R3 全量",
     "R4 全量",
     "R5 全量",
-    "R6 全量"
+    "R6 全量",
+    "R7 全量",
+    "R8 全量",
+    "R9 全量",
+    "R10 全量",
+    "R11 全量",
+    "R12 全量",
+    "R13 全量",
+    "R14 全量",
+    "R15 全量"
   ],
   "tracks": [
     {
@@ -41,6 +50,51 @@
           "id": "weave-gpu1-r6-prefill",
           "label": "165 项",
           "operation": "保留 D256 滑窗分块。D96 的 64×64 分块由计算 warp 搬运 K/V，省去独立的 DMA warp。"
+        },
+        {
+          "id": "weave-gpu1-r7-prefill",
+          "label": "165 项",
+          "operation": "保留 R6 的 D96 DMA 折叠和 D256 滑窗分块。512-token BF16 GQA 的四个已验证头维使用 K 的 L2 保留提示。"
+        },
+        {
+          "id": "weave-gpu1-r8-prefill",
+          "label": "165 项",
+          "operation": "保留 R6 的 D96 DMA 折叠和 D256 滑窗分块。512-token BF16 GQA 的四个已验证头维使用 K 的 L2 保留提示。"
+        },
+        {
+          "id": "weave-gpu1-r9-prefill",
+          "label": "165 项",
+          "operation": "保留 R6 的 D96 DMA 折叠和 D256 滑窗分块。512-token BF16 GQA 的四个已验证头维使用 K 的 L2 保留提示。 D96 MHA 因果路径的每个 warp 使用连续查询行。 D96 MHA 的 LPT 调度采用约四分之三 L2 容量作为 KV 头分组预算。"
+        },
+        {
+          "id": "weave-gpu1-r10-prefill",
+          "label": "165 项",
+          "operation": "保留 R6 的 D96 DMA 折叠和 D256 滑窗分块。512-token BF16 GQA 的四个已验证头维使用 K 的 L2 保留提示。 D96 MHA 因果路径的每个 warp 使用连续查询行。 D96 MHA 的 LPT 调度采用约四分之三 L2 容量作为 KV 头分组预算。"
+        },
+        {
+          "id": "weave-gpu1-r11-prefill",
+          "label": "165 项",
+          "operation": "保留 R6 的 D96 DMA 折叠和 D256 滑窗分块。512-token BF16 GQA 的四个已验证头维使用 K 的 L2 保留提示。 D96 MHA 因果路径的每个 warp 使用连续查询行。 D96 MHA 的 LPT 调度采用约四分之三 L2 容量作为 KV 头分组预算。"
+        },
+        {
+          "id": "weave-gpu1-r12-prefill",
+          "label": "165 项",
+          "operation": "沿用 R11 的 Prefill 实现，对冻结原版独立复跑全部 165 个场景。"
+        },
+        {
+          "id": "weave-gpu1-r13-prefill",
+          "label": "165 项",
+          "operation": "沿用 R12 的 Prefill 实现，对冻结原版复跑全部 165 个场景。"
+        },
+        {
+          "id": "weave-gpu1-r14-prefill",
+          "label": "165 项",
+          "operation": "SM120 D128 折叠 DMA 路径在 Q cp.async 提交后、等待前发起首块 K 的 TMA。V 保持原发起位置。与冻结 PR #3109 对照 165 个场景。"
+        },
+        {
+          "id": "weave-gpu1-r15-prefill",
+          "label": "165 项",
+          "operation": "D64/D96/D192 折叠 DMA 路径提前搬首块 K，保留 V 搬运顺序。与冻结 PR #3109 对照 165 个场景。"
         }
       ],
       "metric": "relative_speedup",
@@ -77,6 +131,51 @@
           "id": "weave-gpu1-r6-decode",
           "label": "120 项",
           "operation": "保留 R4 动态分片、合并与大批次短 KV 数据流。B1/B8 D64/D128 单 token GQA 在 512/4K KV 上使用 128-token 固定块。"
+        },
+        {
+          "id": "weave-gpu1-r7-decode",
+          "label": "120 项",
+          "operation": "保留 R6 固定块，单请求 D64 及分页 D128 新增长容量和短尾固定块。D256 分页变长的原生动态分片扩展到 8K–32K。"
+        },
+        {
+          "id": "weave-gpu1-r8-decode",
+          "label": "120 项",
+          "operation": "保留 R6 固定块，单请求 D64 及分页 D128 新增长容量和短尾固定块。D256 分页变长的原生动态分片扩展到 8K–32K。 B8 D256 在 16K–32K 使用 64 分片及 96 额外预算。B32/B128 分页 D64/D128 的长容量场景收紧分片粒度。"
+        },
+        {
+          "id": "weave-gpu1-r9-decode",
+          "label": "120 项",
+          "operation": "保留 R6 固定块，单请求 D64 及分页 D128 新增长容量和短尾固定块。D256 分页变长的原生动态分片扩展到 8K–32K。 B8 D256 在 16K–32K 使用 64 分片及 96 额外预算。B32/B128 分页 D64/D128 的长容量场景收紧分片粒度。"
+        },
+        {
+          "id": "weave-gpu1-r10-decode",
+          "label": "120 项",
+          "operation": "保留 R6 固定块，单请求 D64 及分页 D128 新增长容量和短尾固定块。D256 分页变长的原生动态分片扩展到 8K–32K。 B8 D256 在 16K–32K 使用 64 分片及 96 额外预算。B32/B128 分页 D64/D128 的长容量场景收紧分片粒度。 本轮尝试接入转置 MMA，但自动分片的内部参数触发了门限，归档目标场景未启用。"
+        },
+        {
+          "id": "weave-gpu1-r11-decode",
+          "label": "120 项",
+          "operation": "保留 R6 固定块，单请求 D64 及分页 D128 新增长容量和短尾固定块。D256 分页变长的原生动态分片扩展到 8K–32K。 B8 D256 在 16K–32K 使用 64 分片及 96 额外预算。B32/B128 分页 D64/D128 的长容量场景收紧分片粒度。 将用户自动分片请求与内部拆分数量分开，D64/D128 B8/B32/B128 的 16K–32K 分页路径启用经验证的四 warp 转置 MMA 与子页 TMA。"
+        },
+        {
+          "id": "weave-gpu1-r12-decode",
+          "label": "120 项",
+          "operation": "沿用 R11 分页转置。在 D64/D128 连续长 KV 启用原生 TMA 与 N8 转置，并在 B8 D128 4K 固定分片使用四 warp N8。与冻结原版独立复跑 120 个场景。"
+        },
+        {
+          "id": "weave-gpu1-r13-decode",
+          "label": "120 项",
+          "operation": "在连续 KV 512-token 的 D64 B32、D128 B32/B128、D256 B128 启用 N8 单 CTA。D128 B128 用 64-token tile，其余用 128-token tile。以冻结原版复跑全部 120 个场景。"
+        },
+        {
+          "id": "weave-gpu1-r14-decode",
+          "label": "120 项",
+          "operation": "使用 R13 Decode 配方，复跑冻结 PR #3109 的全部 120 个场景，并记录各计时窗前后 SM 频率。"
+        },
+        {
+          "id": "weave-gpu1-r15-decode",
+          "label": "120 项",
+          "operation": "D128 B32/B128 的 512-token 分页 KV 使用四消费 warp 的 N8 subpage TMA。与冻结 PR #3109 对照 120 个场景。"
         }
       ],
       "metric": "relative_speedup",

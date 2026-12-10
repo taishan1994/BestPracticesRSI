@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "weave-gpu1-r13-decode",
+  "project": "projects/FA4",
+  "round": 13,
+  "recorded_at": "2026-12-10T04:52:10.239515+00:00",
+  "title": "WeaveProfiler R13 · Decode",
+  "status": "observed",
+  "summary": "在连续 KV 512-token 的 D64 B32、D128 B32/B128、D256 B128 启用 N8 单 CTA。D128 B128 用 64-token tile，其余用 128-token tile。以冻结原版复跑全部 120 个场景。",
+  "workload": "Decode · 120 个归档算子场景 · RTX PRO 6000 Blackwell SE GPU 1 · CUDA Graph 回放 · 自动 SplitKV",
+  "comparison_key": "fa4-pr3109-gpu1-archive-aba-decode",
+  "baseline_id": "weave-gpu1-baseline-decode",
+  "metrics": {
+    "relative_speedup": 1.1761706831228744
+  },
+  "decision": "总体尚未达到 1.20×。两阶段等权几何平均 1.0852×。",
+  "limitations": "GPU 1 固定 285 个归档算子场景，前后原版包夹对照，关闭探针计时，独立 FP32 抽样验证。",
+  "evidence": [
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r13.json",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/README.md",
+    "projects/FA4/experiments/pr3109-phase-comparison-gpu1/phase-pair-r13-audit.json"
+  ],
+  "stages": [],
+  "knowledge_refs": [],
+  "change_refs": []
+}
