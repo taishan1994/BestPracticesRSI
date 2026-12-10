@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "cooperative-decode-launch-audit",
+  "recorded_at": "2026-12-10T11:29:28+08:00",
+  "title": "对单次启动优化用真实回放窗口核对 launch 数",
+  "summary": "把预热与参考运算移出 Nsight 捕获窗口，按已知 Decode 步数核对实际 GPU kernel 名和次数。",
+  "rationale": "KLD 最终合并宿主路径和 CUDA 阶段之后，单凭源码和入口签名不足以证明没有隐藏发射。",
+  "status": "implemented",
+  "project": "projects/pro6000_KLD",
+  "source_project": "projects/pro6000_KLD",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r16/launch-count.csv",
+    "projects/pro6000_KLD/benchmarks/profile_full_decode.py"
+  ],
+  "validation": "三个上下文各 16 步，Nsight 报告只有 48 次 kld_decode；加速倍率另由未插桩的官方计时给出。"
+}

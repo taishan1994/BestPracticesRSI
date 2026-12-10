@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r199-gpu0-mla-scratch128-first-gate",
+  "project": "projects/pro6000_KLD",
+  "round": 199,
+  "recorded_at": "2026-12-10T16:53:00+08:00",
+  "title": "GPU 0 检查 128 列分组的初始产物",
+  "summary": "短中档通过；同一行移位让 16k 余弦相似度降到 0.8091。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "后续修正并独立重建。",
+  "limitations": "未计算可比较的评分结果。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r199/check.log",
+    "projects/pro6000_KLD/runs/r199/benchmark.log",
+    "projects/pro6000_KLD/runs/r199/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "核对长档门禁抓到的位置相关错误。"
+    }
+  ],
+  "change_refs": [
+    "audit-paired-scratch-layout-addresses"
+  ]
+}

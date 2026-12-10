@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r0-server-edition",
+  "project": "projects/pro6000_KLD",
+  "round": 0,
+  "recorded_at": "2026-12-10T10:42:52+08:00",
+  "title": "冻结公开评测并建立 GPU 3 PyTorch 基线",
+  "summary": "在隔离容器执行上游 benchmark.py 的 baseline 子进程，三档逐步耗时为 13.091、13.104、13.165 ms。使用 GPU UUID 与镜像摘要固定实验条件。",
+  "workload": "Decode · W4A16 · batch 1 · 初始上下文 2048/8192/16384，32/16/16 步 · 每档三次取最快 · Server Edition",
+  "status": "baseline",
+  "comparison_key": "kld-se-gpu3-v3-omp4",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 1,
+    "throughput_tok_s": 76.219
+  },
+  "decision": "本地比较基线已建立。采用同机基线倍率和三档绝对延迟双重核验公开标杆。",
+  "limitations": "只有一次独立基线运行；公开榜单与本机的 CPU、硬件版本和计时基线存在差异。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r0/baseline.json",
+    "projects/pro6000_KLD/runs/r0/fixture-sha256.txt",
+    "projects/pro6000_KLD/task.yaml"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "独立冻结本地基线、公开成绩及绝对延迟，依据本地三档计时建立可比较轨迹。"
+    }
+  ],
+  "change_refs": [
+    "external-kernel-rank-reproduction"
+  ],
+  "hypothesis": "题面基线物化 BF16 权重。通过独立筛选测量融合 INT4 GEMV 在保持各档误差边界时能否削减访存。"
+}

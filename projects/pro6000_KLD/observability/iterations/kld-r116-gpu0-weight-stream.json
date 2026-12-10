@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r116-gpu0-weight-stream",
+  "project": "projects/pro6000_KLD",
+  "round": 116,
+  "recorded_at": "2026-12-10T14:34:25+08:00",
+  "title": "GPU 0 复测等字节量权重读流",
+  "summary": "226,034,176 个逻辑字节，连续读 153.440 µs，分段读 156.800 µs，带 12 次网格同步的分段读 212.032 µs。",
+  "workload": "CUDA 读流诊断 · GPU 0 RTX PRO 6000 Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "分段带同步的读流比单纯分段增加约 55.2 µs，下一轮比对整步阶段的同步与等待。",
+  "limitations": "合成读流定界，不包含真实权重调度或完整模型计算。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r116/stream.json",
+    "projects/pro6000_KLD/runs/r116/runtime.txt",
+    "projects/pro6000_KLD/runs/r116/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "在当前卡重复 R62 的读流对照并核对固定字节量和校验和。"
+    }
+  ],
+  "change_refs": []
+}

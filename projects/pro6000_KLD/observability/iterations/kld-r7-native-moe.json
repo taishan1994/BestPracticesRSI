@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kld-r7-native-moe",
+  "project": "projects/pro6000_KLD",
+  "round": 7,
+  "recorded_at": "2026-12-10T11:05:34+08:00",
+  "title": "每个 MoE 块合并路由与两段专家投影",
+  "summary": "12 个局部输入的专家集合一致，最小输出余弦约 0.999997。四层候选 1.889 / 1.952 / 2.501 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · 每档三次取最快 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-omp4",
+  "baseline_id": "kld-r0-server-edition",
+  "metrics": {
+    "relative_speedup": 5.4437,
+    "throughput_tok_s": 476.861
+  },
+  "decision": "验证完整模块的计时门禁。用绝对延迟作为后续合并路径对照。",
+  "limitations": "原版计时的逐形状输出门禁，完整检查尚未完成；整段保留多次启动。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r7/moe.log",
+    "projects/pro6000_KLD/runs/r7/diagnostic-benchmark.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r132-gpu0-adaptive-mla-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 132,
+  "recorded_at": "2026-12-10T15:04:33+08:00",
+  "title": "GPU 0 交错复核直接写回与按长度切换",
+  "summary": "五版每档十个种子。R124 在 2k 与 8k 中位数最低，R131 在 16k 最低。跨分界的六步状态核对通过。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "验证独立的 FP32 与 BF16 kernel 入口，避免两条路径共享同一寄存器预算。",
+  "limitations": "本地 CUDA Event 配对。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r132/paired.json",
+    "projects/pro6000_KLD/runs/r131/transition.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "比较五版整步事件时间和参考状态，保留官方单轮及跨分界补充日志。"
+    },
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "在相同模型连续运行时跨越缓存布局分界，核对所有状态字段。"
+    }
+  ],
+  "change_refs": []
+}

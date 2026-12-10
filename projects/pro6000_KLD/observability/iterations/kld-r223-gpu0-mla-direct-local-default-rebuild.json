@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r223-gpu0-mla-direct-local-default-rebuild",
+  "project": "projects/pro6000_KLD",
+  "round": 223,
+  "recorded_at": "2026-12-10T17:16:40+08:00",
+  "title": "GPU 0 从新默认入口重建 R212",
+  "summary": "默认启动脚本重建库 SHA-256 和评分、发射验证的 R212 一致。三档 0.306 / 0.362 / 0.388 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 29.9839,
+    "throughput_tok_s": 2854.825
+  },
+  "decision": "保留新的本地默认。",
+  "limitations": "评分 29.9839×，官方同一宿主机尚未复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r223/check.log",
+    "projects/pro6000_KLD/runs/r223/benchmark.log",
+    "projects/pro6000_KLD/runs/r223/runtime.txt",
+    "projects/pro6000_KLD/runs/r223/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r223/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r222/launch-audit.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "重建完整二进制核对已评分及已验证发射的同一产物。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

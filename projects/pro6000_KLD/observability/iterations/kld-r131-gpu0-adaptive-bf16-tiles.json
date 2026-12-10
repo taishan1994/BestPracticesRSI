@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r131-gpu0-adaptive-bf16-tiles",
+  "project": "projects/pro6000_KLD",
+  "round": 131,
+  "recorded_at": "2026-12-10T15:03:32+08:00",
+  "title": "GPU 0 按上下文切换 MLA 分片存储精度",
+  "summary": "在 12288 token 启用 BF16 临时分片，保留 BF16 KV 和 FP32 合并。三档 0.326 / 0.382 / 0.407 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 33.8631,
+    "throughput_tok_s": 2701.21
+  },
+  "decision": "R132 为本组 16k 最快，短中档合计仍逊于 R124，测试拆分 kernel 专用入口。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r131/check.log",
+    "projects/pro6000_KLD/runs/r131/benchmark.log",
+    "projects/pro6000_KLD/runs/r131/runtime.txt",
+    "projects/pro6000_KLD/runs/r131/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r131/transition.json",
+    "projects/pro6000_KLD/runs/r131/layout.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "二进制报告切换阈值，逐步验证跨边界前后缓冲区。"
+    }
+  ],
+  "change_refs": [
+    "native-abi-cpu-preflight"
+  ]
+}

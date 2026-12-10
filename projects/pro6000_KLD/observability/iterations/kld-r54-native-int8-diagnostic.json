@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r54-native-int8-diagnostic",
+  "project": "projects/pro6000_KLD",
+  "round": 54,
+  "recorded_at": "2026-12-10T12:41:37+08:00",
+  "title": "直接使用 SM120 的 S8 MMA",
+  "summary": "保留 INT4 权重存储，显式解包为有符号 S8，与动态量化激活使用原生 IMMA。三档 0.493 / 0.525 / 0.555 ms/步。",
+  "workload": "Decode · 临时整数激活诊断 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-actint8-diagnostic",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 21.8642,
+    "throughput_tok_s": 1910.107
+  },
+  "decision": "原版检查通过。较 R53 更快，仍高于 W4A16 的 R39。",
+  "limitations": "本地同轮 PyTorch 基线。动态降低激活精度的诊断，未作为 W4A16 榜单候选。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r54/check.log",
+    "projects/pro6000_KLD/runs/r54/benchmark.log",
+    "projects/pro6000_KLD/runs/r54/runtime.txt",
+    "projects/pro6000_KLD/runs/r54/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r54/resources.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "检查显式 S8 候选的实际 IMMA 类型，并保存寄存器和计时，隔离精度诊断。"
+    }
+  ],
+  "change_refs": []
+}

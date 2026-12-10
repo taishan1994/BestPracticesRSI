@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "audit-native-decode-geometry-intervention",
+  "recorded_at": "2026-12-10T17:29:02+08:00",
+  "title": "按实际网格分离编译变化和驻留请求",
+  "summary": "共用存储配对可对两个启动使用不同驻留请求，另从实际发射中核对每个评分窗口的网格和线程块大小。",
+  "rationale": "启动约束同时改变编译资源和实际网格。固定一个因素后，才能归因另一项对整步延迟的影响。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "projects/pro6000_KLD/benchmarks/compare_prefix.py",
+    "projects/pro6000_KLD/benchmarks/run-paired-native.sh",
+    "projects/pro6000_KLD/benchmarks/audit_decode_launches.py",
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r225/paired.json",
+    "projects/pro6000_KLD/runs/r227/paired.json",
+    "projects/pro6000_KLD/runs/r227/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r229/launch-audit.json"
+  ],
+  "validation": "固定网格观测编译变化。固定二进制改长档实际网格从 376 到 564，保持短中档不变；独立捕获 64 步和全部网格，修改一个发射的网格后核验器拒绝。"
+}

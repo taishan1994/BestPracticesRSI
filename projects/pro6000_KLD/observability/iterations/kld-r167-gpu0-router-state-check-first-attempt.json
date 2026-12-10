@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "kld-r167-gpu0-router-state-check-first-attempt",
+  "project": "projects/pro6000_KLD",
+  "round": 167,
+  "recorded_at": "2026-12-10T16:09:43+08:00",
+  "title": "GPU 0 审计配对状态检查首次失败",
+  "summary": "按字典遍历把 MLA 私有分配的预留空间一并比较，检查在 _kld_cache 停止。未产生延迟样本。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "后续比较 c_kv 和 k_rope 有效历史及全部 KDA 状态，并连续运行三步。",
+  "limitations": "本轮只产生诊断日志。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r167/stderr.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "paired-live-state-and-grid-validation"
+  ]
+}

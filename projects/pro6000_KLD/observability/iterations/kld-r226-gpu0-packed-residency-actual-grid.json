@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r226-gpu0-packed-residency-actual-grid",
+  "project": "projects/pro6000_KLD",
+  "round": 226,
+  "recorded_at": "2026-12-10T17:28:01+08:00",
+  "title": "GPU 0 对照实际不同的长档网格",
+  "summary": "同请求每 SM 至多三块，R223 长档实际 376 块、R224 实际 564 块；R224 16k 慢 6.874%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留 R223 默认。",
+  "limitations": "GPU 0 同存储配对，每档八个种子的正反顺序，非官方评分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r226/paired.json",
+    "projects/pro6000_KLD/runs/r226/runtime.txt",
+    "projects/pro6000_KLD/runs/r226/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r224/compiler-and-grid-summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "记录实际网格而非把目标驻留当作测量结果。"
+    }
+  ],
+  "change_refs": [
+    "audit-native-decode-geometry-intervention"
+  ]
+}

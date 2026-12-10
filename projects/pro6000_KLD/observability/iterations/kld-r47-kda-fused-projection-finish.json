@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kld-r47-kda-fused-projection-finish",
+  "project": "projects/pro6000_KLD",
+  "round": 47,
+  "recorded_at": "2026-12-10T12:22:30+08:00",
+  "title": "融合 KDA 投影规约与状态更新",
+  "summary": "每个 KDA head 先在本 CTA 规约输入投影，再执行卷积和递归更新。三档 0.552 / 0.584 / 0.609 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 20.9699,
+    "throughput_tok_s": 1720.626
+  },
+  "decision": "原版检查通过，三档均慢于 R39。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r47/check.log",
+    "projects/pro6000_KLD/runs/r47/benchmark.log",
+    "projects/pro6000_KLD/runs/r47/runtime.txt",
+    "projects/pro6000_KLD/runs/r47/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

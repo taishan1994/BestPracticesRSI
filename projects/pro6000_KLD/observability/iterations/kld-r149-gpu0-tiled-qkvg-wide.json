@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r149-gpu0-tiled-qkvg-wide",
+  "project": "projects/pro6000_KLD",
+  "round": 149,
+  "recorded_at": "2026-12-10T15:37:17+08:00",
+  "title": "GPU 0 在线程块内完成 QKVG 分片和卷积准备",
+  "summary": "每块归约 16 行投影并就地完成卷积或衰减，沿用宽 KDA 状态更新。三档 0.347 / 0.401 / 0.433 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 31.091,
+    "throughput_tok_s": 2551.802
+  },
+  "decision": "R150 三档较 R144 慢 4.31%–10.09%。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r149/check.log",
+    "projects/pro6000_KLD/runs/r149/benchmark.log",
+    "projects/pro6000_KLD/runs/r149/runtime.txt",
+    "projects/pro6000_KLD/runs/r149/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "将归约和准备合并进投影线程块，检查省去同步后的负载均衡。"
+    }
+  ],
+  "change_refs": []
+}

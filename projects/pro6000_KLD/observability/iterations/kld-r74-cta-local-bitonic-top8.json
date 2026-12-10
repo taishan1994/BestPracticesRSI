@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r74-cta-local-bitonic-top8",
+  "project": "projects/pro6000_KLD",
+  "round": 74,
+  "recorded_at": "2026-12-10T13:22:31+08:00",
+  "title": "在每个 CTA 内重建同一份 Top-8 路由",
+  "summary": "复用 MoE 输出暂存保存只读 logits，每块计算路由并把结果存入自己的共享内存。三档 0.400 / 0.431 / 0.462 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 28.9394,
+    "throughput_tok_s": 2324.65
+  },
+  "decision": "原版检查通过。排序后改用 CTA 内同步，每层少一次网格同步。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r74/check.log",
+    "projects/pro6000_KLD/runs/r74/benchmark.log",
+    "projects/pro6000_KLD/runs/r74/runtime.txt",
+    "projects/pro6000_KLD/runs/r74/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r73/grid-spans.json",
+    "projects/pro6000_KLD/runs/r74/resources.log",
+    "projects/pro6000_KLD/runs/r74/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r74/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "利用 R73 确认的单块收尾差，改为各 CTA 本地完成排序和权重归一化。"
+    }
+  ],
+  "change_refs": []
+}

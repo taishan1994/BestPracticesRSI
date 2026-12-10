@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r203-gpu0-mla-scratch-default-digest",
+  "project": "projects/pro6000_KLD",
+  "round": 203,
+  "recorded_at": "2026-12-10T16:53:00+08:00",
+  "title": "核对分组实验关闭时的编译产物",
+  "summary": "相同 CPU 构建流程与 R189 的库摘要完全一致。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "默认模式可继续作为对照。",
+  "limitations": "未计算可比较的评分结果。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r203/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r189/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "比较默认分支的同口径二进制摘要。"
+    }
+  ],
+  "change_refs": []
+}

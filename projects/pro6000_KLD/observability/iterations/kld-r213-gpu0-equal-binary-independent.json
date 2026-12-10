@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r213-gpu0-equal-binary-independent",
+  "project": "projects/pro6000_KLD",
+  "round": 213,
+  "recorded_at": "2026-12-10T17:09:07+08:00",
+  "title": "GPU 0 用同一二进制检查分配偏差",
+  "summary": "两个实例独立准备同一库，16k A/A 差异 1.785%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "在保持启动和状态独立的前提下共用存储复验。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r213/paired.json",
+    "projects/pro6000_KLD/runs/r213/runtime.txt",
+    "projects/pro6000_KLD/runs/r213/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r213/a-a-summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "两个二进制散列相同，用 A/A 测量带有准备偏差的流程。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

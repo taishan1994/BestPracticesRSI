@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r115-gpu0-default-promotion",
+  "project": "projects/pro6000_KLD",
+  "round": 115,
+  "recorded_at": "2026-12-10T14:34:18+08:00",
+  "title": "GPU 0 从默认入口复验 R112",
+  "summary": "默认编译选项切换到 R112，产物 SHA-256 与真实启动审计使用的二进制一致。三档 0.389 / 0.423 / 0.448 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 29.4596,
+    "throughput_tok_s": 2384.698
+  },
+  "decision": "原版检查通过，保留为本地默认候选。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r115/check.log",
+    "projects/pro6000_KLD/runs/r115/benchmark.log",
+    "projects/pro6000_KLD/runs/r115/runtime.txt",
+    "projects/pro6000_KLD/runs/r115/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r115/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r112/profile.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "用重建后的二进制散列与 R112 发射审计绑定。"
+    }
+  ],
+  "change_refs": []
+}

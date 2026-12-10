@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r55-bf16-weight-rows-dense",
+  "project": "projects/pro6000_KLD",
+  "round": 55,
+  "recorded_at": "2026-12-10T12:43:35+08:00",
+  "title": "将稠密权重映射到 MMA 的 16 个输出行",
+  "summary": "BF16 激活作为 B 输入，MMA A 承载 16 个权重输出，保留 W4A16。三档 0.464 / 0.496 / 0.529 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 24.6464,
+    "throughput_tok_s": 2017.168
+  },
+  "decision": "原版检查通过。2k 小幅改善，8k 持平，16k 较 R39 慢。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r55/check.log",
+    "projects/pro6000_KLD/runs/r55/benchmark.log",
+    "projects/pro6000_KLD/runs/r55/runtime.txt",
+    "projects/pro6000_KLD/runs/r55/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r55/resources.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "密集投影根据布局编号 5 将 16 个输出按 tile 打包，专家维持原版布局。"
+    }
+  ],
+  "change_refs": []
+}

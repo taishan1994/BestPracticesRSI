@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "kld-r30-wide-kda-recurrent",
+  "project": "projects/pro6000_KLD",
+  "round": 30,
+  "recorded_at": "2026-12-10T11:54:03+08:00",
+  "title": "分块并行更新 KDA 循环状态",
+  "summary": "将更新扩到每头四个 CTA，原版检查通过。三档 0.630 / 0.670 / 0.705 ms/步，未优于已有候选。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 15.6809,
+    "throughput_tok_s": 1497.839
+  },
+  "decision": "暂保留原循环更新实现，比较 GPU 实际驻留资源。",
+  "limitations": "本地同轮 PyTorch 基线，尚需同榜环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r30/check.log",
+    "projects/pro6000_KLD/runs/r30/benchmark.log",
+    "projects/pro6000_KLD/runs/r30/runtime.txt",
+    "projects/pro6000_KLD/runs/r30/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r30/profile.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

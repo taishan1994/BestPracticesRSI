@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r11-paired-prefix",
+  "project": "projects/pro6000_KLD",
+  "round": 11,
+  "recorded_at": "2026-12-10T11:11:06+08:00",
+  "title": "同进程按种子交错复测 R7 和 R9",
+  "summary": "排除跨轮 PyTorch 分母影响，R9 在 2k 快 3.0%，8k 慢 13.6%，16k 慢 10.5%。两个候选的最小余弦均为 0.999894。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留 R7 为压缩注意力集成的父候选。原版计时拍分与本次同进程中位数各保留原始证据。",
+  "limitations": "8 个种子交错，计时排除初始缓存构造，不能与官方墙钟单独合并。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r11/prefix-pair.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "为 R7 和 R9 使用相同输入与独立状态，交错复测三档绝对延迟并据此选择父候选。"
+    }
+  ],
+  "change_refs": [
+    "kernel-score-absolute-pairing"
+  ]
+}

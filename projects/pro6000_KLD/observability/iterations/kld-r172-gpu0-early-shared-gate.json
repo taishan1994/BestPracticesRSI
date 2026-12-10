@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "kld-r172-gpu0-early-shared-gate",
+  "project": "projects/pro6000_KLD",
+  "round": 172,
+  "recorded_at": "2026-12-10T16:19:45+08:00",
+  "title": "GPU 0 在路由阶段提前计算共享专家",
+  "summary": "将固定共享专家的 gate/up 分片分配给生产路由 logits 时空闲的线程块，后续保留八个路由专家。三档 0.305 / 0.364 / 0.392 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.9052,
+    "throughput_tok_s": 2842.961
+  },
+  "decision": "原版正确性通过。两轮配对延迟变化方向未复现，实验候选未晋级。",
+  "limitations": "插桩结果仅用于局部归因。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r172/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r172/diagnosis-after.md",
+    "projects/pro6000_KLD/runs/r172/check.log",
+    "projects/pro6000_KLD/runs/r172/benchmark.log",
+    "projects/pro6000_KLD/runs/r172/runtime.txt",
+    "projects/pro6000_KLD/runs/r172/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r177/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "用路由与 gate/up 邻接阶段的插桩结果选择提前工作的窗口。"
+    }
+  ],
+  "change_refs": [
+    "measure-relocated-work-window"
+  ]
+}

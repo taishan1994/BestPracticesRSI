@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kld-r79-cta-local-redux-parallel-weights",
+  "project": "projects/pro6000_KLD",
+  "round": 79,
+  "recorded_at": "2026-12-10T13:30:58+08:00",
+  "title": "先完成专家选择再并行计算权重",
+  "summary": "从最大值归约循环移出指数运算，八个 lane 并行算权重并依照原顺序归一化。三档 0.387 / 0.417 / 0.443 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 30.0631,
+    "throughput_tok_s": 2408.32
+  },
+  "decision": "原版检查通过。R80 三档绝对时间均略高于 R78，本轮 30.0631× 使用较慢的 PyTorch 基线。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r79/check.log",
+    "projects/pro6000_KLD/runs/r79/benchmark.log",
+    "projects/pro6000_KLD/runs/r79/runtime.txt",
+    "projects/pro6000_KLD/runs/r79/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

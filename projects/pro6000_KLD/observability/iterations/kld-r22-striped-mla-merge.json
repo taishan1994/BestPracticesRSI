@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kld-r22-striped-mla-merge",
+  "project": "projects/pro6000_KLD",
+  "round": 22,
+  "recorded_at": "2026-12-10T11:39:34+08:00",
+  "title": "将 MLA 分片加权累加分给同 CTA 的多个 warp",
+  "summary": "相同潜向量列由多个 warp 沿分片共同累加。原版检查通过，三档 1.180 / 1.209 / 1.236 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 8.496,
+    "throughput_tok_s": 827.735
+  },
+  "decision": "短档持平，较长档小幅改善。与成对反量化组合复验。",
+  "limitations": "同一份本地 PyTorch 2.11 协议，基线随独立运行波动；未做同榜环境复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r22/check.log",
+    "projects/pro6000_KLD/runs/r22/benchmark.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

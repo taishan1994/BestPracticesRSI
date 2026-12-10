@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "kld-r135-gpu0-specialized-mla-tiles",
+  "project": "projects/pro6000_KLD",
+  "round": 135,
+  "recorded_at": "2026-12-10T15:11:33+08:00",
+  "title": "GPU 0 给 FP32 和 BF16 暂存使用独立的整步 kernel",
+  "summary": "依据实际历史长度分派一个完整 kernel，并按设备、驻留目标和分派入口缓存可用网格大小。三档 0.321 / 0.371 / 0.402 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 29.4,
+    "throughput_tok_s": 2752.751
+  },
+  "decision": "R136 和 R138 均确认 16k 明显快于 R124。跨阈值状态检查通过，选择为新的本地默认。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r135/check.log",
+    "projects/pro6000_KLD/runs/r135/benchmark.log",
+    "projects/pro6000_KLD/runs/r135/runtime.txt",
+    "projects/pro6000_KLD/runs/r135/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r135/profile.log",
+    "projects/pro6000_KLD/runs/r135/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r135/transition.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "按窗口核对 32 次 FP32 分片入口和 16 次 BF16 分片入口。"
+    },
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "用原版权重在单次请求内三步跨过切换阈值，逐个核对输出和各状态字段。"
+    }
+  ],
+  "change_refs": [
+    "shape-specialized-kernel-audit"
+  ]
+}

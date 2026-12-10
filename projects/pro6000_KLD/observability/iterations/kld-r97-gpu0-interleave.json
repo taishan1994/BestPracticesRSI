@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r97-gpu0-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 97,
+  "recorded_at": "2026-12-10T14:01:01+08:00",
+  "title": "GPU 0 同进程交错比较五个版本",
+  "summary": "五个候选轮换运行次序，每个长度 10 个种子。64 token 默认三档 CUDA Event 中位数 0.388 / 0.405 / 0.432 ms。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "32 token 小幅改善 2k，长上下文变慢。128 token 三档均慢于默认，保留 64 token。",
+  "limitations": "CUDA Event 配对诊断，原版评分分别见 R90–94。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r97/paired.json",
+    "projects/pro6000_KLD/runs/r90/benchmark.log",
+    "projects/pro6000_KLD/runs/r92/benchmark.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "使用相同设备和输入种子交错复核绝对延迟，区分候选性能与波动的基线分母。"
+    }
+  ],
+  "change_refs": []
+}

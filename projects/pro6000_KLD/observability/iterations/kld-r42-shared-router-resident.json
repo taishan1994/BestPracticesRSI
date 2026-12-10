@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kld-r42-shared-router-resident",
+  "project": "projects/pro6000_KLD",
+  "round": 42,
+  "recorded_at": "2026-12-10T12:14:01+08:00",
+  "title": "共享 Top-8 约束寄存器",
+  "summary": "在 R39 的共享内存 Top-8 上测试三块驻留目标的 launch bounds。三档 0.474 / 0.504 / 0.529 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 20.6743,
+    "throughput_tok_s": 1992.619
+  },
+  "decision": "原版检查通过，三档绝对用时均略高于 R39。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r42/check.log",
+    "projects/pro6000_KLD/runs/r42/benchmark.log",
+    "projects/pro6000_KLD/runs/r42/runtime.txt",
+    "projects/pro6000_KLD/runs/r42/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

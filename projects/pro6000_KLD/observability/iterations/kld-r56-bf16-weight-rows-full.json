@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r56-bf16-weight-rows-full",
+  "project": "projects/pro6000_KLD",
+  "round": 56,
+  "recorded_at": "2026-12-10T12:45:24+08:00",
+  "title": "稠密与专家投影采用 16 个权重输出行",
+  "summary": "把同一 W4A16 tile 应用到稠密和专家，沿用原始激活与量化权重。三档 0.458 / 0.483 / 0.514 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 25.48,
+    "throughput_tok_s": 2063.037
+  },
+  "decision": "原版检查通过，三档耗时低于 R39。后续配对数据见 R58。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r56/check.log",
+    "projects/pro6000_KLD/runs/r56/benchmark.log",
+    "projects/pro6000_KLD/runs/r56/runtime.txt",
+    "projects/pro6000_KLD/runs/r56/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r56/profile.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "按三档各 16 步捕获最终整步发射，核对 48 步内只出现 48 次同名 kernel。"
+    }
+  ],
+  "change_refs": []
+}

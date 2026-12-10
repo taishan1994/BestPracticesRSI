@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kld-r60-vector-weight-global-cache",
+  "project": "projects/pro6000_KLD",
+  "round": 60,
+  "recorded_at": "2026-12-10T12:51:16+08:00",
+  "title": "向量权重读取绕过 L1",
+  "summary": "只对 R57 的只读权重向量添加全局缓存提示，保持同一数据布局和数学路径。三档 0.454 / 0.482 / 0.515 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 25.6114,
+    "throughput_tok_s": 2070.237
+  },
+  "decision": "原版检查通过，三档均略慢于 R57。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r60/check.log",
+    "projects/pro6000_KLD/runs/r60/benchmark.log",
+    "projects/pro6000_KLD/runs/r60/runtime.txt",
+    "projects/pro6000_KLD/runs/r60/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

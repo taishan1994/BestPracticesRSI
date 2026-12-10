@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r113-gpu0-l2-mla-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 113,
+  "recorded_at": "2026-12-10T14:29:46+08:00",
+  "title": "GPU 0 交错筛选叠加的 MLA 与 L2 改动",
+  "summary": "R112 在三档中位数分别为 0.383 / 0.401 / 0.426 ms，较 R106 的配对胜场为 8 / 7 / 6。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "检验重复性后再选择默认配置。",
+  "limitations": "CUDA Event 诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r113/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "以默认 R90、单项 R106 和 R110 以及组合 R112 同卡配对。"
+    }
+  ],
+  "change_refs": []
+}

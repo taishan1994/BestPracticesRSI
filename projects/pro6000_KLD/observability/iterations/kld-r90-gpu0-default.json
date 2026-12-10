@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r90-gpu0-default",
+  "project": "projects/pro6000_KLD",
+  "round": 90,
+  "recorded_at": "2026-12-10T13:51:51+08:00",
+  "title": "GPU 0 复测默认 64 token 分块",
+  "summary": "从同一源码重建 R78，并同轮重跑官方 PyTorch 基线。三档 0.395 / 0.427 / 0.454 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 27.1186,
+    "throughput_tok_s": 2355.213
+  },
+  "decision": "作为 GPU 0 后续筛选的对照。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r90/check.log",
+    "projects/pro6000_KLD/runs/r90/benchmark.log",
+    "projects/pro6000_KLD/runs/r90/runtime.txt",
+    "projects/pro6000_KLD/runs/r90/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+    }
+  ],
+  "change_refs": []
+}

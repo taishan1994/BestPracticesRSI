@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "kld-r13-packed-mla-integrated",
+  "project": "projects/pro6000_KLD",
+  "round": 13,
+  "recorded_at": "2026-12-10T11:15:25+08:00",
+  "title": "MLA 两侧吸收投影改为直接读取 INT4 权重",
+  "summary": "去掉两侧的 BF16 权重物化。三档降至 1.814 / 1.487 / 1.457 ms/步，完整四层通过原版计时的逐形状输出门槛。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-omp4",
+  "baseline_id": "kld-r0-server-edition",
+  "metrics": {
+    "relative_speedup": 6.4781,
+    "throughput_tok_s": 633.671
+  },
+  "decision": "保留为当前三档最佳整体候选，继续把压缩 MLA 和第四层 MoE 合入协作启动。",
+  "limitations": "本点计时使用 PyTorch 2.14。该运行环境的严格参考自检中止，而 PyTorch 2.11 的原版 check.py 完整通过。仍有多次 kernel launch，未取得正式榜单成绩。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r13/diagnostic-benchmark.log",
+    "projects/pro6000_KLD/runs/r13/check.log",
+    "projects/pro6000_KLD/runs/r13/check-torch211.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "kld-r65-kda-local-two-stripes",
+  "project": "projects/pro6000_KLD",
+  "round": 65,
+  "recorded_at": "2026-12-10T13:04:36+08:00",
+  "title": "KDA 每个 head 在同一 CTA 内分两条带",
+  "summary": "用原空闲的后 128 线程处理一半 recurrent-state 行，再在 CTA 内合并预测和输出。三档 0.443 / 0.469 / 0.501 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 27.0361,
+    "throughput_tok_s": 2125.697
+  },
+  "decision": "原版检查通过。R66 三档 24 个配对样本均低于 R57，Nsight 48 步只记录 48 次 kernel。设为默认。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r65/check.log",
+    "projects/pro6000_KLD/runs/r65/benchmark.log",
+    "projects/pro6000_KLD/runs/r65/runtime.txt",
+    "projects/pro6000_KLD/runs/r65/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r65/resources.log",
+    "projects/pro6000_KLD/runs/r65/profile.log",
+    "projects/pro6000_KLD/runs/r65/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r65/diagnosis-after.md",
+    "projects/pro6000_KLD/runs/r66/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "同一计时产物按三档各 16 步复核整步发射，验证状态更新分工没有增加 kernel 启动。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r235-gpu0-packed-residency-parent-default-digest",
+  "project": "projects/pro6000_KLD",
+  "round": 235,
+  "recorded_at": "2026-12-10T17:27:04+08:00",
+  "title": "编译驻留实验前的默认方案",
+  "summary": "CPU 编译同模式，保存为对照摘要。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "供后续比较禁用实验选项的默认路径。",
+  "limitations": "编译阶段，无 GPU 计时。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r235/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r236/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "用相同环境和模式核对默认编译。"
+    }
+  ],
+  "change_refs": []
+}

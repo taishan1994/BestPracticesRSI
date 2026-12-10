@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "kld-r3-absorb-mla",
+  "project": "projects/pro6000_KLD",
+  "round": 3,
+  "recorded_at": "2026-12-10T10:50:08+08:00",
+  "title": "在 MLA 查询和压缩上下文上吸收 KV 投影",
+  "summary": "保留 KDA 与 MoE，改写 MLA 的历史 K/V 运算，将投影按代数结合律吸收进查询以及汇总后的 latent。三档延迟 5.929 / 5.958 / 5.986 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 初始上下文 2048/8192/16384，32/16/16 步 · 每档三次取最快 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-omp4",
+  "baseline_id": "kld-r0-server-edition",
+  "metrics": {
+    "relative_speedup": 1.8551,
+    "throughput_tok_s": 167.852
+  },
+  "decision": "诊断基准的普通与 attention-sensitive 单步输出门禁通过；保留候选。完整 check.py 尚未复验，分段定位剩余时间。",
+  "limitations": "本机诊断性多次 kernel launch，未达到提交条件。未与原榜主机做等条件比较。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r3/diagnostic-benchmark.log",
+    "projects/pro6000_KLD/runs/r3/profile-8192.json",
+    "projects/pro6000_KLD/runs/r3/diagnosis-after.md",
+    "projects/pro6000_KLD/benchmarks/absorbed_mla.py",
+    "projects/pro6000_KLD/benchmarks/build_candidate.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "移除按历史长度扩展的 K/V 张量，可降低长上下文访存和计算。"
+}

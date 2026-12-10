@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "shape-specialized-kernel-audit",
+  "recorded_at": "2026-12-10T15:15:31+08:00",
+  "title": "按上下文核验专用 kernel 与状态切换",
+  "summary": "结合实际 GPU 发射序列、原版正确性检查及跨阈值连续执行，核对由上下文选择的两种 Decode 入口。",
+  "rationale": "两个专用符号会出现在同一追踪中，总发射数相同仍不足以证明每个形状选中了预期入口或暂存布局。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md",
+    "projects/pro6000_KLD/benchmarks/audit_decode_launches.py",
+    "projects/pro6000_KLD/benchmarks/check_adaptive_tiles.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r135/profile.log",
+    "projects/pro6000_KLD/runs/r135/check.log",
+    "projects/pro6000_KLD/runs/r135/transition.json"
+  ],
+  "validation": "三档各 16 次整步发射，最后一档使用 BF16 分片入口。两个种子跨阈值的连续六步中，输出与各状态字段的最低余弦相似度为 0.99927。"
+}

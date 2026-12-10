@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r214-gpu0-balance-r212-reference-first",
+  "project": "projects/pro6000_KLD",
+  "round": 214,
+  "recorded_at": "2026-12-10T17:10:06+08:00",
+  "title": "GPU 0 验证 R212 独立准备的正常顺序",
+  "summary": "R182 先准备，16k R212 慢 1.289%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "反向准备后再核对。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r214/paired.json",
+    "projects/pro6000_KLD/runs/r214/runtime.txt",
+    "projects/pro6000_KLD/runs/r214/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "固定评分窗口及每个种子的正反顺序。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

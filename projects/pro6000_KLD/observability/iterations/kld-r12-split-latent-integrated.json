@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kld-r12-split-latent-integrated",
+  "project": "projects/pro6000_KLD",
+  "round": 12,
+  "recorded_at": "2026-12-10T11:13:01+08:00",
+  "title": "将分片压缩注意力接入四层 Decode",
+  "summary": "R7 的密集压缩注意力换成先分片、再合并的两次启动。三档测得 2.229 / 2.266 / 2.257 ms/步，长档收益没有覆盖短档退化。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-omp4",
+  "baseline_id": "kld-r0-server-edition",
+  "metrics": {
+    "relative_speedup": 5.5693,
+    "throughput_tok_s": 444.324
+  },
+  "decision": "继续去掉吸收投影中的整块 BF16 权重物化。",
+  "limitations": "诊断性结果，仍有多次 kernel launch，未取得正式榜单成绩。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r12/diagnostic-benchmark.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r119-gpu0-fused-projection-norm",
+  "project": "projects/pro6000_KLD",
+  "round": 119,
+  "recorded_at": "2026-12-10T14:44:53+08:00",
+  "title": "GPU 0 将投影分片归约并入 RMSNorm",
+  "summary": "在四层 Attention 的输出侧把固定顺序的分片和归约、BF16 舍入及残差转交给执行 RMSNorm 的线程块。三档 0.407 / 0.440 / 0.465 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 22.4339,
+    "throughput_tok_s": 2289.248
+  },
+  "decision": "R122 三档同卡中位时间均慢 3.8%–4.1%，保留分阶段实现。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r119/check.log",
+    "projects/pro6000_KLD/runs/r119/benchmark.log",
+    "projects/pro6000_KLD/runs/r119/runtime.txt",
+    "projects/pro6000_KLD/runs/r119/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "减少投影完成到 RMSNorm 之间的四个网格同步，并用同卡完整运行核对结果。"
+    }
+  ],
+  "change_refs": []
+}

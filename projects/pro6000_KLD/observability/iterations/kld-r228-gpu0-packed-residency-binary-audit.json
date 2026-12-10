@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r228-gpu0-packed-residency-binary-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 228,
+  "recorded_at": "2026-12-10T17:23:02+08:00",
+  "title": "核对三块驻留编译的静态资源",
+  "summary": "长档每线程从 101 到 80 寄存器、32 到 40 字节栈，本地加载和写入的静态指令数从 6/4 到 13/6。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "用同网格测量隔离编译约束。",
+  "limitations": "指令数为静态结果，未测实际流量。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r228/sass.json",
+    "projects/pro6000_KLD/runs/r225/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "按真实评分产物分别核对长短入口的反汇编。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r107-gpu0-mla-pairs-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 107,
+  "recorded_at": "2026-12-10T14:21:39+08:00",
+  "title": "GPU 0 复核成对 MLA latent 投影",
+  "summary": "四版本每档 8 个种子。R106 中位数 0.378 / 0.396 / 0.422 ms/步，三档共赢 20/24。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留小幅加速结果，使用另一次交错复测确认稳定性。",
+  "limitations": "CUDA Event 诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r107/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "与 R99 在相同卡、种子和测量进程中轮换顺序。"
+    }
+  ],
+  "change_refs": []
+}

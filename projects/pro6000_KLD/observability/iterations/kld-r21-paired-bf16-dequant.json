@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kld-r21-paired-bf16-dequant",
+  "project": "projects/pro6000_KLD",
+  "round": 21,
+  "recorded_at": "2026-12-10T11:37:58+08:00",
+  "title": "INT4 解包使用 BF16 成对计算",
+  "summary": "每次对两个权重做 BF16 反量化，再做 FP32 累加。原版检查通过，三档 1.163 / 1.195 / 1.226 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 9.4036,
+    "throughput_tok_s": 837.248
+  },
+  "decision": "单独测量和 R20 的小幅绝对改善，组合变体进一步验证。",
+  "limitations": "同一份本地 PyTorch 2.11 协议，基线随独立运行波动；未做同榜环境复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r21/check.log",
+    "projects/pro6000_KLD/runs/r21/benchmark.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

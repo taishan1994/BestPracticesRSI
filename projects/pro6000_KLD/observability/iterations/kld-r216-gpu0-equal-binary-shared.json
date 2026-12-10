@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r216-gpu0-equal-binary-shared",
+  "project": "projects/pro6000_KLD",
+  "round": 216,
+  "recorded_at": "2026-12-10T17:11:11+08:00",
+  "title": "GPU 0 共享存储的同二进制 A/A",
+  "summary": "两启动各自执行，共用默认版权重和暂存，16k 差异 0.020%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "复验交换共用存储的所有者。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r216/paired.json",
+    "projects/pro6000_KLD/runs/r216/runtime.txt",
+    "projects/pro6000_KLD/runs/r216/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r213/a-a-summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "共用存储以同一库摘要的 A/A 为正对照。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

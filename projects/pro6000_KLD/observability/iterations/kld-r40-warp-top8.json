@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kld-r40-warp-top8",
+  "project": "projects/pro6000_KLD",
+  "round": 40,
+  "recorded_at": "2026-12-10T12:09:17+08:00",
+  "title": "Warp 并行 Top-8",
+  "summary": "用 warp 规约替换 R39 的串行共享内存 Top-8。三档 0.626 / 0.658 / 0.691 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 21.3448,
+    "throughput_tok_s": 1520.434
+  },
+  "decision": "原版检查通过，三档均慢于 R39，保留 R39。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r40/check.log",
+    "projects/pro6000_KLD/runs/r40/benchmark.log",
+    "projects/pro6000_KLD/runs/r40/runtime.txt",
+    "projects/pro6000_KLD/runs/r40/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r82-local-router-barrier-scope",
+  "project": "projects/pro6000_KLD",
+  "round": 82,
+  "recorded_at": "2026-12-10T13:36:08+08:00",
+  "title": "复核默认路由改用 CTA 内同步",
+  "summary": "8k 的四个 Top-8 标记均为 CTA 内同步，代表线程等待中位数各约 0.192 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "确认新诊断按同步作用域解释数据。去除 CTA 范围的全网格最后到达至放行指标。",
+  "limitations": "0.192 µs 仅为代表线程进出本地同步的时间，排序仍需计算，正式整步用 R81。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r82/grid-spans.json",
+    "projects/pro6000_KLD/runs/r82/runtime.txt",
+    "projects/pro6000_KLD/runs/r82/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "按实际作用域保存同步指标，对线程块内同步只解释本块等待。"
+    }
+  ],
+  "change_refs": []
+}

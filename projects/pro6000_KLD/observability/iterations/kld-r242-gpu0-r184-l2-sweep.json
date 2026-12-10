@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r242-gpu0-r184-l2-sweep",
+  "project": "projects/pro6000_KLD",
+  "round": 242,
+  "recorded_at": "2026-12-10T17:42:44+08:00",
+  "title": "R184 与 PyTorch 基线配对复测（第 2/5 轮）",
+  "summary": "重用冻结候选，每轮重测同一 PyTorch baseline，在两侧每个计时窗口前同步扫描 512 MiB 显存。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0 · 计时窗前 512 MiB L2 扫描",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-l2-sweep",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.1696,
+    "throughput_tok_s": 2744.837
+  },
+  "decision": "通过评分正确性检查。2k / 8k / 16k 的候选延迟为 0.318 / 0.375 / 0.405 ms/步。",
+  "limitations": "本轮倍率是三档几何平均，另汇总五轮的算术平均。L2 扫描版评分用于本地配对复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r242/benchmark.log",
+    "projects/pro6000_KLD/runs/r242/runtime.txt",
+    "projects/pro6000_KLD/runs/r242/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/final-validation/README.md",
+    "projects/pro6000_KLD/runs/final-validation/summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "在计时窗外对候选和 baseline 施加一致的 L2 扫描，独立重测同轮基线并保留绝对延迟。"
+    }
+  ],
+  "change_refs": [
+    "cache-controlled-kernel-score-repeats"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r71-mla-warp-softmax",
+  "project": "projects/pro6000_KLD",
+  "round": 71,
+  "recorded_at": "2026-12-10T13:18:42+08:00",
+  "title": "用 warp 归约 MLA 分片 softmax",
+  "summary": "把分片内每个 head 的最大值和指数和分给一个 warp，保留相同的 BF16 权重和激活。三档 0.433 / 0.459 / 0.485 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 21.3372,
+    "throughput_tok_s": 2182.302
+  },
+  "decision": "原版检查通过，三档首轮略快，重点复验组合的长上下文表现。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r71/check.log",
+    "projects/pro6000_KLD/runs/r71/benchmark.log",
+    "projects/pro6000_KLD/runs/r71/runtime.txt",
+    "projects/pro6000_KLD/runs/r71/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "依据 R69 的 MLA tile 到达差，缩短每个线程块内单线程处理一整行 softmax 的串行路径。"
+    }
+  ],
+  "change_refs": []
+}

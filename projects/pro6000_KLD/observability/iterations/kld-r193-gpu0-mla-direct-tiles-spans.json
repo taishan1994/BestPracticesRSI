@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r193-gpu0-mla-direct-tiles-spans",
+  "project": "projects/pro6000_KLD",
+  "round": 193,
+  "recorded_at": "2026-12-10T16:43:38+08:00",
+  "title": "GPU 0 插桩测量 BF16 寄存器直写",
+  "summary": "16k 分片间隔由 34.208 降到 32.800 µs，后续归并由 10.800 降到 10.464 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "以组合版进一步复测端到端延迟。",
+  "limitations": "独立插桩，不计入评分。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r191/grid-spans.json",
+    "projects/pro6000_KLD/runs/r193/grid-spans.json",
+    "projects/pro6000_KLD/runs/r193/runtime.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "按相同标记核对直写路径的分片窗口。"
+    }
+  ],
+  "change_refs": []
+}

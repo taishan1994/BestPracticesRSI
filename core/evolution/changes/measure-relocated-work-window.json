@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "measure-relocated-work-window",
+  "recorded_at": "2026-12-10T16:22:06+08:00",
+  "title": "直接测量跨阶段搬移工作的完整窗口",
+  "summary": "在相同起止标记间记录每线程块耗时和全网格包络，并保留独立整步配对。",
+  "rationale": "工作移到前一阶段后，单独测量后段会高估收益，各阶段最慢的线程块也可能不同。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/grid-barrier-arrival-profile.md",
+    "projects/pro6000_KLD/benchmarks/profile_grid_spans.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r174/grid-spans.json",
+    "projects/pro6000_KLD/runs/r175/grid-spans.json",
+    "projects/pro6000_KLD/runs/r173/paired.json",
+    "projects/pro6000_KLD/runs/r177/paired.json"
+  ],
+  "validation": "两版同网格三档均记录 37 个有效标记，12 个直接窗口中 10 个缩短。交换顺序的两轮无插桩配对未确认整步收益。"
+}

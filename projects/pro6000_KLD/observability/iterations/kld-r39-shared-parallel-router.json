@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r39-shared-parallel-router",
+  "project": "projects/pro6000_KLD",
+  "round": 39,
+  "recorded_at": "2026-12-10T12:07:22+08:00",
+  "title": "并行路由结果在共享内存做 Top-8",
+  "summary": "并行计算各专家分数，把原先反复扫描全局显存的 Top-8 改为共享内存。三档 0.466 / 0.496 / 0.519 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 26.3089,
+    "throughput_tok_s": 2027.628
+  },
+  "decision": "原版检查通过。相对 R33 三档改善约 27%–28%。Nsight 在 48 步中记录 48 次整步 kernel。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r39/check.log",
+    "projects/pro6000_KLD/runs/r39/benchmark.log",
+    "projects/pro6000_KLD/runs/r39/runtime.txt",
+    "projects/pro6000_KLD/runs/r39/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r39/profile.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对共享内存 Top-8 的最终二进制核对三档共 48 步的实际 kernel 启动数和缓存长度。"
+    }
+  ],
+  "change_refs": []
+}

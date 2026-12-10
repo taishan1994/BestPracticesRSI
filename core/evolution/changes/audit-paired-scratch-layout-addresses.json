@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "audit-paired-scratch-layout-addresses",
+  "recorded_at": "2026-12-10T16:52:24+08:00",
+  "title": "核对分片向量写回与归并索引",
+  "summary": "在 CPU 上分开模拟 producer fragment 行映射和 consumer 成对索引，检查边界、重复地址和已知错位反例。",
+  "rationale": "向量指针以 BF16 元素对计量。通用正确性检查没有到达长档布局时，错误需要由完整长度和独立地址核对发现。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "projects/pro6000_KLD/benchmarks/audit_mla_group_layout.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r198/benchmark.log",
+    "projects/pro6000_KLD/runs/r198/layout-audit.json",
+    "projects/pro6000_KLD/runs/r201/benchmark.log"
+  ],
+  "validation": "CPU 校验两种布局和八种分片容量，对照 720,896 个地址并拒绝已知错误偏移。修正行偏移后原版 16k 注意力门禁通过。"
+}

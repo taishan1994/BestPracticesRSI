@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kld-r10-split-latent-core",
+  "project": "projects/pro6000_KLD",
+  "round": 10,
+  "recorded_at": "2026-12-10T11:09:22+08:00",
+  "title": "把 MLA 的压缩缓存按位置分片并在线归一化",
+  "summary": "三个长度上的普通与放大缓存均通过局部验证，最小余弦 0.9999924；长上下文单独注意力由约 1.152 ms 降到 0.056 ms。",
+  "workload": "Decode · 合成输入局部试验 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "局部通过，整段继续验证；当前压缩注意力仍有两个 kernel launch。",
+  "limitations": "局部筛选，未计入完整模块和正式榜单。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r10/split-mla.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

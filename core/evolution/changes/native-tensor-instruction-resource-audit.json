@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "native-tensor-instruction-resource-audit",
+  "recorded_at": "2026-12-10T12:41:22+08:00",
+  "title": "核对原生算子的编译指令和资源",
+  "summary": "在 Tensor Core 指令或精度改变时，记录目标二进制中计时 kernel 的实际指令及编译资源，并按任务精度约束判断候选。",
+  "rationale": "KLD 用 S4 PTX 测试整数投影，编译产物出现 S8 IMMA。寄存器增加，冻结检查通过，端到端延迟仍变差。",
+  "status": "implemented",
+  "project": "projects/pro6000_KLD",
+  "source_project": "projects/pro6000_KLD",
+  "frameworks": ["OptimizationRSI"],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r48/resources.log",
+    "projects/pro6000_KLD/runs/r50/resources.log",
+    "projects/pro6000_KLD/runs/r50/benchmark.log"
+  ],
+  "validation": "在同一 SM120 标卡对默认编译产物及 S4 候选取出 kld_decode 的寄存器和静态指令，分开展示有量化诊断和正式候选。"
+}

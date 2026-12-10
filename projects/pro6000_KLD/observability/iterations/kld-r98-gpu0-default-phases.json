@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r98-gpu0-default-phases",
+  "project": "projects/pro6000_KLD",
+  "round": 98,
+  "recorded_at": "2026-12-10T14:08:04+08:00",
+  "title": "GPU 0 拆分默认整步执行时间",
+  "summary": "R90 同策略在独立插桩构建中测量三个形状和两个驻留上限。8k 三层 KDA 阶段合计约 135 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "优先缩短 KDA 的预备路径及多层复用的权重解包指令。",
+  "limitations": "阶段为 GPU 代表线程的时间戳区间，包含相关同步。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r98/phases.json",
+    "projects/pro6000_KLD/runs/r98/runtime.txt",
+    "projects/pro6000_KLD/runs/r98/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "分开记录观测用 GPU 时间戳与无插桩评分，仅使用阶段数据选优化点。"
+    }
+  ],
+  "change_refs": []
+}

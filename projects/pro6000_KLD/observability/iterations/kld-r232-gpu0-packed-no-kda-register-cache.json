@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r232-gpu0-packed-no-kda-register-cache",
+  "project": "projects/pro6000_KLD",
+  "round": 232,
+  "recorded_at": "2026-12-10T17:27:31+08:00",
+  "title": "GPU 0 取消长档 KDA 状态的寄存器暂存",
+  "summary": "保留短中档寄存器路径，长档直接读取原状态。三档 0.307 / 0.362 / 0.385 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.7478,
+    "throughput_tok_s": 2859.109
+  },
+  "decision": "长档配对慢 0.406%，实际网格仍是 376。",
+  "limitations": "本地标准评分，实际配对另记。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r232/check.log",
+    "projects/pro6000_KLD/runs/r232/benchmark.log",
+    "projects/pro6000_KLD/runs/r232/runtime.txt",
+    "projects/pro6000_KLD/runs/r232/compile-flags.txt",
+    "projects/pro6000_KLD/runs/r232/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r234/summary.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "区分减少 KDA 状态暂存和增加整个 kernel 驻留。"
+    }
+  ],
+  "change_refs": []
+}

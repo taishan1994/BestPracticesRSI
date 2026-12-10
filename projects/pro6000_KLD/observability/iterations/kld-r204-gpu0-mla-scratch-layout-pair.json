@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r204-gpu0-mla-scratch-layout-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 204,
+  "recorded_at": "2026-12-10T17:01:20+08:00",
+  "title": "GPU 0 固定网格比较两个暂存组宽",
+  "summary": "四版均为 376 个线程块。64、128 列分组的 16k 相对直接父版慢 0.61%、1.18%，两版本逐元素边界对照通过。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "暂无稳定的整步收益。",
+  "limitations": "CUDA Event 每档八个交错种子。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r204/paired.json",
+    "projects/pro6000_KLD/runs/r204/runtime.txt",
+    "projects/pro6000_KLD/runs/r204/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r198/layout-audit.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "以同一进程交错测量并覆盖两处长度边界。"
+    }
+  ],
+  "change_refs": [
+    "audit-paired-scratch-layout-addresses"
+  ]
+}

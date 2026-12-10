@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r16-native-single-launch",
+  "project": "projects/pro6000_KLD",
+  "round": 16,
+  "recorded_at": "2026-12-10T11:29:28+08:00",
+  "title": "四层 Decode 合并成一次协作 kernel 启动",
+  "summary": "原版 check.py PASS；Nsight 捕获 48 步且仅有 48 次 kld_decode。三档 1.725 / 1.865 / 1.992 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 6.6682,
+    "throughput_tok_s": 538.37
+  },
+  "decision": "启动数和本地正确性达标；继续压缩阶段耗时以接近榜首。",
+  "limitations": "本地 Server Edition，同榜硬件和榜首目标仍未验证。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r16/check.log",
+    "projects/pro6000_KLD/runs/r16/benchmark.log",
+    "projects/pro6000_KLD/runs/r16/launch-count.csv"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "把捕获窗口限制为 48 步正式 kernel 调用，从 Nsight 输出统计实际启动数。"
+    }
+  ],
+  "change_refs": [
+    "cooperative-decode-launch-audit"
+  ]
+}

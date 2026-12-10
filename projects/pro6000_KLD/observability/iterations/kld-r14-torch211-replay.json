@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "kld-r14-torch211-replay",
+  "project": "projects/pro6000_KLD",
+  "round": 14,
+  "recorded_at": "2026-12-10T11:21:25+08:00",
+  "title": "在 PyTorch 2.11 上完整复验 R13",
+  "summary": "保持 R13 源码与冻结的评测文件，换用兼容 PyTorch 2.11 镜像。原版 check.py 完整通过，最小输出余弦 0.9879；原版计时的三档绝对延迟为 1.869 / 1.893 / 2.232 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 5.3173,
+    "throughput_tok_s": 502.168
+  },
+  "decision": "冻结为第一份同镜像完整正确性和性能复测。保留运行时差异原始记录。",
+  "limitations": "整步含多次 kernel launch，本地 Server Edition 结果尚未与官方发布环境复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r13/check-torch211.log",
+    "projects/pro6000_KLD/runs/r13/benchmark-torch211.log",
+    "projects/pro6000_KLD/task.yaml"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

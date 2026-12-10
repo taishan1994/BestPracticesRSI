@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "kld-r117-gpu0-new-default-phases",
+  "project": "projects/pro6000_KLD",
+  "round": 117,
+  "recorded_at": "2026-12-10T14:35:13+08:00",
+  "title": "GPU 0 分段复测 R112 的整步关键路径",
+  "summary": "在 8k，三层 KDA 区间合计 133.1 µs，四层 MoE 的 gate/up、激活与 down 合计 118.8 µs，MLA 分块约 20.9 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "最大的剩余时间集中在 KDA 和多层专家投影，后续优先查权重调度与阶段依赖。",
+  "limitations": "GPU 代表线程的阶段时间戳，区间包含相关同步。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r117/phases.json",
+    "projects/pro6000_KLD/runs/r117/runtime.txt",
+    "projects/pro6000_KLD/runs/r117/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r116/stream.json",
+    "projects/pro6000_KLD/runs/r98/phases.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md",
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "用独立插桩寻找剩余耗时，并将原版评分保留在 R115。"
+    },
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "以 GPU 0 的等字节量读流对照评估阶段与同步合计量级。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r127-gpu0-expert-l2-phases",
+  "project": "projects/pro6000_KLD",
+  "round": 127,
+  "recorded_at": "2026-12-10T14:57:54+08:00",
+  "title": "GPU 0 拆分专家缓存策略的收益",
+  "summary": "8k 三层 KDA 相关区间约从 133.1 降到 94.8 µs，四层 MoE 三段合计约从 118.8 降到 113.9 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "优化的主要可见收益出现在固定投影所在区间，暂不归因为测得的 L2 命中率。",
+  "limitations": "区间包含同步，未采集硬件缓存计数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r127/phases.json",
+    "projects/pro6000_KLD/runs/r127/runtime.txt",
+    "projects/pro6000_KLD/runs/r127/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "用相同卡上的独立插桩构建比较策略前后的阶段耗时。"
+    }
+  ],
+  "change_refs": []
+}

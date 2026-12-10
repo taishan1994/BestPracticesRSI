@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r103-gpu0-prmt-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 103,
+  "recorded_at": "2026-12-10T14:14:39+08:00",
+  "title": "GPU 0 交错比较权重解包与两个融合变体",
+  "summary": "四个版本每档 8 个种子。字节置换版 CUDA Event 中位数为 0.382 / 0.394 / 0.421 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "三档分别快 0.96%、1.44%、1.16%，进入原版检查复验与真实启动审计。",
+  "limitations": "配对诊断使用 CUDA Events。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r103/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "同卡同种子轮转，比较绝对延迟并保留原版单轮倍率。"
+    }
+  ],
+  "change_refs": []
+}

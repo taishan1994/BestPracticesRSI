@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "cooperative-grid-arrival-profile",
+  "recorded_at": "2026-12-10T13:14:27+08:00",
+  "title": "用线程块到达分布定位协作网格等待",
+  "summary": "在独立测量中记录每块的同步前后时刻，区分最后一批工作完成前的等待和放行时间。",
+  "rationale": "相同的整步时间可以来自同步本身、少数线程块收尾或各阶段负载差异。R69 看到 Top‑8 约 12 µs 的到达跨度与约 0.8 µs 的后续放行时间。",
+  "status": "implemented",
+  "project": "projects/pro6000_KLD",
+  "source_project": "projects/pro6000_KLD",
+  "frameworks": ["OptimizationRSI"],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r69/grid-spans.json",
+    "projects/pro6000_KLD/runs/r69/runtime.txt",
+    "projects/pro6000_KLD/runs/r69/source-sha256.txt"
+  ],
+  "validation": "三个上下文档分别记录 12 个步骤，核对 376 个线程块与 40 个测量点的完整性。"
+}

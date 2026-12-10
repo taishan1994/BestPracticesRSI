@@ -1,0 +1,22 @@
+schema_version: 1
+upstream:
+  repository: Infatoshi/kernelbench.com
+  revision: abdcfe5932140a10da8cb27795000e34f6734425
+  problem: benchmarks/mega/problems/02_kimi_linear_decode
+  allowed_artifacts: [PROMPT.txt, problem.yaml, shapes.py, reference.py, check.py, baseline.py, benchmark.py]
+hardware:
+  gpu_model: NVIDIA RTX PRO 6000 Blackwell Server Edition
+  gpu_uuid: GPU-7149f118-fb9f-974f-b47b-bb6840ce6660
+  image: sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286
+workload:
+  primary_scenario: Decode W4A16, batch 1
+  contexts: [2048, 8192, 16384]
+  steps: [32, 16, 16]
+acceptance:
+  official_score_to_beat: 36.655
+  public_latency_ms_per_step: [0.157, 0.166, 0.176]
+  cosine_min: 0.98
+  kernel_launches_per_step: 1
+  confirmation: Official-equivalent hardware and grader, verified for all shapes
+  local_grader_compatible_image: sha256:20618b6ff90b1301bd526e6759c22ddb5b35c363df6de15f2646ac9161978a57
+  local_grader_compatible_runtime: PyTorch 2.11.0a0 and Triton 3.6.0

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r52-int4-moe-diagnostic",
+  "project": "projects/pro6000_KLD",
+  "round": 52,
+  "recorded_at": "2026-12-10T12:38:19+08:00",
+  "title": "只替换 MoE 的整数投影",
+  "summary": "固定稠密 BF16，将整数投影只应用于 MoE，以分离两个子系统的影响。三档 0.558 / 0.590 / 0.620 ms/步。",
+  "workload": "Decode · 临时整数激活诊断 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-actint8-diagnostic",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 19.2324,
+    "throughput_tok_s": 1698.78
+  },
+  "decision": "原版检查通过，三档均慢于 W4A16 的 R39。",
+  "limitations": "本地同轮 PyTorch 基线。动态降低激活精度的诊断，未作为 W4A16 榜单候选。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r52/check.log",
+    "projects/pro6000_KLD/runs/r52/benchmark.log",
+    "projects/pro6000_KLD/runs/r52/runtime.txt",
+    "projects/pro6000_KLD/runs/r52/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "装载同一二进制中各自声明布局的稠密、专家投影，稠密保持 BF16，专家使用 INT4 的有符号表示。"
+    }
+  ],
+  "change_refs": []
+}

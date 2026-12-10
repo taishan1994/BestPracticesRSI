@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r250-gpu0-observe-process-clock",
+  "project": "projects/pro6000_KLD",
+  "round": 250,
+  "recorded_at": "2026-12-10T18:02:50+08:00",
+  "title": "用进程环境变量隔离 GPU 并对齐计时窗口的 SM 频率",
+  "summary": "短负载各两次核对 CUDA_AUTO_BOOST 默认、0、1。随后限定 GPU 0，使用 R184 与优化版 PyTorch baseline 复测，按实际计时窗口对齐只读频率采样。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · GPU 0 · 计时窗前 512 MiB L2 扫描",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.3424
+  },
+  "decision": "三种环境变量取值均未将频率稳定在最高频。8k 两次 baseline 试次的耗时约相差两倍，较慢试次的 SM 样本中位数反而略高。",
+  "limitations": "一次带计时窗口标记的配对诊断。采样周期中位数为 5 ms，候选只有 13 个窗内样本。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r250/benchmark.log",
+    "projects/pro6000_KLD/runs/r250/check.log",
+    "projects/pro6000_KLD/runs/r250/runtime.txt",
+    "projects/pro6000_KLD/runs/r250/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r250/clock-samples.csv",
+    "projects/pro6000_KLD/runs/final-validation/process-clock-summary.json",
+    "projects/pro6000_KLD/runs/final-validation/README.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "沿用冻结候选、独立 PyTorch 进程、同侧 L2 扫描及绝对时间，对齐每次计时窗口与原始时钟样本。"
+    }
+  ],
+  "change_refs": [
+    "cache-controlled-kernel-score-repeats"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r134-gpu0-half-dense-retain",
+  "project": "projects/pro6000_KLD",
+  "round": 134,
+  "recorded_at": "2026-12-10T15:09:47+08:00",
+  "title": "GPU 0 降低固定投影高优先级比例",
+  "summary": "将稠密 INT4 权重的高保留比例从 1.0 调整至 0.5，专家缓存策略保持一致。三档 0.322 / 0.377 / 0.416 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 32.9431,
+    "throughput_tok_s": 2705.516
+  },
+  "decision": "R136 配对中短中上下文慢，长档提升抵消不了整体退化。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r134/check.log",
+    "projects/pro6000_KLD/runs/r134/benchmark.log",
+    "projects/pro6000_KLD/runs/r134/runtime.txt",
+    "projects/pro6000_KLD/runs/r134/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "用同卡交错检查缓存保留比例与短、长上下文的影响。"
+    }
+  ],
+  "change_refs": []
+}

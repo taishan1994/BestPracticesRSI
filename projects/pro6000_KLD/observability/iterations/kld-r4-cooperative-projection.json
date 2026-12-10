@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kld-r4-cooperative-projection",
+  "project": "projects/pro6000_KLD",
+  "round": 4,
+  "recorded_at": "2026-12-10T10:53:54+08:00",
+  "title": "用单次协作启动完成投影和 Split-K 归约",
+  "summary": "CUDA 原型把 INT4 直接读取、分片 GEMV、跨 CTA 同步和输出归约放进同一次投影启动。3 档 CPU 参考最大差为 0，合并 q/k/v/g 形状测得 49.268 µs。",
+  "workload": "Decode · 独立投影 · 合成 W4A16 · batch 1 · 200 次热循环 CUDA Event 均值",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "验证可用作逐层持久 kernel 的投影阶段。当前仅包含投影。",
+  "limitations": "固定地址热循环的独立 CUDA 投影微基准，未测轮换权重和整个四层模块。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r4/cooperative-projection.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

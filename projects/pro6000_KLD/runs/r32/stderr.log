@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/load/compare_prefix.py", line 105, in <module>
+    main()
+  File "/load/compare_prefix.py", line 78, in main
+    pair = {run.name:load_variant(run/"bench",run.name,run/"cooperative_decode.so",ref)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/load/compare_prefix.py", line 29, in load_variant
+    model.load_state_dict(oracle.state_dict(), strict=True)
+  File "/load/r28/bench/solution.py", line 496, in load_state_dict
+    bind_decode(self)
+  File "/load/cooperative_decode.py", line 139, in bind_decode
+    model.single_launch_decode = Decode(model, os.environ["KLD_FULL_LIBRARY"])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/load/cooperative_decode.py", line 105, in __init__
+    self.layers = [BoundLayer(layer, library) for layer in model.blocks[:3]]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/load/kda_prefix.py", line 27, in __init__
+    self.attention = CooperativeKDA(block.attn, library)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/load/cooperative_kda.py", line 43, in __init__
+    self.lib = ct.CDLL(str(Path(library).resolve()))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: /load/r28/cooperative_decode.so: cannot open shared object file: No such file or directory

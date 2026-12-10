@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r220-gpu0-shared-r212-candidate-owner",
+  "project": "projects/pro6000_KLD",
+  "round": 220,
+  "recorded_at": "2026-12-10T17:13:43+08:00",
+  "title": "GPU 0 反向配对验证 R212 长档收益",
+  "summary": "更换存储所有者后 16k R212 快 1.523%，八个种子均快。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "采用 R212 作为本地默认。",
+  "limitations": "本地配对，无评分器分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r220/paired.json",
+    "projects/pro6000_KLD/runs/r220/runtime.txt",
+    "projects/pro6000_KLD/runs/r220/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r212/shared-storage-summary.json",
+    "projects/pro6000_KLD/runs/r210/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "反转准备方向，保持启动与每次状态独立。"
+    }
+  ],
+  "change_refs": [
+    "counterbalance-native-decode-storage"
+  ]
+}

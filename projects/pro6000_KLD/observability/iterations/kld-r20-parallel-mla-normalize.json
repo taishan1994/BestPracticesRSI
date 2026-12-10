@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kld-r20-parallel-mla-normalize",
+  "project": "projects/pro6000_KLD",
+  "round": 20,
+  "recorded_at": "2026-12-10T11:36:22+08:00",
+  "title": "并行 MLA 跨分片最大值及归一化",
+  "summary": "每头由单线程串行扫描改为一个 CTA 并行归约。原版检查通过，三档降至 1.181 / 1.217 / 1.245 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 7.9632,
+    "throughput_tok_s": 823.689
+  },
+  "decision": "保留并行归一化。",
+  "limitations": "同一份本地 PyTorch 2.11 协议，基线随独立运行波动；未做同榜环境复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r20/check.log",
+    "projects/pro6000_KLD/runs/r20/benchmark.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r201-gpu0-mla-scratch64-fixed",
+  "project": "projects/pro6000_KLD",
+  "round": 201,
+  "recorded_at": "2026-12-10T16:54:39+08:00",
+  "title": "GPU 0 修正 64 列分组暂存",
+  "summary": "修正 BF16 成对指针单位，16k 注意力门禁通过。三档 0.306 / 0.364 / 0.388 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 28.095,
+    "throughput_tok_s": 2849.586
+  },
+  "decision": "长档相对布局父版 R194 慢 0.61%，暂不晋级。",
+  "limitations": "本地正式评分和隔离配对。没有硬件访存计数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r201/check.log",
+    "projects/pro6000_KLD/runs/r201/benchmark.log",
+    "projects/pro6000_KLD/runs/r201/runtime.txt",
+    "projects/pro6000_KLD/runs/r201/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r204/paired.json",
+    "projects/pro6000_KLD/runs/r198/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "检查第二组 MMA 行的 BF16 成对地址与归并一致。"
+    }
+  ],
+  "change_refs": [
+    "audit-paired-scratch-layout-addresses"
+  ]
+}

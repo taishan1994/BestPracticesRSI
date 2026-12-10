@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "kld-r154-kda-register-dual-entry-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 154,
+  "recorded_at": "2026-12-10T15:38:53+08:00",
+  "title": "审计状态复用版的两个上下文专用入口",
+  "summary": "R144、R145、R146 的普通和长上下文入口分别归档；R145 两个入口各 100 个寄存器和 32 B 栈。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "本次没有出现寄存器或栈空间增加。",
+  "limitations": "静态资源不等于动态访存计数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r154/sass.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "按名称和二进制散列分别核对两种上下文入口的静态资源。"
+    }
+  ],
+  "change_refs": [
+    "barrier-fusion-marker-validation"
+  ]
+}

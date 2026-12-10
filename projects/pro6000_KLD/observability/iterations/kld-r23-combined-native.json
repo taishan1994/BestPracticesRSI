@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r23-combined-native",
+  "project": "projects/pro6000_KLD",
+  "round": 23,
+  "recorded_at": "2026-12-10T11:41:41+08:00",
+  "title": "合并成对解包与多 warp MLA，复验整步一次启动",
+  "summary": "组合 BF16 成对解包与多 warp MLA 分片加权。原版检查 PASS，三档 1.165 / 1.194 / 1.219 ms/步。同轮 9.7025×。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 9.7025,
+    "throughput_tok_s": 838.601
+  },
+  "decision": "原版检查通过，Nsight 对三档共 48 步只记录 48 次同名整步 kernel。组合作为当前低绝对延迟候选。",
+  "limitations": "本地 Server Edition 同轮分母及绝对延迟，不具备同榜硬件验证；短档与 R21 相差约 2 µs。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r23/check.log",
+    "projects/pro6000_KLD/runs/r23/benchmark.log",
+    "projects/pro6000_KLD/runs/r23/profile.log",
+    "projects/pro6000_KLD/runs/r23/runtime.txt",
+    "projects/pro6000_KLD/runs/r23/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对最终组合二进制重新捕获连续 48 步，并核对增长后的三档缓存长度及实际 kernel 计数。"
+    }
+  ],
+  "change_refs": []
+}

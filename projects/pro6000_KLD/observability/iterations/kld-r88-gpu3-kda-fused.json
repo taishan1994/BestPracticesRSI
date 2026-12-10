@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "kld-r88-gpu3-kda-fused",
+  "project": "projects/pro6000_KLD",
+  "round": 88,
+  "recorded_at": "2026-12-10T13:49:11+08:00",
+  "title": "GPU 3 融合 KDA 递归准备",
+  "summary": "在同一阶段完成投影归约、卷积和递归预计算，后续使用多 CTA 递归。三档 0.396 / 0.428 / 0.453 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 28.8441,
+    "throughput_tok_s": 2352.755
+  },
+  "decision": "三档略慢于同卡 R87，留待同卡交错验证。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r88/check.log",
+    "projects/pro6000_KLD/runs/r88/benchmark.log",
+    "projects/pro6000_KLD/runs/r88/runtime.txt",
+    "projects/pro6000_KLD/runs/r88/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r82/grid-spans.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+    },
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "依据 R82 中 MLA 分块或 KDA 递归的线程块到达分布选择单因素。"
+    }
+  ],
+  "change_refs": []
+}

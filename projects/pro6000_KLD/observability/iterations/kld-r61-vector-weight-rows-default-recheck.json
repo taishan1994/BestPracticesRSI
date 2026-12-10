@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r61-vector-weight-rows-default-recheck",
+  "project": "projects/pro6000_KLD",
+  "round": 61,
+  "recorded_at": "2026-12-10T12:53:48+08:00",
+  "title": "从默认运行入口复验 R57",
+  "summary": "当前源码按默认布局重新构建，使用冻结的检查和基准脚本。三档 0.451 / 0.477 / 0.508 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 20.1957,
+    "throughput_tok_s": 2091.936
+  },
+  "decision": "原版检查通过，三档绝对耗时与 R57 相差 0.5% 以内。R61 同轮 PyTorch 基线从约 12.7 ms 降至约 9.7 ms。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r61/check.log",
+    "projects/pro6000_KLD/runs/r61/benchmark.log",
+    "projects/pro6000_KLD/runs/r61/runtime.txt",
+    "projects/pro6000_KLD/runs/r61/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "独立重建默认路径并保留新旧每档延迟和各自的配对基线，核对倍率变化来自分母。"
+    }
+  ],
+  "change_refs": []
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r229-gpu0-packed-residency-launch-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 229,
+  "recorded_at": "2026-12-10T17:24:58+08:00",
+  "title": "GPU 0 核对三个窗口的实际发射网格",
+  "summary": "同一评分产物 64 步每步一次。2k、8k 为 376 块，16k 为 564 块，每块 256 线程。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "证实仅长档发射尺寸变化。",
+  "limitations": "独立 Nsight 捕获，无性能分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r229/profile.log",
+    "projects/pro6000_KLD/runs/r229/launch-audit.json",
+    "projects/pro6000_KLD/runs/r229/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "检查每个窗口的实际 kernel 名称、单次发射和网格维度。"
+    }
+  ],
+  "change_refs": [
+    "audit-native-decode-geometry-intervention"
+  ]
+}

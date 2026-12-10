@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kld-r6-native-kda",
+  "project": "projects/pro6000_KLD",
+  "round": 6,
+  "recorded_at": "2026-12-10T11:03:23+08:00",
+  "title": "KDA 投影、卷积和状态递推合进一次启动",
+  "summary": "6 个种子共 96 步通过 hidden、递归状态、卷积窗口对照。单层 1.040 → 0.060 ms；四层候选 4.949 / 4.964 / 4.979 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · 每档三次取最快 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-omp4",
+  "baseline_id": "kld-r0-server-edition",
+  "metrics": {
+    "relative_speedup": 2.2056,
+    "throughput_tok_s": 201.451
+  },
+  "decision": "保留单次启动的 KDA 路径；四层仍包含独立 MoE 和 MLA。",
+  "limitations": "原版计时的逐形状输出门禁，完整检查尚未完成；整段保留多次启动。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r6/kda.log",
+    "projects/pro6000_KLD/runs/r6/diagnostic-benchmark.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

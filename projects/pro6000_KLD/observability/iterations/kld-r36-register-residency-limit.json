@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "kld-r36-register-residency-limit",
+  "project": "projects/pro6000_KLD",
+  "round": 36,
+  "recorded_at": "2026-12-10T12:00:39+08:00",
+  "title": "限制全 Tensor Core 候选的寄存器预算",
+  "summary": "寄存器从 103 降到 80，栈从 32B 增至 48B。三档 0.657 / 0.695 / 0.720 ms/步，原版检查通过。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 17.9335,
+    "throughput_tok_s": 1448.902
+  },
+  "decision": "绝对时间轻微变动且方向不一致；保留原先整体最快候选。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r36/check.log",
+    "projects/pro6000_KLD/runs/r36/benchmark.log",
+    "projects/pro6000_KLD/runs/r36/registers.log",
+    "projects/pro6000_KLD/runs/r36/runtime.txt",
+    "projects/pro6000_KLD/runs/r36/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

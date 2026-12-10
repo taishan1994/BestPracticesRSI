@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kld-r77-cta-local-bitonic-mla",
+  "project": "projects/pro6000_KLD",
+  "round": 77,
+  "recorded_at": "2026-12-10T13:27:35+08:00",
+  "title": "组合 CTA 内双调路由与 MLA warp softmax",
+  "summary": "在 R74 的本地路由上启用分片 softmax 并行归约。三档 0.395 / 0.428 / 0.452 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 26.383,
+    "throughput_tok_s": 2356.671
+  },
+  "decision": "原版检查通过，首轮三档均较 R74 更快。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r77/check.log",
+    "projects/pro6000_KLD/runs/r77/benchmark.log",
+    "projects/pro6000_KLD/runs/r77/runtime.txt",
+    "projects/pro6000_KLD/runs/r77/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

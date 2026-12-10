@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "native-abi-cpu-preflight",
+  "recorded_at": "2026-12-10T13:47:05+08:00",
+  "title": "在无 GPU 环境预检原生扩展的分配约定",
+  "summary": "让 CUDA 编译产物声明会影响缓存和暂存分配的尺寸，并在无 GPU 容器里执行缓存边界检查。",
+  "rationale": "分块变体复用历史缓存时，逻辑长度和设备读取所需的尾块容量可能不同。",
+  "status": "validated",
+  "project": "projects/pro6000_KLD",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "projects/pro6000_KLD/benchmarks/check_native_layout.py"
+  ],
+  "evidence": [
+    "projects/pro6000_KLD/runs/r83/layout-check.json",
+    "projects/pro6000_KLD/runs/r84/layout-check.json",
+    "projects/pro6000_KLD/runs/r85/layout-check.json",
+    "projects/pro6000_KLD/runs/r86/layout-check.json"
+  ],
+  "validation": "四种编译模式各通过六个 CPU 缓存边界检查。"
+}

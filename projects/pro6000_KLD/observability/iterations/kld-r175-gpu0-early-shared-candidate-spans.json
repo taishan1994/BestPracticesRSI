@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r175-gpu0-early-shared-candidate-spans",
+  "project": "projects/pro6000_KLD",
+  "round": 175,
+  "recorded_at": "2026-12-10T16:21:32+08:00",
+  "title": "GPU 0 采集提前共享专家的完整窗口",
+  "summary": "用同一组标记复测提前版，12 个窗口有 10 个缩短 0.032–1.472 微秒。",
+  "workload": "Decode · GPU 0 · 配对及构建诊断",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "继续用无插桩配对确认整步变化。",
+  "limitations": "独立插桩，未采缓存命中率。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r175/grid-spans.json",
+    "projects/pro6000_KLD/runs/r175/runtime.txt",
+    "projects/pro6000_KLD/runs/r174/grid-spans.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "复用父版相同标记并直接计量跨阶段区间。"
+    }
+  ],
+  "change_refs": [
+    "measure-relocated-work-window"
+  ]
+}

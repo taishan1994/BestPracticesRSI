@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r122-gpu0-expert-cache-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 122,
+  "recorded_at": "2026-12-10T14:49:13+08:00",
+  "title": "GPU 0 交错验证专家缓存优先级",
+  "summary": "R118 的三档 CUDA Event 中位数 0.321 / 0.355 / 0.411 ms，较 R115 低 16.33%、11.73%、3.84%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "使用 R118 作为后续父候选。",
+  "limitations": "CUDA Event 配对诊断；本地平台与榜单等效性尚未确认。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r122/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "每档八个种子，同一进程轮转四个变体，记录绝对耗时与状态。"
+    }
+  ],
+  "change_refs": []
+}

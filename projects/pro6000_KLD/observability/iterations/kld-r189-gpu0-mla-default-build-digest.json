@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "kld-r189-gpu0-mla-default-build-digest",
+  "project": "projects/pro6000_KLD",
+  "round": 189,
+  "recorded_at": "2026-12-10T16:36:20+08:00",
+  "title": "校验禁用实验选项的默认构建",
+  "summary": "当前工作树在无 GPU 环境按默认选项编译，库摘要与上一轮同口径 R179 完全一致。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留 GPU 正式评分入口的默认参数。",
+  "limitations": "无 GPU 构建，不产生分数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r189/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r179/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "按同一无 GPU 构建口径校验产物身份。"
+    }
+  ],
+  "change_refs": []
+}

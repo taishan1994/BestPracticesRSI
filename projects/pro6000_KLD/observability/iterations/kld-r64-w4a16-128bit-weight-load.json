@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "kld-r64-w4a16-128bit-weight-load",
+  "project": "projects/pro6000_KLD",
+  "round": 64,
+  "recorded_at": "2026-12-10T13:02:34+08:00",
+  "title": "将同一线程的四组权重合并为 128 位读",
+  "summary": "在 CPU 打包阶段连放四个 K chunk，单次读出后保持 BF16 MMA 顺序。三档 0.471 / 0.499 / 0.534 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 24.7769,
+    "throughput_tok_s": 1997.347
+  },
+  "decision": "原版检查通过。反汇编确认 128 位读取，三档仍慢于 R57。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r64/check.log",
+    "projects/pro6000_KLD/runs/r64/benchmark.log",
+    "projects/pro6000_KLD/runs/r64/runtime.txt",
+    "projects/pro6000_KLD/runs/r64/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r64/resources.log",
+    "projects/pro6000_KLD/runs/r57/resources.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "布局编号 7 让四个相邻 K chunk 按 lane 顺序排好，按照同一原始权重检查输出和状态。"
+    },
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "逐一核对 128 位 LDG 和整步寄存器预算，避免把源码的 uint4 误当成已经执行的向量读。"
+    }
+  ],
+  "change_refs": []
+}

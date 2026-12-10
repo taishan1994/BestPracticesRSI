@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r176-gpu0-early-shared-resource-audit",
+  "project": "projects/pro6000_KLD",
+  "round": 176,
+  "recorded_at": "2026-12-10T16:20:22+08:00",
+  "title": "审计提前计算对已评分二进制的资源影响",
+  "summary": "R161 和 R172 的两个入口均为每线程 100 个寄存器和 32 字节栈。",
+  "workload": "Decode · GPU 0 · 配对及构建诊断",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "静态资源未见变化。",
+  "limitations": "无 GPU 的反汇编，未测运行时占用率。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r176/sass.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "按实际入口核对评分二进制的寄存器和栈。"
+    }
+  ],
+  "change_refs": []
+}

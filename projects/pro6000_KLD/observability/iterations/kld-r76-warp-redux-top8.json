@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r76-warp-redux-top8",
+  "project": "projects/pro6000_KLD",
+  "round": 76,
+  "recorded_at": "2026-12-10T13:25:56+08:00",
+  "title": "用 warp 整数最大值归约找 Top-8",
+  "summary": "每次归约选出一个有序 BF16 键和专家编号，保持同分与归一化规则。三档 0.396 / 0.428 / 0.458 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 28.6886,
+    "throughput_tok_s": 2344.183
+  },
+  "decision": "原版检查通过，反汇编包含 32 处 REDUX.MAX，对应每层八次。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r76/check.log",
+    "projects/pro6000_KLD/runs/r76/benchmark.log",
+    "projects/pro6000_KLD/runs/r76/runtime.txt",
+    "projects/pro6000_KLD/runs/r76/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r76/resources.log",
+    "projects/pro6000_KLD/runs/r70/resources.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "确认原生 warp 最大值指令的实际编译结果，并与双调排序二进制的 shuffle 轨迹交叉核对。"
+    }
+  ],
+  "change_refs": []
+}

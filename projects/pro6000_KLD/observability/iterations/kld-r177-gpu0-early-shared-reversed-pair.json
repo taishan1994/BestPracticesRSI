@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r177-gpu0-early-shared-reversed-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 177,
+  "recorded_at": "2026-12-10T16:22:06+08:00",
+  "title": "GPU 0 交换顺序复测提前共享专家",
+  "summary": "沿用每档八组交错和 376 线程块。提前版三档分别快 0.39%、0.20%、1.06%，状态再次逐元素一致。",
+  "workload": "Decode · GPU 0 · 配对及构建诊断",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "变化方向与 R173 相反，暂不晋级。",
+  "limitations": "本地测量。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r177/paired.json",
+    "projects/pro6000_KLD/runs/r173/paired.json",
+    "projects/pro6000_KLD/runs/r172/diagnosis-after.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "反转首个候选并重新比较同轮绝对延迟。"
+    }
+  ],
+  "change_refs": [
+    "measure-relocated-work-window"
+  ]
+}

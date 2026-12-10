@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r139-gpu0-specialized-wide-kda",
+  "project": "projects/pro6000_KLD",
+  "round": 139,
+  "recorded_at": "2026-12-10T15:17:56+08:00",
+  "title": "GPU 0 组合专用 MLA 与多线程块 KDA",
+  "summary": "每头用四个线程块更新 KDA 状态，同时并行准备衰减和卷积。三档 0.344 / 0.403 / 0.434 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 24.9841,
+    "throughput_tok_s": 2553.099
+  },
+  "decision": "原版绝对延迟三档均高于 R135。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r139/check.log",
+    "projects/pro6000_KLD/runs/r139/benchmark.log",
+    "projects/pro6000_KLD/runs/r139/runtime.txt",
+    "projects/pro6000_KLD/runs/r139/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "复用编译库声明的 KDA 预备暂存大小，保证组合候选使用正确缓冲区。"
+    }
+  ],
+  "change_refs": []
+}

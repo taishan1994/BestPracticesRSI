@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r187-gpu0-mla-local-pair-factors",
+  "project": "projects/pro6000_KLD",
+  "round": 187,
+  "recorded_at": "2026-12-10T16:38:06+08:00",
+  "title": "GPU 0 在线程块内归一化 MLA 长档分片",
+  "summary": "在成对归并上把最多 512 个块的归一化因子放在线程块内，超过容量使用原全局路径。三档 0.306 / 0.365 / 0.387 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 27.857,
+    "throughput_tok_s": 2849.432
+  },
+  "decision": "原版检查通过。R188 的 16k 慢 0.17%，继续观察阶段计时。",
+  "limitations": "容量阈值只用于正确性复验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r187/check.log",
+    "projects/pro6000_KLD/runs/r187/benchmark.log",
+    "projects/pro6000_KLD/runs/r187/runtime.txt",
+    "projects/pro6000_KLD/runs/r187/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r188/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "将布局切换和共享容量回退纳入连续状态对照。"
+    }
+  ],
+  "change_refs": [
+    "replay-paired-decode-length-boundaries"
+  ]
+}

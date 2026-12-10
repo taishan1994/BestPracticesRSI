@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kld-r8-affine-moe",
+  "project": "projects/pro6000_KLD",
+  "round": 8,
+  "recorded_at": "2026-12-10T11:06:02+08:00",
+  "title": "将每组 INT4 反量化因子移到局部点积之后",
+  "summary": "独立 MoE 从 0.1404 ms 降到 0.1358 ms。12 个输入上最小余弦由约 0.999997 降到 0.999993。",
+  "workload": "Decode · 合成输入局部试验 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "局部收益较小且引入舍入差异，保留直接舍入路径作为整段候选。",
+  "limitations": "局部筛选，未计入完整模块和正式榜单。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r8/moe.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

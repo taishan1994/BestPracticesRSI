@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r62-weight-stream-floor",
+  "project": "projects/pro6000_KLD",
+  "round": 62,
+  "recorded_at": "2026-12-10T12:57:50+08:00",
+  "title": "同卡对照连续、分段和带同步的权重读取",
+  "summary": "读 226,034,176 字节。连续 152.896 µs、分段 156.576 µs、分段加同步 211.808 µs，48 次空同步为 41.888 µs。",
+  "workload": "CUDA 读流诊断 · 合成输入 · RTX PRO 6000 Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "相同字节量下分段加同步增加 55.232 µs，继续查投影的权重加载和各阶段工作块的尾部。",
+  "limitations": "合成读流含检查和、少量结果写回，无反量化、模型计算或物理显存计数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r62/stream.json",
+    "projects/pro6000_KLD/runs/r62/runtime.txt",
+    "projects/pro6000_KLD/runs/r62/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "按实际投影和激活专家的逻辑字节量构造四个对照，并用累计异或核对读取内容。"
+    }
+  ],
+  "change_refs": [
+    "same-device-weight-stream-reference"
+  ]
+}

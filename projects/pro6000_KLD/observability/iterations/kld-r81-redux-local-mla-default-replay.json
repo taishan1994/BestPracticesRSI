@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r81-redux-local-mla-default-replay",
+  "project": "projects/pro6000_KLD",
+  "round": 81,
+  "recorded_at": "2026-12-10T13:35:16+08:00",
+  "title": "从默认入口重建 R78",
+  "summary": "编译并逐档重测当前默认的本地路由与 MLA softmax 组合。三档 0.394 / 0.425 / 0.450 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 28.8027,
+    "throughput_tok_s": 2366.718
+  },
+  "decision": "原版检查通过，与 R78 使用逐字节相同的动态库。三档绝对用时与原测相近。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r81/check.log",
+    "projects/pro6000_KLD/runs/r81/benchmark.log",
+    "projects/pro6000_KLD/runs/r81/runtime.txt",
+    "projects/pro6000_KLD/runs/r81/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r81/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "从默认入口独立重建并确认二进制身份，分别保留轮次的绝对时间和配对基线。"
+    }
+  ],
+  "change_refs": []
+}

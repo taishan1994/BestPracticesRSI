@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kld-r31-interleaved-mma-input",
+  "project": "projects/pro6000_KLD",
+  "round": 31,
+  "recorded_at": "2026-12-10T11:55:43+08:00",
+  "title": "相邻存放 MMA 子矩阵的两组 INT4 字节",
+  "summary": "用一次 16-bit 加载替换两个分散字节加载。原版检查通过，但三档为 0.774 / 0.815 / 0.848 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 12.2598,
+    "throughput_tok_s": 1231.88
+  },
+  "decision": "保留用于配对对照，暂不晋级。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单硬件复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r31/check.log",
+    "projects/pro6000_KLD/runs/r31/benchmark.log",
+    "projects/pro6000_KLD/runs/r31/runtime.txt",
+    "projects/pro6000_KLD/runs/r31/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "为 INT4 字节交错版使用独立布局编号，通过同一加载端按编译库回报的编号重打包，并用原版检查验证状态等价。"
+    }
+  ],
+  "change_refs": []
+}

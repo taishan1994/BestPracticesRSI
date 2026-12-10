@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "kld-r33-all-mma-parallel-router",
+  "project": "projects/pro6000_KLD",
+  "round": 33,
+  "recorded_at": "2026-12-10T11:58:48+08:00",
+  "title": "组合全投影 Tensor Core 与并行路由",
+  "summary": "三档 0.643 / 0.687 / 0.722 ms/步。原版检查通过但绝对延迟高于 R27。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 16.8561,
+    "throughput_tok_s": 1463.631
+  },
+  "decision": "保留 R27 为当前低延迟候选，单独复验寄存器配置。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单硬件复测。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r33/check.log",
+    "projects/pro6000_KLD/runs/r33/benchmark.log",
+    "projects/pro6000_KLD/runs/r33/runtime.txt",
+    "projects/pro6000_KLD/runs/r33/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

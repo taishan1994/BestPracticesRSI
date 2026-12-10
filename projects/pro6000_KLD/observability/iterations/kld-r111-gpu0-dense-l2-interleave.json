@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r111-gpu0-dense-l2-interleave",
+  "project": "projects/pro6000_KLD",
+  "round": 111,
+  "recorded_at": "2026-12-10T14:26:49+08:00",
+  "title": "GPU 0 交错核对稠密权重 L2 缓存提示",
+  "summary": "三版每档九个种子，R110 相对 R106 三档分别慢 0.18%、持平、快 0.16%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "两者近似，检查合并后有无一致增益。",
+  "limitations": "CUDA Event 诊断，没有采集硬件缓存计数。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r111/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "同种子交错比较缓存优先级和成对 latent 投影。"
+    }
+  ],
+  "change_refs": []
+}

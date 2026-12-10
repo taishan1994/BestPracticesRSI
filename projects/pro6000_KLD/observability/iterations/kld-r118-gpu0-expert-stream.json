@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "kld-r118-gpu0-expert-stream",
+  "project": "projects/pro6000_KLD",
+  "round": 118,
+  "recorded_at": "2026-12-10T14:42:36+08:00",
+  "title": "GPU 0 降低动态专家权重的 L2 保留优先级",
+  "summary": "固定稠密投影维持之前的高保留提示，专家 INT4 packed 权重添加 evict_first。三档 0.320 / 0.372 / 0.413 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 35.0438,
+    "throughput_tok_s": 2731.355
+  },
+  "decision": "R122 同卡交错确认三档均快，24/24 样本胜过 R115。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r118/check.log",
+    "projects/pro6000_KLD/runs/r118/benchmark.log",
+    "projects/pro6000_KLD/runs/r118/runtime.txt",
+    "projects/pro6000_KLD/runs/r118/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r122/paired.json",
+    "projects/pro6000_KLD/runs/r118/profile.log",
+    "projects/pro6000_KLD/runs/r118/binary-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-stream-diagnostic.md",
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "将固定投影和每步选择的专家权重分开设置缓存优先级，通过整步配对测量影响。"
+    },
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "捕获三档共 48 步，确认实际只记录 48 次同一整步 kernel。"
+    }
+  ],
+  "change_refs": []
+}

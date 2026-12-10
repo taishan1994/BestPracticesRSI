@@ -1,0 +1,17 @@
+k=2304 n=4096 pairs_per_lane=1 launches_per_projection=1 blocks=376 max_error=0 max_ref=1.73438 mean_us=16.495
+k=2304 n=4096 pairs_per_lane=4 launches_per_projection=1 blocks=376 max_error=0 max_ref=1.73438 mean_us=12.360
+k=2304 n=16384 pairs_per_lane=1 launches_per_projection=1 blocks=376 max_error=0 max_ref=1.76562 mean_us=49.478
+k=2304 n=16384 pairs_per_lane=4 launches_per_projection=1 blocks=376 max_error=0 max_ref=1.76562 mean_us=32.843
+k=4096 n=2304 pairs_per_lane=1 launches_per_projection=1 blocks=376 max_error=0 max_ref=2.14062 mean_us=16.446
+k=4096 n=2304 pairs_per_lane=4 launches_per_projection=1 blocks=376 max_error=0 max_ref=2.14062 mean_us=12.357
+Collecting data...
+Generating '/out/nsys-tmp/nsys-report-ee08.qdstrm'
+[1/1] [0%                          ] cooperative-profile.nsys-rep[1/1] [0%                          ] cooperative-profile.nsys-rep[1/1] [===========50%              ] cooperative-profile.nsys-rep[1/1] [========================100%] cooperative-profile.nsys-rep[1/1] [========================100%] cooperative-profile.nsys-rep
+Generated:
+	/out/cooperative-profile.nsys-rep
+Generating SQLite file /out/cooperative-profile.sqlite from /out/cooperative-profile.nsys-rep
+Processing [/out/cooperative-profile.sqlite] with [/usr/local/cuda-13.2/NsightSystems-cli-2026.1.2/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+60.0,15333805,603,25429.2,14785.0,14560,47457,15103.8,"void packed_projection<(int)1>(const __nv_bfloat16 *, const unsigned char *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, int, int, int)"
+40.0,10225983,603,16958.5,10400.0,9984,31040,9513.4,"void packed_projection<(int)4>(const __nv_bfloat16 *, const unsigned char *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, int, int, int)"
+

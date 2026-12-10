@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "kld-r143-gpu0-kda-inline-reduce-confirm",
+  "project": "projects/pro6000_KLD",
+  "round": 143,
+  "recorded_at": "2026-12-10T15:24:01+08:00",
+  "title": "GPU 0 复验 KDA 块内归约和跨阈值状态",
+  "summary": "R140 三档 CUDA Event 中位数为 0.307 / 0.339 / 0.375 ms/步，较 R135 低 1.34%、1.85%、2.68%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "以跨阈值状态和分窗口启动核验为依据选择 R140 作为本地默认。",
+  "limitations": "CUDA Event 诊断，正式排名仍需榜单等效环境。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r143/paired.json",
+    "projects/pro6000_KLD/runs/r140/transition.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md",
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "交换候选起始顺序后重复同卡配对；留存与原版评分分开的绝对 GPU 事件。"
+    },
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "两种子跨过切换阈值，核对完整输出、KDA 窗口和 MLA 状态。"
+    }
+  ],
+  "change_refs": []
+}

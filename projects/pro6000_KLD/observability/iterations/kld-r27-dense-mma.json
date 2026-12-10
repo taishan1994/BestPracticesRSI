@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r27-dense-mma",
+  "project": "projects/pro6000_KLD",
+  "round": 27,
+  "recorded_at": "2026-12-10T11:52:23+08:00",
+  "title": "KDA 和 MLA 的 INT4 投影也走 Tensor Core",
+  "summary": "在 R25 基础上调整稠密投影的权重布局。三档 0.567 / 0.594 / 0.628 ms/步，通过原版检查。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 20.9081,
+    "throughput_tok_s": 1678.38
+  },
+  "decision": "保留稠密 Tensor Core 路径，继续合并路由版本。",
+  "limitations": "本地同轮 PyTorch 基线，尚需同榜环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r27/check.log",
+    "projects/pro6000_KLD/runs/r27/benchmark.log",
+    "projects/pro6000_KLD/runs/r27/runtime.txt",
+    "projects/pro6000_KLD/runs/r27/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "由编译库报告投影布局，加载时只重排列打包 INT4 字节，保留同一套参考权重对照。"
+    }
+  ],
+  "change_refs": [
+    "native-kernel-packed-layout-contract"
+  ]
+}

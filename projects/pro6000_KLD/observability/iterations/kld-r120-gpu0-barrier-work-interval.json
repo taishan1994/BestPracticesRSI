@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r120-gpu0-barrier-work-interval",
+  "project": "projects/pro6000_KLD",
+  "round": 120,
+  "recorded_at": "2026-12-10T14:45:26+08:00",
+  "title": "GPU 0 记录相邻同步点之间的工作时间",
+  "summary": "按实际设备阶段顺序追踪 40 个标记。8k MLA 分块阶段的线程块间隔中位数 16.336 µs，到达跨度 20.576 µs。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "同时解释 CTA 间隔的中位数和到达长尾，避免把多数空闲 CTA 的中位数当作关键路径。",
+  "limitations": "区间包含标记之间未额外记录的工作或同步，不能逐算子归因。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r120/grid-spans.json",
+    "projects/pro6000_KLD/runs/r120/runtime.txt",
+    "projects/pro6000_KLD/runs/r120/source-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "同 CTA 计算上一标记放行至当前标记到达；区分本地同步与网格同步。"
+    }
+  ],
+  "change_refs": [
+    "barrier-execution-interval"
+  ]
+}

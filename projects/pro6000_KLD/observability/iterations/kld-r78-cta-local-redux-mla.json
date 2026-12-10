@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r78-cta-local-redux-mla",
+  "project": "projects/pro6000_KLD",
+  "round": 78,
+  "recorded_at": "2026-12-10T13:29:15+08:00",
+  "title": "组合 CTA 内原生归约路由与 MLA warp softmax",
+  "summary": "在每个线程块中用原生整数最大值归约选专家，并并行计算 MLA 各 head 的 tile softmax。三档 0.385 / 0.415 / 0.441 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu3-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 29.0811,
+    "throughput_tok_s": 2418.626
+  },
+  "decision": "原版检查通过。R80 三档各 12 个配对样本均低于 R65，设为默认。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r78/check.log",
+    "projects/pro6000_KLD/runs/r78/benchmark.log",
+    "projects/pro6000_KLD/runs/r78/runtime.txt",
+    "projects/pro6000_KLD/runs/r78/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r78/profile.log",
+    "projects/pro6000_KLD/runs/r80/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "对组合候选的原版计时二进制复核三档连续 48 步的实际 kernel 发射。"
+    }
+  ],
+  "change_refs": []
+}

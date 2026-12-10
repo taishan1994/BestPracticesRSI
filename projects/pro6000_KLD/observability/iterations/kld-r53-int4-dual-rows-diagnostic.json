@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r53-int4-dual-rows-diagnostic",
+  "project": "projects/pro6000_KLD",
+  "round": 53,
+  "recorded_at": "2026-12-10T12:39:56+08:00",
+  "title": "为整数 MMA 的 A 行分配高低位",
+  "summary": "在同一个乘加指令的两组 A 行中处理激活的高低位。三档 0.574 / 0.604 / 0.635 ms/步。",
+  "workload": "Decode · 临时整数激活诊断 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu3-v3-actint8-diagnostic",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 16.7602,
+    "throughput_tok_s": 1655.597
+  },
+  "decision": "原版检查通过。比 R51 的两路独立指令快，绝对延迟仍高于 R39。",
+  "limitations": "本地同轮 PyTorch 基线。动态降低激活精度的诊断，未作为 W4A16 榜单候选。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r53/check.log",
+    "projects/pro6000_KLD/runs/r53/benchmark.log",
+    "projects/pro6000_KLD/runs/r53/runtime.txt",
+    "projects/pro6000_KLD/runs/r53/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r53/resources.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "核对双行整数候选的 S8 指令和整步寄存器占用，记录相比两路指令的绝对时延。"
+    }
+  ],
+  "change_refs": []
+}

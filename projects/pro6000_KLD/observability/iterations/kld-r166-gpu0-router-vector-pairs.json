@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "kld-r166-gpu0-router-vector-pairs",
+  "project": "projects/pro6000_KLD",
+  "round": 166,
+  "recorded_at": "2026-12-10T16:09:05+08:00",
+  "title": "GPU 0 向量化读取并保留路由归约顺序",
+  "summary": "相邻两个逻辑线程的输入和权重成对加载，分别累加再按原树归约。三档 0.359 / 0.412 / 0.442 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "not_promoted",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 36.5529,
+    "throughput_tok_s": 2482.344
+  },
+  "decision": "原版检查通过。两轮配对中三档均回退，保留父版本。",
+  "limitations": "阶段插桩来自父版本，当前候选没有运行时计数器。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r166/diagnosis-before.md",
+    "projects/pro6000_KLD/runs/r166/diagnosis-after.md",
+    "projects/pro6000_KLD/runs/r166/benchmark.log",
+    "projects/pro6000_KLD/runs/r166/check.log",
+    "projects/pro6000_KLD/runs/r166/runtime.txt",
+    "projects/pro6000_KLD/runs/r171/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/grid-barrier-arrival-profile.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/grid-barrier-arrival-profile.md",
+      "usage": "利用网格阶段数据选择路由计算，再用无插桩的完整 Decode 测量。"
+    },
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "核对原版检查，使用交错绝对延迟排除评分分母波动。"
+    }
+  ],
+  "change_refs": []
+}

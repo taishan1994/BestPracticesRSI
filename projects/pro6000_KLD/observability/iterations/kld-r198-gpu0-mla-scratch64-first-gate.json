@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "kld-r198-gpu0-mla-scratch64-first-gate",
+  "project": "projects/pro6000_KLD",
+  "round": 198,
+  "recorded_at": "2026-12-10T16:51:21+08:00",
+  "title": "GPU 0 首次检查 64 列分组的归并暂存",
+  "summary": "短中档检查通过；16k 注意力评分门禁报 0.8157 余弦相似度。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "定位 BF16 成对存储指针上的第二组行偏移，修正后重跑。",
+  "limitations": "未计算可比较的评分结果。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r198/check.log",
+    "projects/pro6000_KLD/runs/r198/benchmark.log",
+    "projects/pro6000_KLD/runs/r198/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r198/layout-audit.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "根据长档门禁补齐 MMA 第二组行的地址核对。"
+    }
+  ],
+  "change_refs": [
+    "audit-paired-scratch-layout-addresses"
+  ]
+}

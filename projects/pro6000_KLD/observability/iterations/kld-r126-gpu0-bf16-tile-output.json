@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "kld-r126-gpu0-bf16-tile-output",
+  "project": "projects/pro6000_KLD",
+  "round": 126,
+  "recorded_at": "2026-12-10T14:56:45+08:00",
+  "title": "GPU 0 将 MLA 分片输出压缩为 BF16",
+  "summary": "MMA 保留 FP32 累加，写入跨块暂存时转 BF16，合并时转回 FP32。三档 0.320 / 0.366 / 0.406 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 34.6315,
+    "throughput_tok_s": 2761.406
+  },
+  "decision": "R128 的 16k 中位延迟比 R118 低 3.28%，短上下文略慢。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r126/check.log",
+    "projects/pro6000_KLD/runs/r126/benchmark.log",
+    "projects/pro6000_KLD/runs/r126/runtime.txt",
+    "projects/pro6000_KLD/runs/r126/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r126/layout-r115.json",
+    "projects/pro6000_KLD/runs/r126/layout-r126.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "二进制声明每个分片元素的字节数，CPU 预检两种缓冲区。"
+    }
+  ],
+  "change_refs": [
+    "native-abi-cpu-preflight"
+  ]
+}

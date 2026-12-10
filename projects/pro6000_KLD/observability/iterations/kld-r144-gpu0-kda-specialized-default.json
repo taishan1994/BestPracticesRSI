@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "kld-r144-gpu0-kda-specialized-default",
+  "project": "projects/pro6000_KLD",
+  "round": 144,
+  "recorded_at": "2026-12-10T15:26:26+08:00",
+  "title": "GPU 0 从默认入口复验 KDA 块内归约",
+  "summary": "默认构建切换到 R140，保留专家权重低缓存优先级和按长度分派的 MLA 入口。重建二进制与已审计 R140 完全一致。三档 0.309 / 0.364 / 0.393 ms/步。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": "kld-se-gpu0-v3-torch211",
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": 30.2494,
+    "throughput_tok_s": 2829.283
+  },
+  "decision": "原版正确性通过。评分基线三档为 12.393 / 9.904 / 9.955 ms，保留同卡绝对结果及对应单轮倍率。",
+  "limitations": "本地同轮 PyTorch 基线，未在榜单环境核验。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r144/check.log",
+    "projects/pro6000_KLD/runs/r144/benchmark.log",
+    "projects/pro6000_KLD/runs/r144/runtime.txt",
+    "projects/pro6000_KLD/runs/r144/source-sha256.txt",
+    "projects/pro6000_KLD/runs/r144/binary-sha256.txt",
+    "projects/pro6000_KLD/runs/r144/compile-flags.txt",
+    "projects/pro6000_KLD/runs/r140/profile.log",
+    "projects/pro6000_KLD/runs/r140/transition.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/cooperative-decode-launch-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/cooperative-decode-launch-audit.md",
+      "usage": "按 SHA-256 将默认评分二进制与原有启动及状态检查绑定。"
+    }
+  ],
+  "change_refs": [
+    "shape-specialized-kernel-audit"
+  ]
+}

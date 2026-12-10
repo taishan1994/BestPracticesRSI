@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "kld-r17-resident-grid-sweep",
+  "project": "projects/pro6000_KLD",
+  "round": 17,
+  "recorded_at": "2026-12-10T11:30:31+08:00",
+  "title": "扫每 SM 驻留 CTA 的上限",
+  "summary": "从 2 增至 3 后，三档中位时间由 1.719 / 1.837 / 1.955 降到 1.488 / 1.606 / 1.746 ms。所有比较的输出与缓存逐元素相同。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "采用 3 CTA 对完整原版流程复测。",
+  "limitations": "诊断性短序列回放；与官方三次取最快的计时结果独立。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r17/launch-sweep.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

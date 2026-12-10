@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "kld-r171-gpu0-router-pair-grid376",
+  "project": "projects/pro6000_KLD",
+  "round": 171,
+  "recorded_at": "2026-12-10T16:12:41+08:00",
+  "title": "GPU 0 固定 376 个线程块复验路由",
+  "summary": "三版两种入口实际均为 376 个线程块。R166 回退 12.86%–16.38%，R168 在 16k 快 1.52%、8k 慢 0.71%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "两候选再次通过 18 步的输出与全部有效状态逐元素检查，默认保留 R161。",
+  "limitations": "GPU 0 本地配对。没有硬件计数用于分解回退。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r171/paired.json",
+    "projects/pro6000_KLD/runs/r166/diagnosis-after.md",
+    "projects/pro6000_KLD/runs/r170/sass.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "固定共同可用的网格并输出两个实际网格大小，排除线程块总数差异。"
+    }
+  ],
+  "change_refs": [
+    "paired-live-state-and-grid-validation"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r150-gpu0-kda-beta-tile-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 150,
+  "recorded_at": "2026-12-10T15:38:16+08:00",
+  "title": "GPU 0 核对提前 beta 与块内 QKVG 归约",
+  "summary": "R148 三档中位数较 R144 下降 1.99%、1.54%、1.01%。R149 三档均回退。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留提前 beta 候选供后续组合。",
+  "limitations": "CUDA Event 诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r150/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "保持相同 GPU、形状、种子和交错测量协议。"
+    }
+  ],
+  "change_refs": []
+}

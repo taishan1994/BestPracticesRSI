@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "kld-r142-gpu0-kda-inline-reduce-pair",
+  "project": "projects/pro6000_KLD",
+  "round": 142,
+  "recorded_at": "2026-12-10T15:22:25+08:00",
+  "title": "GPU 0 交错比较 KDA 投影分片归约",
+  "summary": "R140 较 R135 的 2k、8k 中位延迟分别低 1.69%、0.51%，16k 高 0.17%。",
+  "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "relative_speedup": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保持待确认状态，交换候选顺序后做独立交错复验。",
+  "limitations": "CUDA Event 诊断。",
+  "evidence": [
+    "projects/pro6000_KLD/runs/r142/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "同卡同形状八个种子比较完整步骤。"
+    }
+  ],
+  "change_refs": []
+}
