@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "r0-lil-baseline",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 0,
+  "recorded_at": "2026-12-10T10:06:09.444889+00:00",
+  "title": "Local Inference Lab 补测 · 原始 R0",
+  "status": "baseline",
+  "comparison_key": "r0-lil-comparison",
+  "workload": "B3@1 · 冷 Prefill 32K/128K，持续 Decode 0/64K/128K × C1/8/16，前缀缓存关闭",
+  "summary": "原始 R0 完成两档冷 Prefill 和九格 Decode，其中 6 格通过工具负载检查。",
+  "decision": "逐格比较三套配方及其实际并发，保留容量限制标记。",
+  "metrics": {},
+  "limitations": "R0 补测与历史两侧采用同一 GPU、客户端和测试配置，分时运行。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/r0-lil-comparison.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/r0-lil-comparison.json"
+  ]
+}

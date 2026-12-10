@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "jit-specialization-measurement-window",
+  "recorded_at": "2026-12-10T02:43:35.056451+00:00",
+  "title": "用启动日志核对 JIT 特化与正式窗口",
+  "summary": "核对代表形状和状态数据类型的 JIT 特化，记录在正式窗口触发的编译，以及它对首批请求和后续请求的影响。",
+  "rationale": "Qwen4 R38 的冷状态直写添加了 BF16 特化。启动阶段覆盖了上下文并行分支，非上下文并行分支首次出现在 Decode 测量中。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "source_project": "projects/pro6000_qwen3_35b_a3b",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/r38-gdn-prefill-state-after.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-prefill-state-service.json"
+  ],
+  "validation": "R38 日志中编译耗时 11.95 秒，首 73 条请求平均 TTFT 增加 11.84 秒，原始吞吐与固定窗口仍保留。"
+}

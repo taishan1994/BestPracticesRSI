@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r39-decode",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 8,
+  "recorded_at": "2026-12-10T03:08:24.317551+00:00",
+  "title": "GDN Prefill 启动预热 · Decode",
+  "summary": "启动预热 GDN 冷状态直写的非上下文并行内核，沿用 R38 状态路径。吞吐 2,468.39 → 2,452.27 token/s（-0.65%）。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1,024，C73，730 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2452.271319618714,
+    "throughput_tok_s": 2452.271319618714,
+    "tpot_ms": 27.779408741291572
+  },
+  "decision": "平均 TPOT 27.78 ms，30 ms 门限达标。后续沿用 R36。",
+  "change_refs": [
+    "jit-specialization-measurement-window"
+  ],
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。独立 eager 校验覆盖 8,192 和 16,384 行全冷批次与 32,768 token 请求的有状态分块，正式配对使用 CUDA Graph。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-prefill-state-warmup-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-prefill-state-warmup-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-prefill-state-warmup-formal-jit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/r39-gdn-prefill-warmup-before.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/r39-gdn-prefill-warmup-after.md"
+  ]
+}

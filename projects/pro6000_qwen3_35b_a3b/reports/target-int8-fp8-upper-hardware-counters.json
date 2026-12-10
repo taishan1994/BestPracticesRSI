@@ -1,0 +1,129 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/target-fp8-upper-ncu-sKuiqKVl",
+  "method": "Nsight Compute application replay after a 512 MiB eviction buffer",
+  "sample": "target-short73-292-00.pt",
+  "rows": 292,
+  "modes": [
+    "upper_bf16",
+    "upper_fp8"
+  ],
+  "int8_shortlist": 9274,
+  "l2_scrub_bytes": 536870912,
+  "fp8_shortlist": 13157,
+  "variants": {
+    "upper_bf16": {
+      "duration_ns": 979072.0,
+      "dram_read_bytes": 712416512.0,
+      "dram_write_bytes": 217117184.0,
+      "dram_total_bytes": 929533696.0,
+      "kernels": [
+        {
+          "kernel": "_quantize_activation",
+          "duration_ns": 11040.0,
+          "dram_read_bytes": 1229312.0,
+          "dram_write_bytes": 1886976.0,
+          "l2_read_hit_pct": 72.52
+        },
+        {
+          "kernel": "_project_bounds",
+          "duration_ns": 761120.0,
+          "dram_read_bytes": 529475328.0,
+          "dram_write_bytes": 184424448.0,
+          "l2_read_hit_pct": 86.27
+        },
+        {
+          "kernel": "_threshold",
+          "duration_ns": 3744.0,
+          "dram_read_bytes": 1759488.0,
+          "dram_write_bytes": 176384.0,
+          "l2_read_hit_pct": 24.02
+        },
+        {
+          "kernel": "void at::vectorized_elementwise_kernel<4, at::FillFunctor<int>, std::array<char *, 1>, 0>(int, T2, T3)",
+          "duration_ns": 2080.0,
+          "dram_read_bytes": 4608.0,
+          "dram_write_bytes": 2560.0,
+          "l2_read_hit_pct": 90.73
+        },
+        {
+          "kernel": "_compact",
+          "duration_ns": 120160.0,
+          "dram_read_bytes": 140688896.0,
+          "dram_write_bytes": 30289408.0,
+          "l2_read_hit_pct": 4.06
+        },
+        {
+          "kernel": "_sparse_gemm",
+          "duration_ns": 78112.0,
+          "dram_read_bytes": 39224064.0,
+          "dram_write_bytes": 337408.0,
+          "l2_read_hit_pct": 91.61
+        },
+        {
+          "kernel": "_finish",
+          "duration_ns": 2816.0,
+          "dram_read_bytes": 34816.0,
+          "dram_write_bytes": 0.0,
+          "l2_read_hit_pct": 87.21
+        }
+      ]
+    },
+    "upper_fp8": {
+      "duration_ns": 923904.0,
+      "dram_read_bytes": 649456640.0,
+      "dram_write_bytes": 148016640.0,
+      "dram_total_bytes": 797473280.0,
+      "kernels": [
+        {
+          "kernel": "_quantize_activation",
+          "duration_ns": 10368.0,
+          "dram_read_bytes": 1228544.0,
+          "dram_write_bytes": 2228992.0,
+          "l2_read_hit_pct": 72.53
+        },
+        {
+          "kernel": "_project_bounds",
+          "duration_ns": 720704.0,
+          "dram_read_bytes": 529466112.0,
+          "dram_write_bytes": 137071104.0,
+          "l2_read_hit_pct": 86.27
+        },
+        {
+          "kernel": "_threshold",
+          "duration_ns": 3808.0,
+          "dram_read_bytes": 1720320.0,
+          "dram_write_bytes": 73984.0,
+          "l2_read_hit_pct": 25.62
+        },
+        {
+          "kernel": "void at::vectorized_elementwise_kernel<4, at::FillFunctor<int>, std::array<char *, 1>, 0>(int, T2, T3)",
+          "duration_ns": 1632.0,
+          "dram_read_bytes": 4096.0,
+          "dram_write_bytes": 0.0,
+          "l2_read_hit_pct": 91.93
+        },
+        {
+          "kernel": "_compact",
+          "duration_ns": 52672.0,
+          "dram_read_bytes": 61908480.0,
+          "dram_write_bytes": 6863872.0,
+          "l2_read_hit_pct": 16.51
+        },
+        {
+          "kernel": "_sparse_gemm",
+          "duration_ns": 132064.0,
+          "dram_read_bytes": 55097344.0,
+          "dram_write_bytes": 1778688.0,
+          "l2_read_hit_pct": 91.69
+        },
+        {
+          "kernel": "_finish",
+          "duration_ns": 2656.0,
+          "dram_read_bytes": 31744.0,
+          "dram_write_bytes": 0.0,
+          "l2_read_hit_pct": 89.64
+        }
+      ]
+    }
+  }
+}

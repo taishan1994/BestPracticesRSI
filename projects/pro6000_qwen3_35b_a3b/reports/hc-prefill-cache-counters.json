@@ -1,0 +1,343 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/hc-prefill-cache-counters-aC1cqDd1",
+  "cache_eviction_bytes": 536870912,
+  "outputs_exact": true,
+  "cases": [
+    {
+      "connection": "attn",
+      "rows": 8192,
+      "reference": {
+        "duration_ns": 608544.0,
+        "read_bytes": 408983040.0,
+        "write_bytes": 355873280.0,
+        "kernels": [
+          {
+            "kernel": "_hc_combine_norm_group_kernel",
+            "duration_ns": 310912.0,
+            "read_bytes": 201465344.0,
+            "write_bytes": 251842560.0,
+            "l2_read_hit_pct": 1.96
+          },
+          {
+            "kernel": "nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_splitK_TNNN",
+            "duration_ns": 126688.0,
+            "read_bytes": 109801216.0,
+            "write_bytes": 61185792.0,
+            "l2_read_hit_pct": 76.82
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, 0, float, __nv_bfloat16, __nv_bfloat16, 1, 0, 0, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+            "duration_ns": 11072.0,
+            "read_bytes": 16640.0,
+            "write_bytes": 922624.0,
+            "l2_read_hit_pct": 99.91
+          },
+          {
+            "kernel": "_hc_silu_kernel",
+            "duration_ns": 10688.0,
+            "read_bytes": 3328.0,
+            "write_bytes": 98560.0,
+            "l2_read_hit_pct": 99.73
+          },
+          {
+            "kernel": "_hc_up_gate_mix_triton_kernel",
+            "duration_ns": 149184.0,
+            "read_bytes": 97696512.0,
+            "write_bytes": 41823744.0,
+            "l2_read_hit_pct": 87.83
+          }
+        ],
+        "dram_bytes": 764856320.0
+      },
+      "candidate": {
+        "duration_ns": 614208.0,
+        "read_bytes": 376986624.0,
+        "write_bytes": 373502976.0,
+        "kernels": [
+          {
+            "kernel": "_hc_combine_norm_group_kernel",
+            "duration_ns": 318464.0,
+            "read_bytes": 201465856.0,
+            "write_bytes": 264355584.0,
+            "l2_read_hit_pct": 1.95
+          },
+          {
+            "kernel": "nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_splitK_TNNN",
+            "duration_ns": 124512.0,
+            "read_bytes": 82084864.0,
+            "write_bytes": 55434240.0,
+            "l2_read_hit_pct": 82.65
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, 0, float, __nv_bfloat16, __nv_bfloat16, 1, 0, 0, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+            "duration_ns": 10976.0,
+            "read_bytes": 256.0,
+            "write_bytes": 2553856.0,
+            "l2_read_hit_pct": 100.0
+          },
+          {
+            "kernel": "_hc_silu_kernel",
+            "duration_ns": 11136.0,
+            "read_bytes": 0.0,
+            "write_bytes": 70912.0,
+            "l2_read_hit_pct": 100.0
+          },
+          {
+            "kernel": "_hc_up_gate_mix_triton_kernel",
+            "duration_ns": 149120.0,
+            "read_bytes": 93435648.0,
+            "write_bytes": 51088384.0,
+            "l2_read_hit_pct": 88.37
+          }
+        ],
+        "dram_bytes": 750489600.0
+      },
+      "dram_change_pct": -1.8783554014432435
+    },
+    {
+      "connection": "attn",
+      "rows": 16384,
+      "reference": {
+        "duration_ns": 1189312.0,
+        "read_bytes": 913625344.0,
+        "write_bytes": 667556864.0,
+        "kernels": [
+          {
+            "kernel": "_hc_combine_norm_group_kernel",
+            "duration_ns": 640224.0,
+            "read_bytes": 402910976.0,
+            "write_bytes": 531773440.0,
+            "l2_read_hit_pct": 1.2
+          },
+          {
+            "kernel": "nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_bz_TNNN",
+            "duration_ns": 239552.0,
+            "read_bytes": 257261824.0,
+            "write_bytes": 76614400.0,
+            "l2_read_hit_pct": 72.85
+          },
+          {
+            "kernel": "_hc_silu_kernel",
+            "duration_ns": 20384.0,
+            "read_bytes": 3840.0,
+            "write_bytes": 3584.0,
+            "l2_read_hit_pct": 99.95
+          },
+          {
+            "kernel": "_hc_up_gate_mix_triton_kernel",
+            "duration_ns": 289152.0,
+            "read_bytes": 253448704.0,
+            "write_bytes": 59165440.0,
+            "l2_read_hit_pct": 84.23
+          }
+        ],
+        "dram_bytes": 1581182208.0
+      },
+      "candidate": {
+        "duration_ns": 1184256.0,
+        "read_bytes": 905357056.0,
+        "write_bytes": 669202432.0,
+        "kernels": [
+          {
+            "kernel": "_hc_combine_norm_group_kernel",
+            "duration_ns": 637824.0,
+            "read_bytes": 402918144.0,
+            "write_bytes": 531471872.0,
+            "l2_read_hit_pct": 1.14
+          },
+          {
+            "kernel": "nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_bz_TNNN",
+            "duration_ns": 241344.0,
+            "read_bytes": 248154880.0,
+            "write_bytes": 79801088.0,
+            "l2_read_hit_pct": 73.75
+          },
+          {
+            "kernel": "_hc_silu_kernel",
+            "duration_ns": 19840.0,
+            "read_bytes": 512.0,
+            "write_bytes": 0.0,
+            "l2_read_hit_pct": 99.99
+          },
+          {
+            "kernel": "_hc_up_gate_mix_triton_kernel",
+            "duration_ns": 285248.0,
+            "read_bytes": 254283520.0,
+            "write_bytes": 57929472.0,
+            "l2_read_hit_pct": 84.22
+          }
+        ],
+        "dram_bytes": 1574559488.0
+      },
+      "dram_change_pct": -0.41884609923462657
+    },
+    {
+      "connection": "mlp",
+      "rows": 8192,
+      "reference": {
+        "duration_ns": 589792.0,
+        "read_bytes": 373641216.0,
+        "write_bytes": 373591040.0,
+        "kernels": [
+          {
+            "kernel": "_hc_combine_norm_group_kernel",
+            "duration_ns": 296352.0,
+            "read_bytes": 168161536.0,
+            "write_bytes": 263273984.0,
+            "l2_read_hit_pct": 2.07
+          },
+          {
+            "kernel": "nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_splitK_TNNN",
+            "duration_ns": 125856.0,
+            "read_bytes": 107814144.0,
+            "write_bytes": 66126336.0,
+            "l2_read_hit_pct": 77.1
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, 0, float, __nv_bfloat16, __nv_bfloat16, 1, 0, 0, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+            "duration_ns": 10432.0,
+            "read_bytes": 16384.0,
+            "write_bytes": 975104.0,
+            "l2_read_hit_pct": 99.9
+          },
+          {
+            "kernel": "_hc_silu_kernel",
+            "duration_ns": 10912.0,
+            "read_bytes": 5120.0,
+            "write_bytes": 158208.0,
+            "l2_read_hit_pct": 99.88
+          },
+          {
+            "kernel": "_hc_up_gate_mix_triton_kernel",
+            "duration_ns": 146240.0,
+            "read_bytes": 97644032.0,
+            "write_bytes": 43057408.0,
+            "l2_read_hit_pct": 87.85
+          }
+        ],
+        "dram_bytes": 747232256.0
+      },
+      "candidate": {
+        "duration_ns": 583264.0,
+        "read_bytes": 343378432.0,
+        "write_bytes": 375105280.0,
+        "kernels": [
+          {
+            "kernel": "_hc_combine_norm_group_kernel",
+            "duration_ns": 296960.0,
+            "read_bytes": 167894784.0,
+            "write_bytes": 265436160.0,
+            "l2_read_hit_pct": 2.02
+          },
+          {
+            "kernel": "nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_splitK_TNNN",
+            "duration_ns": 119616.0,
+            "read_bytes": 81158912.0,
+            "write_bytes": 54198528.0,
+            "l2_read_hit_pct": 82.86
+          },
+          {
+            "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, 0, float, __nv_bfloat16, __nv_bfloat16, 1, 0, 0, 0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)",
+            "duration_ns": 10304.0,
+            "read_bytes": 5632.0,
+            "write_bytes": 2314752.0,
+            "l2_read_hit_pct": 99.99
+          },
+          {
+            "kernel": "_hc_silu_kernel",
+            "duration_ns": 10784.0,
+            "read_bytes": 0.0,
+            "write_bytes": 127744.0,
+            "l2_read_hit_pct": 100.0
+          },
+          {
+            "kernel": "_hc_up_gate_mix_triton_kernel",
+            "duration_ns": 145600.0,
+            "read_bytes": 94319104.0,
+            "write_bytes": 53028096.0,
+            "l2_read_hit_pct": 88.31
+          }
+        ],
+        "dram_bytes": 718483712.0
+      },
+      "dram_change_pct": -3.847337125660699
+    },
+    {
+      "connection": "mlp",
+      "rows": 16384,
+      "reference": {
+        "duration_ns": 1140352.0,
+        "read_bytes": 847140352.0,
+        "write_bytes": 669808128.0,
+        "kernels": [
+          {
+            "kernel": "_hc_combine_norm_group_kernel",
+            "duration_ns": 595520.0,
+            "read_bytes": 335763200.0,
+            "write_bytes": 531878400.0,
+            "l2_read_hit_pct": 1.16
+          },
+          {
+            "kernel": "nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_bz_TNNN",
+            "duration_ns": 239008.0,
+            "read_bytes": 256414208.0,
+            "write_bytes": 79028736.0,
+            "l2_read_hit_pct": 72.91
+          },
+          {
+            "kernel": "_hc_silu_kernel",
+            "duration_ns": 19904.0,
+            "read_bytes": 15616.0,
+            "write_bytes": 5376.0,
+            "l2_read_hit_pct": 99.77
+          },
+          {
+            "kernel": "_hc_up_gate_mix_triton_kernel",
+            "duration_ns": 285920.0,
+            "read_bytes": 254947328.0,
+            "write_bytes": 58895616.0,
+            "l2_read_hit_pct": 84.18
+          }
+        ],
+        "dram_bytes": 1516948480.0
+      },
+      "candidate": {
+        "duration_ns": 1135296.0,
+        "read_bytes": 835894784.0,
+        "write_bytes": 671116800.0,
+        "kernels": [
+          {
+            "kernel": "_hc_combine_norm_group_kernel",
+            "duration_ns": 594560.0,
+            "read_bytes": 335760384.0,
+            "write_bytes": 531884800.0,
+            "l2_read_hit_pct": 1.1
+          },
+          {
+            "kernel": "nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_bz_TNNN",
+            "duration_ns": 236000.0,
+            "read_bytes": 245441792.0,
+            "write_bytes": 79832064.0,
+            "l2_read_hit_pct": 74.09
+          },
+          {
+            "kernel": "_hc_silu_kernel",
+            "duration_ns": 19840.0,
+            "read_bytes": 256.0,
+            "write_bytes": 0.0,
+            "l2_read_hit_pct": 100.0
+          },
+          {
+            "kernel": "_hc_up_gate_mix_triton_kernel",
+            "duration_ns": 284896.0,
+            "read_bytes": 254692352.0,
+            "write_bytes": 59399936.0,
+            "l2_read_hit_pct": 84.18
+          }
+        ],
+        "dram_bytes": 1507011584.0
+      },
+      "dram_change_pct": -0.6550582390247084
+    }
+  ]
+}

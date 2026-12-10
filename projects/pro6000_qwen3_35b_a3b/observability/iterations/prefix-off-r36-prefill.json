@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r36-prefill",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 5,
+  "recorded_at": "2026-12-09T10:05:28.671463+00:00",
+  "title": "MTP 输入量化融合 · Prefill",
+  "summary": "融合 MTP 输入拆列、INT8 量化和范数计算，再进行词表筛选与 BF16 重算。吞吐 36,120.23 → 36,088.05 token/s（-0.09%）。",
+  "status": "observed",
+  "workload": "Prefill 8,192→1，C8，80 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "input_tok_s_per_gpu": 36088.05118312817,
+    "throughput_tok_s": 36088.05118312817,
+    "ttft_ms": 1751.6763286024798
+  },
+  "decision": "平均 TTFT 1,751.68 ms，2,000 ms 门限达标。纳入后续关缓存配方。",
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。服务同批校验覆盖 80 行 CUDA Graph，73 行的逐项一致性来自独立回放。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-fused-input-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-fused-input-service-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-fused-activation-probe.json"
+  ]
+}

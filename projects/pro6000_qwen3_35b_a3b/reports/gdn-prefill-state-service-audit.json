@@ -1,0 +1,54 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/gdn-prefill-state-audit-prefix-cache-off-20261210T021447Z-CAHsdpKw",
+  "prefix_caching_enabled": false,
+  "mode": "independent eager audit",
+  "requests": [
+    {
+      "exact_requests": 8,
+      "input_tokens": 8192,
+      "output_tokens": 1,
+      "cache_hits": 0
+    },
+    {
+      "warm_continuation_exact": true,
+      "input_tokens": 32768,
+      "output_tokens": 1,
+      "cache_hits": 0
+    }
+  ],
+  "smoke": "API, chat, reasoning, tool calling, and image smoke passed",
+  "matched_tensors": [
+    "cold recurrence output",
+    "cold BF16 cache slots",
+    "warm FP32 gathered initial state"
+  ],
+  "dispatch": [
+    "2026-12-10T02:18:22.669894818Z RSI GDN prefill direct cold state matched rows=2",
+    "2026-12-10T02:18:23.905036953Z RSI GDN prefill direct cold state matched rows=16380",
+    "2026-12-10T02:18:32.392710263Z RSI GDN prefill direct cold state matched rows=29",
+    "2026-12-10T02:18:34.764281350Z RSI GDN prefill direct cold state matched rows=40",
+    "2026-12-10T02:18:39.041824006Z RSI GDN prefill direct cold state matched rows=185",
+    "2026-12-10T02:18:41.523893918Z RSI GDN prefill direct cold state matched rows=97",
+    "2026-12-10T02:18:46.506406718Z RSI GDN prefill direct cold state matched rows=8192",
+    "2026-12-10T02:18:48.383942934Z RSI GDN prefill direct cold state matched rows=16384",
+    "2026-12-10T02:18:48.841967578Z RSI GDN prefill FP32 gather matched warm state"
+  ],
+  "overrides": {
+    "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": "/srv/qwen4-benchmark/runs/gdn-prefill-state-service-2SLQV0L3/qwen_gdn_linear_attn.py",
+    "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/mamba/ops/gather_initial_states.py": "/srv/qwen4-benchmark/runs/gdn-prefill-state-service-2SLQV0L3/gather_initial_states.py",
+    "/usr/local/lib/python3.14/dist-packages/vllm/v1/attention/backends/gdn_attn.py": "/srv/qwen4-benchmark/runs/gdn-prefill-state-service-2SLQV0L3/gdn_attn.py"
+  },
+  "source_hashes": {
+    "gdn_attn.py": "64f6233999357bde2294d009d8ba8e45e1428591d000f0f13014e4e48645ce21",
+    "gather_initial_states.py": "8af6a835a7325c07a305e429fcbc3ca4334aa3afcc78cf85710903827db520ab",
+    "qwen_gdn_linear_attn.py": "8aaed9c1a2d4c32a63f96fee1e236cbb3cdfa3d69e110ee9a72fbca2666bef56",
+    "patch-gdn-prefill-gather-fp32.py": "dddf5dc9374e6f99c23b02915ae3f28872eedad130bb86a96e1c2ca94ef5b728",
+    "compare-prefix-cache-off-pair.py": "87f411a2da78c565be7673f0b2376d169aebdefac6b1381cdb3f3c4937a65478",
+    "validate-gdn-prefill-state.sh": "61f51709aa5ae3b3439529f6c96f9d95c0d4edabe85d3ba827d0e23bc49e2283"
+  },
+  "raw": {
+    "service": "/srv/qwen4-benchmark/runs/gdn-prefill-state-audit-prefix-cache-off-20261210T021447Z-CAHsdpKw/service.log",
+    "workload": "/srv/qwen4-benchmark/runs/gdn-prefill-state-audit-prefix-cache-off-20261210T021447Z-CAHsdpKw/workload.log",
+    "cache_config": "/srv/qwen4-benchmark/runs/gdn-prefill-state-audit-prefix-cache-off-20261210T021447Z-CAHsdpKw/cache-config.prom"
+  }
+}

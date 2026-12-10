@@ -1,0 +1,39 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/gdn-prefill-state-audit-prefix-cache-off-20261210T024231Z-cb4JAMwS",
+  "prefix_caching_enabled": false,
+  "mode": "eager with startup prewarm",
+  "workload": [
+    {
+      "exact_requests": 8,
+      "input_tokens": 8192,
+      "output_tokens": 1,
+      "cache_hits": 0
+    },
+    {
+      "warm_continuation_exact": true,
+      "input_tokens": 32768,
+      "output_tokens": 1,
+      "cache_hits": 0
+    }
+  ],
+  "smoke": "API, chat, reasoning, tool calling, and image smoke passed",
+  "dispatch": [
+    "2026-12-10T02:46:13.441506335Z RSI GDN prefill direct cold state matched rows=2",
+    "2026-12-10T02:46:14.897453680Z RSI GDN prefill direct cold state matched rows=16380",
+    "2026-12-10T02:46:25.879532060Z RSI GDN prefill direct cold state matched rows=29",
+    "2026-12-10T02:46:28.219168164Z RSI GDN prefill direct cold state matched rows=40",
+    "2026-12-10T02:46:32.559598362Z RSI GDN prefill direct cold state matched rows=185",
+    "2026-12-10T02:46:35.051877459Z RSI GDN prefill direct cold state matched rows=97",
+    "2026-12-10T02:46:40.165533807Z RSI GDN prefill direct cold state matched rows=8192",
+    "2026-12-10T02:46:42.037635532Z RSI GDN prefill direct cold state matched rows=16384",
+    "2026-12-10T02:46:42.496199675Z RSI GDN prefill FP32 gather matched warm state"
+  ],
+  "warmup": {
+    "kernel": "_FullyFusedDeltaRuleSm120_6bd2fdfef850b9a8b32cab41",
+    "compile_seconds": 12.224294,
+    "start": "2026-12-10T02:45:06.237191586Z 2026-12-10 02:45:06,237 - INFO - cute_dsl_core.py:216 - flashinfer.jit: Compiling CuTe-DSL kernel gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_6bd2fdfef850b9a8b32cab41",
+    "finish": "2026-12-10T02:45:18.461485410Z 2026-12-10 02:45:18,461 - INFO - cute_dsl_core.py:342 - flashinfer.jit: Persisted CuTe-DSL kernel to /root/.cache/flashinfer/0.7.6/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_6bd2fdfef850b9a8b32cab41.o",
+    "marker": "2026-12-10T02:45:18.465685109Z (EngineCore pid=612) INFO 12-10 02:45:18 [kernel_warmup.py:323] RSI GDN cold indexed non-CP kernel warmed before serving"
+  },
+  "raw_service": "/srv/qwen4-benchmark/runs/gdn-prefill-state-audit-prefix-cache-off-20261210T024231Z-cb4JAMwS/service.log"
+}

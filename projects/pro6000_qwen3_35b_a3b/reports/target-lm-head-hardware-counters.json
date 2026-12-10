@@ -1,0 +1,126 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/target-lm-head-counters-sINulBYd",
+  "method": "Nsight Compute application replay after a 512 MiB eviction buffer",
+  "sample": "target-short73-292-00.pt",
+  "rows": 292,
+  "modes": [
+    "dense",
+    "bf16",
+    "int8"
+  ],
+  "int8_shortlist": 10931,
+  "l2_scrub_bytes": 536870912,
+  "variants": {
+    "dense": {
+      "duration_ns": 1154848.0,
+      "dram_read_bytes": 1158480128.0,
+      "dram_write_bytes": 215303424.0,
+      "dram_total_bytes": 1373783552.0,
+      "avg_dram_gb_s": 1189.5795394718612,
+      "kernels": [
+        {
+          "kernel": "nvjet_sm120_tst_mma_256x128x64_2_64x64x64_tmaAB_alignCD4_bz_TNNN",
+          "duration_ns": 1042432.0,
+          "dram_read_bytes": 1018401024.0,
+          "dram_write_bytes": 196361472.0,
+          "l2_read_hit_pct": 77.75
+        },
+        {
+          "kernel": "_argmax_partial",
+          "duration_ns": 110016.0,
+          "dram_read_bytes": 140075520.0,
+          "dram_write_bytes": 18941952.0,
+          "l2_read_hit_pct": 3.46
+        },
+        {
+          "kernel": "_argmax_finish",
+          "duration_ns": 2400.0,
+          "dram_read_bytes": 3584.0,
+          "dram_write_bytes": 0.0,
+          "l2_read_hit_pct": 97.22
+        }
+      ]
+    },
+    "bf16": {
+      "duration_ns": 1097888.0,
+      "dram_read_bytes": 1019319808.0,
+      "dram_write_bytes": 83659776.0,
+      "dram_total_bytes": 1102979584.0,
+      "avg_dram_gb_s": 1004.6376169518202,
+      "kernels": [
+        {
+          "kernel": "_project_partial",
+          "duration_ns": 1094528.0,
+          "dram_read_bytes": 1018370304.0,
+          "dram_write_bytes": 83659776.0,
+          "l2_read_hit_pct": 75.82
+        },
+        {
+          "kernel": "_argmax_finish",
+          "duration_ns": 3360.0,
+          "dram_read_bytes": 949504.0,
+          "dram_write_bytes": 0.0,
+          "l2_read_hit_pct": 17.45
+        }
+      ]
+    },
+    "int8": {
+      "duration_ns": 1035456.0,
+      "dram_read_bytes": 719070976.0,
+      "dram_write_bytes": 228318464.0,
+      "dram_total_bytes": 947389440.0,
+      "avg_dram_gb_s": 914.9490079732988,
+      "kernels": [
+        {
+          "kernel": "_quantize_activation",
+          "duration_ns": 10336.0,
+          "dram_read_bytes": 1228544.0,
+          "dram_write_bytes": 2202880.0,
+          "l2_read_hit_pct": 72.53
+        },
+        {
+          "kernel": "_project_bounds",
+          "duration_ns": 771616.0,
+          "dram_read_bytes": 529463296.0,
+          "dram_write_bytes": 195800320.0,
+          "l2_read_hit_pct": 86.27
+        },
+        {
+          "kernel": "_threshold",
+          "duration_ns": 4032.0,
+          "dram_read_bytes": 1761536.0,
+          "dram_write_bytes": 159744.0,
+          "l2_read_hit_pct": 24.06
+        },
+        {
+          "kernel": "void at::vectorized_elementwise_kernel<4, at::FillFunctor<int>, std::array<char *, 1>, 0>(int, T2, T3)",
+          "duration_ns": 2144.0,
+          "dram_read_bytes": 4096.0,
+          "dram_write_bytes": 2816.0,
+          "l2_read_hit_pct": 91.76
+        },
+        {
+          "kernel": "_compact",
+          "duration_ns": 119296.0,
+          "dram_read_bytes": 140567808.0,
+          "dram_write_bytes": 29940992.0,
+          "l2_read_hit_pct": 4.17
+        },
+        {
+          "kernel": "_sparse_gemm",
+          "duration_ns": 125376.0,
+          "dram_read_bytes": 46012160.0,
+          "dram_write_bytes": 211712.0,
+          "l2_read_hit_pct": 91.65
+        },
+        {
+          "kernel": "_finish",
+          "duration_ns": 2656.0,
+          "dram_read_bytes": 33536.0,
+          "dram_write_bytes": 0.0,
+          "l2_read_hit_pct": 88.51
+        }
+      ]
+    }
+  }
+}

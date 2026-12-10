@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r40-prefill",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 9,
+  "recorded_at": "2026-12-10T04:23:09.122432+00:00",
+  "title": "主模型 INT8 词表与贪心验收 · Prefill",
+  "summary": "吞吐 36,020.60 → 36,259.38 token/s（+0.66%）。",
+  "status": "not_promoted",
+  "workload": "Prefill 8,192→1，C8，80 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "input_tok_s_per_gpu": 36259.379644076274,
+    "throughput_tok_s": 36259.379644076274,
+    "ttft_ms": 1743.5039839532692
+  },
+  "decision": "平均 TTFT 1,743.50 ms，2,000 ms 门限达标。Decode 吞吐下降 0.40%，TPOT 增加 0.08 ms，模型需要额外 0.49 GiB 显存。保留 R36。",
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。候选仅在受支持的贪心推测解码批次派发。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/target-int8-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/target-int8-service-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/r40-target-verification-before.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/r40-target-verification-after.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/target-lm-head-hardware-counters.json"
+  ]
+}

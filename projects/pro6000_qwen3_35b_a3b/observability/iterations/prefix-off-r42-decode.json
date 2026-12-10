@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r42-decode",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 11,
+  "recorded_at": "2026-12-10T06:02:55.222663+00:00",
+  "title": "混合批次 Decode 优先调度 · Decode",
+  "summary": "吞吐 2,455.03 → 2,438.13 token/s（-0.69%）。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1,024，C73，730 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2438.125851659952,
+    "throughput_tok_s": 2438.125851659952,
+    "tpot_ms": 27.936034326817126
+  },
+  "decision": "平均 TPOT 27.94 ms，30 ms 门限达标。候选在两项延迟门限内完成。Prefill 吞吐差异为 −0.04%，Decode 吞吐下降 0.69%，平均 TPOT 增加 0.14 ms，后续请求平均 TTFT 增加 31.45 ms。保留 R41 作为下一轮基线。",
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。候选仅在已有足量 Decode 请求且有 Prefill 工作等待时插入优先步。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mixed-decode-cadence-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/r42-mixed-cadence-profile.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/r42-mixed-cadence-before.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/r42-mixed-cadence-after.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/r42-mixed-cadence-decode-phases.json"
+  ]
+}

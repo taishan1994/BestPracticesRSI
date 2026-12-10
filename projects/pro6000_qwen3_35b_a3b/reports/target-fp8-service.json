@@ -1,0 +1,109 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T044129Z-evq6oGXl",
+  "gpu_uuid": "GPU-29d9cab2-0bcb-f320-3844-5613ebea94be",
+  "seed": 1021,
+  "prefix_caching_enabled": false,
+  "control": {
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.124006185680628,
+      "mean_ttft_ms": 1748.4479692473542,
+      "mean_tpot_ms": null,
+      "input_tok_s": 36159.77578499092,
+      "output_tok_s": 4.414035130003774,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 1813.2133069448173,
+      "raw_result": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T044129Z-evq6oGXl/control/frontier/o1-c8.json"
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 304.58993420097977,
+      "mean_ttft_ms": 1432.5888857111488,
+      "mean_tpot_ms": 27.780011132164383,
+      "input_tok_s": 19633.478748033966,
+      "output_tok_s": 2454.1848435042457,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 43.00555263173458,
+      "raw_result": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T044129Z-evq6oGXl/control/frontier/o1024-c73.json"
+    }
+  },
+  "candidate": {
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.081710930913687,
+      "mean_ttft_ms": 1744.442996213911,
+      "mean_tpot_ms": null,
+      "input_tok_s": 36244.35776592099,
+      "output_tok_s": 4.424360078847777,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 1808.579845353961,
+      "raw_result": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T044129Z-evq6oGXl/candidate/frontier/o1-c8.json",
+      "throughput_delta_pct": 0.2339117958944259,
+      "mean_latency_delta_ms": -4.004973033443093
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 303.6626124358736,
+      "mean_ttft_ms": 1428.9415789978605,
+      "mean_tpot_ms": 27.658155334416502,
+      "input_tok_s": 19693.435263660813,
+      "output_tok_s": 2461.6794079576016,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 43.23824813301773,
+      "raw_result": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T044129Z-evq6oGXl/candidate/frontier/o1024-c73.json",
+      "throughput_delta_pct": 0.3053789722967437,
+      "mean_latency_delta_ms": -0.12185579774788025
+    }
+  },
+  "runtime": {
+    "control": {
+      "model_memory_gib": 37.9,
+      "definition_to_weights_s": 43.353815,
+      "kv_cache_memory_gib": 49.23,
+      "kv_cache_tokens": 6441572,
+      "process_exited": true,
+      "dispatch": []
+    },
+    "candidate": {
+      "model_memory_gib": 38.39,
+      "definition_to_weights_s": 37.68077,
+      "kv_cache_memory_gib": 48.74,
+      "kv_cache_tokens": 6364273,
+      "process_exited": true,
+      "dispatch": [
+        "2026-12-10T04:57:11.451592361Z RSI Qwen4 target INT8 selected for 292 rows"
+      ]
+    }
+  },
+  "diagnostic_audit": "reports/target-fp8-service-audit.json",
+  "selected_for_next_round": "candidate",
+  "selection_reason": "本轮 Decode 吞吐提高 0.31%，平均 TPOT 下降 0.12 ms，Prefill 同时达标。候选多占 0.49 GiB 模型显存，R41 作为后续优化的工作基线。"
+}

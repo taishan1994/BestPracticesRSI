@@ -1,0 +1,109 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T040123Z-0bjvuO9V",
+  "gpu_uuid": "GPU-29d9cab2-0bcb-f320-3844-5613ebea94be",
+  "seed": 1021,
+  "prefix_caching_enabled": false,
+  "control": {
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.19403184996918,
+      "mean_ttft_ms": 1754.7683055512607,
+      "mean_tpot_ms": null,
+      "input_tok_s": 36020.603096894665,
+      "output_tok_s": 4.3970462764764,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 1820.3684841282666,
+      "raw_result": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T040123Z-0bjvuO9V/control/frontier/o1-c8.json"
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 305.2697262647562,
+      "mean_ttft_ms": 1429.4055662966296,
+      "mean_tpot_ms": 27.82665341387777,
+      "input_tok_s": 19589.757796072743,
+      "output_tok_s": 2448.719724509093,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 42.60929589244452,
+      "raw_result": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T040123Z-0bjvuO9V/control/frontier/o1024-c73.json"
+    }
+  },
+  "candidate": {
+    "prefill": {
+      "concurrency": 8,
+      "requested": 80,
+      "completed_exact": 80,
+      "cache_hits_delta": 0,
+      "duration_s": 18.074219868984073,
+      "mean_ttft_ms": 1743.5039839532692,
+      "mean_tpot_ms": null,
+      "input_tok_s": 36259.379644076274,
+      "output_tok_s": 4.42619380420853,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 1808.132363948971,
+      "raw_result": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T040123Z-0bjvuO9V/candidate/frontier/o1-c8.json",
+      "throughput_delta_pct": 0.662888809882789,
+      "mean_latency_delta_ms": -11.264321597991511
+    },
+    "decode": {
+      "concurrency": 73,
+      "requested": 730,
+      "completed_exact": 730,
+      "cache_hits_delta": 0,
+      "duration_s": 306.486087420024,
+      "mean_ttft_ms": 1422.3238944662862,
+      "mean_tpot_ms": 27.90255691533471,
+      "input_tok_s": 19512.011296631834,
+      "output_tok_s": 2439.0014120789792,
+      "valid": true,
+      "eligible": true,
+      "prefix_caching_enabled": false,
+      "prefix_hit_counter_before": 0,
+      "prefix_hit_counter_after": 0,
+      "p95_ms": 42.60835995012758,
+      "raw_result": "/srv/qwen4-benchmark/runs/target-int8-formal-prefix-cache-off-20261210T040123Z-0bjvuO9V/candidate/frontier/o1024-c73.json",
+      "throughput_delta_pct": -0.39687320410105587,
+      "mean_latency_delta_ms": 0.07590350145693847
+    }
+  },
+  "runtime": {
+    "control": {
+      "model_memory_gib": 37.9,
+      "definition_to_weights_s": 33.868022,
+      "kv_cache_memory_gib": 49.23,
+      "kv_cache_tokens": 6441572,
+      "process_exited": true,
+      "dispatch": []
+    },
+    "candidate": {
+      "model_memory_gib": 38.39,
+      "definition_to_weights_s": 39.508867,
+      "kv_cache_memory_gib": 48.74,
+      "kv_cache_tokens": 6364273,
+      "process_exited": true,
+      "dispatch": [
+        "2026-12-10T04:17:07.838485093Z RSI Qwen4 target INT8 selected for 292 rows"
+      ]
+    }
+  },
+  "diagnostic_audit": "reports/target-int8-service-audit.json",
+  "selected_for_next_round": "control",
+  "selection_reason": "Decode 吞吐下降 0.40%，TPOT 增加 0.08 ms，模型需要额外 0.49 GiB 显存。保留 R36。"
+}
