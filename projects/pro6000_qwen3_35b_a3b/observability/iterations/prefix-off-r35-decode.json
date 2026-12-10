@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r35-decode",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 4,
+  "recorded_at": "2026-12-09T09:33:47.724286+00:00",
+  "title": "MTP 词表两阶段筛选 · Decode",
+  "summary": "MTP 草稿词表先用 INT8 与 BF16 校正筛选候选，再用原 BF16 权重重算。吞吐 2,456.15 → 2,452.80 token/s（-0.14%）。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1,024，C73，730 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2452.7970275571447,
+    "throughput_tok_s": 2452.7970275571447,
+    "tpot_ms": 27.784708281143406
+  },
+  "decision": "平均 TPOT 27.78 ms，30 ms 门限达标。后续沿用 R34。",
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。服务同批校验覆盖 80 行 CUDA Graph，73 行的逐项一致性来自独立回放。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-shortlist-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-shortlist-service-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-sparse-capacity16k.json"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r37-decode",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 6,
+  "recorded_at": "2026-12-10T02:02:48.554045+00:00",
+  "title": "HC 访存调整 · Decode",
+  "summary": "为 HC 残差采用流式写，含共享专家时对归一化输出使用 .cg 缓存提示。吞吐 2,433.92 → 2,432.60 token/s（-0.05%）。",
+  "status": "not_promoted",
+  "workload": "Decode 8,192→1,024，C73，730 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2432.6005783630403,
+    "throughput_tok_s": 2432.6005783630403,
+    "tpot_ms": 28.056371113617452
+  },
+  "decision": "平均 TPOT 28.06 ms，30 ms 门限达标。后续沿用 R36。",
+  "change_refs": [
+    "gemm-split-k-schedule-validation"
+  ],
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。独立 eager 校验覆盖 8,192 和 16,384 行及两种共享专家输入；正式配对使用 CUDA Graph。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-cache-policy-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-cache-policy-service-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-cache-counters.json"
+  ]
+}

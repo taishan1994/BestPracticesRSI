@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "gemm-split-k-schedule-validation",
+  "recorded_at": "2026-12-10T01:28:55.405261+00:00",
+  "title": "分块调度核对 GEMM 实际归约路径",
+  "summary": "把库实际选择的 GEMM 分块、Split-K、归约方式和多流图重放证据纳入算子模板。",
+  "rationale": "Qwen4 Prefill 的 HC 分块改变了 cuBLASLt 的累加路径。固定整批归约后恢复逐元素一致，串行和双流的收益随之改变。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "source_project": "projects/pro6000_qwen3_35b_a3b",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-projection-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-pinned-lt.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-parallel-lt.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-matched-parallel.json"
+  ],
+  "validation": "同一张 RTX PRO 6000 SE 上比较两个 HC 路径和两档行数。固定归约后核对残差、block input 和注入 logits 的逐元素一致性，并计量串行与双流图重放。"
+}

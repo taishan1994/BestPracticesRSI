@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "r41-lil-baseline",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "recorded_at": "2026-12-10T07:09:08.363941+00:00",
+  "round": 12,
+  "title": "Local Inference Lab 对照实测 · 基线",
+  "status": "baseline",
+  "baseline_id": null,
+  "comparison_key": "r41-lil-baseline-comparison",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/r41-lil-baseline-comparison.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/r41-lil-baseline-comparison.json"
+  ],
+  "workload": "B3@1 · 冷 Prefill 32K/128K，持续 Decode 0/64K/128K × C1/8/16，前缀缓存关闭",
+  "summary": "基线完成 2 档冷 Prefill 和 9 格持续 Decode，6 格符合指定并发口径。",
+  "limitations": "单卡每格一轮。有 4 个测试条件至少一侧受限或未通过，本轮原始数据包含实际并发、错误数和采样数。",
+  "metrics": {},
+  "decision": "逐格对照吞吐、时延和实际并发，完整矩阵见报告。"
+}

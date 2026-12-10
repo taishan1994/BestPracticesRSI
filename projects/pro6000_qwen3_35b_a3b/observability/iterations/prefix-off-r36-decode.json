@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r36-decode",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 5,
+  "recorded_at": "2026-12-09T10:05:28.671463+00:00",
+  "title": "MTP 输入量化融合 · Decode",
+  "summary": "融合 MTP 输入拆列、INT8 量化和范数计算，再进行词表筛选与 BF16 重算。吞吐 2,442.34 → 2,465.06 token/s（+0.93%）。",
+  "status": "observed",
+  "workload": "Decode 8,192→1,024，C73，730 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "output_tok_s_per_gpu": 2465.061600000173,
+    "throughput_tok_s": 2465.061600000173,
+    "tpot_ms": 27.640247398201964
+  },
+  "decision": "平均 TPOT 27.64 ms，30 ms 门限达标。纳入后续关缓存配方。",
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。服务同批校验覆盖 80 行 CUDA Graph，73 行的逐项一致性来自独立回放。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-fused-input-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-fused-input-service-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/mtp-int8-fused-activation-probe.json"
+  ]
+}

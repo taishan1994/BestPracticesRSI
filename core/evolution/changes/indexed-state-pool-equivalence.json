@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "indexed-state-pool-equivalence",
+  "recorded_at": "2026-12-10T02:21:10.753507+00:00",
+  "title": "状态池回放核对调度证明和上下文并行分派",
+  "summary": "将全冷、全热、混合状态以及原地写回和连续分块纳入状态池回放，并记录库的实际计算路径。",
+  "rationale": "Qwen4 GDN 改用独立读写槽后关闭了上下文并行。短批次仍匹配，长单序列的状态和输出发生变化。全冷路径可以保留自动分派。",
+  "status": "implemented",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "source_project": "projects/pro6000_qwen3_35b_a3b",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md"
+  ],
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-prefill-gather-fp32.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-prefill-indexed-pool.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/gdn-prefill-state-service-audit.json"
+  ],
+  "validation": "同一 GPU 对照四组全冷和四组混合状态。独立服务审计覆盖 8,192、16,384 行全冷路径，以及 32,768 token 请求内的有状态分块。"
+}

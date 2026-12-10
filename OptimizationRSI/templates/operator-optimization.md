@@ -35,6 +35,12 @@
 
 GEMM 的 β=0 专用路径可用预填 NaN 的输出缓冲区检查旧数据是否参与计算。捕获前准备好分块对应的内核对象，保留到图重放结束。在真实权重上分别核对稳态和大批次形状，再按服务里的实际形状派发。 [Qwen4 QKVZ 分块](../../projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-bf16-cutile-tiles.json)
 
+分块改变 GEMM 输入形状时，可记录库实际选择的分块、Split-K 数和归约方式。在相同输入上锁定原归约路径，分别比较数值误差与调度收益。用 CUDA Graph 比较多流时，给各流独立暂存区，通过事件接合，并记录整段耗时。 [Qwen4 HC 同归约回放](../../projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-parallel-lt.json)
+
+优化索引状态池时，先比较整条收集、内核和写回路径。覆盖全冷、全热和混合槽，以及原地写回和连续分块。分别记录库在每种入参下实际选择的计算路径。跳过初始状态时，用调度元数据证明状态为空，并在独立审计中与设备掩码和最终状态核对。 [Qwen4 GDN 状态池回放](../../projects/pro6000_qwen3_35b_a3b/reports/gdn-prefill-indexed-pool.json)
+
+涉及 JIT 内核时，可用启动日志核对代表形状、数据类型和算法分派对应的编译是否在正式窗口前完成。若有新特化在测量中触发，保留原计分窗口，并将编译时段与首批、后续请求的延迟对照。 [Qwen4 GDN 首次编译案例](../../projects/pro6000_qwen3_35b_a3b/reports/r38-gdn-prefill-state-after.md)
+
 筛选重复执行的投影时，记录同权重热缓存、驱逐缓存及多层权重轮换三种计时。轮换使用不同层的实际权重，逐层对照输出，保留独立投影和端到端吞吐的各自结果。 [Qwen4 30 层轮换回放](../../projects/pro6000_qwen3_35b_a3b/reports/gdn-qkvz-bf16-layer-cycle.json)
 
 对分页稀疏核的访存候选，记录页表、真实步长和索引顺序。回放可用合成数值复现访问地址，记录哪些数据来自服务及哪些是合成的。若想在相邻查询之间共享 tile，分别统计选择集合的重合和同槽位重合。 [Qwen4 QSA 路由回放](../../projects/pro6000_qwen3_35b_a3b/reports/qsa-cake-sm120-captured-route-locality.json)

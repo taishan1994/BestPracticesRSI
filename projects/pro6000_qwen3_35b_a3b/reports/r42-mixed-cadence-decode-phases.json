@@ -1,0 +1,783 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/mixed-decode-cadence-formal-prefix-cache-off-20261210T054157Z-OGvVAVcp",
+  "control": {
+    "requests": 730,
+    "duration_s": 304.48453103983775,
+    "first_wave_requests": 73,
+    "first_wave": {
+      "ttft_ms": 9486.638554346378,
+      "tpot_ms": 28.990661394701863
+    },
+    "later_requests": 657,
+    "later": {
+      "ttft_ms": 535.850167716747,
+      "tpot_ms": 27.66354192730952
+    },
+    "acceptance": {
+      "window_start_utc": "2026-12-10T05:47:06.065266+00:00",
+      "window_end_utc": "2026-12-10T05:52:10.549797+00:00",
+      "window_source": "result_mtime_estimate",
+      "interior_intervals": 28,
+      "accepted": 454758,
+      "drafted": 706116,
+      "verified": 706116,
+      "acceptance_rate_pct": 64.4027326954778
+    }
+  },
+  "candidate": {
+    "requests": 730,
+    "duration_s": 306.5961502729915,
+    "first_wave_requests": 73,
+    "first_wave": {
+      "ttft_ms": 9482.2955467381,
+      "tpot_ms": 29.346881726124337
+    },
+    "later_requests": 657,
+    "later": {
+      "ttft_ms": 567.2971399726355,
+      "tpot_ms": 27.77927350467188
+    },
+    "acceptance": {
+      "window_start_utc": "2026-12-10T05:57:24.025609+00:00",
+      "window_end_utc": "2026-12-10T06:02:30.621760+00:00",
+      "window_source": "result_mtime_estimate",
+      "interior_intervals": 29,
+      "accepted": 470244,
+      "drafted": 734943,
+      "verified": 734943,
+      "acceptance_rate_pct": 63.98373751433785
+    }
+  },
+  "matched_request_deltas": {
+    "first_wave": {
+      "ttft_ms": {
+        "median_candidate_minus_control_ms": 40.50640342757106,
+        "p95_candidate_minus_control_ms": 3744.7440731339157,
+        "candidate_faster_requests": 35,
+        "requests": 73
+      },
+      "tpot_ms": {
+        "median_candidate_minus_control_ms": 0.7057873334622755,
+        "p95_candidate_minus_control_ms": 18.50786284185793,
+        "candidate_faster_requests": 30,
+        "requests": 73
+      }
+    },
+    "later": {
+      "ttft_ms": {
+        "median_candidate_minus_control_ms": 3.779242280870676,
+        "p95_candidate_minus_control_ms": 578.6580028943717,
+        "candidate_faster_requests": 302,
+        "requests": 657
+      },
+      "tpot_ms": {
+        "median_candidate_minus_control_ms": 0.004585637990476954,
+        "p95_candidate_minus_control_ms": 17.986757708995633,
+        "candidate_faster_requests": 328,
+        "requests": 657
+      }
+    }
+  },
+  "decode_cadence_steps": [
+    {
+      "step": 432,
+      "ready_decode_requests": 37,
+      "offset_s": 9.271087
+    },
+    {
+      "step": 436,
+      "ready_decode_requests": 43,
+      "offset_s": 10.744476
+    },
+    {
+      "step": 440,
+      "ready_decode_requests": 49,
+      "offset_s": 12.221553
+    },
+    {
+      "step": 444,
+      "ready_decode_requests": 55,
+      "offset_s": 13.705901
+    },
+    {
+      "step": 448,
+      "ready_decode_requests": 61,
+      "offset_s": 15.193555
+    },
+    {
+      "step": 452,
+      "ready_decode_requests": 67,
+      "offset_s": 16.686271
+    },
+    {
+      "step": 672,
+      "ready_decode_requests": 71,
+      "offset_s": 26.96267
+    },
+    {
+      "step": 684,
+      "ready_decode_requests": 68,
+      "offset_s": 29.708083
+    },
+    {
+      "step": 688,
+      "ready_decode_requests": 70,
+      "offset_s": 30.99575
+    },
+    {
+      "step": 696,
+      "ready_decode_requests": 70,
+      "offset_s": 32.575126
+    },
+    {
+      "step": 700,
+      "ready_decode_requests": 69,
+      "offset_s": 33.211325
+    },
+    {
+      "step": 704,
+      "ready_decode_requests": 70,
+      "offset_s": 34.440262
+    },
+    {
+      "step": 740,
+      "ready_decode_requests": 72,
+      "offset_s": 37.607322
+    },
+    {
+      "step": 748,
+      "ready_decode_requests": 72,
+      "offset_s": 38.374644
+    },
+    {
+      "step": 752,
+      "ready_decode_requests": 71,
+      "offset_s": 38.767323
+    },
+    {
+      "step": 776,
+      "ready_decode_requests": 71,
+      "offset_s": 40.167229
+    },
+    {
+      "step": 788,
+      "ready_decode_requests": 71,
+      "offset_s": 41.254041
+    },
+    {
+      "step": 796,
+      "ready_decode_requests": 71,
+      "offset_s": 42.121106
+    },
+    {
+      "step": 836,
+      "ready_decode_requests": 72,
+      "offset_s": 44.338486
+    },
+    {
+      "step": 840,
+      "ready_decode_requests": 71,
+      "offset_s": 44.722158
+    },
+    {
+      "step": 860,
+      "ready_decode_requests": 72,
+      "offset_s": 47.160448
+    },
+    {
+      "step": 872,
+      "ready_decode_requests": 72,
+      "offset_s": 47.810886
+    },
+    {
+      "step": 912,
+      "ready_decode_requests": 71,
+      "offset_s": 50.020041
+    },
+    {
+      "step": 936,
+      "ready_decode_requests": 70,
+      "offset_s": 51.858203
+    },
+    {
+      "step": 940,
+      "ready_decode_requests": 68,
+      "offset_s": 52.628696
+    },
+    {
+      "step": 968,
+      "ready_decode_requests": 70,
+      "offset_s": 56.972863
+    },
+    {
+      "step": 972,
+      "ready_decode_requests": 70,
+      "offset_s": 57.838227
+    },
+    {
+      "step": 1028,
+      "ready_decode_requests": 72,
+      "offset_s": 62.428786
+    },
+    {
+      "step": 1076,
+      "ready_decode_requests": 72,
+      "offset_s": 65.793643
+    },
+    {
+      "step": 1152,
+      "ready_decode_requests": 72,
+      "offset_s": 70.552831
+    },
+    {
+      "step": 1164,
+      "ready_decode_requests": 72,
+      "offset_s": 71.450227
+    },
+    {
+      "step": 1176,
+      "ready_decode_requests": 72,
+      "offset_s": 72.339712
+    },
+    {
+      "step": 1196,
+      "ready_decode_requests": 71,
+      "offset_s": 73.877108
+    },
+    {
+      "step": 1204,
+      "ready_decode_requests": 69,
+      "offset_s": 75.106622
+    },
+    {
+      "step": 1216,
+      "ready_decode_requests": 72,
+      "offset_s": 77.029745
+    },
+    {
+      "step": 1264,
+      "ready_decode_requests": 72,
+      "offset_s": 80.849223
+    },
+    {
+      "step": 1272,
+      "ready_decode_requests": 72,
+      "offset_s": 81.374463
+    },
+    {
+      "step": 1276,
+      "ready_decode_requests": 72,
+      "offset_s": 81.984167
+    },
+    {
+      "step": 1300,
+      "ready_decode_requests": 72,
+      "offset_s": 84.020029
+    },
+    {
+      "step": 1320,
+      "ready_decode_requests": 70,
+      "offset_s": 85.819954
+    },
+    {
+      "step": 1348,
+      "ready_decode_requests": 71,
+      "offset_s": 87.875205
+    },
+    {
+      "step": 1440,
+      "ready_decode_requests": 72,
+      "offset_s": 94.945802
+    },
+    {
+      "step": 1444,
+      "ready_decode_requests": 72,
+      "offset_s": 95.321486
+    },
+    {
+      "step": 1460,
+      "ready_decode_requests": 72,
+      "offset_s": 97.524291
+    },
+    {
+      "step": 1464,
+      "ready_decode_requests": 72,
+      "offset_s": 97.907266
+    },
+    {
+      "step": 1468,
+      "ready_decode_requests": 70,
+      "offset_s": 98.284977
+    },
+    {
+      "step": 1472,
+      "ready_decode_requests": 72,
+      "offset_s": 99.12582
+    },
+    {
+      "step": 1484,
+      "ready_decode_requests": 70,
+      "offset_s": 100.007622
+    },
+    {
+      "step": 1592,
+      "ready_decode_requests": 72,
+      "offset_s": 108.79724
+    },
+    {
+      "step": 1600,
+      "ready_decode_requests": 72,
+      "offset_s": 109.31323
+    },
+    {
+      "step": 1668,
+      "ready_decode_requests": 72,
+      "offset_s": 114.140222
+    },
+    {
+      "step": 1712,
+      "ready_decode_requests": 70,
+      "offset_s": 117.02813
+    },
+    {
+      "step": 1720,
+      "ready_decode_requests": 72,
+      "offset_s": 118.163365
+    },
+    {
+      "step": 1736,
+      "ready_decode_requests": 72,
+      "offset_s": 119.918224
+    },
+    {
+      "step": 1780,
+      "ready_decode_requests": 72,
+      "offset_s": 123.167728
+    },
+    {
+      "step": 1788,
+      "ready_decode_requests": 70,
+      "offset_s": 123.916583
+    },
+    {
+      "step": 1796,
+      "ready_decode_requests": 71,
+      "offset_s": 124.943355
+    },
+    {
+      "step": 1812,
+      "ready_decode_requests": 72,
+      "offset_s": 126.499464
+    },
+    {
+      "step": 1848,
+      "ready_decode_requests": 72,
+      "offset_s": 129.686945
+    },
+    {
+      "step": 1864,
+      "ready_decode_requests": 72,
+      "offset_s": 130.497728
+    },
+    {
+      "step": 1900,
+      "ready_decode_requests": 72,
+      "offset_s": 132.970465
+    },
+    {
+      "step": 1904,
+      "ready_decode_requests": 71,
+      "offset_s": 133.349033
+    },
+    {
+      "step": 1916,
+      "ready_decode_requests": 72,
+      "offset_s": 134.269919
+    },
+    {
+      "step": 1944,
+      "ready_decode_requests": 72,
+      "offset_s": 136.720162
+    },
+    {
+      "step": 1972,
+      "ready_decode_requests": 71,
+      "offset_s": 139.37351
+    },
+    {
+      "step": 1976,
+      "ready_decode_requests": 72,
+      "offset_s": 139.789108
+    },
+    {
+      "step": 1980,
+      "ready_decode_requests": 71,
+      "offset_s": 140.167531
+    },
+    {
+      "step": 2004,
+      "ready_decode_requests": 70,
+      "offset_s": 142.125428
+    },
+    {
+      "step": 2040,
+      "ready_decode_requests": 70,
+      "offset_s": 144.604322
+    },
+    {
+      "step": 2048,
+      "ready_decode_requests": 71,
+      "offset_s": 145.488522
+    },
+    {
+      "step": 2056,
+      "ready_decode_requests": 71,
+      "offset_s": 146.481738
+    },
+    {
+      "step": 2088,
+      "ready_decode_requests": 70,
+      "offset_s": 149.764277
+    },
+    {
+      "step": 2108,
+      "ready_decode_requests": 72,
+      "offset_s": 151.688144
+    },
+    {
+      "step": 2120,
+      "ready_decode_requests": 70,
+      "offset_s": 152.49823
+    },
+    {
+      "step": 2136,
+      "ready_decode_requests": 71,
+      "offset_s": 154.171107
+    },
+    {
+      "step": 2156,
+      "ready_decode_requests": 72,
+      "offset_s": 155.619581
+    },
+    {
+      "step": 2184,
+      "ready_decode_requests": 71,
+      "offset_s": 158.024455
+    },
+    {
+      "step": 2192,
+      "ready_decode_requests": 72,
+      "offset_s": 158.83878
+    },
+    {
+      "step": 2200,
+      "ready_decode_requests": 72,
+      "offset_s": 159.600047
+    },
+    {
+      "step": 2268,
+      "ready_decode_requests": 72,
+      "offset_s": 164.644825
+    },
+    {
+      "step": 2352,
+      "ready_decode_requests": 71,
+      "offset_s": 173.686345
+    },
+    {
+      "step": 2368,
+      "ready_decode_requests": 72,
+      "offset_s": 174.578901
+    },
+    {
+      "step": 2380,
+      "ready_decode_requests": 72,
+      "offset_s": 175.233133
+    },
+    {
+      "step": 2388,
+      "ready_decode_requests": 72,
+      "offset_s": 175.986901
+    },
+    {
+      "step": 2468,
+      "ready_decode_requests": 72,
+      "offset_s": 182.137988
+    },
+    {
+      "step": 2516,
+      "ready_decode_requests": 71,
+      "offset_s": 185.46578
+    },
+    {
+      "step": 2596,
+      "ready_decode_requests": 71,
+      "offset_s": 191.819736
+    },
+    {
+      "step": 2600,
+      "ready_decode_requests": 72,
+      "offset_s": 192.661715
+    },
+    {
+      "step": 2604,
+      "ready_decode_requests": 70,
+      "offset_s": 193.185963
+    },
+    {
+      "step": 2640,
+      "ready_decode_requests": 72,
+      "offset_s": 195.990023
+    },
+    {
+      "step": 2660,
+      "ready_decode_requests": 71,
+      "offset_s": 197.305948
+    },
+    {
+      "step": 2672,
+      "ready_decode_requests": 72,
+      "offset_s": 198.062699
+    },
+    {
+      "step": 2684,
+      "ready_decode_requests": 72,
+      "offset_s": 198.954999
+    },
+    {
+      "step": 2708,
+      "ready_decode_requests": 70,
+      "offset_s": 200.958012
+    },
+    {
+      "step": 2716,
+      "ready_decode_requests": 72,
+      "offset_s": 202.439558
+    },
+    {
+      "step": 2736,
+      "ready_decode_requests": 71,
+      "offset_s": 203.756191
+    },
+    {
+      "step": 2740,
+      "ready_decode_requests": 72,
+      "offset_s": 204.234732
+    },
+    {
+      "step": 2812,
+      "ready_decode_requests": 72,
+      "offset_s": 209.659834
+    },
+    {
+      "step": 2816,
+      "ready_decode_requests": 72,
+      "offset_s": 210.277381
+    },
+    {
+      "step": 2824,
+      "ready_decode_requests": 69,
+      "offset_s": 210.809255
+    },
+    {
+      "step": 2844,
+      "ready_decode_requests": 69,
+      "offset_s": 213.843342
+    },
+    {
+      "step": 2852,
+      "ready_decode_requests": 71,
+      "offset_s": 214.862053
+    },
+    {
+      "step": 2864,
+      "ready_decode_requests": 70,
+      "offset_s": 216.02343
+    },
+    {
+      "step": 2880,
+      "ready_decode_requests": 72,
+      "offset_s": 218.039557
+    },
+    {
+      "step": 2904,
+      "ready_decode_requests": 72,
+      "offset_s": 219.38237
+    },
+    {
+      "step": 2920,
+      "ready_decode_requests": 72,
+      "offset_s": 220.444053
+    },
+    {
+      "step": 2972,
+      "ready_decode_requests": 71,
+      "offset_s": 224.357086
+    },
+    {
+      "step": 2996,
+      "ready_decode_requests": 71,
+      "offset_s": 225.945549
+    },
+    {
+      "step": 3016,
+      "ready_decode_requests": 72,
+      "offset_s": 227.720435
+    },
+    {
+      "step": 3028,
+      "ready_decode_requests": 72,
+      "offset_s": 229.137414
+    },
+    {
+      "step": 3088,
+      "ready_decode_requests": 72,
+      "offset_s": 234.14017
+    },
+    {
+      "step": 3104,
+      "ready_decode_requests": 70,
+      "offset_s": 236.339679
+    },
+    {
+      "step": 3116,
+      "ready_decode_requests": 70,
+      "offset_s": 237.88513
+    },
+    {
+      "step": 3156,
+      "ready_decode_requests": 71,
+      "offset_s": 240.842681
+    },
+    {
+      "step": 3168,
+      "ready_decode_requests": 72,
+      "offset_s": 241.757511
+    },
+    {
+      "step": 3172,
+      "ready_decode_requests": 72,
+      "offset_s": 242.366791
+    },
+    {
+      "step": 3184,
+      "ready_decode_requests": 72,
+      "offset_s": 243.511503
+    },
+    {
+      "step": 3188,
+      "ready_decode_requests": 71,
+      "offset_s": 243.893829
+    },
+    {
+      "step": 3216,
+      "ready_decode_requests": 70,
+      "offset_s": 246.302524
+    },
+    {
+      "step": 3224,
+      "ready_decode_requests": 72,
+      "offset_s": 247.322741
+    },
+    {
+      "step": 3232,
+      "ready_decode_requests": 71,
+      "offset_s": 248.319761
+    },
+    {
+      "step": 3256,
+      "ready_decode_requests": 69,
+      "offset_s": 250.131117
+    },
+    {
+      "step": 3316,
+      "ready_decode_requests": 72,
+      "offset_s": 254.193844
+    },
+    {
+      "step": 3324,
+      "ready_decode_requests": 72,
+      "offset_s": 254.961167
+    },
+    {
+      "step": 3360,
+      "ready_decode_requests": 72,
+      "offset_s": 257.447927
+    },
+    {
+      "step": 3372,
+      "ready_decode_requests": 72,
+      "offset_s": 258.828769
+    },
+    {
+      "step": 3380,
+      "ready_decode_requests": 72,
+      "offset_s": 259.351453
+    },
+    {
+      "step": 3416,
+      "ready_decode_requests": 72,
+      "offset_s": 261.352848
+    },
+    {
+      "step": 3436,
+      "ready_decode_requests": 71,
+      "offset_s": 262.547881
+    },
+    {
+      "step": 3452,
+      "ready_decode_requests": 72,
+      "offset_s": 264.065878
+    },
+    {
+      "step": 3488,
+      "ready_decode_requests": 70,
+      "offset_s": 266.769703
+    },
+    {
+      "step": 3492,
+      "ready_decode_requests": 72,
+      "offset_s": 267.638456
+    },
+    {
+      "step": 3556,
+      "ready_decode_requests": 72,
+      "offset_s": 273.009645
+    },
+    {
+      "step": 3560,
+      "ready_decode_requests": 70,
+      "offset_s": 273.531403
+    },
+    {
+      "step": 3624,
+      "ready_decode_requests": 71,
+      "offset_s": 279.717338
+    },
+    {
+      "step": 3644,
+      "ready_decode_requests": 72,
+      "offset_s": 282.82815
+    },
+    {
+      "step": 3688,
+      "ready_decode_requests": 72,
+      "offset_s": 286.025028
+    },
+    {
+      "step": 3700,
+      "ready_decode_requests": 71,
+      "offset_s": 286.829164
+    },
+    {
+      "step": 3716,
+      "ready_decode_requests": 71,
+      "offset_s": 288.352663
+    },
+    {
+      "step": 3776,
+      "ready_decode_requests": 70,
+      "offset_s": 292.641229
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "r41-agentx-baseline",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "recorded_at": "2026-12-10T07:49:23.438567+00:00",
+  "round": 12,
+  "title": "AgentX 对照实测 · 基线",
+  "status": "baseline",
+  "baseline_id": null,
+  "comparison_key": "r41-agentx-baseline-comparison",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/r41-agentx-baseline-comparison.md",
+    "projects/pro6000_qwen3_35b_a3b/reports/r41-agentx-baseline-comparison.json"
+  ],
+  "workload": "B4@1 · AgentX C20，900 秒，种子 42，393 条轨迹，前缀缓存开启",
+  "summary": "基线输出 663.28 token/s/GPU，平均 TTFT 795.41 ms，平均 TPOT 16.27 ms。",
+  "limitations": "单卡只测 C20。缓存计数由客户端运行前后采样，覆盖预热、正式窗口与排空。",
+  "decision": "均值 SLA 达标，门限为 TTFT ≤ 10 秒、TPOT ≤ 50 ms。",
+  "metrics": {
+    "throughput_tok_s": 663.278082599969,
+    "output_tok_s_per_gpu": 663.278082599969,
+    "ttft_ms": 795.4144217815126,
+    "tpot_ms": 16.26569385451601
+  }
+}

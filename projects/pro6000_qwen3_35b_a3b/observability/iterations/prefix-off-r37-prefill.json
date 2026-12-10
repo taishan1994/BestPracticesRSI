@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "prefix-off-r37-prefill",
+  "project": "projects/pro6000_qwen3_35b_a3b",
+  "round": 6,
+  "recorded_at": "2026-12-10T02:02:48.554045+00:00",
+  "title": "HC 访存调整 · Prefill",
+  "summary": "为 HC 残差采用流式写，含共享专家时对归一化输出使用 .cg 缓存提示。吞吐 36,171.77 → 36,250.61 token/s（+0.22%）。",
+  "status": "not_promoted",
+  "workload": "Prefill 8,192→1，C8，80 条请求，种子 1021，关闭前缀缓存。",
+  "metrics": {
+    "input_tok_s_per_gpu": 36250.61062954889,
+    "throughput_tok_s": 36250.61062954889,
+    "ttft_ms": 1743.9018189150374
+  },
+  "decision": "平均 TTFT 1,743.90 ms，2,000 ms 门限达标。后续沿用 R36。",
+  "change_refs": [
+    "gemm-split-k-schedule-validation"
+  ],
+  "limitations": "同一物理 GPU 2 上每侧每场景各一次。独立 eager 校验覆盖 8,192 和 16,384 行及两种共享专家输入；正式配对使用 CUDA Graph。",
+  "evidence": [
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-cache-policy-service.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-cache-policy-service-audit.json",
+    "projects/pro6000_qwen3_35b_a3b/reports/hc-prefill-cache-counters.json"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/hc-cache-policy-audit-prefix-cache-off-20261210T013443Z-ZLRZNhRr",
+  "prefix_caching_enabled": false,
+  "mode": "eager same-batch comparison",
+  "matched_tensors": [
+    "residual",
+    "normalized"
+  ],
+  "request_workload": {
+    "exact_requests": 8,
+    "input_tokens": 8192,
+    "output_tokens": 1,
+    "cache_hits": 0
+  },
+  "dispatch": [
+    "2026-12-10T01:40:23.009024224Z RSI HC cache policy matched rows=16384 shared=False",
+    "2026-12-10T01:40:25.527815241Z RSI HC cache policy matched rows=16384 shared=True",
+    "2026-12-10T01:41:50.636300042Z RSI HC cache policy matched rows=8192 shared=False",
+    "2026-12-10T01:41:50.647047682Z RSI HC cache policy matched rows=8192 shared=True"
+  ],
+  "smoke": "API, chat, reasoning, tool calling, and image smoke passed",
+  "overlay": {
+    "/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/nvidia/ops/hc.py": "/srv/qwen4-benchmark/runs/hc-cache-policy-service-Qhi7gWfn/hc.py"
+  },
+  "overlay_hashes": {
+    "hc.py": "c0083fe96cf145f6b2cac280d2e1465289431518adf3d73782e21f2bd8fc1fdc",
+    "patch-hc-combine-cache-policy.py": "f870562a174ef73633f98bb1825990d8c9e2e7ec4cbbabc6ec0b9a51c5ecff84",
+    "compare-prefix-cache-off-pair.py": "8ff38e22260fff4dbcaec82d25f2dd73de4d701c5df98c55b6f0650f405df285",
+    "validate-hc-cache-policy.sh": "d8938ca2affe576aa13d8a32e12984643d4a12cac0f5939264c50b1dc43bd5c6"
+  },
+  "raw": {
+    "workload": "/srv/qwen4-benchmark/runs/hc-cache-policy-audit-prefix-cache-off-20261210T013443Z-ZLRZNhRr/workload.log",
+    "service": "/srv/qwen4-benchmark/runs/hc-cache-policy-audit-prefix-cache-off-20261210T013443Z-ZLRZNhRr/service.log",
+    "cache_config": "/srv/qwen4-benchmark/runs/hc-cache-policy-audit-prefix-cache-off-20261210T013443Z-ZLRZNhRr/cache-config.prom"
+  }
+}

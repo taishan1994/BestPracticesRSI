@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B · RTX PRO 6000 SE 单卡
 
+**2026-12-10 结项。** 固定 8K 优化轨迹从 R0 到入选的 R41，两个 SLA 达标测点的 Prefill 和 Decode 吞吐分别提高 10.73% 和 48.99%。关缓存同并发对照的增益分别为 1.98% 和 4.43%。相对原始 R0，Local Inference Lab 的合格 Decode 格子提升 10.35%–28.40%，开启前缀缓存的 AgentX C20 输出吞吐提升 15.59%。[结项归档与完整对照](reports/closeout-20261210.md)
+
 本项目在 GPU 0 部署 Qwen4-35B-A3B FP8，使用 vLLM、TP1、NVFP4 KV 和 MTP3。[基准部署与复现步骤](configs/reproduction-recipe.md)
 
 | 固定长度负载 | 实测配方 | 实测结果 |

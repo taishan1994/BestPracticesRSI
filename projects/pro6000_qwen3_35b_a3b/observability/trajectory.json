@@ -38,7 +38,15 @@
     "关缓存基线",
     "R32",
     "R33",
-    "R34"
+    "R34",
+    "R35",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "R42"
   ],
   "tracks": [
     {
@@ -230,6 +238,46 @@
           "id": "prefix-off-r34-prefill",
           "label": "C8",
           "operation": "在 131,072 行批次融合 MoE 门控与 FP8 块量化"
+        },
+        {
+          "id": "prefix-off-r35-prefill",
+          "label": "词表筛选",
+          "operation": "MTP 草稿词表先用 INT8 与 BF16 校正筛选候选，再用原 BF16 权重重算"
+        },
+        {
+          "id": "prefix-off-r36-prefill",
+          "label": "输入量化融合",
+          "operation": "融合 MTP 输入拆列、INT8 量化和范数计算，再进行词表筛选与 BF16 重算"
+        },
+        {
+          "id": "prefix-off-r37-prefill",
+          "label": "HC 访存",
+          "operation": "为 HC 残差采用流式写，含共享专家时对归一化输出使用 .cg 缓存提示"
+        },
+        {
+          "id": "prefix-off-r38-prefill",
+          "label": "GDN 状态",
+          "operation": "全冷 GDN 批次直接写回 BF16 状态池，有历史状态时直接收集为 FP32"
+        },
+        {
+          "id": "prefix-off-r39-prefill",
+          "label": "启动预热",
+          "operation": "启动预热 GDN 冷状态直写的非上下文并行内核，沿用 R38 状态路径"
+        },
+        {
+          "id": "prefix-off-r40-prefill",
+          "label": "主模型词表",
+          "operation": "对大批次贪心验证启用 INT8 区间筛选，用原 BF16 权重精算，再以 token ID 直接验收"
+        },
+        {
+          "id": "prefix-off-r41-prefill",
+          "label": "FP8 区间暂存",
+          "operation": "以 FP8 暂存词表区间上界，采用四级投影流水线，再按原 BF16 权重精算"
+        },
+        {
+          "id": "prefix-off-r42-prefill",
+          "label": "Decode 优先步",
+          "operation": "已有至少 32 条 Decode 请求可推进时，每四步最多插入一个 Decode 优先步"
         }
       ]
     },
@@ -417,6 +465,46 @@
           "id": "prefix-off-r34-decode",
           "label": "C73",
           "operation": "在 131,072 行批次融合 MoE 门控与 FP8 块量化"
+        },
+        {
+          "id": "prefix-off-r35-decode",
+          "label": "词表筛选",
+          "operation": "MTP 草稿词表先用 INT8 与 BF16 校正筛选候选，再用原 BF16 权重重算"
+        },
+        {
+          "id": "prefix-off-r36-decode",
+          "label": "输入量化融合",
+          "operation": "融合 MTP 输入拆列、INT8 量化和范数计算，再进行词表筛选与 BF16 重算"
+        },
+        {
+          "id": "prefix-off-r37-decode",
+          "label": "HC 访存",
+          "operation": "为 HC 残差采用流式写，含共享专家时对归一化输出使用 .cg 缓存提示"
+        },
+        {
+          "id": "prefix-off-r38-decode",
+          "label": "GDN 状态",
+          "operation": "全冷 GDN 批次直接写回 BF16 状态池，有历史状态时直接收集为 FP32"
+        },
+        {
+          "id": "prefix-off-r39-decode",
+          "label": "启动预热",
+          "operation": "启动预热 GDN 冷状态直写的非上下文并行内核，沿用 R38 状态路径"
+        },
+        {
+          "id": "prefix-off-r40-decode",
+          "label": "主模型词表",
+          "operation": "对大批次贪心验证启用 INT8 区间筛选，用原 BF16 权重精算，再以 token ID 直接验收"
+        },
+        {
+          "id": "prefix-off-r41-decode",
+          "label": "FP8 区间暂存",
+          "operation": "以 FP8 暂存词表区间上界，采用四级投影流水线，再按原 BF16 权重精算"
+        },
+        {
+          "id": "prefix-off-r42-decode",
+          "label": "Decode 优先步",
+          "operation": "已有至少 32 条 Decode 请求可推进时，每四步最多插入一个 Decode 优先步"
         }
       ]
     }

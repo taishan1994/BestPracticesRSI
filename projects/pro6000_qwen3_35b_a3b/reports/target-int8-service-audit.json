@@ -1,0 +1,37 @@
+{
+  "run": "/srv/qwen4-benchmark/runs/target-int8-audit-prefix-cache-off-20261210T035520Z-42YpYAzW",
+  "prefix_cache_enabled": false,
+  "workload": [
+    {
+      "requests": 73,
+      "prompt_tokens": 8192,
+      "generated_tokens": 14016,
+      "concurrency": 73,
+      "independent_prefill_tokens": null
+    },
+    {
+      "requests": 80,
+      "prompt_tokens": 8192,
+      "generated_tokens": 15360,
+      "concurrency": 80,
+      "independent_prefill_tokens": null
+    }
+  ],
+  "dispatch": [
+    "2026-12-10T04:00:31.336573750Z RSI Qwen4 target INT8 same-batch audited for 292 rows",
+    "2026-12-10T04:00:54.940418651Z RSI Qwen4 target INT8 same-batch audited for 320 rows"
+  ],
+  "mounts": {
+    "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py": "/srv/qwen4-benchmark/runs/target-int8-overlay-eTvvlOgH/model_runner.py",
+    "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/rsi_target_greedy.py": "/srv/qwen4-benchmark/runs/target-int8-overlay-eTvvlOgH/rsi_target_greedy.py"
+  },
+  "overlay_sha256": [
+    "9fe932a856d65df6ce8d324e6370695a361792591f33db6379dd9f13292d3438  model_runner.py",
+    "7735061c3893b82594f483a954a7819e93e1349d1063c79ce0090265e809ea5d  rsi_target_greedy.py",
+    "e8b7bf3f4d89f34bb860b3ee466ab34886a5d8bcfaf3810e41a304cf64901e5b  columns.json",
+    "41b855c0fe6d436eb8a7b4c506b7feeecf32fcb11d75e7ff7d7a7c5f3deb728d  calibration.json",
+    "7254d58955477109fa6ecb6651ab1db6645d9c1d38ba41a600aef68d616bc6a9  validate-target-int8.sh"
+  ],
+  "gpu_uuid": "GPU-29d9cab2-0bcb-f320-3844-5613ebea94be",
+  "api_smoke_passed": true
+}
