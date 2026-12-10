@@ -36,6 +36,33 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn("tpot_ms", row["metrics"])
         self.assertNotIn("comparison_key", row)
 
+    def test_knowledge_usage_counts_records_with_an_explicit_application(self):
+        ref = "knowledge/methodologies/lesson.md"
+        source = self.root / ref
+        source.parent.mkdir(parents=True)
+        source.write_text("# A methodology\n", encoding="utf-8")
+        usage = {"ref": ref, "usage": "Used the independent reference to check the new kernel"}
+        self.write_record(dict(self.record, knowledge_refs=[ref]))
+        self.write_record(dict(self.record, id="r2", knowledge_refs=[ref], knowledge_uses=[usage]))
+        other_project = self.root / "projects/other"
+        other_project.mkdir()
+        self.write_record(dict(self.record, project="projects/other", id="r2",
+                               knowledge_uses=[dict(usage, usage="Used it to select the validation shapes")]))
+        with self.assertRaisesRegex(ValueError, "knowledge_uses"):
+            self.write_record(dict(self.record, id="invalid", knowledge_uses=[dict(usage, usage=" ")]))
+        with self.assertRaisesRegex(ValueError, "重复"):
+            self.write_record(dict(self.record, id="duplicate", knowledge_uses=[usage, usage]))
+
+        data = snapshot(self.root)
+        card = next(card for card in data["knowledge"] if card["id"] == ref)
+        self.assertEqual(card["usage_count"], 2)
+        self.assertEqual({use["uid"] for use in card["uses"]}, {"projects/test::r2", "projects/other::r2"})
+        self.assertEqual({use["usage"] for use in card["uses"]},
+                         {usage["usage"], "Used it to select the validation shapes"})
+        for row in data["iterations"]:
+            self.assertEqual(row["knowledge_refs"], [ref])
+        self.assertEqual(data["warnings"], [])
+
     def test_record_is_exclusive_and_no_temporary_file_remains(self):
         target = self.write_record()
         before = target.read_bytes()

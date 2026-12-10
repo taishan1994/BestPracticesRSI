@@ -65,14 +65,16 @@ select { padding: 5px 9px; max-width: min(100%, 370px); }
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 19px; flex-wrap: wrap; }
 .panel-heading p { margin-top: 4px; color: var(--muted); font-size: var(--small); }
 .count-tag { font-weight: 500; margin-left: 7px; }
-.chart { overflow-x: auto; padding: 0 15px; }
-.chart svg { display: block; width: 100%; min-width: 700px; max-height: 540px; }
-.chart:not(.chart-stacked) svg { height: clamp(205px, 23vw, 295px); }
-.chart-stacked svg { height: auto; }
+.chart { overflow-x: auto; }
+.chart:focus-visible { outline-offset: -3px; }
+.chart svg { display: block; }
+.chart-scroll-hint { padding: 0 19px 4px; color: var(--muted); }
 .chart-track-title, .chart-label, .chart-stage, .chart-value { font-family: var(--font); }
-.chart-track-title { font-size: 15px; font-weight: 700; fill: var(--ink); }
-.chart-label, .chart-stage { font-size: 13px; fill: var(--muted); }
-.chart-value { font-size: 14px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.chart-track-title { font-size: 18px; font-weight: 700; fill: var(--ink); }
+.chart-label, .chart-stage { font-size: 15px; fill: var(--muted); }
+.chart-value { font-size: 16px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.chart-axis rect { fill: var(--surface); }
+.chart-controls button[aria-pressed="true"] { background: var(--accent-tint); color: var(--accent); }
 .chart-gridline { stroke: #cdd9ea; }
 .chart-line { stroke: #356ad9; }
 .chart-point { cursor: pointer; fill: #597cae; stroke: white; stroke-width: 2px; }
@@ -115,6 +117,10 @@ tbody tr:hover { background: #f1f6ff; }
 .knowledge-card h3 { font-size: var(--heading); }
 .knowledge-card p, .knowledge-card footer { color: var(--muted); }
 .knowledge-card footer { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-top: auto; font-size: var(--small); }
+.usage-button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--accent-tint); color: var(--accent); font-weight: 650; }
+.usage-button:hover { border-color: var(--accent); }
+.knowledge-use-row { padding: 8px 0 12px; border-bottom: 1px solid var(--line); }
+.knowledge-use-note { margin-top: 5px; }
 #benchmark-guide { margin-top: 12px; }
 .profile-id { font-weight: 700; color: var(--accent) !important; }
 .git-grid { gap: 14px; border: 0; background: none; }
@@ -182,8 +188,7 @@ dialog::backdrop { background: #102342a6; }
   .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .stats article:nth-child(2) { border-right: 0; }
   .stats article:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .chart { padding-inline: 4px; }
-  .panel-heading, .chart-footer, .round-pagination { padding-inline: 12px; }
+  .panel-heading, .chart-scroll-hint, .chart-footer, .round-pagination { padding-inline: 12px; }
   th, td { padding-inline: 12px; }
   .table-scroll table { min-width: 680px; }
   .knowledge-grid, .git-grid { grid-template-columns: 1fr; }

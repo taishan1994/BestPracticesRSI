@@ -23,6 +23,7 @@ hardware:
   resource_limits: null
 workload:
   primary_scenario: null
+  benchmark_profile: null # 例如 B2@1；多套基准可用 YAML 列表
   matrix_ref: null       # 输入/输出长度、到达率或并发、缓存、预热与计时规则
   seeds: []
 acceptance:
@@ -43,6 +44,8 @@ budget:
 ```
 
 `matrix_ref` 和 `quality_spec_ref` 指向项目内 `benchmarks/` 和 `quality/` 下的文件。已有可用部署时，可额外提供配方路径、镜像 digest 和压测命令。已有本地基线时，填入运行 ID 并提供可追溯的配方与测量记录。
+
+任务指定「基准 1–4」时，从 [测试基准模块](../benchmarks/README.md) 选择对应版本，并在 `matrix_ref` 指向的项目文件中冻结实际命令、选定场景和运行参数。各基准按自己的负载和延迟口径分别验收。
 
 ## 2. 发送启动指令
 
@@ -67,6 +70,8 @@ budget:
 阅读 knowledge/methodologies/seis-self-evolving-inference-systems.md，每轮保存代码身份、父检查点、证据和恢复步骤，下一轮核对后继承。研究检查点与已确认最优分开；锁定评估版本，发现评测漏洞时独立修订并重跑基线与候选。
 新项目接入时先读 dashboard/DATA_GUIDE.md，按指南建立轮次记录与trajectory.json或chart-groups.json。统一轮次横轴、指标纵轴，逐点说明实际优化操作，完整展示Prefill/Decode，同配置测点归并并避免图过多。框架演进明确哪个项目推动了哪个框架的什么改变；同步核对场景筛选、分页、证据和实时/离线页面。修改Dashboard代码后主动重启本地服务并验证。
 每轮按 dashboard/templates/iteration.json 填写真实观测，通过 python -m dashboard record iteration --input <记录.json> 落盘；缺失指标填null，不把筛选观测标为已确认。经验引用knowledge路径，框架自身改动另按dashboard/templates/change.json记录原因、文件与验证，并从轮次引用变更ID。
+
+实际应用了经验、知识或方法论时，同时在 `knowledge_uses` 填写 `ref`（文档路径）与 `usage`（用于解决什么问题、具体怎么用）。未应用时留空。看板会自动统计使用次数并链接到项目和轮次，无需手动改计数。
 使用 python -m dashboard serve --port 8765 观察记录，或 python -m dashboard export 导出离线HTML。Dashboard只读，不会启动部署或自动接受候选。
 关键输入或目标机缺失时，在 reports/ 记录缺口和恢复条件。
 达到停止条件后生成最终报告、部署与回滚说明，再按框架规则归档和清理。
@@ -80,7 +85,7 @@ budget:
 | 建立对照 | 已有基线的实际环境、负载和指标口径须与任务卡一致。已有配方时直接本地实测。只有模型和硬件时，先调研并复现可执行配方。 | `configs/`、`runs/`、`reports/` |
 | 筛选候选 | 有可部署、通过质量门禁的配方后，针对实测瓶颈，每轮优先改一个因素。先做冒烟和短压测，记录失败和淘汰原因。 | `configs/`、`runs/` |
 | 确认收益 | 筛选通过后，用相同请求和资源与当前最优、锁定基线做配对测量。通过 SLA、质量、稳定性和收益门禁后更新对应场景的最优方案。没有合格基线时，首次达标结果只报告绝对指标。 | `runs/`、`reports/` |
-| 收尾归档 | 达成目标、预算用尽或达到停止条件后，汇总适用范围、已验证结果、重建与回滚步骤。先核验归档及引用，再清理可重建的缓存、临时文件和已有校验副本的重复产物。 | `reports/` 中的最终报告、发布清单和清理记录 |
+| 收尾归档 | 达成目标、预算用尽或达到停止条件后，汇总适用范围、已验证结果、重建与回滚步骤。按 [主流程分类与标签规则](../framework.md#44-跨项目的改进循环) 沉淀可复用经验。先核验归档及引用，再清理可重建的缓存、临时文件和已有校验副本的重复产物。 | `reports/` 中的最终报告、发布清单和清理记录，以及分类后的知识文档 |
 
 ### 自然结束负载的性能对照
 

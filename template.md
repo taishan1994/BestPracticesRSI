@@ -2,6 +2,8 @@
 
 这里记录的是使用这个仓库的模板prompt，可以发送给Codex、Claude Code等harness。
 
+指定测试方法时，可以写「使用基准 2，分别搜索 Prefill 和 Decode 的最大达标并发」。可选协议与复跑入口见 [测试基准模块](benchmarks/README.md)。
+
 ```
 任务说明：基于固定分块的1p1d部署方法，进一步使用BestPracticesRSI框架优化推理性能。
 任务目标：使用AgentX测试，固定seed，满足SLA：ttft<=10s，tpot<=50ms的情况下，优化并发，输入输出吞吐以及QPS。
