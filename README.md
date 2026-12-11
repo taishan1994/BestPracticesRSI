@@ -1,4 +1,4 @@
-# BestPracticesRSI
+# BestPracticesRSI: A Self-Improving Framework for Evidence-Driven LLM Inference Optimization
 
 ![BestPracticesRSI 整体框架图，包含硬件验收、项目优化、知识复用和 RSI 框架进化](assets/framework-paperbanana.png)
 
@@ -9,6 +9,8 @@ BestPracticesRSI 是一套面向大模型推理部署和算子优化的实验工
 项目经验会归档并在后续实验中复用。项目也可以推动框架自身进化，提出流程、技能或评估器改进，经过回放和回归验证后形成新版本。
 
 [完整框架](framework.md) · [测试基准 B1–B4](benchmarks/README.md) · [知识库](knowledge/) · [更新记录](docs/updates/)
+
+[英文论文 PDF](paper/BestPracticesRSI.pdf) · [LaTeX 源码与图表复现](paper/README.md)
 
 ## Dashboard
 
