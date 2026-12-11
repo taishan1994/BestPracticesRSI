@@ -1,0 +1,352 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage{amsmath,graphicx,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode
+  \input glyphtounicode
+  \pdfgentounicode=1
+\fi
+\graphicspath{{figures/}}
+\newcommand{\artifact}[2]{\href{https://github.com/taishan1994/BestPracticesRSI/blob/3bc56eabacd968669bdd4a8adc49440bdee08a2f/#1}{#2}}
+\newcommand{\simartifact}[2]{\href{https://github.com/taishan1994/Simulation/blob/6feedd7c0a772a3999ceba2c199185a41dabd816/#1}{#2}}
+
+\title{BestPracticesRSI: A Self-Improving Framework for Evidence-Driven LLM Inference Optimization}
+\author{Anonymous Authors}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+LLM inference optimization spans scheduling, kernels, memory traffic, and communication. A change that improves a local benchmark can miss the service bottleneck, while a successful deployment often leaves too little evidence for another project to reuse its recipe. We present BestPracticesRSI, a framework that links deployment changes to reproducible measurements and uses the resulting evidence to revise the optimization workflow. A project loop admits hardware, freezes a baseline and measurement protocol, tests bottleneck hypotheses, and confirms candidates at the service boundary. A second loop archives applicable findings and uses failed assumptions to revise versioned procedures. In a four-GPU DeepSeek V4.1 Flash deployment, the confirmed recipe delivered 33.17\% higher prefill throughput and 30.81\% higher decode throughput than the retested baseline under separate mean-latency constraints. Four additional case studies show how the framework handles matched service comparisons, disaggregated deployment, and operator benchmarks with distinct promotion criteria. A companion analysis compares operator rooflines and closed-loop replay with measurements to characterize where those models are informative.
+\end{abstract}
+
+\section{Introduction}
+LLM serving engines expose several ways to change how the same model runs. vLLM improves KV-cache memory management with PagedAttention, SGLang exploits shared prefixes, and DistServe separates prefill from decode to reduce interference between the two stages \citep{kwon2023,zheng2024,zhong2024}. Which technique helps a deployment depends on its workload, hardware topology, and latency target. For example, a faster kernel can leave service throughput unchanged if it rarely dispatches on the measured workload or if a different stage limits the service.
+
+The unit of evidence should be the deployment change tested under a stated protocol, with a profiler motivating the candidate and a local benchmark testing its mechanism. The decision to adopt the change requires its own measurement because serving latency and capacity depend on interactions across components. Similarly, a recorded gain becomes reusable only when the record describes where it applied, what was held fixed, and which checks failed.
+
+BestPracticesRSI makes those decisions explicit through two connected loops (Figure~\ref{fig:workflow}). The project loop starts from hardware measurements and a frozen comparison protocol, then moves from bottleneck evidence to local tests and service confirmation. The cross-project loop records which findings were applied and turns recurring measurement failures into versioned workflow changes. A project instruction file directs the agent harness, while an evidence dashboard exposes the experimental record and links each workflow change to its source project. We use self-improvement to mean that projects can revise the optimization workflow itself through a review process.
+
+We contribute a deployment- and operator-oriented workflow that separates screening, confirmation, and release, together with linked records that make reuse and workflow changes traceable. We evaluate the workflow through a primary DeepSeek deployment and four supporting cases spanning a single-GPU service, a four-node deployment, and two operator studies. The cases illustrate different decisions that would be lost in a table of peak speedups alone.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../assets/framework-paperbanana.png}
+\caption{BestPracticesRSI connects project optimization with workflow evolution. (a) Hardware admission, external research, and local reproduction establish the baseline. (b) Each optimization round checks the hypothesized bottleneck locally and at the service boundary. (c) Archived configurations, metrics, and verdicts feed the knowledge library and dashboard. (d) Project findings lead to versioned changes after replay and regression checks. The inset curves illustrate the workflow.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Related Work}
+\paragraph{Serving and operator optimization.}
+PagedAttention, SGLang, and DistServe improve serving through memory management, structured execution, and prefill/decode separation, respectively \citep{kwon2023,zheng2024,zhong2024}. KernelBench measures speed and correctness against PyTorch implementations \citep{ouyang2025}. We use service and operator measurements as complementary evidence. For an operator used inside an inference engine, the dispatch conditions determine whether its measured benefit can affect service behavior.
+
+\paragraph{Iterative and verifiable optimization.}
+InferRSI profiles inference workloads, tests changes against a baseline, and checks output quality before adoption \citep{inferrsi}. SEIS inherits code and experience across sessions while optimizing an inference engine \citep{xu2026}. Armil studies promotion under independent verification in a self-hosted optimizer \citep{armil}. BestPracticesRSI focuses on the evidence interface across heterogeneous projects: project instructions, fixed benchmarks, traceable use of prior knowledge, and a versioned record of which project changed the workflow. We use these works as design references. The experiments evaluate deployment and operator recipes rather than ranking the optimization agents.
+
+\section{BestPracticesRSI}
+\label{sec:method}
+Figure~\ref{fig:workflow} shows the input to each project, the optimization loop, and the feedback path into future projects. A project produces a candidate recipe, a release decision, and records that retain the evidence behind that decision.
+
+\subsection{Hardware admission and frozen baselines}
+A project begins with a hardware check before baseline or candidate measurements. It records device identity and topology, then measures sustainable compute, memory bandwidth, and relevant communication paths against the applicable reference values. The hardware probes aim to saturate the relevant resource and preserve their scope, including precision, message sizes, and device placement. For diagnosis, the archive keeps vendor specifications distinct from the measured ceiling for the current configuration.
+
+The project instruction file records the model and runtime identity, target hardware, benchmark, gates, budget, artifact location, and stopping condition. The baseline records the launch recipe and the benchmark protocol, including request lengths or trace version, cache policy, request count, latency statistic, and correctness checks. Freezing the protocol allows configurations to search different concurrency points when the objective is maximum qualified throughput. A same-concurrency experiment answers a different question and uses its own denominator.
+
+\subsection{Evidence-driven project loop}
+Each round starts with a trace or measurement that places a suspected bottleneck on the critical path. We inspect five aspects: scheduling, compute, memory traffic, communication, and overlap. Scheduling analysis separates queueing from device execution. Compute analysis records the shapes and precision that actually dispatch. Memory analysis records the hierarchy, bytes, and timing window behind a bandwidth claim. Communication analysis separates collective transfer from upstream waiting. Overlap analysis checks completion dependencies in the timeline to quantify hidden time and identify contention. Model FLOP utilization and memory bandwidth utilization are diagnostic ratios whose denominators must be attributable to the measured configuration.
+
+We turn the diagnosis into a falsifiable hypothesis with an expected observation and a condition that would reject it. A local experiment tests the mechanism with a controlled shape, a correctness differential, or a short service run. When the result supports the hypothesis, the project runs the candidate in the full workload against the incumbent using the fixed gates. The project retains the outcome even when the candidate fails a mandatory scenario. A new round collects bottleneck evidence again after the decision, since an improvement can move the limiting stage.
+
+The archive distinguishes screening points, independent confirmations, clean rebuilds, and release decisions. The incumbent tracks the accepted recipe. A separate research checkpoint can preserve a partially useful candidate. At closeout, the project retains the exact recipes, decisive measurements, failed candidates that inform future work, and reproduction dependencies before removing verified disposable artifacts.
+
+\subsection{Analytical estimates before profiling}
+\label{sec:theory}
+The companion Simulation repository organizes performance estimates into five levels \citep{simulation}. We use these estimates to rank bottleneck hypotheses and identify useful controls. Table~\ref{tab:model-levels} links each level to the observation that can test it. Each estimate records the precision, parallelism, sequence lengths, active batch, and cache state.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The Simulation hierarchy and the evidence used to check each level.}
+\label{tab:model-levels}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}XX@{}}
+\toprule
+Level & Model input and estimate & Measurement to check \\
+\midrule
+L0 Hardware & Dense peak at the selected precision, HBM, and link topology & Shape-matched GEMM, memory traffic, and collectives \\
+L1 Operator & Work and data movement at the actual shape & Kernel time, observed traffic, and dispatch shape \\
+L2 Single GPU & Graph dependencies, KV or recurrent state, expert reuse, and emitted tokens per step & Forward-step timing and cache or workspace occupancy \\
+L3 Intra-node & Per-rank shapes, parallel partition, and collectives & Rank critical path, link bytes, and collective latency \\
+L4 Multi-node & Interconnect, state transfer, and request replay & Throughput, queueing, and latency-gated concurrency \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Operators and single-GPU graphs.}
+For an operator with $F$ floating-point operations and $Q$ HBM bytes, the ideal overlap approximation gives
+\begin{equation}
+t_{\mathrm{SOL}} = \max\!\left(
+  \frac{F}{P_{\mathrm{peak}}},\,
+  \frac{Q}{B_{\mathrm{HBM}}}
+\right).
+\label{eq:roofline}
+\end{equation}
+The balance point is $P_{\mathrm{peak}}/B_{\mathrm{HBM}}$. We distinguish a peak-resource lower bound on time from an attainable estimate that substitutes effective rates measured at the relevant shapes. A fused kernel's $Q$ counts its external reads and writes. Repeated loads or intermediate spill traffic can increase it. Along a model graph, operations with dependencies accumulate along the critical path. A separate capacity inequality checks whether a candidate active batch $b$ and context length $s$ fit:
+\begin{equation}
+M_{\mathrm{weights}} + M_{\mathrm{state}}(b,s)
++ M_{\mathrm{act}} + M_{\mathrm{workspace}} \le M_{\mathrm{usable}} .
+\end{equation}
+For speculative decode, output capacity depends on emitted tokens per step and the time for both drafting and verification. The number of experts touched by the active batch affects both weight traffic and reuse.
+
+\paragraph{Collectives and service capacity.}
+A collective's time is approximated by $t_{\mathrm{comm}}=\alpha+V/B_{\mathrm{eff}}$. For ring AllReduce over $N$ ranks and an $S$-byte message, the per-rank sent volume is $V=2(N-1)S/N$. The bandwidth denominator must match that volume convention. Tensor parallelism changes local shapes and the collective schedule. Pipeline parallelism adds stage transfers and bubbles, while expert parallelism requires accounting for dispatch, combine, and load at the busiest rank. We use the larger time for fully overlapping intervals and sum intervals that serialize along the critical path.
+
+For disaggregated prefill and decode, the resource model gives an ideal steady-state capacity of $\min(\lambda_{\mathrm P},\lambda_{\mathrm{link}},\lambda_{\mathrm D})$ when all three rates are expressed in requests per second. The link term includes KV or recurrent-state handoff and is evaluated under its own topology. To estimate latency-gated concurrency, the simulator adds arrivals, caching, admission, batch scheduling, and queues in a closed-loop request replay. A fit to total throughput alone gives little assurance of accurate queueing delay.
+
+\subsection{Cross-project reuse and revision}
+Figure~\ref{fig:knowledge} follows a finding from its source to its use in another round. Sources include project measurements, external papers and tools, and project-specific research. The library distinguishes confirmed findings, external methods, failures and limits, open hypotheses, and project research. Each entry records its category, technical tags, source evidence, and conditions of applicability.
+
+A round records an actual use in \texttt{knowledge\_uses}, including the entry path and the decision it influenced in diagnosis, candidate design, or validation. The dashboard counts each entry once per distinct project and round record, with drill-down to the usage note and its evidence. It counts actual use even when the experiment fails. Reading and related-work references can be retained separately in \texttt{knowledge\_refs}.
+
+For example, the \artifact{projects/FA4/observability/iterations/weave-gpu1-r2-prefill.json}{FA4 R2 prefill record} cites the WeaveProfiler method for pairing asynchronous K/V transfers with waits in a separately instrumented copy. The team checked the trace and outputs, then disabled probes for timing across 165 scenarios. The suite did not support adopting the candidate, but the round still records how the method informed validation.
+
+Workflow changes retain their initiating project, rationale, affected files, and validation evidence. The protocol calls for replay and independent checks before adopting changes to evaluation rules. When a rule changes, affected baselines and candidates are rerun using the new version. Active projects retain their pinned procedure. The dashboard presents the linked records for review, while the harness and experiment tools execute the project-specific work.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{knowledge-library.png}
+\caption{The knowledge library connects source evidence to documented project use. Entries are classified by evidence status and tagged by applicability. Actual use records support counting and drill-down by project and round. The diagram follows the PaperBanana illustration workflow \citep{paperbanana}.}
+\label{fig:knowledge}
+\end{figure}
+
+\section{Experiments}
+\label{sec:experiments}
+We use five completed case studies to illustrate how evidence changes promotion decisions. We report the principal matched comparison or the baseline-to-candidate trajectory for each case and state the measurement unit. Each row of Table~\ref{tab:results} uses its own benchmark and denominator.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Five case studies with workload-specific comparisons. The two DeepSeek and Qwen values are prefill input throughput and decode output throughput. The Kimi deployment reports output throughput per GPU, and the operator studies report each archive's scoring metric.}
+\label{tab:results}
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth} X p{.16\linewidth} p{.17\linewidth} p{.15\linewidth}@{}}
+\toprule
+Study & Measurement & Baseline & Candidate & Change \\
+\midrule
+DeepSeek V4.1 Flash & Fixed 8K service, input / output tok/s
+& \shortstack[l]{18{,}692.26 \\ 689.49} & \shortstack[l]{24{,}892.34 \\ 901.94} & \shortstack[l]{+33.17\% \\ +30.81\%} \\
+Qwen4-35B-A3B & Fixed 8K service, input / output tok/s
+& \shortstack[l]{32{,}732.04 \\ 1{,}652.26} & \shortstack[l]{36{,}244.36 \\ 2{,}461.68} & \shortstack[l]{+10.73\% \\ +48.99\%} \\
+Kimi-K3.1-Pro & AgentX text replay, qualified output tok/s/GPU
+& 131.90 & 234.94 & $+78.1\%$ \\
+FlashAttention-4 & Frozen PR3109, two-phase kernel speedup
+& $1.0000\times$ & $1.1221\times$ & $+12.21\%$ \\
+Kimi-Linear Decode & Paired KernelBench score against PyTorch
+& $1.0000\times$ & $32.8955\times$ & $32.8955\times$ score \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{DeepSeek V4.1 Flash service optimization}
+\paragraph{Protocol.}
+We serve DeepSeek V4.1 Flash on four 96-GB RTX PRO 6000 Blackwell Server Edition GPUs with tensor parallelism four. For each client concurrency $C$, the formal run issues $10C$ requests. The prefill workload uses 8,192 input tokens and one output token and maximizes input tokens per second subject to mean time to first token (TTFT) of at most 2\,s. The decode workload uses 8,192 input and 1,024 output tokens and maximizes output tokens per second subject to mean time per output token (TPOT) of at most 30\,ms. The archive checks request lengths, errors, and cache activity separately.
+
+\paragraph{Confirmed recipe.}
+The retested baseline runs at $C{=}4$ and $C{=}22$ in the two workloads. The confirmed recipe reaches 24,892.34 input tok/s at $C{=}6$ with mean TTFT of 1.891\,s, and 901.94 output tok/s at $C{=}29$ with mean TPOT of 29.21\,ms. The corresponding baseline means are 1.685\,s and 28.21\,ms. The end-of-trajectory result follows three paired independent deployments and a separate clean rebuild. The reported gains compare the observed baseline and clean-rebuild points. A cumulative confidence interval across the trajectory was not measured.
+
+\paragraph{What changed.}
+Early rounds selected PCIe collective paths and reduced the DSpark speculative depth from seven to three. The prefill path added a CUDA Graph branch for an 8,192-token request and screened INT8 communication paths. Later rounds changed MHC projection tiling and MoE shared-memory, grid, and register settings. Figure~\ref{fig:deepseek} locates these changes along the measured trajectory. Each point identifies the recipe observed at that round, so adjacent differences describe the historical path rather than independent effects from a factorial ablation.
+
+\paragraph{Why peak throughput did not determine promotion.}
+Candidates after round 41 reached 26,142.61 input tok/s or 919.80 output tok/s in their respective historical records, with different validation states. One candidate's paired decode interval crossed zero, and a later output result exceeded the TPOT limit on retest. The separately developed fusion recipe recorded 920.15 output tok/s at $C{=}30$ in screening and 901.36 tok/s at $C{=}29$ in an independent deployment. Its final package and full cold-rebuild checks remained open in the archive. We use the confirmed non-fusion recipe for the main comparison.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{deepseek-trajectories.pdf}
+\caption{Confirmed DeepSeek throughput improves in both service workloads. Solid traces connect historical observations. Diamonds mark the confirmed non-fusion recipe and dashed extensions mark candidates that did not pass joint promotion. This is a trajectory of tested configurations, with round ranges mapped to their final round.}
+\label{fig:deepseek}
+\end{figure}
+
+\subsection{Supporting service and operator studies}
+Appendix~\ref{sec:supporting-traces} gives the complete plotted comparisons for these four studies and identifies where measurement protocols differ.
+\paragraph{Qwen4-35B-A3B on one GPU.}
+The fixed-8K trajectory compares the retested original R0 recipe against R41. Qualified throughput increases by 10.73\% for prefill and 48.99\% for decode, with different selected concurrencies and cache modes. R0 recorded zero cache hits in the formal window, while R41 explicitly disabled prefix caching. Under a same-concurrency, cache-disabled comparison against the project baseline, the gains are 1.98\% for prefill at $C{=}8$ and 4.43\% for decode at $C{=}73$. The final FP8 acceptance change gives a 0.31\% decode increment relative to R36. Runtime records from two external workloads show the FP8 path at warm-up, so their results do not isolate that path's effect in steady state.
+
+\paragraph{Kimi-K3.1-Pro on four nodes.}
+We compare Dynamo with two prefill and two decode workers (2P2D) against four independent TP8 replicas, using the same 32 GPUs, AgentX text trace, seed 42, and 900-second formal windows. The project uses mean TTFT at most 10\,s and mean TPOT at most 50\,ms. The highest observed qualified concurrency rises from $C{=}237$ to $C{=}373$, or 57.4\%. The replica recipe's best throughput is at $C{=}236$, giving 131.90 tok/s/GPU, compared with 234.94 at $C{=}373$ for 2P2D. Speculative verification and language-model versus multimodal settings differ across recipes. The comparison measures a deployment bundle under text replay.
+
+\paragraph{FlashAttention-4 kernel suite.}
+The fixed-frequency acceptance run tests R15 against frozen PR3109 over 165 forward and 120 decode scenarios at an observed 2,422\,MHz SM clock. Each configuration has five timed samples per scenario, with L2 flushed outside the timing window and output and log-sum-exp checked against tolerance. R15 passes the archived numerical criteria and gives geometric mean speedups of $1.0406\times$ forward and $1.2100\times$ decode. The equal-weight phase score is $1.1221\times$, below the $1.20\times$ target.
+
+\paragraph{Kimi-Linear Decode kernel.}
+Five paired validation rounds with L2 controls give a mean KernelBench score of $32.8955\times$ for R184 relative to same-round PyTorch. Mean candidate latency is 0.316, 0.375, and 0.400 ms per step at 2K, 8K, and 16K contexts. PyTorch latency varies across rounds, so the archive retains the absolute latency and separate clock observations alongside the score. The candidate and denominator are local operator measurements.
+
+\subsection{Theory and measurement}
+\label{sec:theory-results}
+The companion simulations illustrate three distinct uses of the hierarchy: assessing room for operator improvement, comparing the modeled work of service recipes, and evaluating where a replay model mispredicts a deployment frontier. The figures and table use the archived Simulation outputs. They do not add new GPU measurements.
+
+\paragraph{FA4 operator headroom.}
+For each of five BF16 prefill and five BF16 decode shapes, the model counts FLOPs from valid query--key pairs and includes minimum Q/K/V, output, and FP32 log-sum-exp traffic. The primary calculation uses 467.8 dense BF16 TFLOP/s and 1.597\,TB/s HBM. At D128 causal 8K prefill, the compute term is 1,175.34\,$\mu$s and the HBM term is 105.71\,$\mu$s. R15 runs in 1,443.16\,$\mu$s, or 81.44\% of the ideal throughput for that shape. At D128 dense B32 decode with 32K KV, the HBM term dominates at 1,344.86\,$\mu$s, compared with 1,475.21\,$\mu$s measured for R15. The five prefill examples reach 56.00--81.44\% of the modeled ceiling. The decode examples span 3.38--91.16\%, demonstrating the importance of scale and shape when interpreting a gap to the roofline. The ten examples are selected shapes within the 285-case acceptance suite.
+
+Figure~\ref{fig:fa4-theory-bars} shows why improvement over the baseline and proximity to the roofline answer different questions. D64 B1 decode runs $2.96\times$ faster in R15 than in PR3109 and reaches only 3.38\% of its shape-specific ideal. D128 B32 dense decode changes little between versions and already reaches 91.16\% of its ideal. A gap identifies a shape to investigate. The bound alone cannot attribute it to a particular implementation cost.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{fa4-theory-bars.pdf}
+\caption{R15 and frozen PR3109 throughput relative to the analytical roofline for ten FA4 shapes. Each shape's ideal is 100\%, and each measured bar is $100\,t_{\mathrm{SOL}}/t_{\mathrm{measured}}$. Numbers above the R15 bars give the measured share of the ideal, in percent.}
+\label{fig:fa4-theory-bars}
+\end{figure}
+
+\paragraph{Single-node service comparisons.}
+Table~\ref{tab:sol-results} aligns modeled and measured throughput by workload. Qwen4 models GDN, QSA, MoE, and output projection at their dispatch shapes. The decode estimate uses R21 routing observations to parameterize expert reuse and the R41 acceptance rate to account for MTP3 emission. The fixed-8K R41 ratios are 35.14\% for prefill and 22.94\% for decode. The model describes idealized step work, whereas the measured numerator includes the service path under the latency gate.
+
+For DeepSeek TP4 prefill, the model applies 8,192-token chunking and reduces the payload of eligible hidden-size PCIe reductions of at least 6\,MiB. This raises the 8K modeled throughput from 23,660 to 30,061 input tok/s. The model assumes a 64\,GB/s PCIe path and charges INT8 values plus a BF16 scale per 32 values. The measured numerator is the independently retested \emph{fusion} recipe, which reaches 24,879 input tok/s. The corresponding decode reference is native autoregressive (AR) at modeled batch 29, with one emitted token per request per step and no DSpark. Its 1,292.54 output tok/s is an architectural comparison point for the speculative fusion service. The confirmed non-fusion observations in Table~\ref{tab:results} retain their separate evidence.
+
+Figure~\ref{fig:service-theory-bars} anchors each analytical reference to the corresponding baseline and optimized measurement. For DeepSeek prefill, the fusion point reaches 82.8\% of the INT8-adjusted step reference. The DeepSeek decode bars compare distinct decoding mechanisms, so their ratio is a descriptive comparison of reported throughput. The Qwen ratios use the modeled R41 work and can help prioritize further profiling, with service overhead and model assumptions still present in the gap.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Fixed-8K analytical reference and measured service throughput. Prefill is input tok/s and decode is output tok/s. Qwen uses one GPU, and DeepSeek reports the total across TP4. The DeepSeek AR row uses different decoding semantics from the measured recipe.}
+\label{tab:sol-results}
+\begin{tabularx}{\linewidth}{@{}l Xrr@{}}
+\toprule
+Case & Analytical reference & Model & Measured \\
+\midrule
+Qwen prefill & Operator SOL, R41 & 103{,}133.47 & 36{,}244.36 \\
+Qwen decode & Operator SOL with MTP3 & 10{,}728.82 & 2{,}461.68 \\
+DeepSeek prefill & TP4 SOL, INT8 payload adjustment & 30{,}060.57 & 24{,}879.13 \\
+DeepSeek decode & TP4 native AR SOL & 1{,}292.54 & 901.36 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{service-theory-bars.pdf}
+\caption{Fixed-8K service throughput against the analytical references. Qwen uses cache-off comparisons at C8 for prefill and C73 for decode. DeepSeek compares the original baseline at C4/C22 with the independent fusion retest at C6/C29. Bars show whole-device throughput for Qwen and aggregate TP4 throughput for DeepSeek. DeepSeek decode uses a native AR reference, while the measured fusion service uses speculation.}
+\label{fig:service-theory-bars}
+\end{figure}
+
+\paragraph{Kimi closed-loop replay.}
+The L4 study uses an adapted AISimulate operator model and AgentX closed-loop replay in two 900-second windows with seeds 20261128 and 20261129. The PD configurations use TP8/DCP8/EP8 workers and model DSpark with 3.46 emitted tokens per step and a 75\,GB/s prefill-to-decode link. Both windows must independently meet mean TTFT $\leq$10\,s and mean TPOT $\leq$50\,ms. This simulation targets the B300 configuration, and the compared service points retain the equipment labels and recipe identities from the independent deployment archive.
+
+The four-node 2P2D model qualifies through C363, with 323.10 output tok/s/GPU at that point. Its first adjacent failure is C364. The measured four-node recipe instead passes at C373 and fails at C374. At the matched C373 point, simulated mean TTFT is 12.37 and 9.54\,s across its two windows, compared with 9.80\,s measured. Simulated output of 318.62 tok/s/GPU exceeds the measured 234.94 by 35.6\% (Figure~\ref{fig:replay-calibration}). For two nodes, the 1P1D simulation qualifies through C165, with 302.68 tok/s/GPU against 225.92 measured at that concurrency. The two-replica TP8 model qualifies through C183, while the measured replica recipe passes at C111 and fails at C112. This discrepancy makes frontier testing more informative than comparing the ranking of simulated capacities alone.
+
+The matched-concurrency bars in Figure~\ref{fig:kimi-theory-bars} quantify the difference across three layouts. Relative to each measured point, the replay predicts 35.6\% more throughput for 2P2D, 34.0\% more for 1P1D, and 55.4\% more for the two-replica TP8 reference. The plot compares workload replay estimates to deployment measurements. Its hatched bars represent estimated output under each configured run, including the two-window mean at C373 where the simulator fails one latency gate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{simulation-agentx.pdf}
+\caption{Kimi four-node 2P2D simulation and measurement disagree near saturation. The two-window simulated TTFT is plotted separately to show the requirement that each window satisfy the 10\,s gate. Output throughput averages those two windows. Measured points are shown at the same tested client concurrencies where available.}
+\label{fig:replay-calibration}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{kimi-simulation-bars.pdf}
+\caption{Kimi simulated and measured output throughput at matched client concurrency, within each topology. The model bars average two replay windows. The 2P2D service passes at C373 in the measured run, while one simulated window exceeds mean TTFT.}
+\label{fig:kimi-theory-bars}
+\end{figure}
+
+\section{How Projects Changed the Workflow}
+The outer loop is observable through versioned revisions tied to the triggering measurements. Two implemented changes show how a project contributes a testable rule for subsequent projects.
+
+\paragraph{Report both optima under a latency gate.}
+In a Qwen4 search, $C{=}65$ was the highest measured concurrency meeting the 30\,ms limit, but $C{=}64$ had higher output throughput. The project replayed 3,350 exact requests across five measured points. The workflow now records the best qualified throughput, highest qualified concurrency, observed failing boundaries, and points skipped by the search. This preserves distinct answers about throughput and capacity.
+
+\paragraph{Use paired latency to resolve candidate ancestry.}
+In the Kimi-Linear study, R9 had a higher diagnostic score than R7, but paired measurements found regressions at two long contexts. The follow-up used eight paired seeds per context across three lengths and checked hidden vectors and recurrent and cache state. The workflow now keeps the same-round external score while using interleaved, fixed-seed absolute latency comparisons with independent state to select the parent candidate. Both changes have evidence in the repository's evolution records.
+
+\section{Limitations}
+The case studies are retrospective. They establish recipe outcomes under specified protocols and document changes to the workflow. A controlled study of the workflow itself would require running matched projects with and without the knowledge and revision loops, using fixed agent, time, and GPU budgets. The current record does not estimate how much reuse changes time-to-solution or compute cost.
+
+The service results use mean latency gates. A run can pass these gates without delivering a particular tail latency or per-request service-level attainment. Concurrency searches report the highest qualified points measured within the search budget. The comparisons also span different model families, topologies, and protocol details. The results have no pooled speedup interpretation. The DeepSeek trajectory preserves selected observations and does not estimate the marginal causal contribution of each optimization.
+
+The analytical estimates depend on traffic accounting, overlap, and calibrated workload inputs. The closed-loop simulator reuses cache and prefill calibration from a historical C264 setting. Errors under different admission, cache, or scheduling behavior near saturation limit its use for certifying a production SLA.
+
+The workflow retains code identities, recipes, and evidence links, but reproducibility can depend on access to the model, runtime, trace, and hardware. The hardware admission tools in the repository target the tested NVIDIA environment. Other accelerators require validation of equivalent measurements and gates.
+
+\section{Conclusion}
+BestPracticesRSI connects bottleneck evidence and candidate measurements to release decisions, then connects the resulting records to future projects. The DeepSeek case demonstrates confirmed gains under separate prefill and decode protocols, and the supporting studies show how same-concurrency comparisons, failed gates, and unstable denominators inform release decisions. The versioned workflow revisions turn two such observations into explicit practices for subsequent experiments.
+
+\begin{thebibliography}{9}
+\bibitem{kwon2023} W.~Kwon et al.
+\newblock Efficient Memory Management for Large Language Model Serving with PagedAttention.
+\newblock In \emph{SOSP}, 2023.
+\newblock \href{https://arxiv.org/abs/2309.06180}{arXiv:2309.06180}.
+\bibitem{zheng2024} L.~Zheng et al.
+\newblock SGLang: Efficient Execution of Structured Language Model Programs.
+\newblock In \emph{NeurIPS}, 2024.
+\newblock \href{https://arxiv.org/abs/2312.07104}{arXiv:2312.07104}.
+\bibitem{zhong2024} Y.~Zhong et al.
+\newblock DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving.
+\newblock In \emph{OSDI}, 2024.
+\newblock \href{https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin}{USENIX}.
+\bibitem{ouyang2025} A.~Ouyang et al.
+\newblock KernelBench: Can LLMs Write Efficient GPU Kernels?
+\newblock 2025. \href{https://arxiv.org/abs/2502.10517}{arXiv:2502.10517}.
+\bibitem{inferrsi} InferMatrixLab.
+\newblock InferRSI.
+\newblock \href{https://github.com/InferMatrixLab/InferRSI}{Software repository}, accessed December 2026.
+\bibitem{xu2026} Z.~Xu, J.~Liu, Z.~Li, T.~Rabbani, and C.~Zhang.
+\newblock SEIS: Self-Evolving Inference Systems.
+\newblock 2026. \href{https://arxiv.org/abs/2610.04646}{arXiv:2610.04646}.
+\bibitem{armil} X.~Yi, C.~Zhao, Y.~Zhou, and X.~Guo.
+\newblock \emph{Armil: Verifiable Recursive Self-Improvement of AI Infrastructure}.
+\newblock 2026. \href{https://arxiv.org/abs/2612.11567}{arXiv:2612.11567}.
+\bibitem{simulation} BestPracticesRSI project.
+\newblock \emph{Simulation: GPU Inference Performance Modeling and Simulation}.
+\newblock \href{https://github.com/taishan1994/Simulation}{Companion repository}, December 2026. Analysis snapshot \texttt{6feedd7}.
+\bibitem{paperbanana} D.~Zhu et al.
+\newblock PaperBanana: Automating Academic Illustration for AI Scientists.
+\newblock In \emph{ICML}, 2026.
+\newblock \href{https://proceedings.mlr.press/v306/zhu26ag.html}{PMLR 306}.
+\end{thebibliography}
+
+\appendix
+\section{Artifact and Reproduction Index}
+The project repository records how to enter the workflow through a harness and how to add evidence to the dashboard. The \artifact{framework.md}{framework specification} and \artifact{template.md}{harness prompt template} describe hardware admission and the benchmark handoff. The \artifact{benchmarks/README.md}{benchmark catalog} distinguishes the fixed length and concurrency grid (B1), latency-gated concurrency search (B2), Local Inference Lab (B3), and AgentX replay (B4).
+
+\begin{itemize}
+\item \textbf{DeepSeek:} \artifact{projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/README.md}{closeout report}, \artifact{projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/optimization-history.md}{round history}, and \artifact{projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/deployment.md}{deployment recipe}.
+\item \textbf{Qwen4:} \artifact{projects/pro6000_qwen3_35b_a3b/reports/closeout-20261210.md}{closeout and controlled comparisons}.
+\item \textbf{Kimi four-node:} \artifact{projects/b300_kimi31pro/reports/four-node-pd-comparison.md}{AgentX measurement and frontier report}.
+\item \textbf{FlashAttention-4:} \artifact{projects/FA4/archive/2026-12-10-pr3109-weaveprofiler/README.md}{same-frequency acceptance archive}.
+\item \textbf{Kimi-Linear:} \artifact{projects/pro6000_KLD/runs/final-validation/README.md}{paired validation report}.
+\item \textbf{Workflow revisions:} \artifact{core/evolution/changes/separate-best-throughput-and-highest-concurrency.json}{capacity and throughput reporting}, \artifact{core/evolution/changes/kernel-score-absolute-pairing.json}{paired kernel-latency selection}.
+\item \textbf{Simulation:} \simartifact{README.md}{L0--L4 notes}, \simartifact{simulation/pro6000se/README.md}{PRO 6000 SE models, code and CSVs}, \simartifact{simulation/results/agentx-4node-mean-sla.csv}{four-node replay comparison}, \simartifact{simulation/results/agentx-2node-mean-sla.csv}{two-node replay comparison}, and \simartifact{simulation/results/agentx-2node-1p1d-measured.csv}{measured 1P1D runs}.
+\end{itemize}
+
+\section{Supporting Optimization Trajectories}
+\label{sec:supporting-traces}
+Qwen and FA4 use paired stage views or series (Figures~\ref{fig:qwen-traces} and~\ref{fig:fa4-traces}). The Kimi deployment uses a throughput--interactivity frontier, while the Kimi-Linear operator history compares absolute decode steps per second (Figures~\ref{fig:kimi-frontier} and~\ref{fig:kld-traces}). Each figure uses its original measurement unit and exposes changes in the comparison protocol.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{qwen-trajectories.pdf}
+\caption{Qwen4-35B-A3B fixed-8K optimization history. The dotted vertical line marks the prefix-cache protocol change. The first observation to its right is the dedicated cache-off baseline before R32. Open orange markers are unpromoted observations. Green diamonds mark the selected R41 recipe. Client concurrency can differ across rounds.}
+\label{fig:qwen-traces}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{fa4-trajectory.pdf}
+\caption{FlashAttention-4 forward and decode kernel trajectories against frozen PR3109. The historical curves use baseline/candidate/baseline timing. R15 diamonds show the separate same-clock retest used in Table~\ref{tab:results}. The retest does not extend either screening curve.}
+\label{fig:fa4-traces}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{../projects/b300_kimi31pro/runs/rsi20261205-four/throughput-tradeoff.png}
+\caption{Kimi-K3.1-Pro four-node AgentX text-replay frontier from the project archive. The horizontal axis is the reported P90 normalized interactivity, and the vertical axis is output throughput per GPU. Labels indicate client concurrency. Markers distinguish points that satisfy or exceed the mean latency limits and the reported Pareto knee.}
+\label{fig:kimi-frontier}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{kimi-linear-trajectory.pdf}
+\caption{Kimi-Linear Decode optimization and final retests. Each history follows a fixed device and comparison protocol. Diamonds show the separate L2-controlled R184 and R223 retests, indexed by retest round. The ordinate is the geometric mean of steps per second across three contexts, rather than a score against a changing PyTorch denominator.}
+\label{fig:kld-traces}
+\end{figure}
+
+\end{document}
