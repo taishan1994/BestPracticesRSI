@@ -4,44 +4,11 @@
 
 ## 1. 整体框架图
 
-```mermaid
-flowchart TD
-    I["任务规格<br/>模型 · 硬件 · 负载 · SLA · 预算"] --> C["编排器<br/>状态 · 预算 · 实验记录"]
-    C --> H["硬件验收<br/>执行 GPU 硬件验收技能"]
-    H --> G{"项目必测项全部通过？"}
-    G -->|"通过"| R["DeepResearchRSI<br/>查证来源与部署配方"]
-    G -->|"异常、待确认或未测"| W["阻塞任务<br/>排查后重新验收"]
-    W --> H
-    H -.-> E
-    R --> P["ReproduceRSI<br/>在目标机建立本地基线"]
-    P -->|"关键条件缺失"| R
-    P -->|"提交复现配方"| X["实验执行器<br/>构建 · 部署 · 压测 · 质量评测"]
-    O["OptimizationRSI<br/>诊断瓶颈 · 选择假设 · 生成候选"] -->|"提交候选配方"| X
-    X --> V{"统一评估门禁<br/>可比性 · SLA · 质量 · 稳定性 · 收益"}
-    V -->|"复现未通过，继续排查"| P
-    V -->|"建立对照或反馈优化结果"| O
-    O -->|"达到停止条件"| B["发布当前最优配方<br/>或说明证据缺口"]
-    C -->|"任一阶段预算耗尽"| B
-    R -.-> E["项目证据<br/>来源 · 配方 · 实验 · 判定 · 报告"]
-    X -.-> E
-    V -.-> E
-    B -.-> E
-    E --> L["经验与流程改进<br/>归因 · 回归评测 · 审核"]
-    L --> K["knowledge / skills<br/>版本化知识与技能"]
-    K -.->|"指导后续任务"| C
-    E --> D["Dashboard · 只读投影<br/>轮次趋势 · 证据 · 经验 · 框架变更"]
-    L --> D
-    K --> D
-    classDef stage fill:#e7f2fc,stroke:#4b7aa5,color:#142b40
-    classDef evidence fill:#e9f5ef,stroke:#4d8468,color:#183b2c
-    classDef control fill:#fff2dc,stroke:#a5753b,color:#492e12
-    class I,H,R,P,O,X stage
-    class E,L,K evidence
-    class D evidence
-    class C,G,W,V,B control
-```
+![BestPracticesRSI 整体框架图，包含硬件验收与本地基线、项目优化、知识复用和 RSI 框架进化](assets/framework-paperbanana.png)
 
-[下载框架图 SVG](assets/framework.svg)
+*图中曲线为方法示意，实测结果见 Dashboard。*
+
+[查看可编辑 SVG 原图](assets/framework.svg) · [绘图流程参考 PaperBanana / PaperVizAgent](https://github.com/google-research/papervizagent)
 
 编排器维护统一的任务状态和预算。三个 RSI 模块依次交接证据与候选方案。复现和优化共用执行器及评估规则，复现测量用于建立基线，优化测量用于决定是否晋升候选。
 

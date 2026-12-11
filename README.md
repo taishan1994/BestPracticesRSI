@@ -1,220 +1,117 @@
 # BestPracticesRSI
 
-给定模型、硬件和业务负载，通过外部调研、本地复现与迭代优化，找到满足 SLA 的部署方案，并留下可重建的配方、测量证据和可复用经验。
+![BestPracticesRSI 整体框架图，包含硬件验收、项目优化、知识复用和 RSI 框架进化](assets/framework-paperbanana.png)
 
-**硬件先验收，优化有对照，结论可追溯。**
+## 项目简介
 
-[提示词模板](template.md) · [开始新项目](OptimizationRSI/README.md) · [测试基准](benchmarks/README.md) · [整体框架](framework.md) · [Dashboard 使用说明](dashboard/README.md) · [硬件报告规范](dashboard/HARDWARE.md)
+BestPracticesRSI 是一套面向大模型推理部署和算子优化的实验工作流。先验收目标硬件，再调研外部配方、建立本地基线，根据实测瓶颈逐轮优化。每轮保留候选改动、测试口径和原始证据，最终交付可复现的配方和适用边界。
+
+项目经验会归档并在后续实验中复用。项目也可以推动框架自身进化，提出流程、技能或评估器改进，经过回放和回归验证后形成新版本。
+
+[完整框架](framework.md) · [测试基准 B1–B4](benchmarks/README.md) · [知识库](knowledge/) · [更新记录](docs/updates/)
 
 ## Dashboard
 
-打开 [在线 Dashboard](https://taishan1994.github.io/BestPracticesRSI/) 查看已发布的项目记录。首页默认展示 DeepSeek‑V4.1‑Flash，切换项目可查看 Qwen4、FA4、Kimi‑Linear Decode 等轨迹。下方截图为历史界面示例。
-
-![Dashboard：优化趋势与逐轮记录](assets/dashboard-overview.png)
+![Dashboard 四宫格，展示迭代优化、测试基准、经验沉淀和框架演进](assets/dashboard-four-panel.png)
 
 | 页面 | 可以查看什么 |
 | --- | --- |
-| 迭代优化 | 按项目、场景、状态和指标筛选；查看趋势、每轮改动、门禁判定及原始证据 |
-| 测试基准 | 查看 B1–B4 的负载、并发、SLA 和运行说明 |
-| 经验沉淀 | 按证据分类浏览知识，点击使用次数查看项目、轮次和具体做法 |
-| 框架演进 | 查看 RSI 修改了什么、为什么修改、如何验证；分别展示 Git 提交和工作区变化 |
-| 硬件报告 | 分析设备规格，比较算力、带宽、通信实测与官标，列出满载验证的材料缺口 |
+| 迭代优化 | 按项目查看 Prefill、Decode 和其他测量轨迹，点击测点查看本轮改动、结果和证据。 |
+| 测试基准 | 查看 B1–B4 的负载、并发、SLA 与运行说明。 |
+| 经验沉淀 | 按证据类别浏览经验和方法论，点击使用次数追查项目、轮次与实际用法。 |
+| 框架演进 | 查看哪一个项目推动了流程、工具或评估规则的修改，以及如何验证。 |
+| 硬件报告 | 查看设备规格、算力、带宽、通信实测及官标对比。 |
 
-<details>
-<summary>展开查看经验沉淀页面</summary>
+[打开在线 Dashboard](https://taishan1994.github.io/BestPracticesRSI/) · [数据填写指南](dashboard/DATA_GUIDE.md) · [使用说明](dashboard/README.md)
 
-![Dashboard：经验与方法论](assets/dashboard-knowledge.png)
-
-</details>
-
-### 本地启动
-
-在仓库根目录使用 **Python 3.10+**，Dashboard 无需安装第三方包：
+本地可用 Python 3.10+ 在仓库根目录启动实时看板，或导出离线页面。
 
 ```bash
-python -m dashboard serve --host 0.0.0.0 --port 8765
-```
-
-本机打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)，同局域网设备打开 `http://<运行服务机器的局域网IPv4>:8765`。默认监听 `0.0.0.0`；仅限本机访问时使用 `--host 127.0.0.1`。实时页面每 3 秒检查落盘记录；`Ctrl-C` 停止服务。更新 Dashboard 代码后，重启服务以加载新版本。
-
-也可以导出独立的离线 HTML：
-
-```bash
-python -m dashboard check
+python -m dashboard serve --host 127.0.0.1 --port 8765
+# 或生成独立 HTML
 python -m dashboard export --output dashboard/artifacts/dashboard.html
 ```
 
-用浏览器打开生成的 HTML。离线文件需要重新导出才会更新；生成文件不纳入 Git。详细操作见 [Dashboard 文档](dashboard/README.md)。
+## 已运行的实验
 
-## 从一个模型到一套可交付方案
+| 实验与口径 | 基线 | 优化后 | 提升 | 证据 |
+| --- | --- | --- | --- | --- |
+| DeepSeek‑V4.1‑Flash，四卡 TP4，固定 8K 服务吞吐 | Prefill 18,692.26 输入 tok/s（C4），Decode 689.49 输出 tok/s（C22） | 原非融合确认版 24,892.34（C6）和 901.94（C29） | Prefill **+33.17%**，Decode **+30.81%** | [结项报告](projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/README.md#服务吞吐结果) |
+| Qwen4‑35B‑A3B，RTX PRO 6000 SE 单卡，固定 8K 达标点 | 原始 R0，Prefill 32,732.04 输入 tok/s（C2），Decode 1,652.26 输出 tok/s（C47） | R41，36,244.36（C8）和 2,461.68（C73） | Prefill **+10.73%**，Decode **+48.99%**。同并发关缓存对照为 **+1.98%**、**+4.43%** | [结项报告](projects/pro6000_qwen3_35b_a3b/reports/closeout-20261210.md) |
+| FA4 PR #3109，单卡，固定频率下 285 个算子场景 | 冻结原版 1.00× | R15 Prefill **1.0406×**，Decode **1.2100×**，两阶段等权 **1.1221×** | 总体 **+12.21%**，数值验收通过，性能目标为 1.20× | [验收归档](projects/FA4/archive/2026-12-10-pr3109-weaveprofiler/README.md) |
+| Kimi‑K3.1‑Pro，四机 AgentX 文本回放，均值 SLA | 四个独立 TP8，最高达标并发 C237，最高达标输出 131.90 tok/s/GPU（C236） | Dynamo 2P2D，C373，234.94 tok/s/GPU | 并发 **+57.4%**，每卡最高达标输出 **+78.1%** | [四机配方对照](projects/b300_kimi31pro/reports/four-node-pd-comparison.md) |
+| Kimi‑Linear Decode，单卡 KernelBench，L2 控制五轮复测 | R184 配对的 PyTorch，2K / 8K / 16K 平均 11.924 / 11.901 / 11.930 ms/步 | R184 同窗口 0.316 / 0.375 / 0.400 ms/步 | 评分器平均配对倍率 **32.8955×** | [五轮复测](projects/pro6000_KLD/runs/final-validation/README.md) |
 
-```mermaid
-flowchart LR
-    T[冻结模型、硬件、负载与目标] --> H{硬件验收通过}
-    H -->|通过| R[外部调研]
-    H -->|异常或缺项| F[排查与复测]
-    F --> H
-    R --> B[复现并建立本地基线]
-    B --> O[诊断、修改、筛选与配对确认]
-    O -->|继续优化| O
-    O --> A[交付配方、归档证据与清理]
-    A --> K[沉淀经验、改进流程]
-    O -.记录.-> D[Dashboard]
-    H -.报告.-> D
-    K -.知识与变更.-> D
-```
+固定长度服务实验、AgentX 配方对照和算子微基准各有自己的分母。DeepSeek 与 Qwen4 的全程结果比较各自的达标测点，并发随配方变化。Kimi 四机实验的投机验证设置随配方变化。Kimi‑Linear 的评分倍率随同轮 PyTorch 基线波动，归档同时提供绝对时延。
 
-完整架构、目录契约、预算与恢复机制见 [framework.md](framework.md)，[整体框架图 SVG](assets/framework.svg) 可单独查看。
+## 在 Harness 中使用
 
-| 阶段 | 负责什么 | 交付什么 |
-| --- | --- | --- |
-| 硬件验收 | 核对实际规格、算力、带宽及互联；项目必测项全部通过后继续 | 验收报告、原始结果、满载与异常复测证据 |
-| DeepResearchRSI | 查证外部部署方案、版本边界和优化线索 | 来源、证据、主张、候选配方与待验证问题 |
-| ReproduceRSI | 对齐目标机条件，复现方案并建立可比基线 | 锁定配方、本地测量与差异报告 |
-| OptimizationRSI | 根据瓶颈逐轮提出假设、实施候选并确认收益 | 轮次记录、场景最优配方、失败边界与回滚方法 |
-| 收尾与进化 | 归档可复现产物，提炼经验并回归验证流程修改 | 最终报告、知识卡、框架变更及清理记录 |
+1. 在 `projects/<项目路径>/` 放置 `AGENTS.md`。写明模型版本、硬件资源、目标与 SLA、测试基准、已知基线、产物目录和停止条件。现成例子见 [Qwen4 AGENTS.md](projects/pro6000_qwen3_35b_a3b/AGENTS.md) 和 [FA4 AGENTS.md](projects/FA4/AGENTS.md)。
+2. 在 Codex、Claude Code 或其他 harness 中打开本仓库，把目标项目的 `AGENTS.md` 路径写进任务提示。若 harness 可以配置工作目录，可将目标项目设为工作目录，并保留对仓库根目录文件的访问。
+3. 按项目指令执行硬件验收与测试。每轮保留原始记录和证据，再更新 Dashboard 数据、知识使用记录和阶段结论。
 
-[DeepResearchRSI](https://github.com/taishan1994/DeepResearchRSI) 和 [ReproduceRSI](https://github.com/taishan1994/ReproduceRSI) 是独立维护的 GitHub 项目，本仓库的同名目录用于接入说明与适配。
-
-当前已提供工作流文档、方法论、硬件验收技能、项目产物和可运行 Dashboard。跨阶段执行由 Agent 或操作者依照流程推进；Dashboard 读取记录，不负责调度 GPU、执行部署或自动晋升候选。
-
-## 启动一个新项目
-
-### 使用 Codex、Claude Code 等 harness
-
-在 Codex、Claude Code 等 harness 中打开本仓库，直接参考 [template.md](template.md) 编写并发送任务提示词即可。填写任务目标、模型与硬件、测试方法、SLA、资源使用时间和其他约束；harness 会根据任务读取项目文档、相关技能和已有项目记录，按 BestPracticesRSI 流程推进，无需把整套框架文档复制进提示词。
-
-模板中的场景、SLA 和时间是示例，使用时替换为本次任务条件，资源释放时间建议写明日期、时刻与时区。也可以在提示词末尾补充：
+可直接使用这样的任务提示。
 
 ```text
-请先阅读本仓库 README.md、framework.md 和目标项目的相关说明，
-按需读取 skills 和知识库，先完成硬件验收，再推进复现与优化。
-执行过程中同步记录 Dashboard、沉淀经验；框架改动另行记录。
+请先读取 projects/<项目路径>/AGENTS.md 和 framework.md，按项目要求执行。
+使用基准 2，分别搜索 Prefill 和 Decode 的最大达标并发。
+先完成硬件验收，再核对已有基线。每轮记录实际改动、指标、门禁判定与证据。
+若应用了知识库条目，在 knowledge_uses 中写明实际用法。项目结束时归档配方与复现材料。
 ```
 
-### 流程中需要完成的步骤
+[完整提示词模板](template.md) · [新项目任务卡](OptimizationRSI/README.md)
 
-1. **填写任务卡。** 按 [OptimizationRSI 新项目入口](OptimizationRSI/README.md) 创建 `task.yaml`，锁定模型和 tokenizer 版本、资源、请求协议、SLA、质量条件及预算。
-2. **先验收硬件。** 执行 [GPU 硬件验收技能](skills/gpu-hardware-acceptance/SKILL.md)。项目必测项异常、待确认或未测时，记录阻塞原因，排查并复测。
-3. **建立本地对照。** 查阅相关方法论和外部配方，对齐条件后复现；已有合格基线时核对其可比性并复用。
-4. **执行优化循环。** 瓶颈证据 → 调度／计算／访存／通信／重叠分析 → 优化假设 → 局部验证 → 端到端确认 → 重新定位瓶颈。保留负例；研究检查点与已确认最优配方分开。
-5. **交付与归档。** 保存报告、锁定配方、关键原始测量和回滚步骤。核验归档与引用后，清理可重建缓存、临时文件和已有校验副本的重复产物。
+## 样例：DeepSeek‑V4.1‑Flash 四卡优化
 
-可直接使用下面的任务开场，再按入口文档补齐具体条件：
+四张 RTX PRO 6000 Blackwell Server Edition 96 GB，TP4。两条轨迹分别对应 `8192→1` 的 Prefill 场景和 `8192→1024` 的 Decode 场景。每个并发点使用 10×并发的正式请求数，前者以平均 TTFT ≤ 2 s 筛选，后者以平均 TPOT ≤ 30 ms 筛选。
 
-```text
-为 projects/<硬件>/<模型> 执行 OptimizationRSI。
-读取 task.yaml，按 framework.md 推进，首先执行硬件验收技能。
-必测项通过后建立可比基线，再按预算逐轮优化和确认收益。
-硬件报告、每轮结果、经验和框架修改按 Dashboard 契约落盘。
-结束时交付可重建配方、最终报告和回滚说明，核验归档后清理。
-```
+![DeepSeek‑V4.1‑Flash 的 Prefill 与 Decode 优化轨迹](projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/throughput-iterations.svg)
 
-### 流程如何与 Dashboard 联动
+R40–41 是原非融合配方的独立确认与干净重建。随后更高的个别筛选点保留其未晋级判定。完整实验参数、历史增幅分母及后续选定的融合配方见归档。
 
-新项目首先参考 [Dashboard 数据填写指南](dashboard/DATA_GUIDE.md)，按统一模板接入、更新并验收自己的数据。
+### Prefill 每轮改动（8192 输入，1 输出）
 
-**流程执行 → 证据落盘 → 校验记录 → 页面刷新。**
+| 轮次 | 改动 | 具体说明 | 吞吐 tok/s | 历史增幅 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| Baseline回测 | 原始配方 | 使用原始配方：序列容量32、token预算4096、DSpark最大投机深度7；作为最终累计收益的正式分母。 | 18,692.26 | — | 正式基准 |
+| 1 | 启用 PCIe AllReduce | 启用针对PCIe互联的跨卡AllReduce路径，让TP4推理中的跨卡求和使用该实现，目标是降低通信开销；保留相同模型与精度配置。 | 20,082.12 | 7.44% | 单轮筛选观测 |
+| 2 | NUMA/加载路径调整 | 将CPU执行与内存分配绑定到GPU4–7所在的NUMA1，并调整到可运行的权重加载路径，尝试减少跨NUMA访问；加载路径变化本身不能解释为稳态推理加速。 | 20,096.92 | 0.07% | 波动量级，未确认 |
+| 5 | DSpark 投机深度7→3 | 每轮最多草拟的token数从7降到3，减少未被接受的草拟计算及验证开销；可能牺牲单轮接受长度，需由实际吞吐判断，主要针对decode。 | 20,119.94 | 0.11% | 单轮筛选观测 |
+| 7 | BF16 TwoShot AllReduce | 对适用的BF16消息启用TwoShot两阶段聚合路径，采用分片归约与结果分发；配置6MB消息阈值、row_elems=1024，目标是降低相应跨卡求和开销。 | 20,151.60 | 0.16% | 单轮筛选观测 |
+| 8 | 8192-token单请求prefill图分支 | 将token预算4096增至8192，并增加单请求8192-token prefill的CUDA图分支，尝试减少长输入拆分、重复调度和CPU发射开销。 | 20,530.68 | 1.88% | 单轮筛选观测 |
+| 9 | i8_a2a 8-bit PCIe传输配置 | 将适用的大消息量化为INT8后，以all-to-all组织跨卡传输和归约，减少通信载荷；引入量化误差，不是将模型权重改为INT8。 | 21,320.78 | 3.85% | 单轮筛选观测 |
+| 10 | i8_ring 环形传输配置 | 在INT8压缩传输基础上改用Ring：数据按环形拓扑逐步传递、归约和分发，改变各GPU之间的通信顺序与组织方式。 | 22,766.15 | 6.78% | 单轮筛选观测 |
+| 11 | 组合DSpark3、TwoShot与i8_ring | 把分别筛选过的DSpark3、BF16 TwoShot及大消息INT8 Ring组合到同一配方中，由消息类型和阈值选择相应通信路径，观察组合效果。 | 22,808.94 | 0.19% | 单轮筛选观测 |
+| 12 | 序列容量32→64；图上限128→256 | 服务内部序列容量32增至64，CUDA图捕获上限128增至256，以容纳更多并发序列和投机验证行数；容量上限不等于实际并发或请求总数。 | 22,827.40 | 0.08% | 波动量级，未确认 |
+| 14 | 尝试cohort分组调度 | 加入fill/drain分组调度：先集中完成一组可接纳请求的prefill，再推进该组decode，尝试减少两类工作的交替干扰；该分支未确认收益。 | 22,828.53 | 0.00% | 波动量级，未确认 |
+| 15 | cohort稳定性修正 | 修正cohort的请求阶段判断，按已处理prompt进度及异步在途状态识别prefill/decode，避免使用滞后的阶段标记；属于调度正确性修正。 | 22,829.19 | 0.00% | 波动量级，未确认 |
+| 17 | 增量算子autotuning | 开启有时间预算的算子autotuning，随调参提交合并选择结果，并导出1371条选择记录；未完成成功的独立冻结选择GPU重建，没有晋级。 | 22,837.71 | 0.04% | 波动量级，未确认 |
+| 30 | 并发搜索细化 | 在独立服务实例上重测auto调度，细搜邻近整数并发，并按mean SLA选择最高合格点；属于并发/调度参数搜索，没有新增计算kernel。 | 22,839.37 | 0.01% | 波动量级，未确认 |
+| 32 | 恢复固定prefill份额0.4并细搜 | 把prefill_compute_share恢复为固定0.4，再细搜相邻并发，比较固定份额与auto对prefill/decode资源分配的影响；不是限制请求数。 | 22,857.82 | 0.08% | 波动量级，未确认 |
+| 34 | MHC投影tile、两级流水与K分片调优 | MHC投影tile由32×8×256改为64×24×64，流水1级改2级，K分片1改4，提高投影并行度；保留FP32权重高低TF32语义。 | 23,826.29 | 4.24% | 单轮筛选观测 |
+| 38 | MoE shared-memory carveout调优 | 调整目标MoE kernel的shared-memory carveout偏好，使统一L1/shared空间更多分配给共享内存，配合其资源需求；100%是分区偏好，不是SM占用率。 | 24,713.18 | 3.72% | 单轮筛选观测 |
+| 39 | MoE按shape调整网格/寄存器预算；MHC post_pre P8 | 主MoE按容量选择launch网格和寄存器预算：8192容量用phase1/2网格4/4，56/64用3/2，其余保留默认；MHC post_pre56/64默认P4→P8，Sinkhorn20次及精度不变。 | 24,891.68 | 0.72% | 单轮筛选观测 |
+| 40–41确认 | 三对独立部署确认＋清洁重建，无新增优化 | 进行三对全新独立部署、质量和mean SLA检查，再用新runtime与空可执行缓存清洁重建，确认收益可复现；没有新增性能优化。 | 24,892.34 | — | 已完整确认并发布 |
+| 42 | N64权重布局与大prefill计算域 | 为MoE中间维度576的N64尾块重排量化权重和scale，并为大prefill采用M64计算域；改变存储与计算组织，不改变逻辑权重值。输入收益通过配对确认，输出未通过联合晋级。 | 25,895.48 | 4.03% | 3次部署几何均值，未联合晋级 |
+| 43/45 | 自适应容量选择＋FC2 M32 | 按实际有效token数匹配执行容量，避免小批次误用大计算域；在大prefill路径中保留FC1的M64组织，将FC2计算tile改为M32，权衡padding与执行效率。 | 26,035.14 | 0.54% | 3次输入复验平均，未联合晋级 |
+| 46–49 | FC1紧凑A布局＋投影分段B调度 | FC1使用紧凑共享内存A布局并调整XOR映射；B计算按gate、up分别处理N片段，只解码当前片段，保持每个累加器K顺序，减少共享加载冲突和等待。 | 26,142.61 | 0.34% | 输入配对增益已确认；整配方未晋级 |
 
-| 何时记录 | 保存位置或入口 | Dashboard 展示 |
-| --- | --- | --- |
-| 硬件验收与复测后 | `projects/<项目>/hardware/reports/*.json`，使用 [硬件模板](dashboard/templates/hardware.json) | 规格、实测/官标及满载证据缺口；已有验收原文另列 |
-| 每次筛选、重试或确认后 | 使用 [轮次模板](dashboard/templates/iteration.json)，执行 `dashboard record iteration` | 本次改动、实际指标、判定、证据及关联经验 |
-| 使用已有知识后 | 在轮次的 `knowledge_uses` 填写知识路径和具体用法 | 知识使用次数、来源项目及轮次详情 |
-| 提炼经验后 | 按分类归档 Markdown，在摘要后填写技术标签，并登记来源与证据 | 经验卡及关联轮次 |
-| 修改 RSI 流程或技能后 | 使用 [变更模板](dashboard/templates/change.json)，执行 `dashboard record change` | 原因、影响文件、验证情况和关联轮次 |
+### Decode 每轮改动（8192 输入，1024 输出）
 
-填写模板后，使用以下命令创建记录；参数路径替换为实际文件：
+| 轮次 | 改动 | 具体说明 | 吞吐 tok/s | 历史增幅 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| Baseline回测 | 原始配方 | 原始配方为内部序列容量32、token预算4096、DSpark最大投机深度7，作为8192输入/1024输出场景的正式比较基准。 | 689.49 | — | 正式基准 |
+| 1 | 启用 PCIe AllReduce | 启用针对PCIe互联的跨卡AllReduce路径，让TP4推理中的跨卡求和使用该实现，目标是降低通信开销；保留相同模型与精度配置。 | 717.52 | 4.06% | 单轮筛选观测 |
+| 2 | NUMA/加载路径调整 | 将CPU执行与内存分配绑定到GPU4–7所在的NUMA1，并调整到可运行的权重加载路径，尝试减少跨NUMA访问；加载路径变化本身不能解释为稳态推理加速。 | 721.82 | 0.60% | 单轮筛选观测 |
+| 5 | DSpark 投机深度7→3 | 每轮最多草拟token数由7降到3，减少未被接受的草拟计算及验证开销；同时可能减少每轮接受token数，实测选择吞吐更好的折中。 | 766.28 | 6.16% | 单轮筛选观测 |
+| 7 | BF16 TwoShot AllReduce | 对适用的BF16消息启用TwoShot两阶段聚合路径，采用分片归约与结果分发；配置6MB消息阈值、row_elems=1024，目标是降低相应跨卡求和开销。 | 805.80 | 5.16% | 单轮筛选观测 |
+| 11 | 组合DSpark3、TwoShot与i8_ring | 把分别筛选过的DSpark3、BF16 TwoShot及大消息INT8 Ring组合到同一配方中，由消息类型和阈值选择相应通信路径，观察组合效果。 | 865.09 | 7.36% | 单轮筛选观测 |
+| 13 | prefill_compute_share 0.4→auto（同实例） | 将固定prefill计算份额0.4改为auto，让调度器自动决定prefill/decode的资源分配。876.60来自同一服务实例筛选，后续独立auto轮未复现，不能当最终发布收益。 | 876.60 | 1.33% | 单轮筛选观测 |
+| 36 | 自适应验证cost 1.0→1.25 | 将自适应验证策略中的增量验证成本权重1.0调为1.25，改变草拟候选的验证取舍；没有改变模型权重、计算精度或采样/接受判定规则。该轮小幅变化未证明独立统计收益。 | 878.35 | 0.20% | 单轮筛选观测 |
+| 38 | MoE shared-memory carveout调优 | 调整目标MoE kernel的shared-memory carveout偏好，使统一L1/shared空间更多分配给共享内存，配合其资源需求；100%是分区偏好，不是SM占用率。 | 891.28 | 1.47% | 单轮筛选观测 |
+| 39 | MoE按shape调整网格/寄存器预算；MHC post_pre P8 | 主MoE按容量选择launch网格和寄存器预算：56/64容量的FC1/FC2用3/2，8192容量用4/4；MHC post_pre56/64默认分组P4→P8，Sinkhorn20次及精度保持。 | 901.29 | 1.12% | 单轮筛选观测 |
+| 40–41确认 | 三对独立部署确认＋清洁重建，无新增优化 | 进行三对全新独立部署、质量和mean SLA检查，再用新runtime与空可执行缓存清洁重建，确认收益可复现；没有新增性能优化。 | 901.94 | — | 已完整确认并发布 |
+| 42 | N64权重布局与大prefill计算域 | 为MoE的N64尾块重排量化权重和scale，并给大prefill采用M64计算域。8192→1024输出吞吐包含前置prefill及投机验证过程，因此该类改动也可能影响端到端指标；输出配对收益区间跨零，未联合晋级。 | 908.88 | 0.77% | 3次部署几何均值，未联合晋级 |
+| 43 | 自适应容量选择＋FC2 M32 | 根据有效token数选择执行容量，避免小批次误用大计算域；大prefill路径保留FC1的M64组织，将FC2计算tile改为M32，权衡padding与执行效率。919.80是单轮服务观察，尚未独立确认。 | 919.80 | 1.20% | 单轮筛选，未晋级 |
 
-```bash
-python -m dashboard record iteration --input path/to/round.json
-python -m dashboard record change --input path/to/change.json
-python -m dashboard check
-```
-
-记录 ID 不覆盖，重试和后续确认使用新 ID。缺失指标填 `null`。相对差异仅在场景、比较协议和显式基线引用匹配时计算，不替代质量、SLA 或稳定性门禁。当前记录由 Agent 或操作者按契约填写。
-
-硬件实测要求充分施压目标资源，保留递增负载扫描、稳定平台、至少三轮独立重复、全目标覆盖与稳态遥测。利用率 100% 不能独立证明打满；算力精度、稀疏、方向、设备数和带宽聚合口径必须与官标对齐。详细规则见 [硬件报告规范](dashboard/HARDWARE.md)。
-
-## 如何判断优化是否成立
-
-比较单位是 **模型版本 × 硬件资源 × 工作负载 × SLA**。改变卡数、模型变体或测量口径时另建比较组。
-
-先通过质量、稳定性和 SLA 门禁，再比较有效输出吞吐：达标请求的输出 token 总数除以正式测量时长。正式时长包含尾部排空。固定输出长度的性能测试与自然结束的质量验证分别记录。
-
-| SLA 档 | TTFT 上限 | TPOT 上限 |
-| --- | ---: | ---: |
-| InferX Base | 2 s | 70 ms/token |
-| InferX Pro | 1.5 s | 50 ms/token |
-| InferX Max | 1 s | 30 ms/token |
-
-默认每个必测场景至少 95% 的请求同时满足两项 SLA；错误率与质量条件独立配置。确认默认至少三轮独立配对测量，并交替 A/B 顺序，报告收益区间。具体协议在任务开始前冻结，见 [评估与发布规则](framework.md#5-统一评估与发布)。
-
-| 相对锁定基线的有效吞吐提升 | 评价等级 |
-| --- | --- |
-| 0%～不足 5% | 微小优化 |
-| 5%～不足 10% | 有效优化 |
-| 10%～不足 20% | 显著优化 |
-| 20%～不足 30% | 领先优化 |
-| 30%～不足 50% | 大幅领先 |
-| 50% 及以上 | 卓越优化 |
-
-负收益记为退化。等级不独立证明“最佳”：对外主张领先，仍需覆盖有竞争力的可比基线，且主场景收益区间下界达到 20%。外部报告值、局部 kernel 倍率和实验启动效率分别归档，不能替代本地服务收益。
-
-## 可复用方法论
-
-| 来源 | 适合参考的问题 |
-| --- | --- |
-| [华为昇腾 DeepSeek](knowledge/methodologies/ascend-deepseek-deployment.md) | 阶段成本、并行选择、部署计划与端到端分析 |
-| [沐曦异构推理](knowledge/methodologies/metax-heterogeneous-pd-serving.md) | 异构 PD、阶段容量、KV 状态交接与故障恢复 |
-| [SGLang 与蚂蚁 H20](knowledge/methodologies/sglang-antgroup-h20-deepseek.md) | MoE 专家均衡、通信计算重叠及 batch/MTP 调优 |
-| [DaoCloud vLLM](knowledge/methodologies/daocloud-vllm-deepseek-v32-sla.md) | SLA 差距、同步开销及 PD/MTP 组合回归 |
-| [Together Compiler 与 SGLang 热替换](knowledge/methodologies/persistent-engine-forward-hot-reload.md) | 常驻实验引擎、forward 替换、重捕图与恢复 |
-| [智谱 Infra Agent](knowledge/methodologies/zhipu-infra-agent-dense-feedback.md) | 密集反馈、跨层归因与有适用条件的优化骨架 |
-| [SEIS](knowledge/methodologies/seis-self-evolving-inference-systems.md) | 跨轮继承、研究检查点与评估审计 |
-| [KDA Kernel Design Agents](knowledge/methodologies/kda-kernel-design-agents.md) | 算子任务契约、先规划后实现、候选谱系、验证加固 |
-| [AKO Agentic Kernel Optimization](knowledge/methodologies/ako-agentic-kernel-optimization.md) | 轻量harness、逐shape评估、独立审计、跨轮档案与工具演进 |
-| [WeaveProfiler](knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md) | 算子内部流水线、异步发起/等待、插桩可信度与无探针确认 |
-| [Weave](knowledge/methodologies/weave-routing-adaptive-moe.md) | MoE 真实路由回放、通信与计算 warp 调度、层级到服务验证 |
-| [InferRSI](knowledge/methodologies/inferrsi-evidence-driven-optimization.md) | 冻结实验协议、独立最终复测、优化器对照与证据交付 |
-| [Armil](knowledge/methodologies/armil-verifiable-infrastructure-rsi.md) | 独立算子参考、候选晋升与回滚、跨轮数值完整性 |
-| [TokenSpeed / Kimi K3.1 Pro](knowledge/methodologies/tokenspeed-kimi-k31-sparse-attention.md) | 稀疏 MLA 索引归因、KVP/DCP 容量与通信权衡、AgentX 对照 |
-
-外部方法先作为候选依据。经过目标机可比测量与门禁确认后，再沉淀为注明适用条件的项目经验。
-
-## 仓库导航
-
-```text
-BestPracticesRSI/
-├── framework.md             # 完整工作流、契约与评估设计
-├── dashboard/               # 观察台、记录命令、模板与硬件报告规范
-├── OptimizationRSI/         # 新项目入口
-├── DeepResearchRSI/         # 独立调研项目的接入说明
-├── ReproduceRSI/            # 独立复现项目的接入说明
-├── skills/                  # 硬件验收等技能及脚本
-├── knowledge/               # 方法论、确认经验、失败与假设
-├── core/                    # 核心框架目录及已落盘的演进记录
-├── policies/                # 策略目录
-├── projects/                # 按项目保存配方、测量、证据与报告
-├── docs/updates/            # 每日更新记录
-├── assets/                  # 框架图与界面截图
-└── tests/                   # 软件与数据契约验证
-```
-
-### 项目与证据入口
-
-- **Kimi-Linear Decode / RTX PRO 6000**：[算子归档与复现](projects/pro6000_KLD/README.md) · [项目经验](knowledge/confirmed/kimi-linear-decode-sm120.md)
-- **DeepSeek-V4.1-Flash / PRO 6000**：[四卡优化结项](projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/README.md) · [确认经验](knowledge/confirmed/dsv41-sm120-tp4-optimization-and-measurement.md)
-- **FA4**：[PR 测试归档](projects/FA4/archive/2026-11-23/README.md) · [算子测量与归档经验](knowledge/confirmed/fa4-sm120-operator-measurement-and-archiving.md)
-- **B300 / Kimi-K3.1-Pro**：[项目与调研入口](projects/b300_kimi31pro/README.md)；部署实验状态以项目实际记录为准。
-
-### 软件验证与更新记录
-
-最新发布见 [2026-12-10 更新记录](docs/updates/2026-12-10.md)。
-
-```bash
-python -m unittest discover -s tests -p "test_dashboard*.py"
-python -m dashboard check
-```
-
-软件检查验证页面与数据契约，GPU 性能结论由目标机证据支持。[Dashboard 验证记录](dashboard/VALIDATION.md) · [2026-12-03 更新](docs/updates/2026-12-03.md) · [2026-12-04 更新](docs/updates/2026-12-04.md)
+[完整优化历史与证据索引](projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/optimization-history.md) · [结项报告与融合配方结果](projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/README.md) · [部署配方](projects/pro6000se/deepseek-v4.1-flash/reports/closeout-20261123/deployment.md)
