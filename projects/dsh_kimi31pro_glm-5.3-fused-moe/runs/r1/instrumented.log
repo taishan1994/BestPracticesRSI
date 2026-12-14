@@ -1,0 +1,77 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+ref ctor start 1796961762.010
+ref ctor done 1796961945.679
+cand ctor start 1796961950.265
+cand ctor done 1796961950.265
+candidate load start 1796961953.460
+candidate load done device=cuda:0 1796961953.460
+inputs start 1796961953.461
+inputs done 1796961953.949
+benchmark_event event=variant_start shape=0 variant=solution ts=2026-12-11T04:05:53.957169+00:00
+candidate prepare start 1796961953.957
+candidate prepare done 1796961954.204
+benchmark_event event=variant_end shape=0 variant=solution ts=2026-12-11T04:05:58.796279+00:00 elapsed_s=4.839 ms=12.118048
+shape=0 variant=solution tflops=153.113 gbps=1072.973 ms=12.118
+shape=0 solution_peak_fraction=0.3062
+ref ctor start 1796961958.796
+ref ctor done 1796962141.315
+cand ctor start 1796962145.811
+cand ctor done 1796962145.811
+candidate load start 1796962149.002
+candidate load done device=cuda:0 1796962149.002
+inputs start 1796962149.003
+inputs done 1796962149.491
+benchmark_event event=variant_start shape=1 variant=solution ts=2026-12-11T04:09:09.496486+00:00
+candidate prepare start 1796962149.497
+candidate prepare done 1796962149.497
+benchmark_event event=variant_error shape=1 variant=solution ts=2026-12-11T04:09:09.673354+00:00 elapsed_s=0.177 error=RuntimeError
+Traceback (most recent call last):
+  File "/kb/work/run_instrumented.py", line 55, in <module>
+    exec(compile(entry.read_text(), str(entry), 'exec'), {'__name__': '__main__', '__file__': str(entry)})
+  File "/kb/bench/problems-rtxpro6000/01_glm52_fused_moe/benchmark.py", line 89, in <module>
+    main()
+  File "/kb/bench/problems-rtxpro6000/01_glm52_fused_moe/benchmark.py", line 57, in main
+    ms_sol = time_variant(
+             ^^^^^^^^^^^^^
+  File "/kb/bench/src/eval/timing.py", line 80, in time_variant
+    ms = time_fn(fn, inputs, iters=iters, warmup=warmup)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kb/bench/src/eval/timing.py", line 103, in time_fn
+    fn(*inputs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kb/work/r1/solution.py", line 133, in forward
+    gs = torch.matmul(x, self._w1s)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_INTERNAL_ERROR when calling `cublasGemmEx( handle, opa, opb, m, n, k, &falpha, a, CUDA_R_16BF, lda, b, CUDA_R_16BF, ldb, &fbeta, c, std::is_same_v<C_Dtype, float> ? CUDA_R_32F : CUDA_R_16BF, ldc, compute_type, CUBLAS_GEMM_DEFAULT_TENSOR_OP)`

@@ -20,14 +20,18 @@ RTX PRO 6000 Blackwell Server Edition · GPU 7 · 单卡 · [任务定义](task.
 
 ## 轨迹
 
+[逐轮测量核对与证据覆盖范围](audit.md)
+
+R2 的精确几何均值取自当时的计时摘录。R19 观察稿与复测的区别见[历史决策](reports/decision-archive.md)。
+
 每轮以主测量绘图，复测、对照与局部诊断另列。空值表示该记录没有全档分数。
 
 | 候选 | 六档延迟几何均值 · ms ↓ | 实验记录 |
 | --- | ---: | --- |
 | R0 | 3.40936 | [原始 benchmark 测得自有R0六shape几何延迟3.409357ms](observability/iterations/r0-official-baseline-3.409357ms.json) |
-| R0 | 3.43220 | [R0 · 复测 · 六档延迟几何均值 · ms ↓](observability/iterations/r0-supplement-0c6ddd7b.json) |
 | R0 | — | [自有R0通过原始六shape正确性与CUDA语言门禁](observability/iterations/r0-original-check-all-six-shapes-pass-20261211.json) |
 | R0 | — | [构建自有CUDA NSA基线并定位选择阶段越界](observability/iterations/r0-own-cuda-ca-usal-baseline-development.json) |
+| R0 | 3.43220 | [R0 · 复测 · 六档延迟几何均值 · ms ↓](observability/iterations/r0-supplement-0c6ddd7b.json) |
 | R1 | — | [拒绝跨key点积混并的32-key tile注意力候选](observability/iterations/r1-tile32-layout-rejected-static-review.json) |
 | R2 | 3.59415 | [低block数全选特化退化5.42%，不轻易晋级](observability/iterations/r2-all-small-block-select-3.594150ms-not-promoted.json) |
 | R3 | — | [R3 · 仅有候选源码 · r3-parallel-select, r3-select-wmma, r3-wmma](observability/iterations/r3-supplement-source.json) |
@@ -67,19 +71,19 @@ RTX PRO 6000 Blackwell Server Edition · GPU 7 · 单卡 · [任务定义](task.
 | R33 | 1.80579 | [R33 stable-max coefficient alternative: math passes but original native slowdown](observability/iterations/r33-stable-exponential-coefficient-negative-not-promoted.json) |
 | R34 | 1.38252 | [R34 denominator-first online softmax condition receives original canonical all-shape PASS](observability/iterations/r34-den-first-original-canonical-pass.json) |
 | R35 | 1.58716 | [R35 four-row attention subgroup full-D forms; measured whole-six-shape regression](observability/iterations/r35-q4lane8-native-regression-not-promoted.json) |
-| R36 | — | [R36 · 仅有候选源码 · r36-fast-exp](observability/iterations/r36-supplement-source.json) |
+| R36 | — | [R36 · 快速指数在 fast-math 下生成相同 SASS，未观察到实质收益。](observability/iterations/r36-supplement-source.json) |
 | R37 | 1.36299 | [R37 attention paired BF16 direct-field memory packing earns 7.32 percent latency reduction and original canonical PASS](observability/iterations/r37-bfloat2-native-original-canonical-pass.json) |
-| R38 | 1.36375 | [R38 · 对照日志 r38parentfirst · 六档延迟几何均值 · ms ↓](observability/iterations/r38-supplement-2dc6252c.json) |
-| R38 | 1.36304 | [R38 · 对照日志 lacksolutionr38last · 六档延迟几何均值 · ms ↓](observability/iterations/r38-supplement-5a9d733e.json) |
-| R38 | 1.36530 | [R38 · BF mean · 六档延迟几何均值 · ms ↓](observability/iterations/r38-supplement-e9f7503f.json) |
-| R39 | 1.79680 | [R39 · uint2 BF · 六档延迟几何均值 · ms ↓](observability/iterations/r39-supplement-22308da2.json) |
-| R39 | 1.34804 | [R39 · 对照日志 r39parentfirst · 六档延迟几何均值 · ms ↓](observability/iterations/r39-supplement-7649cd68.json) |
-| R39 | 1.27811 | [R39 · 对照日志 r39parentlast · 六档延迟几何均值 · ms ↓](observability/iterations/r39-supplement-c121e9b3.json) |
-| R40 | — | [R40 · 仅有候选源码 · r40-lane0-normalization](observability/iterations/r40-supplement-source.json) |
-| R41 | — | [R41 · 仅有候选源码 · r41-k-prepending, r41-prefetch-next-key](observability/iterations/r41-supplement-source.json) |
-| R42 | 1.27891 | [R42 · 对照日志 r42parentlast · 六档延迟几何均值 · ms ↓](observability/iterations/r42-supplement-87d4187b.json) |
-| R42 | 1.27821 | [R42 · mean ILP · 六档延迟几何均值 · ms ↓](observability/iterations/r42-supplement-b0d789e5.json) |
-| R42 | 1.27812 | [R42 · 对照日志 r42parentfirst · 六档延迟几何均值 · ms ↓](observability/iterations/r42-supplement-f895f55a.json) |
+| R38 | 1.36530 | [R38 · 近频配对未改善。](observability/iterations/r38-supplement-e9f7503f.json) |
+| R38 | 1.36375 | [R38 · 对照日志（非候选成绩） r38parentfirst · 六档延迟几何均值 · ms ↓](observability/iterations/r38-supplement-2dc6252c.json) |
+| R38 | 1.36304 | [R38 · 对照日志（非候选成绩） lacksolutionr38last · 六档延迟几何均值 · ms ↓](observability/iterations/r38-supplement-5a9d733e.json) |
+| R39 | 1.79680 | [R39 · 真实测量回退。](observability/iterations/r39-supplement-22308da2.json) |
+| R39 | 1.34804 | [R39 · 对照日志（非候选成绩） r39parentfirst · 六档延迟几何均值 · ms ↓](observability/iterations/r39-supplement-7649cd68.json) |
+| R39 | 1.27811 | [R39 · 对照日志（非候选成绩） r39parentlast · 六档延迟几何均值 · ms ↓](observability/iterations/r39-supplement-c121e9b3.json) |
+| R40 | — | [R40 · lane0 广播方案未入选。](observability/iterations/r40-supplement-source.json) |
+| R41 | — | [R41 · K 预取在全测中变慢，未留存可复算的全档日志。](observability/iterations/r41-supplement-source.json) |
+| R42 | 1.27821 | [R42 · 独立块均值 ILP 与父版接近，未晋级。](observability/iterations/r42-supplement-b0d789e5.json) |
+| R42 | 1.27891 | [R42 · 对照日志（非候选成绩） r42parentlast · 六档延迟几何均值 · ms ↓](observability/iterations/r42-supplement-87d4187b.json) |
+| R42 | 1.27812 | [R42 · 对照日志（非候选成绩） r42parentfirst · 六档延迟几何均值 · ms ↓](observability/iterations/r42-supplement-f895f55a.json) |
 | R43 | 1.31543 | [R43 BF16 tensor 16-key batches with exact complete D per chosen physical entity and original canonical PASS](observability/iterations/r43-mma-keybatch-native-canonical-pass.json) |
 | R44 | 1.30107 | [R44 D64 WMMA specialization + full-D D128 scalar fallback; verified native and canonical](observability/iterations/r44-d64-mma-native-canonical-pass.json) |
 | R45 | 1.29620 | [R45 balanced 32-lane exact duplicate-private-Q D64 tensor buffer fill, full-six and canonical PASS](observability/iterations/r45-balanced-queryfill-fullcanon.json) |

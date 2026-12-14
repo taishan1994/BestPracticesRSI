@@ -7,15 +7,18 @@
   "title": "R10 · WMMA attention · 六档延迟几何均值 · ms ↓",
   "summary": "各档 solution 实测值为 8.055904, 20.351135, 26.247871, 61.775490, 6.426080, 13.268672。取几何均值。",
   "workload": "补录 · 全档计时",
-  "status": "observed",
+  "status": "not_promoted",
   "metrics": {
-    "latency_ms": 16.82278124491023
+    "latency_ms": 16.82278124491023,
+    "roofline_fraction_percent": 0.59
   },
   "evidence": [
-    "projects/dsh_kimi31pro_deepseek-nsa/runs/r10/benchmark-first.log"
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r10/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/reports/decision-archive.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r10-wmma-attention/solution.py"
   ],
   "scene_label": "补录 · 全档计时",
-  "decision": "仅补录历史证据，保留候选不变。",
+  "decision": "reject R10 &use R6 selectionparent; mask ownership numerical lesson valid wi",
   "limitations": "记录时间为补录时间。计时结果不单独证明通过正确性检查或晋级。",
   "knowledge_refs": [],
   "change_refs": [],

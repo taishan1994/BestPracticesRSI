@@ -36,7 +36,7 @@
     }
   ],
   "decision": "原benchmark peak_fraction 0.0298，对比R2约0.0299；总体几乎持平，且短档并无超越，不将它作为新最佳。",
-  "limitations": "in-run结果不是正式rank或最终三轮同频重复验收；不同时段/不同seed的绝对值不可互相伪拼，汇总=按原始四shape global geometric mean of tok/s≈1498.93，而不是算术平均或取max档。",
+  "limitations": "in-run结果不是正式rank或最终三轮同频重复验收；不同时段/不同seed的绝对值不可互相伪拼，汇总=按原始四shape global geometric mean of tok/s≈1498.93，而不是算术平均或取max档。 1498.928 来自历史迭代记录，留存 benchmark.log 在编译后中断，无法从原始四档独立复算。",
   "stages": [
     {
       "name": "共享 FP32 activation 加载与双独立matvec",
@@ -53,11 +53,13 @@
   ],
   "evidence": [
     "projects/dsh_kimi31pro_megaqwen-decode/runs/r2-gqa-profile/fetched/runs__r6-gateup-shared-x__benchmark.log",
-    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r6/naive_kernels.cu"
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r6/naive_kernels.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r6/solution.py"
   ],
   "knowledge_refs": [],
   "knowledge_uses": [],
   "change_refs": [],
   "scene_label": "其他测量与诊断",
-  "candidate_label": "R6"
+  "candidate_label": "R6",
+  "summary_only": true
 }

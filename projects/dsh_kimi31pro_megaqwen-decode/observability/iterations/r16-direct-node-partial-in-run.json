@@ -15,12 +15,12 @@
     "throughput_tok_s": null
   },
   "decision": "保留direct cudaGraphExecKernelNodeSetParams以执行稳定节点参数更新，仅在图new allocation样本上error0.0。等待完成真实state mutation、原fullcheck与original benchmark；不晋级、不写优化曲线测点。",
-  "limitations": "完整原check.py未完成，四shape原benchmark完全未跑。多轮rootlock OWNER_BUSY来自同GPU其他任务；没有借用或读取它们的results，没有kill、换GPU、silent eager fallback或冠以checked。观测性不代替全shape比较，无final current score与CPU IDclock correction. Graph identity和serial execution按task要求，调用者可版本changed/weights updated invalidates.",
+  "limitations": "完整原check.py未完成，四shape原benchmark完全未跑。多轮rootlock OWNER_BUSY来自同GPU其他任务；没有借用或读取它们的results，没有kill、换GPU、silent eager fallback或冠以checked。观测性不代替全shape比较，无final current score与CPU IDclock correction. Graph identity和serial execution按task要求，调用者可版本changed/weights updated invalidates. 本条是早期短验，后续原检和四档成绩见同轮节点更新版。",
   "evidence": [
     "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-current/status.json",
     "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-direct/fetched/runs-private__r16-node-param-update-compile-v1__direct-v11.log",
-    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r16/solution.py",
-    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r16/naive_kernels.cu"
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-current/source/naive_kernels.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-current/source/solution.py"
   ],
   "knowledge_refs": [],
   "knowledge_uses": [],

@@ -1,0 +1,47 @@
+MAIN_CHECK_COMMAND=cd /mnt/work/benchmarks/cuda/problems-rtxpro6000/03_megaqwen_decode && python -u check.py
+CHECK_START=2026-12-11T15:23:40+00:00
+CONTAINER_HOSTNAME=359379b7b093
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, 180 MHz, 405 MHz, 34.99 W
+30e9826cd2a2f1d822ddbc2e29a67be76a552fb1adc8b3bcefe4a69fe44fd865  solution.py
+fd799950d2664abdee824af6724b56132c4a5443180304e032352c59be5943c5  naive_kernels.cu
+52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  check.py
+9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  reference.py
+ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  shapes.py
+bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  problem.yaml
+77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  benchmark.py
+cuda_language: ok framework=cuda_raw evidence=global_kernel,cuda_header
+[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=rsi_mqa_r15_dualq_halfwarp_attention_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -fPIC -std=c++17 -c /cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/main.cpp -o main.o
+[2/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=rsi_mqa_r15_dualq_halfwarp_attention_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 -arch=sm_120a --expt-relaxed-constexpr -c /cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu -o cuda.cuda.o
+/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu:141:9: warning: #pragma once in main file
+  141 | #pragma once
+      |         ^~~~
+/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu:141:9: warning: #pragma once in main file
+  141 | #pragma once
+      |         ^~~~
+/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu:141:9: warning: #pragma once in main file
+  141 | #pragma once
+      |         ^~~~
+/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu(89): warning #177-D: function "<unnamed>::attention_kernel" was declared but never referenced
+            void attention_kernel(const float *q,const bf *kc,const bf *vc,float *out,int len,int maxSeq) {
+                 ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu(160): warning #177-D: function "<unnamed>::gqa_shared_detail::warp_sum" was declared but never referenced
+                            float warp_sum(float x) {
+                                  ^
+
+/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu(89): warning #177-D: function "<unnamed>::attention_kernel" was declared but never referenced
+            void attention_kernel(const float *q,const bf *kc,const bf *vc,float *out,int len,int maxSeq) {
+                 ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu(160): warning #177-D: function "<unnamed>::gqa_shared_detail::warp_sum" was declared but never referenced
+                            float warp_sum(float x) {
+                                  ^
+
+[3/3] c++ main.o cuda.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o rsi_mqa_r15_dualq_halfwarp_attention_v1.so
+PASS
+ORIGINAL_CHECK_PYTHON_RC=0
+CHECK_END=2026-12-11T15:26:25+00:00

@@ -82,10 +82,10 @@
         const kept=main.id===operator.result_id;
         const value=points[i]?metricNumber(main.metrics[metric],metric):
           main.metrics.relative_speedup?metricNumber(main.metrics.relative_speedup,"relative_speedup")+"×":
-          main.id===operator.initial_id?"停止筛选":main.id.endsWith("-supplement-source")?"仅源码":labels[main.status];
-        const label=kept?"保留":points[i]?data.metrics[metric].unit:main.metrics.relative_speedup?"局部":"";
-        return `<button type="button" data-round="${esc(main.uid)}" title="${esc(main.title)}" class="${kept?"kept":points[i]?"measured":"auxiliary"}">
-          <span>${esc(stage)} <small>${esc(label)}</small></span><b>${esc(value)}</b></button>`;
+          main.id===operator.initial_id?"停止筛选":main.status==="inconclusive" && main.id.endsWith("-supplement-source")?"仅源码":labels[main.status];
+        const label=kept?"保留":main.summary_only?"摘要":points[i]?data.metrics[metric].unit:main.metrics.relative_speedup?"局部":"";
+        return `<button type="button" data-round="${esc(main.uid)}" title="${esc(main.title)} · ${esc(labels[main.status])} · ${items.length} 条记录" class="${kept?"kept":points[i]?"measured":"auxiliary"}">
+          <span>${esc(stage)}${items.length>1?" · "+items.length+"条":""} <small>${esc(label)}</small></span><b>${esc(value)}</b></button>`;
       }).join("")}</div>
       <details><summary>查看全部 ${records.length} 条记录，包括同轮复测和对照</summary>
       ${[...groups].sort(([a],[b])=>a-b).flatMap(([,rows])=>rows.map(r=>`<button type="button" data-round="${esc(r.uid)}"><b>${esc(r.candidate_label)}</b> ${esc(r.title)} · ${esc(labels[r.status])} · ${roundMetric(r)}</button>`)).join("")}</details>`;

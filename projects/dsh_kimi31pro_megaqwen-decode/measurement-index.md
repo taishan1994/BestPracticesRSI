@@ -31,3 +31,5 @@
 - [runs/r5/fetched/runs__r5-shared-exp__benchmark.log](runs/r5/fetched/runs__r5-shared-exp__benchmark.log)
 - [runs/r9/fetched/runs__r9-verified-lock-actual-1__benchmark.log](runs/r9/fetched/runs__r9-verified-lock-actual-1__benchmark.log)
 - [runs/r9-verified-lock-actual-1/benchmark-caller.log](runs/r9-verified-lock-actual-1/benchmark-caller.log)
+
+- [R18 共享激活读取 · 另一实现](runs/r18-complete/alternate.log)

@@ -20,6 +20,10 @@ RTX PRO 6000 Blackwell Server Edition · GPU 5 · 单卡 · [任务定义](task.
 
 ## 轨迹
 
+[逐轮测量核对与证据覆盖范围](audit.md)
+
+R6 仅保留历史摘要分数。R15 原检通过的是修复版。R16 有节点更新与主机循环两版。R18 和 R19 主测实现仅留有哈希，候选目录里的同编号源码属于另一实现。
+
 每轮以主测量绘图，复测、对照与局部诊断另列。空值表示该记录没有全档分数。
 
 | 候选 | 四档解码吞吐几何均值 · tok/s/GPU ↑ | 实验记录 |
@@ -44,14 +48,17 @@ RTX PRO 6000 Blackwell Server Edition · GPU 5 · 单卡 · [任务定义](task.
 | R14 | 1737.48536 | [R14 · ABBA A2 · 四档解码吞吐几何均值 · tok/s/GPU ↑](observability/iterations/r14-supplement-fe4b662a.json) |
 | R15 | — | [R15 · seed42 数值修复与原检报告](observability/iterations/r15-supplement-partial.json) |
 | R16 | 1753.58628 | [R16 C++ 主机批循环调度与全量实测](observability/iterations/r16-cpp-host-batch-v1.json) |
-| R16 | 1752.76523 | [R16 · 复测 · 四档解码吞吐几何均值 · tok/s/GPU ↑](observability/iterations/r16-supplement-104d5014.json) |
 | R16 | — | [R16直接使用CUDA Graph执行节点参数更新；短验零点误差，官方验证受GPU独占阻塞](observability/iterations/r16-direct-node-partial-in-run.json) |
-| R16 | — | [R16图执行节点K/V参数更新：原生全验通过，峰值分数0.0336，in-run不晋级](observability/iterations/r16-original-pass-five-trials.json) |
+| R16 | 1680.29409 | [R16图执行节点K/V参数更新：原生全验通过，峰值分数0.0336，in-run不晋级](observability/iterations/r16-original-pass-five-trials.json) |
+| R16 | 1752.76523 | [R16 · 复测 · 四档解码吞吐几何均值 · tok/s/GPU ↑](observability/iterations/r16-supplement-104d5014.json) |
 | R17 | 1747.33159 | [R17 主机循环候选](observability/iterations/r17-archived-native.json) |
 | R18 | 1762.15084 | [R18 按 warp 合并注意力结果](observability/iterations/r18-archived-native.json) |
+| R18 | 1755.22112 | [R18 · 共享激活读取 · 四档测量](observability/iterations/r18-alternate-measurement.json) |
 | R18 | 1742.81686 | [R18 · ABBA B2 · 四档解码吞吐几何均值 · tok/s/GPU ↑](observability/iterations/r18-supplement-5f52c778.json) |
 | R18 | 1761.34820 | [R18 · ABBA B1 · 四档解码吞吐几何均值 · tok/s/GPU ↑](observability/iterations/r18-supplement-f2911b8a.json) |
 | R19 | 1782.24297 | [R19 合并入口与固定归约](observability/iterations/r19-archived-native.json) |
+| R19 | — | [R19 · QKV 半 warp · 仅前三档](observability/iterations/r19-alternate-measurement.json) |
+| R20 | — | [R20 · 双累加器初版 · 仅前三档](observability/iterations/r20-alternate-measurement.json) |
 | R20 | — | [R20 · 双累加器，仅有前三档输出](observability/iterations/r20-supplement-partial.json) |
 | R21 | 1784.41187 | [R21 两个1024维RMS改为128线程八维ILP：原检PASS，净几何差约持平](observability/iterations/r21-norm-block-workload-v1.json) |
 | R22 | 1780.13942 | [R22 narrow FP32 paired dot tree: original PASS and full benchmark, slight net negative in-run](observability/iterations/r22-pairdot-immutable-v1.json) |
