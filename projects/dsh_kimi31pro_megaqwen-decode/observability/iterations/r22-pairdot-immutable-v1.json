@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "r22-pairdot-immutable-v1",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 22,
+  "recorded_at": "2026-12-12T15:52:21+08:00",
+  "title": "R22 narrow FP32 paired dot tree: original PASS and full benchmark, slight net negative in-run",
+  "summary": "Only from own validated R21: unique module rsi_mqa_r28_dual_pair_dot_v1, and dot_fixed<N> FP32 eight-product arithmetic grouping pa/pb/pc/pd then ((pa+pb)+(pc+pd)). Same j=lane*8 stride 256, real uint4 (16B) weights BF16-to-FP32 all eight, float4a/b and N=1024 QKV 2048 O 3072 down. Original row-lane pointer ownership and rsum fullwarp unchanged. RMS128 shared gate/up F32input and global attention stat merges remain unchanged. No graph, dimension omission, lower precision, cached results or foreign models.",
+  "workload": "Decode four-layer BF16 actual original check.py literal PASS before benchmark: seeds 42/123/456 every short C128D8/C256D8/C512D4 plus seed42 C8192/D16. Original successful messages silent, no max absolute error per case invented. Original full benchmark identical five perf trials each C2048D64 C8192D64 C32768D32 C131072D16, decode median with real fresh full prefill and H2D; longest C131072 prefill was 122.877s not skipped. Exact source hash and generated compiled content equals three Torch includes plus unchanged R22 CUDA; same named extension on benchmark no-work. Physical GPU5 authorized UUID, fs lock check through full benchmark, actual container UUID pid match and end cleanup no owner.",
+  "status": "observed",
+  "comparison_key": "megaqwen-decode-original-physical-gpu5-five-native-trials",
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": 1780.1394233791486,
+    "ttft_ms": null,
+    "tpot_ms": 0.5617529850235715,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "context_results": [
+    {
+      "ctx": 2048,
+      "decode_steps": 64,
+      "tok_s": 4556.944,
+      "decode_wall_s": 0.014
+    },
+    {
+      "ctx": 8192,
+      "decode_steps": 64,
+      "tok_s": 2329.231,
+      "decode_wall_s": 0.0275
+    },
+    {
+      "ctx": 32768,
+      "decode_steps": 32,
+      "tok_s": 1706.335,
+      "decode_wall_s": 0.0188
+    },
+    {
+      "ctx": 131072,
+      "decode_steps": 16,
+      "tok_s": 554.454,
+      "decode_wall_s": 0.0289
+    }
+  ],
+  "direct_peak_fraction": 0.035602788467582976,
+  "decision": "Actual original complete checker PASS, then full original benchmark completed with BENCHMARK_RC=0, RESULT:OK. Raw medians 4556.944/2329.231/1706.335/554.454. Direct fourth-root product=1780.139423379149 tok/s, direct peak fraction0.03560278846758, original display0.0356; original OK is fixed low fraction threshold not >=4000. Relative R21 stored original in-run 1784.411873862 geometric difference -0.239432%, and four shape differences -.767909%, -.496443%, +.401882%, -.091358%. Mixed slight net-negative single R22 experimental observation, not promoted as significant.",
+  "limitations": "One R22 original run compared to existing R21 original in-run, no repeated paired stability proof. 1042 one-second NVML samples SM180-2430MHz power 32.61-404.22W includes compile correctness untimed prefill and cleanup not locked/frequency isolation. Exposed source hash module and generatedCUidentity. Early pre-CUDA helpers had no scoring. Original PASS preserved in its own raw log; after PASS source-probe import helper irrelevant failed srcPATH helper raw disclosed. Subsequent benchmark-only helper rereasserted same validated wrapper and generatedcuda with untouched fixture script/lite bench never changed; output ending BENCHMARK_RC0 is actual target complete run. No official rank or 4000 or othermodel solutions claims.",
+  "stages": [
+    {
+      "name": "own R21 exact copy narrow dot only scoped diff and coverage",
+      "status": "completed"
+    },
+    {
+      "name": "actual all seed C128/256/512 andlongC8192 original checker PASS",
+      "status": "completed"
+    },
+    {
+      "name": "actual original full4shape five fresh prefill timedbenchmark andcleanup",
+      "status": "completed"
+    },
+    {
+      "name": "paired stability or next independent optimization not run",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/check-original-pass-and-entrypoint-note.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/check-benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/result.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/source-provenance.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/source-hashes.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/compiled-identity.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/certified-cuda.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/r21-to-r22.diff",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/container-owner.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/clock-power.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/final-state.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/diagnosis-before.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/diagnosis-after.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r22/solution.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r22/naive_kernels.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r22/benchmark-driver.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Hierarchical FP32 arithmetic grouping may change compiler ILP/dependences but retains all real weights and lane memory behavior. Static exact full-dimension coverage and original checker PASS prove mathematical integrity. The actual unmodified full four-shape benchmark is required to judge performance; its mixed single-run net -0.239432% versus R21 does not establish stable improvement.No claim >4000/rank.",
+  "scene_label": "主轨迹",
+  "candidate_label": "R22"
+}

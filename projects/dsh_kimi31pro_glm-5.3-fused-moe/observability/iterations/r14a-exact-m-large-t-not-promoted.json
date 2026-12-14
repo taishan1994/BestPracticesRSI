@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "r14a-exact-m-large-t-not-promoted",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 9,
+  "recorded_at": "2026-12-11T17:15:00+08:00",
+  "title": "扩展逐专家实际 M 的高 T 分支未晋级；不把数值正确作为升分依据",
+  "summary": "R14A把逐专家实际M的Grouped CUTLASS扩展到T<=8192。T129/512/1000/4096开发差分全通过，最大误差0.03125。但R7/R14A同频T4096，三组R7=12.543136/12.640800/12.679808ms，R14A=19.572289/19.810848/19.883615ms，明确更慢；T512约慢2.2%，T1000约慢2.8%。",
+  "workload": "GLM Fused MoE应对原生模型原始参数与当前routing ids，真实GPU6，按冻结time_fn做L2 flush和15次CUDA event取中值的行级配对。T8192因为20次不能够匹配A/B的NVML SM/MEM，保留拒绝数而不引进任何其正向或相等的结论。",
+  "status": "observed",
+  "comparison_metrics": [
+    "SM=2422MHz和MEM=12481MHz下有效3组；T=4096另有17次拒绝，T=8192全部20次拒绝。无锁频假称。"
+  ],
+  "baseline_id": "r12-full-native-warp-down-0846",
+  "metrics": {
+    "latency_ms": 19.572289,
+    "relative_speedup": 0.6377
+  },
+  "decision": "不沿高 T 做通用CUTLASS per-expert Grouped GEMM扩展，不纳入trajectory；R12保持8.46%最好完整score及独立已验证PASS。R14A没有把任何原生check PASS借为己有。",
+  "limitations": "部分形状的有效配对数量很有限，T=8192没有机会形成合法A/B裁定。此负例是当前实现的观察结果，不是所有紧凑分组方法永久有效的否定。Small token原R12仍得到整reduction类型的查真成绩，未被这条分支替换。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r14a/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r14a/paired-ft.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/r14-large-pairs.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r14a/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r14a/r14a_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "不把模板名、实际M较小或功能正确性当作提速，依赖给定SM架构真实完整forward路和NVML clock match选择晋升/否定。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "之后应在成熟cuBLAS / R12路径内尝试严格控制对齐与复用，而不是无证据扩大Grouped schedule到全部token数。",
+  "archived_change_ids": [
+    "glm52-cuda-sidecar-manifest-v1",
+    "glm52-dashboard-operator-geomean-v2"
+  ],
+  "candidate_label": "R14a",
+  "scene_label": "其他测量与诊断"
+}

@@ -1,0 +1,71 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+========= COMPUTE-SANITIZER
+TRACE_SOURCE_SHA 4a03eac17bd3060552ee1eba4444020a0f9e61d0cb99ba57b5db7414919a0c35
+========= CUDA API Warning: Selective device code recompilation in progress.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame:  [0x43e80] in libcudart.so.13
+=========         Host Frame:  [0x89a97] in libcudart.so.13
+=========         Host Frame:  [0x2734f] in libcudart.so.13
+=========         Host Frame:  [0x291be] in libcudart.so.13
+=========         Host Frame:  [0x29960] in libcudart.so.13
+=========         Host Frame:  [0x29a3d] in libcudart.so.13
+=========         Host Frame: __cudaGetKernel [0x24cca] in libcudart.so.13
+=========         Host Frame: void at::native::(anonymous namespace)::distribution_nullary_kernel<c10::BFloat16, float, float4, at::CUDAGeneratorImpl*, __nv_dl_wrapper_t<__nv_dl_trailing_return_tag<void (*)(at::TensorIteratorBase&, at::CUDAGeneratorImpl*, __nv_dl_wrapper_t<__nv_dl_tag<void (*)(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*), &(void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*)), 4u>, float, float>), &(void at::native::templates::cuda::normal_and_transform<c10::BFloat16, float, at::CUDAGeneratorImpl*, __nv_dl_wrapper_t<__nv_dl_tag<void (*)(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*), &(void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*)), 4u>, float, float> >(at::TensorIteratorBase&, at::CUDAGeneratorImpl*, __nv_dl_wrapper_t<__nv_dl_tag<void (*)(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*), &(void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*)), 4u>, float, float>)), float4, 2u>>, __nv_dl_wrapper_t<__nv_dl_tag<void (*)(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*), &(void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*)), 4u>, float, float> >(at::TensorIteratorBase&, at::CUDAGeneratorImpl*, __nv_dl_wrapper_t<__nv_dl_trailing_return_tag<void (*)(at::TensorIteratorBase&, at::CUDAGeneratorImpl*, __nv_dl_wrapper_t<__nv_dl_tag<void (*)(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*), &(void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*)), 4u>, float, float>), &(void at::native::templates::cuda::normal_and_transform<c10::BFloat16, float, at::CUDAGeneratorImpl*, __nv_dl_wrapper_t<__nv_dl_tag<void (*)(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*), &(void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*)), 4u>, float, float> >(at::TensorIteratorBase&, at::CUDAGeneratorImpl*, __nv_dl_wrapper_t<__nv_dl_tag<void (*)(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*), &(void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*)), 4u>, float, float>)), float4, 2u>> const&, __nv_dl_wrapper_t<__nv_dl_tag<void (*)(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*), &(void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*)), 4u>, float, float>) [clone .isra.0] [0x1c21be3] in libtorch_cuda.so
+=========         Host Frame: void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl*>(at::TensorBase const&, double, double, at::CUDAGeneratorImpl*) [0x1c22ad6] in libtorch_cuda.so
+=========         Host Frame: at::Tensor& at::native::templates::normal_impl_<at::native::NormalStub, at::Generator>(at::Tensor&, double, double, std::optional<at::Generator>) [0x1d3084b] in libtorch_cpu.so
+=========         Host Frame: at::native::normal_(at::Tensor&, double, double, std::optional<at::Generator>) [0x1d2675d] in libtorch_cpu.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor& (at::Tensor&, double, double, std::optional<at::Generator>), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CUDA__normal_>, at::Tensor&, c10::guts::typelist::typelist<at::Tensor&, double, double, std::optional<at::Generator> > >, at::Tensor& (at::Tensor&, double, double, std::optional<at::Generator>)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor&, double, double, std::optional<at::Generator>) [0x3a552db] in libtorch_cuda.so
+=========         Host Frame: at::_ops::normal_::call(at::Tensor&, double, double, std::optional<at::Generator>) [0x2827dda] in libtorch_cpu.so
+=========         Host Frame: at::native::randn(c10::ArrayRef<long>, std::optional<at::Generator>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>) [0x209902d] in libtorch_cpu.so
+=========         Host Frame: at::native::randn(c10::ArrayRef<long>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>) [0x209910c] in libtorch_cpu.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>), &at::(anonymous namespace)::(anonymous namespace)::wrapper_CompositeExplicitAutograd__randn>, at::Tensor, c10::guts::typelist::typelist<c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool> > >, at::Tensor (c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>)>::call(c10::OperatorKernel*, c10::DispatchKeySet, c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>) [0x308217c] in libtorch_cpu.so
+=========         Host Frame: at::_ops::randn::redispatch(c10::DispatchKeySet, c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>) [0x25b7594] in libtorch_cpu.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>), &at::(anonymous namespace)::randn>, at::Tensor, c10::guts::typelist::typelist<c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool> > >, at::Tensor (c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>)>::call(c10::OperatorKernel*, c10::DispatchKeySet, c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>) [0x2dc54cf] in libtorch_cpu.so
+=========         Host Frame: at::_ops::randn::call(c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>) [0x268567d] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::THPVariable_randn(_object*, _object*, _object*) [0x66a9e8] in libtorch_python.so
+=========         Host Frame:  [0x181e9e] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x14903d] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python
+=========         Host Frame:  [0x2085d1] in python
+=========         Host Frame:  [0x2b4d02] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python
+=========         Host Frame: Py_RunMain [0x2bc904] in python
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python
+=========         Host Frame: <module> in trace_actual.py:12
+========= 
+TRACE_QK score=0.000000 expected=60.933048 score1=0.000000 q0=0.194336 k0=-0.333984 row1Score=0.000000\nTRACE_P lane0 row0 t0 fk0 selected1 m=0.000000 bm=0.000000 bd=1.000000 p0=1.000000 Pacc0=0.000000 union=1\nTRACE_EXPECTED_V [0.138671875, -0.1083984375, -0.71875, 0.7578125, 0.37109375, -1.0078125, 0.00830078125, 0.328125, 0.283203125, -0.890625, -0.1630859375, -0.8046875, -0.11669921875, -1.609375, -0.154296875, -0.064453125]
+TRACE_GOT [0.0, nan, 0.0, nan, 0.0, nan, 0.0, nan, 0.0, nan, 0.0, nan, 0.0, nan, 0.0, nan]
+TRACE_FINITE False
+========= ERROR SUMMARY: 1 error

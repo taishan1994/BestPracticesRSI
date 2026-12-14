@@ -1,0 +1,67 @@
+{
+  "original_benchmark_log": "/home/redacted1/rsi-megaqwen-kimi/runs/r18-stable-compare-vs-r14-ABBA-v1/evidence/b1.log",
+  "log_sha256": "33be951d450db7f712fefabe0f7e5ba31584b9320bcc2c575274c8a371074375",
+  "complete_original_all_4_shapes": true,
+  "shapes": [
+    {
+      "shape_index": 0,
+      "ctx_len": 2048,
+      "decode_steps": 64,
+      "tok_s": 4468.332,
+      "decode_wall_s": 0.0143,
+      "prefill_wall_s": 0.783,
+      "peak_fraction": 0.0894
+    },
+    {
+      "shape_index": 1,
+      "ctx_len": 8192,
+      "decode_steps": 64,
+      "tok_s": 2307.141,
+      "decode_wall_s": 0.0277,
+      "prefill_wall_s": 2.6437,
+      "peak_fraction": 0.0461
+    },
+    {
+      "shape_index": 2,
+      "ctx_len": 32768,
+      "decode_steps": 32,
+      "tok_s": 1685.742,
+      "decode_wall_s": 0.019,
+      "prefill_wall_s": 14.6762,
+      "peak_fraction": 0.0337
+    },
+    {
+      "shape_index": 3,
+      "ctx_len": 131072,
+      "decode_steps": 16,
+      "tok_s": 553.822,
+      "decode_wall_s": 0.0289,
+      "prefill_wall_s": 124.1917,
+      "peak_fraction": 0.0111
+    }
+  ],
+  "direct_geomean_tok_s": 1761.3482024720224,
+  "direct_geomean_peak_fraction": 0.03522696404944045,
+  "printed_peak_fraction": [
+    "0.0352"
+  ],
+  "printed_result": [
+    "OK"
+  ],
+  "benchmark_owner": "original python -u benchmark.py",
+  "source_runtime_capture_hash_blocks": 1,
+  "source_runtime_capture_lines": [
+    "8e54959f7364d24cacf899236f2bd21b0b7b80fc919d1e8e1710a3b87a5c74d7  solution.py",
+    "08003b846cc969bc54faeccba48dd9c798a6d55ee75cf668b7aceac492c5799d  naive_kernels.cu",
+    "52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  check.py",
+    "77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  benchmark.py",
+    "ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  shapes.py",
+    "9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  reference.py",
+    "bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  problem.yaml",
+    "{'torch_version': '2.11.0a0+a6c236b9fd.nv26.03.46836102', 'cuda_version': '13.2', 'physical_device_uuid': 'GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b', 'visible_device_name': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'solution_module': '/cache/runtime-bench/problems-rtxpro6000/03_megaqwen_decode/solution.py', 'solution_sha256': '8e54959f7364d24cacf899236f2bd21b0b7b80fc919d1e8e1710a3b87a5c74d7', 'naive_kernels_sha256': '08003b846cc969bc54faeccba48dd9c798a6d55ee75cf668b7aceac492c5799d', 'sidecar_import_path_present': True}"
+  ],
+  "num_perf_trials_read_from_unmodified_problem_yaml": 5,
+  "raw_python_return_code_lines": [
+    "0"
+  ]
+}

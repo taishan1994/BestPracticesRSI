@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "r5-negative-softmax-complete",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 5,
+  "recorded_at": "2026-12-11T20:29:00+08:00",
+  "title": "每warp共享softmax指数纠正旧状态缩放后原检PASS，但全四档负收益",
+  "summary": "R5将每个warp中各Q头相同的new_m/两个FP32 exp计算放到lane0后广播；首次实现在最大值上升时错误置old_weight=1，原检查seed42最大差3.07031。恢复到m<newm?expf(m-old-newm):1后原完整check PASS，但原四维performance都低于R2。",
+  "workload": "MegaQwenDecode GPU5自有完整原生检查、C128/256/512三seed加C8192/16；原四档C2048/D64、C8192/D64、C32768/D32、C131072/D16五trial，只计decode wall",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": 1390.9415557124728,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "decision": "比其他模型创建访问duration不计；PASS不意味加速。在2k/8k/32k/128k为2285.147/1963.308/1594.235/523.336 tok/s、peak_fraction0.0278，所有shape都差于已测R2的2549.705/2215.651/1641.226/541.631、0.0299，故拒绝晋级。",
+  "limitations": "旧记录为 1402.5 tok/s，归档按原日志的四档 solution 重新计算。仅为in-run原始四档实测，非公开榜单认证；static-share hypothesis未能胜过lane-SFU真实代价；本批不等同独立三次同频确认。",
+  "stages": [
+    {
+      "name": "单lane计算+广播的旧状态权重修正",
+      "status": "completed"
+    },
+    {
+      "name": "原始全check",
+      "status": "completed"
+    },
+    {
+      "name": "原始全四shape负收益测量",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r5/fetched/runs__r5-shared-exp__benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r5/fetched/runs__r5-shared-exp__check.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r5/validation-status.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "在共享指数变换失败后逐公式定位在线softmax旧scale错误，修PASS再独立原始比较，不以新代码名掩盖性能退化"
+    }
+  ],
+  "change_refs": [],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R5"
+}

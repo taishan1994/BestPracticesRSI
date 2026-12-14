@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "r16-cpp-host-batch-v1",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 16,
+  "recorded_at": "2026-12-12T04:32:30+08:00",
+  "title": "R16 C++ 主机批循环调度与全量实测",
+  "summary": "以已验证的 R14 为父，把 Python decode 每 token 一次 ext.step 改为一次性 ext.decode_steps，C++ 主机循环逐 token 调用原不变 step；校验 start/n/max_seq、向量数、各 noise/contiguous 以及所有真实 K/V buffer。原四层与全部 kernels 不改，无 graph、值缓存、mask 缓存、额外流、GIL 或同步变化。",
+  "workload": "Decode · MegaQwen 四层 BF16, original untouched benchmark shapes 2048/64, 8192/64, 32768/32, 131072/16; native 5 trials then median wall; untimed Python prefill unchanged; GPU5 UUID-bound single container. Correctness seeds 42/123/456 plus C8192 and full-buffer R14 metamorphic direct comparisons.",
+  "status": "observed",
+  "comparison_key": "megaqwen-decode-original-physical-gpu5-five-native-trials",
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": 1753.586277773079,
+    "ttft_ms": null,
+    "tpot_ms": 0.570331280182448,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "decision": "实现、原 check 和全部变异测试通过，四形状非截断原 benchmark 的有效复验完成；geomean=1753.586 tok/s, peak_fraction=0.0350717。没有证据表明纯主机调度带来实质增益，不能称为榜单胜利。",
+  "limitations": "单个最终单容器复验，原始 wall 输出四位小数；几何均值由四个原输出 tok/s 直接计算。没有发布审计榜单声明。预填保持原 Python step，未优化且不计入性能窗口。",
+  "stages": [
+    {
+      "name": "Decode 原四形状吞吐与全状态复验",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-cpp-host-batch-v1/result.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-cpp-host-batch-v1/fetched/runs__r16-cpp-host-batch-v1__evidence-final-complete__combined-terminal.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-cpp-host-batch-v1/fetched/runs__r16-cpp-host-batch-v1__evidence-final-complete__container-identity.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-cpp-host-batch-v1/fetched/runs__r16-cpp-host-batch-v1__host-audit__evidence__host-metamorphic.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-cpp-host-batch-v1/diagnosis-before.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-cpp-host-batch-v1/diagnosis-after.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-cpp-host-batch-v1/fetched/benchmark-final-single-cid.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "减少 Python 进入扩展每 token 的次数可能降低 host gap，但 true GPU kernel/attention memory 会主导；最终实测证明近 R14、没有实质增益。保留调度和真实状态安全，不继续省四层/launch/全值校验，后续优化针对真实 GPU 瓶颈。",
+  "scene_label": "主轨迹",
+  "candidate_label": "R16"
+}

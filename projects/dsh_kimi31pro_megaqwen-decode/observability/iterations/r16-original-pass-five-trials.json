@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "r16-original-pass-five-trials",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 16,
+  "recorded_at": "2026-12-12T03:29:00+08:00",
+  "title": "R16图执行节点K/V参数更新：原生全验通过，峰值分数0.0336，in-run不晋级",
+  "summary": "r16采用R14相同数学kernel的typed C++ persistent argument packets和cudaGraphExecKernelNodeSetParams替换每个实际caller k/v，缓存更新不需要重新capture。cudaGraphUpload后source first-graph 36 nodes/16 refs符合splits branch；自验证same/different ptrs new h/noise、same buffers new KV content、第二continuation、n0、边界位置及动态weights全0.0浮动误差。随后直接运行original full check和完整四shape five-trial original benchmark，PASS与RESULT OK。",
+  "workload": "GPU5 physical GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b，正式原check 3 seeds C128/256/512+D8(最后4)+C8192/D16 strict tol.08；正式orig benchmark ctx2048/D64,8192/D64,32768/D32,131072/D16，5 trials median fresh prefill+hidden/noise H2D入decode wall。没有外层instrument计时hook。",
+  "status": "observed",
+  "metrics": {
+    "throughput_tok_s": 1680.0,
+    "latency_ms": null
+  },
+  "decision": "原checker和原始四shape benchmark均正常执行exit0，确认节点参数更新无alias输出漏洞。in-run峰值fraction0.0336低于任务的R14在对应原run已有0.0351参照，不能宣称提高，也不晋级。没有在本代理重测完整R14 current matched-clock baseline；不claim严格回归或产业排名。",
+  "limitations": "这是当前聊天直接CUDA job running with实测而不是独立权威 overnight runner finalized archives。GPU5共享root lock已按owner安全协调出现过多次queued等待；本次benchmark加上遥测1026个现场值，core一定率正常，未改gpu频率。local出现意外parent-copy替换最终已从remote fetched tested source精确回写并保存proben ance;官方已check/benchmark的remote源始终未变。每个seedshortcases没有官方逐一行详输出最终原log只PASS（原fixture设计即如此），不捏造每case metrics。",
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-current/final-validated-status.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-original-v1/actual-results.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-original-v1/fetched/runs-private__r16-node-param-update-compile-v1__original-only-check-v1.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-original-v1/fetched/runs-private__r16-node-param-update-compile-v1__original-benchmark-v1.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-state-v1/fetched/runs-private__r16-node-param-update-compile-v1__state-report-v1.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r16/solution.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r16/naive_kernels.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R16"
+}

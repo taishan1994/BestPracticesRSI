@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "r24-shared-stream-not-promoted",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 41,
+  "recorded_at": "2026-12-13T10:36:02+08:00",
+  "title": "R24 低token shared专家旁路stream：数值有效但同频更慢，不晋升",
+  "summary": "由已验收R23派生，仅在16<T<=512路径把shared experts的gate/up GEMM、SiLU及down GEMM放到旁路stream；仍保留main→side输入等待和side→main合并等待，并完整计算当前输入、RIDs、routed两次GEMM与FP32 scatter。四shape原模型开发差分bad=0。T512三组同频完整forward配对R23 A=9.291104/9.278752/9.275040ms，R24 B=9.376896/9.360128/9.356512ms，R24约慢0.87%–0.91%，因此不晋升。",
+  "workload": "GLM Fused MoE GPU6，R23为A、R24为B；同一原state SHA=20ce20fe56de9b308d12b647e5bc3108ef34061b88981a2632aa12e6cc83c9a2，T512按原time_fn 10 warmup、15 CUDA-event median、128MiB L2 flush；每个臂首末NVML SM/MEM必须相同。三条接受样本为SM/MEM 2280/12481、2272/12481、2272/12481，无拒绝样本。R24 wrapper SHA=aad164512ccf0f0d24bed3fdb3cb27f97f0b083a0b9fe1f3ad07d70dbe16ba1f。",
+  "status": "not_promoted",
+  "comparison_key": "kb-cuda-glm52-gpu6-paired-2272-12481-v1",
+  "baseline_id": "r23-remove-redundant-count-sum-0853",
+  "metrics": {
+    "roofline_geomean_percent": null,
+    "latency_ms": 9.360128,
+    "relative_speedup": 0.991306,
+    "achieved_tflops": null
+  },
+  "decision": "保留当前R23=8.53%的有效最佳；把R24登记为shared专家旁路并发方向的独立负例，不进入best trajectory。双向stream等待保持正确顺序，三路同频结果方向一致的轻微回退说明本次流创建/等待/调度成本未获净回报。不因开发差分bad=0继承R23的完整原检PASS或原生六形状分数。",
+  "limitations": "只核验T=1/129/512/1000开发差分和三组T512完整forward配对，没有R24自身完整原版check.py或原生六形状benchmark结果。relative_speedup为R23/R24配对中位延迟9.278752326965332/9.360128402709961，latency_ms为R24 T512中位延迟。自然时钟不是锁频；此结论只针对当前旁路流与双向等待实现，不否定所有并发设计。",
+  "stages": [
+    {
+      "name": "shared专家旁路stream与双向依赖等待保留",
+      "status": "completed"
+    },
+    {
+      "name": "四shape开发参考差分bad=0",
+      "status": "observed"
+    },
+    {
+      "name": "T512三组配对候选慢0.87%–0.91%，不进入最佳轨迹",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r24/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r24/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r24/paired.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r24-shared-stream-not-promoted.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r24/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r24/r24_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "shared专家原本可与路由元数据准备重叠，但该侧流仍需真实输入和合并依赖；若调度和等待代价高于重叠所得，T512净时延会回退。只有保持所有等待的开发正确性与同频实测都支持时才可晋升。",
+  "candidate_label": "R24",
+  "scene_label": "其他测量与诊断"
+}

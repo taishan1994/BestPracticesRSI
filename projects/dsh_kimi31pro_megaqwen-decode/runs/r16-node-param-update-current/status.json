@@ -1,0 +1,42 @@
+{
+  "candidate": "r16",
+  "extension": "rsi_mqa_r20_graph_node_update_v1",
+  "status": "partially implemented/validated direct-node smoke; official correctness+performance not run",
+  "scope": "in-run only, no promotion",
+  "source_hashes": {
+    "solution.py": "bdad89401fdfdd19041d6ee909e6da6e68593505267c7b017f02d5c270c9e674",
+    "naive_kernels.cu": "d9a602f0e6391bde9a116d829f8c00605d67a60816e30206b25859fd43541931"
+  },
+  "passed_evidence": {
+    "exact_current_source_direct_node_replay": {
+      "path": "runs/r16-node-param-update-direct/fetched/runs-private__r16-node-param-update-compile-v1__direct-v11.log",
+      "run": "r16-node-param-update-direct-v11",
+      "gpu": "5 / GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b",
+      "GPU_launch": "compiled graphite_, no silent fallback",
+      "nodes": 36,
+      "cache_argument_references": 16,
+      "parent_hidden_abs_error": 0.0,
+      "new_kv_allocation_hidden_abs_error": 0.0,
+      "exit": 0
+    }
+  },
+  "correct_cuda_api_sequence": [
+    "cudaGraphAddKernelNode with typed persistent std::tuple argument storage",
+    "cudaGraphInstantiate with normal flags",
+    "cudaGraphUpload before direct per-executable kernel-node parameter updates",
+    "cudaGraphExecKernelNodeSetParams on actual caller K/V references every replay",
+    "cudaGraphLaunch on PyTorch current CUDA stream"
+  ],
+  "pending_before_score": [
+    "state mutation suite: same address changes, K/V changes, continuation, zero steps, positions, weights",
+    "original check.py full 3 seeds and 3 CHECK_SHAPES plus 8192/D16",
+    "direct original benchmark.py all four shapes 5 median and GPU5 telemetry"
+  ],
+  "pending_blocker": "other-run GPU5 ownership refused all subsequent integrated-suite launch attempts; no off-GPU substitute, no cancellation/claim",
+  "official_frozen_files_edited": false,
+  "official_check_exit": null,
+  "official_benchmark_exit": null,
+  "peak_fraction": null,
+  "next_command": "python projects/dsh_kimi31pro_megaqwen-decode/tools/ssh_run.py projects/dsh_kimi31pro_megaqwen-decode/tests/r16_compact_v1.sh --timeout 1800",
+  "candidate_path": "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r16"
+}

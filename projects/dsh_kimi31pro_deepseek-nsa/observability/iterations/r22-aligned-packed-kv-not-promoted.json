@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "r22-aligned-packed-kv-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 22,
+  "recorded_at": "2026-12-11T22:02:00+08:00",
+  "title": "对齐packed BF16读取小case正确，但原生几何回退到1.941039ms，拒绝晋级",
+  "summary": "因相邻D维的BF16位置，每lane加载packed word（偶lane对齐32bit），lane间由shuffle共享到同D位置并取各自BF16。修正先前未对齐BF162*读法与error r+=2错误dim指派，恢复每个rav *32+lane的基本identity。五个公共reference形状通过，每query与每个physical key的full-D/独立子weighted V输出顺序均不变。然而原六档几何1.9410391688ms，父R19优秀窗1.4991705447ms，典型控制与shuffle成本大于packed入账收益。明确以not_promoted归档。",
+  "workload": "GPU7 RTX PRO 6000, SM120。原始NSA六档shape；每shape 10 warmups、15个CUDA event trials取中位；128 MiB L2 flush，seed2026。冻结校验源 SHA=f9419013dd5be62f2c4a6a5ab15f715ba024731f994100e165fbdd18e6052a8e，与最终正确reference ref一致。无锁频、没有修改原始reference或计时器。每run SM原始data于clocks-first.csv中保留。",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r19-eight-query-tile-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.941039168828439,
+    "roofline_fraction_percent": 5.08
+  },
+  "decision": "拒绝packed K/V变体作为优化父线。虽然每个实际选择key全维运算和V-D独立归一化均保留且reference通过，pair align与lane shuffle增加的开销在实际吞吐主循环更昂贵，因此不进入最佳父轨迹。",
+  "limitations": "初步误用未对齐`__nv_bfloat162*`引出过alignment错误；这一实现型bug逐步修正成合法word后，最终源是f9419013，不能把fit误用case当作本博性能outcome。不用再贵重canonical验证包装这个已经明确的性能退化。parent R19/R20自身的canonical PASS不会被冒领到本变体。外部榜单0.072ms仍严格未达到。",
+  "stages": [
+    {
+      "name": "小geometry shapes公共reference差分、zero invalid points",
+      "status": "completed"
+    },
+    {
+      "name": "完整六档原计时与raw SM采样",
+      "status": "completed"
+    },
+    {
+      "name": "比较后停止packed lane/shuffle方案晋级",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r22/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r22-packed-kv/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "真实的完整原始时延用于关闭一个看似省访问语法而实际增加同步的方向；先修对align lane rank/dim identity求真实原生数值，未获得原生加速就拒绝而不改验证器。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "虽然单一query的序列化selected key每实键需要完整D点积与各自V-D输出更新，在lane逐点直接BF16 load之间统计可能减少。但是aligned pair+lane扩散与取half的实际控制开销超过读取省量，真实空间重复不代表kernel净受益，故这个优化不成立。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R22"
+}

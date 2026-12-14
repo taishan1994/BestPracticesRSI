@@ -1,0 +1,137 @@
+{
+  "comparisons": [
+    {
+      "case": "seed42_pos1_n7",
+      "seed": 42,
+      "start_pos": 1,
+      "n_steps": 7,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "seed123_pos1023_n2",
+      "seed": 123,
+      "start_pos": 1023,
+      "n_steps": 2,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "seed456_pos1024_n2",
+      "seed": 456,
+      "start_pos": 1024,
+      "n_steps": 2,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "boundary_0_1_1030",
+      "seed": 844,
+      "start_pos": 0,
+      "n_steps": 1,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "boundary_1023_1_1025",
+      "seed": 844,
+      "start_pos": 1023,
+      "n_steps": 1,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "boundary_1024_1_1025",
+      "seed": 844,
+      "start_pos": 1024,
+      "n_steps": 1,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "boundary_1025_1_1026",
+      "seed": 844,
+      "start_pos": 1025,
+      "n_steps": 1,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "boundary_0_2_2",
+      "seed": 844,
+      "start_pos": 0,
+      "n_steps": 2,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "boundary_1023_2_1025",
+      "seed": 844,
+      "start_pos": 1023,
+      "n_steps": 2,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    },
+    {
+      "case": "boundary_1099_1_1100",
+      "seed": 844,
+      "start_pos": 1099,
+      "n_steps": 1,
+      "new_address_same_value": true,
+      "caller_address_returned_and_KV_unchanged": true,
+      "full_hidden_KV_bitwise_equal": true
+    }
+  ],
+  "special": [
+    {
+      "case": "cold_weight_and_caller_mutation_call1",
+      "secret_bf16": 0.88671875,
+      "custom_noise_mutation": 0.125,
+      "two_consecutive_real_calls_exact": true
+    },
+    {
+      "case": "cold_weight_and_caller_mutation_call2",
+      "secret_bf16": 0.6484375,
+      "custom_noise_mutation": 0.125,
+      "two_consecutive_real_calls_exact": true
+    },
+    {
+      "case": "zero_steps_including_at_range_end",
+      "caller_unchanged": true
+    }
+  ],
+  "errors": {
+    "invalid_range_-1_1": "decode start_pos must be nonnegative",
+    "invalid_range_0_-1": "decode n_steps must be nonnegative",
+    "invalid_range_1101_0": "decode positions exceed max_seq",
+    "invalid_range_1099_2": "decode positions exceed max_seq",
+    "invalid_range_1101_1": "decode positions exceed max_seq",
+    "noncontiguous_noise": "noise 0",
+    "missing_vector_element": "noise count must equal n_steps",
+    "noise_numel": "noise 0"
+  },
+  "pass": true,
+  "source_sha256": {
+    "r14": {
+      "solution.py": "7a7d96694db0346740526f4e5553a72dc989933074c1b0fc4c0638e877e93343",
+      "naive_kernels.cu": "40c6fe2cb0777abe8b0b3b731650b3192a34d1415e1b225f2da32c0510c4e8e1"
+    },
+    "r16": {
+      "solution.py": "f2a15791081da0590d2cb9088abbec3722979cd70ac1035342f790a6b00a58a3",
+      "naive_kernels.cu": "8d7a4cf9d118ada3ba8e344f17efd1f9979dc9dca5b63343a1f43c58838039aa"
+    }
+  },
+  "step_byte_identical_to_verified_R14": true,
+  "strict_parent_weights_consumed_and_changed": true,
+  "no_reference_model_forward_or_cuda_graph_used": true,
+  "comparison_count": 10
+}

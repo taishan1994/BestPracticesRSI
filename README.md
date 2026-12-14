@@ -14,6 +14,8 @@ BestPracticesRSI 是一套面向大模型推理部署和算子优化的实验工
 
 ## Dashboard
 
+[KernelBench CUDA 三项实验与复现步骤](benchmarks/kernelbench-cuda/README.md) · GLM Fused MoE、DeepSeek NSA、MegaQwen Decode。启动本地服务后，从项目筛选器选择任一算子即可切换三张结果卡。
+
 ![Dashboard 四宫格，展示迭代优化、测试基准、经验沉淀和框架演进](assets/dashboard-four-panel.png)
 
 | 页面 | 可以查看什么 |

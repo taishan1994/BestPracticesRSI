@@ -1,0 +1,45 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+163c0174ccbc8911b8a448658e641fc5ad06cf49945b2dad69123cb81872a5d8  solution.py
+a64f861015f2c171fc681908d7b47605e01564e511a9e8ea0ed0cecdf3bd0598  naive_kernels.cu
+52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  check.py
+9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  reference.py
+ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  shapes.py
+bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  problem.yaml
+77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  benchmark.py
+ninja: Entering directory `/cache/torch/rsi_mqa_r13_adaptive_balanced_gqa_creation1'
+ninja: no work to do.
+ninja: no work to do.
+shape=0 variant=solution ctx_len=2048 decode_steps=64 tok_s=4236.250 decode_wall_s=0.0151 prefill_wall_s=0.7562 peak_fraction=0.0847
+shape=0 variant=eager_ref tok_s=278.623 decode_wall_s=0.0574
+shape=1 variant=solution ctx_len=8192 decode_steps=64 tok_s=2216.191 decode_wall_s=0.0289 prefill_wall_s=2.7576 peak_fraction=0.0443
+shape=2 variant=solution ctx_len=32768 decode_steps=32 tok_s=1649.622 decode_wall_s=0.0194 prefill_wall_s=15.2286 peak_fraction=0.0330
+shape=3 variant=solution ctx_len=131072 decode_steps=16 tok_s=543.293 decode_wall_s=0.0295 prefill_wall_s=126.2899 peak_fraction=0.0109
+peak_fraction: 0.0341
+RESULT: OK

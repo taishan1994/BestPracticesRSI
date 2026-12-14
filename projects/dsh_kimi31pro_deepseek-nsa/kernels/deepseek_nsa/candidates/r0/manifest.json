@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "candidate_id": "r0-causal-block-mask2-warprow",
+  "parent": null,
+  "intent": "Correctness-first own CUDA full-block mean top-8 and ascending selected-key online softmax.",
+  "source_path": "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r0/solution.py",
+  "build": {
+    "image": "nvcr.io/nvidia/pytorch:26.03-py3",
+    "torch": "2.11.0a0+a6c236b9fd.nv26.03.46836102",
+    "cuda": "13.2",
+    "compiler": "nvcc build cuda_13.2.r13.2/compiler.37434383_0",
+    "flags": ["-O3", "-std=c++17", "--use_fast_math", "-gencode=arch=compute_120,code=sm_120"]
+  },
+  "hardware": "RTX PRO 6000 Blackwell Server Edition, physical GPU7 UUID GPU-41827f44-8b72-f5f4-5750-84337c9fcb73",
+  "source_policy": "Public problem/scoring/reference only; no other model solutions or traces",
+  "implementation": {
+    "block_size": 64,
+    "top_n": 8,
+    "sliding_window": 64,
+    "block_mean": "FP32 mean of each complete physical key block; query partial block recalculated with actual causal count",
+    "block_selection": "Per-query ascending block pass; descending score; equal value accepts larger block index",
+    "mask": "Two uint64 words [B,H,S,2] sufficient for 128 blocks",
+    "attention": "Ascending selected blocks intersected with causal local window; no duplicates; one warp per query owns D/32 lane components and broadcasts full dot scalar"
+  },
+  "known_correctness_evidence": "Small shape differential + unmodified full original check.py over all six graded shapes PASS; cuda_language cuda_raw evidence=global_kernel. Log 2026-12-11T04:17:38Z in runs/r0/official-check.log (captured from remapped physical GPU7). Source SHA256 182fba58009c9a70a1be87eeefe4e371eb32bbbb1848fbc9f8ff2354de4f5e2f.",
+  "failed_path": "Original `long mio=off/D*nb*D` accidentally simplified to `off*nb`, causing FP32 selection reads out of bounds from around t>=0 even though the first few shapes only look close in poor lane layouts. Explicit `((head*nb)*D)` fixed it.",
+  "status": "original_correctness_pass_performance_pending",
+  "performance_score_ms_geomean": null,
+  "official_publications": "none; not submitted to KernelBench"
+}

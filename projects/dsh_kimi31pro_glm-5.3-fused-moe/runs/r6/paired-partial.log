@@ -1,0 +1,65 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+T=1 attempt=0 A_ms=1.803808 B_ms=1.428064 A_over_B=1.26311 clocks=[2272, 12481]
+T=1 attempt=1 A_ms=1.613888 B_ms=1.392800 A_over_B=1.15874 clocks=[2272, 12481]
+T=1 attempt=2 A_ms=1.615872 B_ms=1.323456 A_over_B=1.22095 clocks=[2272, 12481]
+T=1 accepted=3 rejected=0
+T=512 attempt=4 A_ms=27.785248 B_ms=9.711008 A_over_B=2.86121 clocks=[2422, 12481]
+T=512 attempt=6 A_ms=27.780416 B_ms=9.706080 A_over_B=2.86217 clocks=[2422, 12481]
+T=512 attempt=8 A_ms=27.784576 B_ms=9.709952 A_over_B=2.86145 clocks=[2422, 12481]
+T=512 accepted=3 rejected=6
+T=1000 attempt=0 A_ms=27.967903 B_ms=10.046944 A_over_B=2.78372 clocks=[2422, 12481]
+T=1000 attempt=1 A_ms=27.952385 B_ms=10.043136 A_over_B=2.78323 clocks=[2422, 12481]
+T=1000 attempt=2 A_ms=27.959711 B_ms=10.041408 A_over_B=2.78444 clocks=[2422, 12481]
+T=1000 accepted=3 rejected=0
+T=4096 attempt=2 A_ms=56.316097 B_ms=12.612480 A_over_B=4.46511 clocks=[2422, 12481]
+T=4096 attempt=6 A_ms=56.292225 B_ms=12.521408 A_over_B=4.49568 clocks=[2422, 12481]
+T=4096 attempt=12 A_ms=56.135551 B_ms=12.519136 A_over_B=4.48398 clocks=[2422, 12481]
+T=4096 accepted=3 rejected=10
+T=4127 attempt=6 A_ms=56.201344 B_ms=12.601056 A_over_B=4.46005 clocks=[2422, 12481]
+T=4127 accepted=1 rejected=19
+Traceback (most recent call last):
+  File "/kb/work/paired_clock_bench.py", line 84, in <module>
+    arms = {index: timed(models[index], inputs, handle) for index in order}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kb/work/paired_clock_bench.py", line 48, in timed
+    ms = time_fn(model, inputs, iters=15, entry_warmup=10) if False else time_fn(model, inputs, iters=15, warmup=10)
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kb/bench/src/eval/timing.py", line 103, in time_fn
+    fn(*inputs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kb/work/r5/solution.py", line 123, in forward
+    gu = torch.bmm(packed, self._w1[active[owners]])
+                           ~~~~~~~~^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 35.97 GiB. GPU 0 has a total capacity of 95.06 GiB of which 25.73 GiB is free. Including non-PyTorch memory, this process has 69.33 GiB memory in use. Of the allocated memory 60.99 GiB is allocated by PyTorch, and 7.59 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

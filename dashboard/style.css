@@ -194,3 +194,21 @@ dialog::backdrop { background: #102342a6; }
   .knowledge-grid, .git-grid { grid-template-columns: 1fr; }
   .detail-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.operator-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr)); gap:12px; margin-bottom:16px }
+.operator-results a { display:grid; gap:5px; padding:14px 18px; background:var(--surface); border:1px solid var(--line); border-radius:12px; color:var(--ink); text-decoration:none }
+.operator-results a:hover, .operator-results a[aria-current=page] { border-color:var(--accent); background:var(--accent-tint) }
+.operator-results span { display:flex; align-items:center; justify-content:space-between; font-weight:600 }
+.operator-results strong { font:600 23px var(--mono); color:var(--accent) }
+.operator-results small { font:400 13px var(--font); color:var(--muted) }
+
+#operator-attempts { border-top:1px solid var(--line); padding:14px 20px; color:var(--muted); font-size:13px }
+#operator-attempts p { margin:0 0 8px }
+.attempt-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:6px; margin:14px 0 }
+#operator-attempts button { display:block; text-align:left; color:var(--ink); font-size:13px; background:var(--surface); border:1px solid var(--line); padding:8px 10px; border-radius:7px; height:auto; white-space:normal; cursor:pointer }
+.attempt-grid span { display:flex; justify-content:space-between; color:var(--muted); margin-bottom:3px }
+#operator-attempts .measured b { color:var(--accent); font-family:var(--mono) }
+#operator-attempts .auxiliary { border-style:dashed; color:var(--muted) }
+#operator-attempts button:hover, #operator-attempts .kept { background:var(--accent-tint); border-color:var(--accent) }
+#operator-attempts summary { cursor:pointer; color:var(--accent) }
+#operator-attempts details button { margin-top:5px; width:100% }

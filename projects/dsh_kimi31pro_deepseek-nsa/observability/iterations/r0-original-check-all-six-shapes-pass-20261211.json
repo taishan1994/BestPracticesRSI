@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "r0-original-check-all-six-shapes-pass-20261211",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 0,
+  "recorded_at": "2026-12-11T12:20:00+08:00",
+  "title": "自有R0通过原始六shape正确性与CUDA语言门禁",
+  "summary": "以公开reference和problem/scorer为唯一依据，重构自己的blockmean/top-8/top-bitmap、逐keywarp attention；修掉中间均值缓冲结合律错误off/D*nb*D并同样修复tie/bitwidth。原始check.py报告cuda_language ok和PASS，包含所有长上下文tail、D128、batch、small_qkv等原始case。",
+  "workload": "KernelBench-CUDA NSA所有6graded shapes,seed42 nominal/small,无large_qkv；原始Python参考约11min40s，另CUDA/raw global gate",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "latency_ms": null,
+    "achieved_tflops": null,
+    "roofline_fraction_percent": null
+  },
+  "decision": "仅证明当前source SHA版本callable且全六shape reference门禁通过，允许开始性能基线测量；性能、频率稳定性与优化first名尚未验证。",
+  "limitations": "检查本身是长开销Python参考；不混用于计时。全时测量另行在独立GPU7进程运行，candidate和public file hash必须绑定。",
+  "stages": [
+    {
+      "name": "Unmodified official check",
+      "status": "completed"
+    },
+    {
+      "name": "Hardware repeat + isolated performance",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r0/official-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r0/manifest.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "将局部正确性筛查与完整原评分手续分开；若已通过前者仍补跑ocked shapes，不把1-4个小形状当fully accepted。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "检查通过后可继承自有R0及父子谱系；五向所选的调度选中kernel和稀疏访存责任作为下步测量对象，尚无实际时间预算百分比。",
+  "archived_change_ids": [
+    "dsv41-nsa-operator-metric-and-evidence-contract-20261211"
+  ],
+  "scene_label": "检查与未完成尝试",
+  "candidate_label": "R0"
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "r24-fast-gqa-exp-v1-rc0",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 24,
+  "recorded_at": "2026-12-13T00:16:30+08:00",
+  "title": "R24两处GQA在线softmax expf改__expf：原整检PASS，单轮geo 1798.63 tok/s",
+  "summary": "完整复制r21两源，cuda仅在gqa_shared_attention/gqa_pair_complete的F32 FM old_weight/new_weight四处使用CUDA __expf。保持exp(m-oldmax)和new score-new_m原语义、FP32 m/l/weighted及所有K/V处理，半warpQ0/Q1、swap、splits、merge/global-max/GateUp-sigmoid/非目标attention、residual、cache、noise、BF16全未改。改名rsi_mqa_r30_fast_gqa_exp_v1。在指定物理GPU5与serial flock零owner下编译并完成完整原checker和benchmark，long C131072/D16未省略。单轮四个tok_s [4603.780,2367.347,1715.158,559.866]，乘积四次根geo=1798.6272854640467 tok/s。",
+  "workload": "Decode · public MegaQwen四BF16层；自source改fast intrinsic。原check seed42/123/456 C128/D8,C256/D8,C512/D4 plus42/C8192/D16 tolerance原BF16.08，真PASS（原文件不输出逐casemaxerror，不捏造）。原始benchmark C2048/D64,C8192/D64,C32768/D32,C131072/D16每档5 fresh-prefill trial，median untimed CPU prefill/timed decode含H2D，无图/替代timer/其他卡。物理GPU5 UUID，lock内check和bench；真实1000ms telemetry与owner首末。",
+  "status": "observed",
+  "comparison_key": "megaqwen-decode-original-physical-gpu5-five-native-trials",
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": 1798.6272854640467,
+    "ttft_ms": null,
+    "tpot_ms": 0.5559864770753857,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "context_results": [
+    {
+      "ctx": 2048,
+      "decode_steps": 64,
+      "tok_s": 4603.78,
+      "decode_wall_s": 0.0139
+    },
+    {
+      "ctx": 8192,
+      "decode_steps": 64,
+      "tok_s": 2367.347,
+      "decode_wall_s": 0.027
+    },
+    {
+      "ctx": 32768,
+      "decode_steps": 32,
+      "tok_s": 1715.158,
+      "decode_wall_s": 0.0187
+    },
+    {
+      "ctx": 131072,
+      "decode_steps": 16,
+      "tok_s": 559.866,
+      "decode_wall_s": 0.0286
+    }
+  ],
+  "direct_peak_fraction": 0.035972545709280934,
+  "official_peak_fraction_display": 0.036,
+  "parent_r21_direct_geo_tok_s": 1784.41187386165,
+  "parent_r21_direct_ratio": 1.007966440826037,
+  "decision": "原始完整check PASS，四档原benchmark完成，容器exited0。相对提供父r21的直接geo改善约0.796644%；只一次原生run未做配对重复，所以保留单点候选owned run代码及有效观察，但不做稳定性能确认，不晋级已超榜首，也无新分数>4000声明（实际上远低于4000）。读FP近似语义偏差仅由原始容差门PASS不含逐case值。下一步parent matching re-run和A/B/B-A复制确认，或本点打住。",
+  "limitations": "仅本轮实际measured SRC/CUDA/hash母源，无local A/B或三轮统计确证。原wall四位小数以原输出记录，保存impliedwall由steps/rawprintedtok_recip，不替代rawwall。MonPower 1122 samples横跨compile/prefill/trials/清理，SM180–2430MHz、power58.18–391.75W，不担保同频。首次mkdir-only driver失败未启动GPU，修正完成rc0在同一个owned run来源与模块不变；早期即时CID快照为空，稍后ended docker inspect CID完整校验、FIN_RC0保证。日志/其它GPUcomputePID都保留未宣称全机无主，目标GPU稳定首尾为0MiB。没有对外官方提交或读取他模trace/output。",
+  "stages": [
+    {
+      "name": "r21完整母源复制与4行fastexp+module diff",
+      "status": "completed"
+    },
+    {
+      "name": "指定GPU5 hostlock编译与原多seed/长ctx全检",
+      "status": "completed"
+    },
+    {
+      "name": "四档原benchmark每档五trial主机退出0",
+      "status": "completed"
+    },
+    {
+      "name": "源码产物/clockowner/FIN_RC完整回收",
+      "status": "completed"
+    },
+    {
+      "name": "重复配对确认及4000目标",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/summary.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/rc0-derived-metrics.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/rc0-clock-power-summary.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/diagnosis-before.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/diagnosis-after.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/evidence-map.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__evidence__check-attempt.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__evidence__docker-logs-full.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__evidence__final-state.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__evidence__clock-power.csv",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__evidence__clock-power.err",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__evidence__direct-geomean.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__evidence__start-device-hash.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__FIN_RC.txt",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r24/solution.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r24/naive_kernels.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r24-fast-gqa-exp-v1/fetched/runs__r24-fast-gqa-exp-v1__rc0__evidence__benchmark-summary.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "对r21完整保留wholeK/V处理原FP32max/normalizer状态的两GQA FM，把两个公式expf换成devicefast函数有机会减少部分等待/ALU成本且仍在原tolerance。本点未引入所有merge的fastexp，也不凭假设批量替换其他operator。实测本run原检查PASS与四档tok_s轻微上升，需要重复确认而非单样本定论。",
+  "scene_label": "主轨迹",
+  "candidate_label": "R24"
+}

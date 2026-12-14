@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "r26-host-precompute-not-promoted",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 43,
+  "recorded_at": "2026-12-13T10:36:02+08:00",
+  "title": "R26 CUTLASS HostPrecompute调度：数值相同但T512同频回退，不晋升",
+  "summary": "以R23为父版本，保留threadblock32×128×32、K32、warp16×64×32和5 stages，仅将GroupScheduleMode::kDeviceOnly替换为kHostPrecompute，按当前每expert的M/N/K coords生成problem index/start。所有真实原始BF16矩阵、counts与row_offsets、两次Grouped GEMM及shared/weighted FP32 scatter保留。四shape原模型开发差分bad=0；T512三组同频R23 A=9.245184/9.251808/9.245888ms，R26 B=9.324992/9.314784/9.309504ms，候选约慢0.64%–0.86%，因此不晋升。",
+  "workload": "GLM Fused MoE GPU6，同原state SHA=20ce20fe56de9b308d12b647e5bc3108ef34061b88981a2632aa12e6cc83c9a2，T512用原time_fn 10 warmup、15 CUDA-event median、L2 flush；各臂首末SM/MEM一致才接受，三组合法样本为2272/12481MHz，另保留1条时钟变化拒绝样本。R26 wrapper SHA=f64b1fc5b3c5708eb8cd08c9d3b0a6dc802c7b1002f10b1aa35c7b9ae77d36b1。",
+  "status": "not_promoted",
+  "comparison_key": "kb-cuda-glm52-gpu6-paired-2272-12481-v1",
+  "baseline_id": "r23-remove-redundant-count-sum-0853",
+  "metrics": {
+    "roofline_geomean_percent": null,
+    "latency_ms": 9.314784,
+    "relative_speedup": 0.992604,
+    "achieved_tflops": null
+  },
+  "decision": "R26保留在负例轮次表，不追加到最佳trajectory，也不借用R23的完整PASS与全局8.53%。当前host预调度增加了计时的workspace建立/复制代价，没有偿还为实际低T forward收益；原R23 valid best不变。",
+  "limitations": "仅有四shape原模型开发差分和T512三组同频配对，没有R26自己的完整原版check.py或六形状原生score。latency_ms是R26 T512原始配对中位；relative_speedup为逐对六位时延的中位9.245888/9.314784。结果只针对当前HostPrecompute API的实际实现，不能扩展成对任何其它tile或调度的否定。自然NVML匹配不是锁频。",
+  "stages": [
+    {
+      "name": "将GroupScheduleMode改为kHostPrecompute，仍按本次coords构建设备workspace",
+      "status": "completed"
+    },
+    {
+      "name": "四shape原模型开发差分bad=0，最大差0.015625或0.03125",
+      "status": "observed"
+    },
+    {
+      "name": "T512三组匹配样本候选慢0.64%–0.86%，不晋升",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r26/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r26/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r26/paired.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r26-host-precompute-not-promoted.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r26/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r26/r26_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "设备端调度元数据若变成host预排，可能在当前小M grouped问题中减少少量设备计算，但workspace建立、传输与同步仍真实消耗时间。若同频完整forward净效果为负，就不能因调度名称或理论setup下降而晋升。",
+  "candidate_label": "R26",
+  "scene_label": "其他测量与诊断"
+}

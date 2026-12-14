@@ -1,0 +1,24 @@
+{
+  "shape": [
+    1,
+    8,
+    8191,
+    128
+  ],
+  "warmups": 5,
+  "replicated_calls": 15,
+  "l2_evict_mib": 128,
+  "CUDA-event intervals": "mean/scoring/attention; not a Python forward total score",
+  "warm_cache": "same q/k/v repeated, not equivalent to independent request cold start",
+  "phase_ms_median": {
+    "mean": 0.027648000046610832,
+    "selection": 0.759552001953125,
+    "attention": 2.9582719802856445
+  },
+  "phase_ms_sum": 3.7454719822853804,
+  "validation": "explicitly torch.equal between normal R19 output and phase-profiled output",
+  "source_sha": "9ced842c2b9adf17da6654e34cf907f55984a6a9e09f42d9c26e620a9645b7ba  /workspace/runs/r19/frozen/solution.py",
+  "timing_clock_sampled_policy": "default no clock changes",
+  "observation_not_leaderboard_submission": true,
+  "source_phase_sha": "1a201596479987ef63f7aaa53d3c752dbf2aa4d57d4d8267e61e8be2208e0963"
+}

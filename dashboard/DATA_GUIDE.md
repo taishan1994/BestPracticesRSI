@@ -161,3 +161,9 @@ python -m dashboard export --output dashboard/artifacts/dashboard.html
 6. 实时刷新不丢筛选，窄屏无整页溢出；离线HTML是本轮重新生成的。
 
 只更新数据可等待实时服务刷新；**修改 Dashboard 代码后，执行者应主动重启其本地服务**，核对端口归属后再重启，避免用户仍看到旧版本。默认实时地址为 `http://127.0.0.1:8765/`；`file://` 是离线快照，需重新导出并刷新。更新结束向用户给出实际可访问的入口、已验证项及缺口。
+
+## KernelBench 算子实验
+
+每组 CLI 和模型使用独立项目目录。在项目的 `observability/trajectory.json` 中设置 `operator.cli` 与 `operator.model`，例如 `"cli": "deepseek-harness", "model": "kimi-3.1-pro"`。页面读取这两个字段，不从目录名推断。更换组合时保留旧项目配置，给新项目设置独立的项目 ID 和记录。
+
+`stages` 按候选编号 R0、R1 等排列，首个 track 每轮引用一次候选全档主测量，无成绩填 null。`operator.focus_ids` 是原主线的记录 ID 数组。逐轮记录用 `candidate_label` 关联同轮多条记录，缺省回退到 round。仅在 comparison_key 非空且相同时连接完整轨迹的相邻实测点。局部测试和对照保留在 iterations，不代替候选的全档成绩。

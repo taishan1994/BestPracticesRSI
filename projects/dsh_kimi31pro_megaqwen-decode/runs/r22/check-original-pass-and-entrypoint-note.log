@@ -1,0 +1,73 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+CONTAINER_RUNTIME=uid=569004649 gid=569004649 groups=569004649
+CWD_WRITABLE_FOR_ORIGINAL_CHECKER=YES
+CUDA_VISIBLE_DEVICES=0
+0, GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, NVIDIA RTX PRO 6000 Blackwell Server Edition
+6aadcca0fa71aaae8d8f0b5d6fd1a9f2fae3fa947074241f9dd6429f970a4f0a  solution.py
+dbaeca0a4e464e3ebc22bd5fd91ac5d58c131cfa770da177d87459d10765bc8e  naive_kernels.cu
+solution.py: OK
+naive_kernels.cu: OK
+cuda_language: ok framework=cuda_raw evidence=global_kernel,cuda_header
+[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=rsi_mqa_r28_dual_pair_dot_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -fPIC -std=c++17 -c /cache/torch/rsi_mqa_r28_dual_pair_dot_v1/main.cpp -o main.o 
+[2/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=rsi_mqa_r28_dual_pair_dot_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 -arch=sm_120a --expt-relaxed-constexpr -c /cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu -o cuda.cuda.o 
+/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu:204:9: warning: #pragma once in main file
+  204 | #pragma once
+      |         ^~~~
+/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu:204:9: warning: #pragma once in main file
+  204 | #pragma once
+      |         ^~~~
+/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu:204:9: warning: #pragma once in main file
+  204 | #pragma once
+      |         ^~~~
+/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu(121): warning #177-D: function "<unnamed>::attention_kernel" was declared but never referenced
+            void attention_kernel(const float *q,const bf *kc,const bf *vc,float *out,int len,int maxSeq) {
+                 ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu(223): warning #177-D: function "<unnamed>::gqa_shared_detail::warp_sum" was declared but never referenced
+                            float warp_sum(float x) {
+                                  ^
+
+/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu(121): warning #177-D: function "<unnamed>::attention_kernel" was declared but never referenced
+            void attention_kernel(const float *q,const bf *kc,const bf *vc,float *out,int len,int maxSeq) {
+                 ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu(223): warning #177-D: function "<unnamed>::gqa_shared_detail::warp_sum" was declared but never referenced
+                            float warp_sum(float x) {
+                                  ^
+
+[3/3] c++ main.o cuda.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o rsi_mqa_r28_dual_pair_dot_v1.so
+PASS
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'src'

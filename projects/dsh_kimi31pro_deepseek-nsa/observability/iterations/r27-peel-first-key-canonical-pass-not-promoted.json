@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "r27-peel-first-key-canonical-pass-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 27,
+  "recorded_at": "2026-12-11T16:36:07Z",
+  "title": "R27首key完整D peeled softmax核对，PASS但近频收益不足晋级",
+  "summary": "由已确认R23派生的真实源r27-peel-softmax-init/solution.py，SHA=aa7a6b44c87cfd0fb78f1105709838c29173493180c512504576b6b7560fcf02。首个枚举selected/local key保持完整D q·k归约，随后m=s、denom=1、每V-D acc直接取V_j；剩余key均仍完整D且各V-D独立归一，不跨key混合dot、不跨channel归一。公共small S1/65/127/129/513均zero invalid，经R4_SMOKE_PASS；同SHA完整原始canonical在公共问题目录真实输出cuda_language/global_kernel、末行PASS，process_exit=0，旧public SHA182fba58已查验恢复。two R27原六档测量分别1.466349143079573和1.3864456907106126ms，SM分别2317/2422MHz，不能跨频作收益。近频R23→R27→R23分别1.390429273740549、1.3883596624113403、1.3878174166540262ms，child较前者改善0.14885%，较后者回退0.03907%，双亲geo参考1.3891231797426137ms仅0.05497%小正值。因此不能确认持续收益，当前不晋级。",
+  "workload": "自有GPU7物理UUID=GPU-41827f44-8b72-f5f4-5750-84337c9fcb73 sm_120，Infatoshi abdcfe590原六shape：(1,16,2048,64),(1,16,4127,64),(1,8,8192,64),(1,8,8191,128),(4,8,1024,64),(2,8,3000,64)。原public benchmark.py SHA=7d1b3d5a3ad7981b8582d7a0f4a9124b4b28040c06dcf208a1730f497c71e8f9；seed2026、每shape10 warmup、15 CUDA event timed trials取中位、每trial128MiB L2 flush，六median取几何均值。candidatefrozen bytes 9223，与本地候选及各计时source.sha中执行的solution SHA相同。runs/r27/native-first/raw: 0.870560/1.840704/2.088736/3.265632/0.702432/1.294752ms，SM>=2200MHz独立采样median2317MHz，power121.64W，temperature33C。native-repeat2 raw: 0.825248/1.746912/1.982400/3.055072/0.665568/1.222240ms，SM2422，power128.87W，temp62C。近窗parent-first raw: 0.829696/1.752160/1.984192/3.063744/0.668832/1.222496ms，SM2422（range2227–2422），power130.53W，temp median62C range61–68C；near-child raw:0.826368/1.748128/1.982624/3.054976/0.668864/1.223712ms，SM2422，power121.625W，temp62C range61–71C；parent-again raw:0.827776/1.748448/1.981504/3.061088/0.665888/1.222240ms，SM2422（range2415–2422），power121.67W，temp62C range61–70C。五个run均process_exit=0、原始scorer、无计时器/频率修改。Clocks/power/temp仅原始NVML观测，不是锁频保证。",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.466349143079573,
+    "roofline_fraction_percent": 6.72
+  },
+  "decision": "R23保持合法当前父版，R27不作为确认最优父轨迹。R27canonical PASS是其自身真实正确性而非性能晋级；近频父→子→父收益在误差/单窗边缘，child甚至略慢于closing parent，所以不以跨频first→repeat的约5.4%下降称赢，不把canonical PASS掩饰成提速。外部严格原生六档<0.072ms仍完全未实现。",
+  "limitations": "single近频窗口只能作观察，child较两邻窗既不完全优于又没有足够一致重复样本，跨窗口SM从2317到2422使其不可按固定倍率换bps。源取回路径r27-peel-softmax-init而非最初消息r27-peel-softmax；有实际字节SHA验证。最初native wrapper存在NVML ordinal/copied scorer目录Depth和sh redirection等执行前失败，不是算法性能结论；最终成功raw具备独立scorer/clock/source/exit映像，早期不完整脚本不作新执行证据。原始第一次smoke stdout未保存本地完整输出，实实两次成功tool run在 transcript，且无伪造彩排raw替代；记录认为小path source的shell输入错误不是候选错误。现有raw只覆盖两个candidate fresh runs与一次中阴近频，不足以称稳定confirmed性能。",
+  "stages": [
+    {
+      "name": "固定aa7a6b44源首实key完整D、m=s denom=1 V-D acc=V_j",
+      "status": "completed"
+    },
+    {
+      "name": "实际五个公共small-reference zero invalid",
+      "status": "completed"
+    },
+    {
+      "name": "R27完整原始canonical自身PASS且原public恢复验证",
+      "status": "completed"
+    },
+    {
+      "name": "R27首次与repeat原六档原生计时和clock/power/temp raw",
+      "status": "completed"
+    },
+    {
+      "name": "R23→R27→R23近频原生对照",
+      "status": "completed"
+    },
+    {
+      "name": "不足稳定收益，保持R23且不确认R27为优化父版",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r27-peel-softmax-init/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/native-first/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/native-first/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/native-first/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/native-first/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/native-repeat2/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/native-repeat2/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/native-repeat2/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/native-repeat2/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/parent-first/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/parent-first/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/parent-first/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/parent-first/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/near-child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/near-child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/near-child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/near-child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/parent-again/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/parent-again/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/parent-again/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/parent-again/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/canonical-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/canonical-process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/canonical-source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r27/canonical-public-restored.sha"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "去除首key m=-INF比较与零分母初始化或减少softmax常数可能小幅节约attention。原同SHA canonical通过保证低层变更合法，但近频child相对两个父的结果分别为略快与略慢，因此不能声称确认hyposis受益；当前拒将幅度很小且不稳定的observed result晋升为confirmed parent。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R27"
+}

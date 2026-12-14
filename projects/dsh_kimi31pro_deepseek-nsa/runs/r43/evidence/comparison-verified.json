@@ -1,0 +1,58 @@
+{
+  "candidate_source_sha256": "978de088a936758f3517c16c874ed7b9929b26debda9b0ef23c7bfee7e581146",
+  "parent_source_sha256": "cb88a729dad4eafa4d9cb07fbb21e89791c903d6a70a30da28566e8082ae48fb",
+  "first_parent_geomean_ms": 1.3629045930734793,
+  "candidate_geomean_ms": 1.315427082994712,
+  "last_parent_geomean_ms": 1.3622574177795115,
+  "parent_control_ms": 1.3625810054264953,
+  "speedup_parent_control_over_child": 1.0358468538783863,
+  "lower_geo_latency_percent": 3.460632596813862,
+  "full_six_protocol": "Original fixed public seed2026 ten warmups, fifteen timed CUDA-event trials per shape, median per shape; 128MiB L2 flush before every invocation. Complete mean/select/tail attention full forward, no phase-only measurement.",
+  "canonical_process_exit": 0,
+  "framework": "cuda_wmma",
+  "cuda_evidence": [
+    "global_kernel",
+    "wmma"
+  ],
+  "canonical_all_graded_shapes_pass": true,
+  "public_original_restored_sha": "182fba58009c9a70a1be87eeefe4e371eb32bbbb1848fbc9f8ff2354de4f5e2f",
+  "verifier_source_and_calibrated_source_sha_match": true,
+  "observations": {
+    "r43parentfirst": {
+      "raw_row_count": 594,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 30,
+      "sm_mhz_median": 2310.0,
+      "sm_mhz_min": 2310.0,
+      "sm_mhz_max": 2325.0,
+      "power_watts_median": 127.195,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "r43child": {
+      "raw_row_count": 564,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 33,
+      "sm_mhz_median": 2317.0,
+      "sm_mhz_min": 2310.0,
+      "sm_mhz_max": 2325.0,
+      "power_watts_median": 117.45,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "r43parentlast": {
+      "raw_row_count": 571,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 31,
+      "sm_mhz_median": 2317.0,
+      "sm_mhz_min": 2310.0,
+      "sm_mhz_max": 2325.0,
+      "power_watts_median": 121.03,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    }
+  },
+  "clock_policy": "unchanged; independent raw NVML observations; high-clock selections not fixed or per-trial locks",
+  "strict_global_target_ms": 0.072,
+  "strict_global_target_achieved": false
+}

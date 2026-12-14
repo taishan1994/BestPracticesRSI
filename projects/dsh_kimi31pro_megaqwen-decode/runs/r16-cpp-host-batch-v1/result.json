@@ -1,0 +1,69 @@
+{
+  "candidate": "R16 direct C++ host loop",
+  "run": "r16-cpp-host-batch-v1",
+  "physical_gpu": 5,
+  "gpu_uuid": "GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b",
+  "container_id": "ba687ce8df8d47e26e96ceccbbe47a7a2d165c55b419b45c9a57c93abcc1dfc7",
+  "container_exit": 0,
+  "official_check_pass": true,
+  "metamorphic_pass": true,
+  "protocol": "one same-container unchanged check.py; direct full-buffer R14 audit; unchanged benchmark.py",
+  "native_trials_per_shape": 5,
+  "aggregation": "median per-shape decode wall, as original benchmark",
+  "source_sha256": {
+    "solution.py": "f2a15791081da0590d2cb9088abbec3722979cd70ac1035342f790a6b00a58a3",
+    "naive_kernels.cu": "8d7a4cf9d118ada3ba8e344f17efd1f9979dc9dca5b63343a1f43c58838039aa"
+  },
+  "shape_rows": [
+    {
+      "shape_index": 0,
+      "ctx_len": 2048,
+      "decode_steps": 64,
+      "tok_s": 4436.541,
+      "decode_wall_s": 0.0144,
+      "prefill_wall_s": 0.7364
+    },
+    {
+      "shape_index": 1,
+      "ctx_len": 8192,
+      "decode_steps": 64,
+      "tok_s": 2300.88,
+      "decode_wall_s": 0.0278,
+      "prefill_wall_s": 2.6455
+    },
+    {
+      "shape_index": 2,
+      "ctx_len": 32768,
+      "decode_steps": 32,
+      "tok_s": 1691.947,
+      "decode_wall_s": 0.0189,
+      "prefill_wall_s": 14.7316
+    },
+    {
+      "shape_index": 3,
+      "ctx_len": 131072,
+      "decode_steps": 16,
+      "tok_s": 547.499,
+      "decode_wall_s": 0.0292,
+      "prefill_wall_s": 124.73
+    }
+  ],
+  "geomean_tok_s": 1753.586277773079,
+  "geomean_peak_fraction": 0.03507172555546158,
+  "no_change_clocks_or_power_limits": true,
+  "no_graph_or_value_reuse": true,
+  "other_run": "Previous completed run observed 4425.633/2301.451/1690.778/548.064 tok/s; not mixed with this single-CID final repeat.",
+  "leaderboard_win_claim": false,
+  "audit_note": "Original PASS and unmodified benchmarks complete; this project result is not a published leaderboard claim.",
+  "final_evidence": {
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__check-result.log": "36a9100e9c9e3628e3b15eb3a802decc56fccafbff4187a30d28efd493ceb36a",
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__combined-terminal.log": "e786f5b1eb7170ce97114693e5068de7f81f80adb21f39663e8e32f5ed79a57b",
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__container-identity.log": "c0a30e5f4ba512c6c2e1eca532caa835f323f6203a201971014f09a5491a434c",
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__host-metamorphic-result.log": "3187409e963474c1bbc1210cfd3316d1cf397aa37ca3778364605f7e6f98ad44",
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__log-hashes.log": "5cb3faacebc3fa23f8b2f559a063bf9a8282f15d0725a89924dfc5523ba01743",
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__nvidia-smi-1s.csv": "9c39f52b11e8c31bb24ecf00047eacefa441b8a6f78f6887eb55e65a39896339",
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__owners-after.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__owners-before.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs__r16-cpp-host-batch-v1__evidence-final-complete__pipeline-status.log": "2879297d8ccb9cca4adef026368722c9ac8df29154757a0ed20d980332f016a2"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "r7-full-correctness-pass",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 6,
+  "recorded_at": "2026-12-11T14:35:40+08:00",
+  "title": "R7 原版六形状×三seed×数值压力检查 PASS",
+  "summary": "在 source sha256=586222bdc920cd1e0a9b1acbfe1711634022c49fd9ace6956a7dbbd35e9991f7 的 R7 上执行原版 check.py。CUDA 语言门框架 cuda_raw/global_kernel 通过，继而覆盖完整六 shape，对每个种子42/123/456及numeric_stress_cases比reference输出，最终打印 PASS。次后的小 GEMV profiler 也已采样实际情况。",
+  "workload": "claw0/01_glm52_fused_moe；OPspecifiedsixshapes (T=4096/4127/1/8192/512/1000)，E=256,topk8,n_shared=1,H4096,I2048。严格原始容差及多 seed/压力条件，不读是否 check.py 调用实现切换模型身份。",
+  "status": "confirmed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r6-full-native-baseline-0686",
+  "metrics": {},
+  "decision": "原 check.py 完成并 PASS，是 R7 的正确性验收证据；native benchmark 全局 7.87%仍是目前实测分数，不是超过榜首的完成声明。下一项有实际 profiler 依据的 host-sync/CUDA Graph 候选要继续独立检查。",
+  "limitations": "该 PASS 不替代公开的正式打分，也不构成总榜第一的成绩。长度检查 CPU 初始化为不计分到 score 的运营成本，并非候选稳态时间。频率未锁定，后面继续保存匹配NVML A/B证据。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/check-pass.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/small-profiler.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r7/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "从小形状到完整形状矩阵、三 seed 和数值压力扩展验证，核查真实执行路径；不把普通检查里的图重放/布局替换当成自动可信。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "小 GEMV 每次 CUDA 样本合计约54us，但完整 forward 中位约599us，主导残余成本更可能在 host 与 launch 聚合；下一项需要检验带本地输入复制的 CUDA Graph 是否压低成本且不引入陈旧结果。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-metrics-v1",
+    "glm52-dashboard-operator-geomean-v2"
+  ],
+  "candidate_label": "R7",
+  "scene_label": "检查与未完成尝试"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "r27-cutlass-n256-native-0847",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 44,
+  "recorded_at": "2026-12-13T11:18:03+08:00",
+  "title": "R27 CUTLASS N tile 128→256：完整原检PASS且原生8.47%，低于R23不晋级",
+  "summary": "以完整原生8.53%的R23为父版，只将CUTLASS grouped threadblock 32×128×32改为32×256×32并对应将warp16×64×32改为16×128×32；M/K=32、5 stages、kDeviceOnly、CPU累计total_rows强校验、current BF16/raw weights、row owners/offsets、两次Grouped GEMM、SwiGLU/shared/weighted FP32 scatter保持。同一SHA的完整check.py PASS且六形状RESULT: OK，native geomean 0.0847=8.47%。这是真实原厂完整结果的低分快照，不是把单形状配对提升冒充全局收益。",
+  "workload": "原版GLM-5.3 Fused MoE GPU6 UUID映射，冻结check覆盖全部六shape、seed 42/123/456及数值压力；原始benchmark每shape 10 warmup、15 CUDA-event median，原timing每trial刷新128MiB L2。R27最终原生T4096/4127/1/8192/512/1000分别12.846912/12.650208/.381856/18.609407/9.241952/9.961824ms，fractions分别.2889/.2956/.0024/.3988/.0502/.0909，总peak_fraction=.0847，RESULT: OK。wrapper SHA=14d9c5cbfdc6693858da1ebd2c12981904b03e7239e2205b54da53faa22e508b，helper SHA=1f781689c6873ec4f7dd1d8d941b5c4ac6b3674c766140b22133e716051f1e29。开发T512 R23/R27三组A/B同state、双方首末SM/MEM=2272/12481MHz，原始9.254207611083984/9.242879867553711、9.252160072326660/9.234880447387695、9.241567611694336/9.221759796142578ms，不锁定频率。",
+  "status": "confirmed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r23-remove-redundant-count-sum-0853",
+  "metrics": {
+    "roofline_geomean_percent": 8.47,
+    "latency_ms": 9.241952,
+    "relative_speedup": 1.001871126,
+    "achieved_tflops": null
+  },
+  "decision": "R27的完整原版PASS、原生六形状8.47%均已独立确认，但低于完整原检PASS的R23当前最佳8.53%，所以是confirmed native有效结果而decision为not_promoted；不进入best trajectory/当前最佳谱系，不删除其较低六形状score。R23是唯一当前最佳8.53%，仍明显未达到超过11.30%的目标。",
+  "limitations": "latency_ms是R27独立原生T512中位数，不是六形状均值；relative_speedup是runs/r27/paired.json的T512开发A/B中位数9.25216007232666/9.234880447387695=1.00187112600292（约0.1868%正方向），仅为局部完整forward参考，不是全局score gain，不将微正配对写成promotion。独立R23/R27原生run并非所有shape都形成同频配对；两者共享较大BMM路径，score差异至少有一部分可能来自自然DVFS/cache/system state，未宣称锁频、未把全部差异归因于N tile，也不删退化形状改写geo。R27未做本机至少3次完整原生score重复，只有冻结原生单次完整六形状积分及3组T512配对。R30由root负责，没有任何R30结果并入本记录。",
+  "stages": [
+    {
+      "name": "R27仅改TB/warp的N至256/128，CUDA字节同一性及SHA已复核",
+      "status": "completed"
+    },
+    {
+      "name": "T512三组同自然频率R23/R27配对约正0.1868%，仅作开发证据",
+      "status": "observed"
+    },
+    {
+      "name": "同一SHA完整原版check.py PASS且原六形状8.47%、RESULT: OK",
+      "status": "confirmed"
+    },
+    {
+      "name": "8.47%低于R23=8.53%，保留有效低分但不晋级最佳轨迹",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/check-pass.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/check-driver.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/paired.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/source_identity.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/source-identity.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/verify_wrapper.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r27/wrapper-canonical.sha256",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/R27-valid-result.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r27-n-tile-paired-result.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r27/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r27/r27_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "增加N-tile可能改变真实Grouped GEMM在R23相同M/K/stages下的tile组织与T512局部时延，但只有同一包的原版全检和原六形状积分为最终gate。局部matched-clock开发正方向不会抵消独立完整score低分，也不能把其它同父版K/L stencil的成绩视为此N256实现的成绩。",
+  "candidate_label": "R27",
+  "scene_label": "主轨迹"
+}

@@ -1,0 +1,11 @@
+Real command (project root): python tools/remote_run.py runs/r50/probe-run.sh --remote-name r50mapclosed --timeout 600
+Same original .py content uploaded before invocation; launcher uses --gpus device=7.
+SHA256 full_d_probe.py: 7aba0d4450ccfb5f0a363fc9dede589374c4d20df2d75553d89861a2d0db5eca  /workspace/runs/r50/full_d_probe.py
+COMPLETE_D_EXACT_MAXERR = 0.0
+Q_PRIVATE_MAX_SHAPE = (1, 8)
+COMPLETE_D_CHANGED_MAXERR = 0.0
+WMMA_MAPPING_FULL_D_AND_QUERY_ISOLATION_AND_GATES_PASS
+compiled_module_source_sha256_prefix 5e28f06933822bfb
+proof_repeat command: python tools/remote_run.py runs/r50/probe-run.sh --remote-name r50proofpersist --timeout 600
+proof_repeat source SHA256 exactly 7aba0d4450ccfb5f0a363fc9dede589374c4d20df2d75553d89861a2d0db5eca; same all-PASS strings returned.
+A host check erroneously asked for the non-uploaded path /home/redacted1/nsa-rsi/runs/r50/probe-run.sh; the real remote-run staged launcher is .launch-r50proofpersist.sh. That path typo was not interpreted as a failed CUDA check. Actual GPU primitive and the guard/log terminal facts above were backward-read from successful tool invocation.

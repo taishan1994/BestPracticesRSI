@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "r6-full-native-baseline-0686",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 5,
+  "recorded_at": "2026-12-11T13:48:00+08:00",
+  "title": "原生六形状最大分组基线 geomean 6.86%",
+  "summary": "R6 maximal-M single-active-expert bucket以完整原始 benchmark.py 完成六形状：T4096=12.677ms/29.27%、T4127=12.613ms/29.64%、T1=1.342ms/0.07%、T8192=18.234ms/40.70%、T512=9.645ms/4.81%、T1000=9.950ms/9.10%，geomean峰roofline 0.0686，RESULT OK。利用正确的 valid/source_flat 映射，而不是 R1 无效前缀存取路径。",
+  "workload": "原生 KernelBench-CUDA benchmark.py；BF16、256 routed topk8+1 shared、全部六形状、每形状10次warmup+15次CUDA event中位数，framework code未改；单GPU6、自然时钟采样。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": null,
+  "metrics": {
+    "achieved_tflops": 146.363,
+    "roofline_geomean_percent": 6.86,
+    "roofline_fraction_percent": 29.27,
+    "latency_ms": 12.677
+  },
+  "decision": "把 R6 作为第一个完整实际可测的性能基线，但领先目标11.30%尚未达到。不能把已有的单形状40.70%用于替代geomean；下一步在小形状优化同时保持大形状不退化。",
+  "limitations": "该轨迹点的数值指标是 T=4096 的算力/时延与 shape内部首点，完整geomean在summary/workload及轨迹note。完整原 check.py 多 seed 数值压力尚未最终 PASS，单 shape 未构成全质量门禁。频率非锁定，最终需同态时钟复测。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r6/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r6/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/bench/grader-manifest.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "把开发差分和完整原生六形状排名分开，计分使用上游正式峰值分数，不把较好的单形状或自制的几何均值估计冒充领先。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "T=1、T512、T1000 的路径主要受到 dispatch 与权重复用/读取的限制；R7 的GEMV小路径首先消除T=1，后续若结果确认应转向小中batch的真实输出复制与中间矩阵开销。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-metrics-v1"
+  ],
+  "candidate_label": "R6",
+  "scene_label": "主轨迹"
+}

@@ -1,0 +1,18 @@
+# R44 verified actual result
+
+New child cloned R43 source and only adds `if constexpr(D==64)` to the tensor duplicate‑Q initialization and mma path. Alternative dimensional fallback preserves packed scalar full‑D all 64/128 per real selected j before private normalized V‑dim aggregation.
+
+Protocol is no exclusive attention phase, no changing tuning: **Whole original six**, **ten warmups**, **fifteen timed CUDA-event trials median** and **128 MiB flush** each call; original seed2026, actual GPU7 wrapper source.sha confirms **97e7ed...child**, and 978de...R43 parents. Parent 1.3023643852607063 ms; child 1.3010716659399824 ms; repeat parent 1.3165879396669775 ms. Parent control mean 1.309476162463842ms, ratio 1.0064596722408736x speedup (0.641821269% lower overall median geometry) **not invented external 0.072ms victory**. D128 conditional part eliminated the observed full‑mma slowdown by keeping the full‑D scalar packed mode, but D128 must and does calculate all 128 dimensions before per-output-channel norm, not doing dimension‑shrinking free lunches.
+
+The CPU parser reads original benchmark variant_end["ms"] and clocks. SM selections all median2310MHz with local min2280? don't infer min read if not summary; values as original statistics. Candidate and power116.5W, parent 121.1/120.15W. Idle/ramp rows remain native observations; no clock locking or manipulation makes parent low clock baseline artificially slow. Public narrow S1,S65,S127,S129(D128),S513 all reached R4_SMOKE_PASS with zero invalid before original timing. Those aren't declared full canonical until exact same source reached genuine full original six-shape `check.py` in native question root.
+
+Canonical first reached a **checksum gate failure** *because PUBLIC_SHA literal had c at hex offset44 versus original f*. It stopped before public backup/swap or check; **not a kernel or full-shape semantic failure**. Fixed truly erroneous expected hash while preserving old public. Retried genuinely with proper wide hash verification,
+- scorer / r44candidate & bytecode sha matches expected **97e7ed**,
+- current initial public source was explicitly correct old ``182fba58...`` and backup exists before temporary replacement,
+- public temporary solution vs candidate hash checks both true,
+- original check.py returns **cuda_language: ok framework=cuda_wmma evidence=global_kernel,wmma** and **PASS**, process_exit0.
+No other models or undocumented helpers replaced evaluator, no skip of graded shape. Its framework reports `ok true` plus framework=`cuda_wmma`, `global_kernel,wmma`, `forbidden_hits=[]`, code file is my audited new current Trie. Unix script traps return initial public original, hash file **public-restored.sha**=actual expected 182fba58009c..., machine later verified the same, no confusing global R37/R43 inherited passes.
+
+Decision: accept small meaningful local performance change backed with matching frozen canonical valid source and scalar / weighted complete property. 'cuda_wmma' tensor instruction is accepted for D64; no default shortcut partial dimension deletion. D64 complete-entity scores arrive before full softmax phase; D128 complete full-D doesn't use wrong partial-ID normal accumulators.
+
+External remaining task is not complete: measured child's full native full-six geo 1.30107ms (with independent adjacent boost variation and relative 0.6418% parent control from original 15 trial medians) is still far above strict external first 0.072ms. This promotion only changes legitimate next-parent ID. Next derivations must go through physical public reference proper test, new timing vs current R44 on all6, then thaw original question canonical for exact new caller if appropriate.

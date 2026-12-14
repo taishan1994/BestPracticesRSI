@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "r0-compact-routed-baseline",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 0,
+  "recorded_at": "2026-12-11T11:53:00+08:00",
+  "title": "建立 GLM MoE 紧凑路由 CUDA 基线",
+  "summary": "在不改 grader 的情况下建立 shared+routed 完整 forward：token×top_k compact gather，按专家 GEMM，自定义 CUDA SwiGLU 与 routing-weight 原子 scatter。weight transpose 只在 load_state_dict 后重建。R0 为可执行与定位基线，不宣称晋升或领先。",
+  "workload": "KernelBench-CUDA GLM52 Fused MoE; E=256,K=8,shared=1,H=4096,I=2048; T=4096,4127,1,8192,512,1000; 15 median CUDA-event trials with harness L2 flush.",
+  "status": "planned",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "decision": "待原版 check.py 和 benchmark.py 全量输出；按各 shape 真实延迟诊断。",
+  "limitations": "R0 尚在运行；全 shape 全数值压力例尚未 PASS，不确认任何性能。最终需 authored grouped CUDA；频率为自然状态。",
+  "evidence": [],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "把每 shape 的绝对延迟、原始 SM/MEM 时钟和独立 A/B 复测纳入候选协议；局部 GEMM 不替代完整 forward 计分。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "紧凑路由可避免按 256 experts pad 到最大 token 的空计算；T=1 的逐 token 路由和 GEMM 仍有明显开销。",
+  "candidate_label": "R0",
+  "scene_label": "检查与未完成尝试"
+}

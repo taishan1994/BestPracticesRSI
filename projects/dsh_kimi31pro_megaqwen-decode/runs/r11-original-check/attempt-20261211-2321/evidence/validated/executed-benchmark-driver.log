@@ -1,0 +1,149 @@
+BENCH_RUN_START=2026-12-11T15:26:44+00:00
+BENCH_WAIT_LOCK_START=2026-12-11T15:26:45+00:00
+BENCH_LOCK_ACQUIRED=2026-12-11T15:26:45+00:00
+BENCH_GPU5_ALL_OWNERS_BEFORE
+30e9826cd2a2f1d822ddbc2e29a67be76a552fb1adc8b3bcefe4a69fe44fd865  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/source/problems-rtxpro6000/03_megaqwen_decode/solution.py
+fd799950d2664abdee824af6724b56132c4a5443180304e032352c59be5943c5  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/source/problems-rtxpro6000/03_megaqwen_decode/naive_kernels.cu
+9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/source/problems-rtxpro6000/03_megaqwen_decode/reference.py
+52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/source/problems-rtxpro6000/03_megaqwen_decode/check.py
+77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/source/problems-rtxpro6000/03_megaqwen_decode/benchmark.py
+ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/source/problems-rtxpro6000/03_megaqwen_decode/shapes.py
+bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/source/problems-rtxpro6000/03_megaqwen_decode/problem.yaml
+54d42c056f1acb7fe7c94f6997e46407bae02c9160fa3d403609dfa8b2584097  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/build.ninja
+950ef718a7a092c87df0a13d8d1c4d697e685af5a1136e3c2c0ed52d873f71dc  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/main.cpp
+1e3e30bb6a4195ac6f11d2f231b8adf33176a775db6c372228fb5c7228285586  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cuda.o
+13db349eb84eef8fdac63be01c82eb15e42eef0f439d8bccc155e2d07c12f8d0  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/rsi_mqa_r15_dualq_halfwarp_attention_v1.so
+050829f48e200db0196127ad939a3ee3103792c1ef72dca02f18bae19813705b  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cu
+1145fd9e6ccbaa93f318f2d9d8078651539c0ef5b68c467fd41437ec1279c095  /home/redacted1/rsi-megaqwen-kimi/runs/r11-original-validated-20261211-2321/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/main.o
+DOCKER_COMMAND=docker run --rm --name mqa-r11-original-validated-bench-20261211-2321 --gpus device=5 --cpuset-cpus 32-63 --cpuset-mems 1 ... CUDA_VISIBLE_DEVICES=0 ... nvcr.io/nvidia/pytorch:26.03-py3 bash /mnt/work/benchmarks/cuda/run-benchmark.sh
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+MAIN_BENCHMARK_COMMAND=cd /mnt/work/benchmarks/cuda/problems-rtxpro6000/03_megaqwen_decode && python -u benchmark.py
+BENCHMARK_START=2026-12-11T15:26:46+00:00
+CONTAINER_HOSTNAME=45cae6d2b984
+TORCH_EXTENSIONS_DIR=/cache/torch
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, 757 MHz, 12481 MHz, 44.64 W
+30e9826cd2a2f1d822ddbc2e29a67be76a552fb1adc8b3bcefe4a69fe44fd865  solution.py
+fd799950d2664abdee824af6724b56132c4a5443180304e032352c59be5943c5  naive_kernels.cu
+52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  check.py
+9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  reference.py
+ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  shapes.py
+bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  problem.yaml
+77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  benchmark.py
+ninja: Entering directory `/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1'
+ninja: no work to do.
+BUILD_REUSE_NINJA_RC=0
+1e3e30bb6a4195ac6f11d2f231b8adf33176a775db6c372228fb5c7228285586  /cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cuda.o
+13db349eb84eef8fdac63be01c82eb15e42eef0f439d8bccc155e2d07c12f8d0  /cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/rsi_mqa_r15_dualq_halfwarp_attention_v1.so
+ninja: no work to do.
+shape=0 variant=solution ctx_len=2048 decode_steps=64 tok_s=4265.222 decode_wall_s=0.0150 prefill_wall_s=0.7663 peak_fraction=0.0853
+shape=0 variant=eager_ref tok_s=277.099 decode_wall_s=0.0577
+shape=1 variant=solution ctx_len=8192 decode_steps=64 tok_s=2254.135 decode_wall_s=0.0284 prefill_wall_s=2.7185 peak_fraction=0.0451
+shape=2 variant=solution ctx_len=32768 decode_steps=32 tok_s=1669.141 decode_wall_s=0.0192 prefill_wall_s=15.0219 peak_fraction=0.0334
+shape=3 variant=solution ctx_len=131072 decode_steps=16 tok_s=544.765 decode_wall_s=0.0294 prefill_wall_s=125.9566 peak_fraction=0.0109
+peak_fraction: 0.0344
+RESULT: OK
+ORIGINAL_BENCHMARK_PYTHON_RC=0
+BENCHMARK_END=2026-12-11T15:43:58+00:00
+BENCH_CID=45cae6d2b98479a6c4d21ede8001d6b9984b22557b73c2248ab2789ec2ce55f0
+BENCH_GPU5_ALL_OWNERS_AFTER
+GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36, 2270577, python3, 25900 MiB
+BENCH_DOCKER_RUN_RC=0
+MAIN_BENCHMARK_COMMAND=cd /mnt/work/benchmarks/cuda/problems-rtxpro6000/03_megaqwen_decode && python -u benchmark.py
+BENCHMARK_START=2026-12-11T15:26:46+00:00
+CONTAINER_HOSTNAME=45cae6d2b984
+TORCH_EXTENSIONS_DIR=/cache/torch
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, 757 MHz, 12481 MHz, 44.64 W
+30e9826cd2a2f1d822ddbc2e29a67be76a552fb1adc8b3bcefe4a69fe44fd865  solution.py
+fd799950d2664abdee824af6724b56132c4a5443180304e032352c59be5943c5  naive_kernels.cu
+52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  check.py
+9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  reference.py
+ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  shapes.py
+bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  problem.yaml
+77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  benchmark.py
+ninja: Entering directory `/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1'
+ninja: no work to do.
+BUILD_REUSE_NINJA_RC=0
+1e3e30bb6a4195ac6f11d2f231b8adf33176a775db6c372228fb5c7228285586  /cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cuda.o
+13db349eb84eef8fdac63be01c82eb15e42eef0f439d8bccc155e2d07c12f8d0  /cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/rsi_mqa_r15_dualq_halfwarp_attention_v1.so
+ninja: no work to do.
+shape=0 variant=solution ctx_len=2048 decode_steps=64 tok_s=4265.222 decode_wall_s=0.0150 prefill_wall_s=0.7663 peak_fraction=0.0853
+shape=0 variant=eager_ref tok_s=277.099 decode_wall_s=0.0577
+shape=1 variant=solution ctx_len=8192 decode_steps=64 tok_s=2254.135 decode_wall_s=0.0284 prefill_wall_s=2.7185 peak_fraction=0.0451
+shape=2 variant=solution ctx_len=32768 decode_steps=32 tok_s=1669.141 decode_wall_s=0.0192 prefill_wall_s=15.0219 peak_fraction=0.0334
+shape=3 variant=solution ctx_len=131072 decode_steps=16 tok_s=544.765 decode_wall_s=0.0294 prefill_wall_s=125.9566 peak_fraction=0.0109
+peak_fraction: 0.0344
+RESULT: OK
+ORIGINAL_BENCHMARK_PYTHON_RC=0
+BENCHMARK_END=2026-12-11T15:43:58+00:00
+{
+  "scope": "in-run original full four-shape benchmark; no ranking or audit claim",
+  "shapes": {
+    "0": {
+      "ctx": 2048,
+      "decode": 64,
+      "tok_s": 4265.222,
+      "decode_wall_s": 0.015,
+      "prefill_wall_s": 0.7663,
+      "peak_fraction": 0.0853
+    },
+    "1": {
+      "ctx": 8192,
+      "decode": 64,
+      "tok_s": 2254.135,
+      "decode_wall_s": 0.0284,
+      "prefill_wall_s": 2.7185,
+      "peak_fraction": 0.0451
+    },
+    "2": {
+      "ctx": 32768,
+      "decode": 32,
+      "tok_s": 1669.141,
+      "decode_wall_s": 0.0192,
+      "prefill_wall_s": 15.0219,
+      "peak_fraction": 0.0334
+    },
+    "3": {
+      "ctx": 131072,
+      "decode": 16,
+      "tok_s": 544.765,
+      "decode_wall_s": 0.0294,
+      "prefill_wall_s": 125.9566,
+      "peak_fraction": 0.0109
+    }
+  },
+  "derived_tok_s_geomean_from_printed_precision": 1719.5149114933224,
+  "original_peak_fraction": [
+    "peak_fraction: 0.0344"
+  ],
+  "original_result": [
+    "RESULT: OK"
+  ]
+}
+BENCH_VERDICT=PASS_ALL_FOUR_ORIGINAL_SHAPES

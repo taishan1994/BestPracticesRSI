@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "r35-q4lane8-native-regression-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 35,
+  "recorded_at": "2026-12-12T03:41:53.366107+00:00",
+  "title": "R35 four-row attention subgroup full-D forms; measured whole-six-shape regression",
+  "summary": "R35 changes only attention scheduling from R34 one-row-per-warp into four intra-warp queries with eight lanes each. Each lane holds every eight output space for own current query. Dot reduction gathers all 64/128D for each physically actual selected or local key on that row before the complete scalar enters that row m/denom and separate V-D normalization. No D partials across analogous or future entity keys mixed, local/tail+selected overlaps counted at most once, original top8 importance/index tie order and true-tail causal means unchanged; no approximate shared LSE. Reference passed original common S1/65/127/129D128/513, zero invalid, R4_SMOKE_PASS. Original full-six native repr returns about 8.0% slower than two closing validated R34 controls, not an improvement.",
+  "workload": "Physical GPU7 SM120 only, unaltered original benchmark.py hash 7d1b3d5a..., seed2026, ten warmup, each original six shape original CUDA-event fifteen timed median, 128MiB L2 flush each timed invocation. Three serially measured R34→R35→R34 processes all exit0 with matching frozen SHA=251984cd8c7dadabe8ddf5ccec7092650339f0524d00615f04241c3ee6c99362. Parent geometry 1.4699055937002001 vs child 1.5871613479137423 ms. Shape2 2.111ms vs 2.596ms; shape3 3.296ms vs 4.725ms. Full CPU geometry from every median not phase peak. Independent raw sm/power/temp includes startup idle/ramp; high-clock selection median 2422MHz and policy unchanged. No other models traces or other device work used.",
+  "status": "not_promoted",
+  "baseline_id": "r34-den-first-original-canonical-pass",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "metrics": {
+    "latency_ms": 1.5871613479137423,
+    "relative_speedup": 0.9261223476947255
+  },
+  "decision": "Reject candidate four-query/subgroup switch because exact native full-six regression worsens by ~7.98% overall (geomean child 1.5871613479137423 vs R34 same-window repeated parent arithmetic mean 1.4699055937002001ms). Small common reference passes necessary but not sufficient. Full canonical not_run due native regression, no new canonical PASS, no replacement of R34 known legitimate(canonical hash 70874...). External strict complete full six-shape median geo below0.072ms remains far untested/unmet. Continue R34 other genuine method, no positive trajectory entry.",
+  "limitations": "Public five small differentials including D128 were computed on exact SHA 251984..., unlimited correct small compatibility not full original canonical. NVML CPU parse idle/ramp/original independent sampling persistent under raw all3. Long D128 subsamples hard slow; tiny D64 favorable differences can not justify global geometric improvement. Failed source hash in some later analysis shorthand was just typo from reporting, corrected by recompute exact child canonical scoring source; actual read/compile/score pointer stays 251984cd... as get-file here. Parent R34 own PASS unchanged never inherited. Window variation in R34 between windows preserved; always compare own neighbor parent/last not pretending stable clock. No submission/leaderboard complete at 1.587ms.",
+  "stages": [
+    {
+      "name": "Source computes per-row own full-D score or ignored invalid not any selected-key approximate branch",
+      "status": "completed"
+    },
+    {
+      "name": "Original five differential casework valid specific hash all accepted R4_SMOKE_PASS",
+      "status": "completed"
+    },
+    {
+      "name": "Original complete parent-child-parent six shape measurements collected with clocks and exact SHA",
+      "status": "completed"
+    },
+    {
+      "name": "Original canonical not run since raw measurement is negative",
+      "status": "completed"
+    },
+    {
+      "name": "Reject and continue from R34; do not add to positive trajectory",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r35-q4lane8/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35parentfirst/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35parentfirst/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35parentfirst/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35childfirst/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35childfirst/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35childfirst/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35parentlast/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35parentlast/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35parentlast/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/evidence/r35childfirst/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r35/cpu-tests.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Fewer shuffles and four independent eight-lane own full-D subgroups could look promising, but sufficient independent K/V loads or register/scheduling costs defeat the theoretical fold depth saving. Public reference saw correct physical selection rows but benchmark total remains the premium. R35 shape2 and D128 shape3 extreme regression means no shared-key partial/D approximation accepted or almost curved geom bon descriptor. Re-promote merely as math-compatible: Reject this schedule: do not promote merely on public-reference compatibility.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R35"
+}

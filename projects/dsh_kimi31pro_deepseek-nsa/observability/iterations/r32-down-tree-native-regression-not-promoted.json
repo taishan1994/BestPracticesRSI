@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "r32-down-tree-native-regression-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 32,
+  "recorded_at": "2026-12-12T02:31:24.364346+00:00",
+  "title": "R32 down-tree plus lane0 broadcast: public-reference valid but native regression",
+  "summary": "Only the full-D reduction layout of each actual selected physical key changes from symmetric XOR to down-tree plus lane0 broadcast on legitimate R23. Every selected j still evaluates all 64/128 embedding dimensions for its own q·k before its private query max/denominator update. Each output V-D separately accumulates normalized weight for the same actual entity. selected/local causal overlaps contribute at most once; top8 importance/index ranking, tail mean/real causal end, K/V stepped pointers and BF16 input/output relationships remain unchanged. No partial dimension of another physical key or a shared V-channel is used to replace a required complete-D score or its private row normalization. Public small-reference differentials pass with no invalid. Original parent/child/parent CUDA-event comparison makes all six shapes slower than both adjacent R23 controls.",
+  "workload": "Physical GPU7 RTX PRO 6000 SM120, fixed original benchmark.py with SHA 7d1b3d5a..., seed 2026, 10 warmups, 15 timed CUDA-event calls median per shape with 128MiB L2 flush before each timed invocation; all six public shapes geometric mean computed on CPU from those exact original medians. Public small reference S1/S65/S127/S129(D128)/S513 with unchanged tolerance, completed R4_SMOKE_PASS, matching source hash. Native immutable sequence R23 → R32 → R23, exact source hash checks and raw SM/power/temperature samples for every run. Clock policy unchanged; high-clock subset is observed sampling not constant-frequency proof.",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.4668818055981663,
+    "relative_speedup": 0.9434899974088793
+  },
+  "decision": "Do not promote. R32 original six-shape geometric mean is 1.4668818055981663 ms, versus neighboring R23 1.385773119353831 and repeat 1.3822035025720614 ms. Arithmetic two-parent mean 1.383988310962946 ms, child / parents is 1.0598946493829453. Every one of the six median numbers is greater than both of the previous/current parent baselines. Positive normalized small-reference compatibility does not justify native promotion. Canonical check.py was NOT run here, due actual native regression. Hence no new canonical PASS exists, and R23 canonical pass is not inherited. Do not replace valid parent. Original RESULT:OK only reports scoring completion, not full canonical validation. External target strict total native median geometric less than first-place 0.072ms remains unmet. No positive trajectory registration.",
+  "limitations": "Five public original small-reference checks are necessary tests but not a complete full-shape canonical validation. Canonical not_run is not canonical-failed. SM/power/temperature samples are asynchronous; high-clock chosen observations can be 2422MHz without guaranteeing every timed invocation holds 2422. Idle/ramp rows preserved. There was no valid new-child SASS-derived instruction-saving proof. Auxiliary naming, failed-launch and syntax issues belong to helper-process diagnostics not GPU benchmarks. No third-party solution/traces, no modified benchmark/reference/checker, no clocks or clock policy manipulation. General adoption of approach rejected; optimization continues from legitimate R23.",
+  "stages": [
+    {
+      "name": "Clone validated R23 and change only same-entity full-D warp communication",
+      "status": "completed"
+    },
+    {
+      "name": "Actual public original small-reference checks reach R4_SMOKE_PASS",
+      "status": "completed"
+    },
+    {
+      "name": "Three full original parent/child/parent timings with fixed protocol and matching frozen source digest",
+      "status": "completed"
+    },
+    {
+      "name": "CPU recompute all six median geometric means and reject per-shape regression",
+      "status": "completed"
+    },
+    {
+      "name": "Actual repository-root pytest for binding/source root: 5 passed",
+      "status": "completed"
+    },
+    {
+      "name": "Not promoted, canonical not_run, resume optimization from R23",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r32-down-tree/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/cpu-guard-tests.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32parentb/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32parentb/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32parentb/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32parentb/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32childnative/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32childnative/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32childnative/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32childnative/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32parentlast2/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32parentlast2/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32parentlast2/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r32/evidence/r32parentlast2/summary.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Alternate warp reduction propagation can be legal mathematically but has extra lane-zero broadcast and is slower on original GPU7 full-six-shape CUDA event measurements. Down-tree+broadcast per actual selected entity still first completes all dimensions, then each V-D independently normalizes with that own key softmax, so key mixing errors are not taken to justify speed. This partial-negative comparison retires the style under consideration; distinguish correct small-reference tests from meaningful native throughput.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R32"
+}

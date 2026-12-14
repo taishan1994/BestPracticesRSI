@@ -1,0 +1,312 @@
+{
+  "stages": [
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R35",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "R50",
+    "R51"
+  ],
+  "tracks": [
+    {
+      "metric": "latency_ms",
+      "description": "六档延迟几何均值 · ms ↓",
+      "points": [
+        {
+          "id": "r0-official-baseline-3.409357ms",
+          "label": "原始 benchmark 测得自有R0六shape几何延迟3.409357ms",
+          "operation": "在物理GPU7权限内执行已通过完整checker的同一sourceSHA，使用原始benchmark.py10次warmup、每trial前128MiB写flush、15次event计时取median。六shape median分别为2.034、4.272、4.762、7.010、1.809、2.993ms；几何平均3.409357ms，原peak_fraction=0.0289。"
+        },
+        null,
+        {
+          "id": "r2-all-small-block-select-3.594150ms-not-promoted",
+          "label": "低block数全选特化退化5.42%，不轻易晋级",
+          "operation": "以通过原check的R0为父，给t/64<8 query无需top8遴选直接all block mask的合法自由支路，并保持attention代码不变。完成21在不同spans D64/D128下差分一致，但原评分六shape由R0 3.409212ms无差别变成R2 3.594150ms，六档慢4.7%到5.7%。"
+        },
+        null,
+        {
+          "id": "r4-paired16-true-but-slow-17.169ms",
+          "label": "R4 paired-query正确attention原型17.169ms，性能退化未晋级",
+          "operation": "独立专用R4实现R0 mean/top8 unchanged, 16 queries and two lane D owner distribution, complete per selected key dot and index/normalization all preserved. Small S1/65/127andD128/513oraclecheckfixed V/2 and shuffles then 21 complete development diffs pass. Original benchmark produces 7.773,22.682,32.656,59.781,5.356,13.897ms, geomean17.1693, 5xSLOWERthanR0, not legitimate acceleration."
+        },
+        {
+          "id": "r5-stream-correct-but-slower-5.73559ms",
+          "label": "R5流式pair lane差分通过但原benchmark仍5.73559ms，不晋级",
+          "operation": "把R4两次扫描key+scoring index表去掉。每条selected key两条lane合算一个完整Ddot并由同一score同序在线softmax，独立D/V分量也保持。21shapes、long tail&D128差分全通过，但原评测时延仍慢于R0，几何平均5.73559ms。示意在per-row第二分量方案里继续保留不具性价比的row-divergent loadpatterns并非优化。"
+        },
+        {
+          "id": "r6-selector-pair-2.758621ms",
+          "label": "R6双lane完整block评分将几何延迟降至2.758621ms",
+          "operation": "R0选择的一线程全D循环改为每个block由两条lane并行D半区求和，四个block并行处理，再按真实优先级+(高分 index大)进行top8。当前尾块逐key直接累计后除实际因果count，mean物理地址修正显式。原attention逐key原序不变；21shape开发和长上下文差分全通过，原benchmark六shape均加速。"
+        },
+        {
+          "id": "r7-supplement-6f4b8ce1",
+          "label": "R7 · grouped · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 1.584640, 3.374176, 3.873568, 5.820800, 1.342048, 2.330464。取几何均值。"
+        },
+        {
+          "id": "r8-supplement-f0930ced",
+          "label": "R8 · key parallel · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 1.987616, 4.810272, 5.372480, 16.953888, 1.770080, 3.283072。取几何均值。"
+        },
+        null,
+        {
+          "id": "r10-supplement-b0794dd1",
+          "label": "R10 · WMMA attention · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 8.055904, 20.351135, 26.247871, 61.775490, 6.426080, 13.268672。取几何均值。"
+        },
+        {
+          "id": "r11-supplement-6bd9a0b8",
+          "label": "R11 · BF16 pair · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 1.651488, 3.558240, 4.069760, 6.035936, 1.390976, 2.448800。取几何均值。"
+        },
+        {
+          "id": "r12-supplement-2103f8d6",
+          "label": "R12 · Q WMMA · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 2.374432, 5.186048, 5.842848, 12.703680, 2.033472, 3.642848。取几何均值。"
+        },
+        {
+          "id": "r13-block-inner-hoist-2.305560ms",
+          "label": "R13 inner-block mask hoisting brings repeated 2.29-2.31ms original scores",
+          "operation": "Keep fully validated R6 mean, exact top-eight blocks and FP32 online attention. Hoist selected bit test out of each physical 64-key inner loop and compute first=selected?blockStart:max(blockStart,t-63). This preserves the strict ascending original selected/local causal set, complete D-dot per physical key, identical denominator and per-channel V state, while removing two repeated mask operations per key. Basic S1,S65,S127,D128,S513 public-oracle checks all zero nominal-error entries. First official-score geomean2.30555966ms, repeat2.29335945ms; less than prior checked R6 2.75862104ms on each shape. This is a real candidate improvement, not a leaderboard claim."
+        },
+        null,
+        {
+          "id": "r15-smaller-ca-usal-special-case-2.184158ms",
+          "label": "R15小因果块mask特化，原全check PASS",
+          "operation": "在R13基础上对不超过8个真实因果块的query直接构造必然完整的selected mask，跳过多余mean评分与top-8排序；超过8块仍保留原完整选择。通过GPU7上关键小shape与公共reference校验，原始六shape全shape check以fixed cuda_framework/raw/global_evidence通过。首份原生几何2.184157945ms，次份2.177819576ms，两次实测差异保留，不作为稳定恒幅承诺。"
+        },
+        {
+          "id": "r16-supplement-4894eb25",
+          "label": "R16 · max guard · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 1.464992, 3.274048, 3.848832, 5.912288, 1.151968, 2.228288。取几何均值。"
+        },
+        {
+          "id": "r17-selected-bitmap-confirmed-fullcheck-pass",
+          "label": "R17按selected/local位图遍历非空块，完整原验收PASS并形成新父版",
+          "operation": "在R15内核基础上把每query外层块枚举改为 selected physical blocks 与 local-64 所在block位图的并集，按物理序逐位取出，避免空块的全范围扫描。每个真实key仍先求完整D点积，按原顺序进行在线softmax，每个V输出通道独立累加，未混入跨key/跨output reductions。源hash b16b21fc完全对应两次原benchmark和原始canonical全shape check。原RUN对比R0/R6/R13/R15的取得性能：首轮geo2.1218475508ms、复测2.1859889387ms，不把两者合并或夸大为恒定全胜。"
+        },
+        {
+          "id": "r18-four-query-kmean-tile-confirmed-pass",
+          "label": "R18四query重用K均值并独立计分，canonical全shape PASS，几何降至约1.57-1.63ms",
+          "operation": "在已完整验收的R17 attention之前，把重要性选择改为一个32-lane warp处理4个相邻query。每个64-token物理K块的平均向量在同head的tile内复用，但每row的D-half lane只合并自己query与该物理块的点积分量，形成完整D重要性并独立top-8。尾部仍按该query真实因果key数目求平均，selected/local union与各V通道累积不变。"
+        },
+        {
+          "id": "r19-eight-query-tile-confirmed-canonical-pass",
+          "label": "R19八querytile完整原canonical PASS，近频A/B相较R18改善",
+          "operation": "将已完整验收R18的相邻query tile从4扩到8，32lane变成八个4-lane子组。每row的两对D-half lane各自结合为一物理K块完整q·mean score，八行独立top8与tail均值，物理K均值被共享只是数据材料而不是共享分数/掩码。随后原selected/local64位图遍历和逐key全D在线归一化不变。独立静态数据流审计未见跨query、跨key或V通道混归约。首轮原计时geo1.505007834590ms、复测1.499170544735ms，同源canonical原check报告cuda_raw/global_kernel与末PASS。"
+        },
+        {
+          "id": "r20-attnreduce-canonical-pass-not-promoted",
+          "label": "R20同一实键全D的对称XOR归约，canonical通过但原计时与父亲接近",
+          "operation": "在R19的合法注意力循环中，将单个真实物理key的全部D部分改以butterfly XOR归约。归约只覆盖该j的D分量，且每query各自m、denominator和V-D independent accumulator保留。源SHA为32d650ff...。两次原生几何为1.501551456/1.500825779ms，而R19两轮为1.505007835/1.499170545ms。自身canonical验证确有CUDA raw/global-kernel和末行PASS。作为R21/R22的源分支，独立记录其check结果，但不把近乎相同的测量定为稳定优胜。"
+        },
+        {
+          "id": "r21-pair-attention-not-promoted-regression",
+          "label": "双query共享物理块排程虽数值正确，原生几何回退到2.611726ms",
+          "operation": "从R20派生，每warp的上下16 lane分别处理相邻query q0/q1，采用D/16段各r*16+lane映射。通过两query selected/local位图之并集安排物理block访问，行内key按升序，各自维持minmax、denom和所有V-D的独立归一化。小边界reference全通过，但联合walk、跨lane区间广播与逐keyconsume检查导致实际大规模回退。第一份完整原六档几何为2.611725632ms，因此不晋升父节点。"
+        },
+        {
+          "id": "r22-aligned-packed-kv-not-promoted",
+          "label": "对齐packed BF16读取小case正确，但原生几何回退到1.941039ms，拒绝晋级",
+          "operation": "因相邻D维的BF16位置，每lane加载packed word（偶lane对齐32bit），lane间由shuffle共享到同D位置并取各自BF16。修正先前未对齐BF162*读法与error r+=2错误dim指派，恢复每个rav *32+lane的基本identity。五个公共reference形状通过，每query与每个physical key的full-D/独立子weighted V输出顺序均不变。然而原六档几何1.9410391688ms，父R19优秀窗1.4991705447ms，典型控制与shuffle成本大于packed入账收益。明确以not_promoted归档。"
+        },
+        {
+          "id": "r23-iter-pointer-confirmed-canonical-pass",
+          "label": "R23逐物理键K/V地址步进，原计时和自身canonical均通过",
+          "operation": "在20版每实键全D XOR归约的合法源上，将attention中每个chosen物理块的k/v地址初始化为off+first*D，其后每完成一个真实物理key的完整D归约及该query自己各V-D softmax加权后，以D步进指针，代替重复求off+j*D。selected/local并集、last-64真实因果截尾、每j的完整D、private m/denom以及每V-D归一化归属严格维持。两次原六档几何1.4665214009524816与1.4664876043714676ms；近频R19→R23→R19为1.5875153135466704 /1.4697424144352156 /1.587698680811231ms，子比附近双亲均快，不以旧窗频率论固定boost。"
+        },
+        {
+          "id": "r24-single-query-half-key-not-promoted",
+          "label": "R24单query半warp不同键并行，数学可行但原几何回退至1.631609ms",
+          "operation": "在已验收R23原地址步进候选之上，以warp的两条16lane分支分别选取同一query的不同真实j：每组负责各自j的完整D点积，sh=8,4,2,1仅在当前组的D部分归约；奇偶互补之后用log-sum-exp精确重组互斥key子集的m、denominator和同维V分子，只有half0写最终同channel以免双写。small/smoke和补测S2/3/63/64/129，D64/128均zero invalid；max error最大为S129D128的0.0009765625。原生六档为0.993792/2.096832/2.331488/3.371424/0.794816/1.449184ms，精确几何1.631608542231536ms，较R23两次1.466521401与1.466487604ms慢11.26%。记录正确但很慢，不晋级。"
+        },
+        {
+          "id": "r25-physical-block-lse-not-promoted",
+          "label": "R25物理块LSE实现经小形状差分，但六档总几何回退至1.537023ms，不晋级",
+          "operation": "从已canonical确认R23派生，在每个实际枚举物理块内先用共享64-score数组保存每个真实key各自完整D q·k归约，再求block max、exp-weighted denominator和每个V-D的加权分子，最后与该query的global m/denominator/同channel accumulator合并。每个selected key仍完整计算D；selected/local并集和causal t+1截尾不变，不跨key混合dot，也不跨V输出通道归一。初始多一个右括号的无效代码已在真正smoke/timing之前修复，实际冻结计时SHA=8e6fbbb7c97c725874b2662576510f040f3685cea6a060697aeac372c2a8b921；公共S1/65/127 D64、S129 D128、S513 D64均zero invalid。原六档median为0.914752/1.969984/2.227584/3.194528/0.745344/1.379488ms，独立由raw重算几何1.5370226131911107ms，较R23已测约1.4665ms整体回退，拒绝晋级。D128 shape3为3.194528ms，但本批SM中位2422MHz，不同于R23的2321/2325MHz采样，不能把其单档读数解释为固定百分比收益。"
+        },
+        {
+          "id": "r26-d128-block-lse-not-promoted",
+          "label": "R26仅D128物理块LSE，近频父→子→父未确认收益，拒绝晋级",
+          "operation": "由R23派生且只对D128启用逐物理块LSE：每个被选/局部union真实key先独立完整D dot并共享64-entry score缓存，再求block max、denominator及每个V-D的加权累积，最终与global m/同维度accumulator合并；selected/local union和causal t+1 cap保持。D64保留R23逐key完整D的online softmax及K/V pointer advancement。公共S1/65/127 D64、S129 D128、S513 D64 zero invalid，输出class不变。PARENT→CHILD→PARENT三批独立raw原始shape执行分别几何1.4681786940830912ms、1.4763976356512052ms、1.4666058955035333ms；child相对双亲geomean几何参考1.4673920840712409ms慢0.6137113%。D128 shape3 child=3.388928ms，比双亲(3.268000+3.263008)/2=3.265504ms慢3.779631%，D64多数相近但整体六档geometry亦未改善，故不晋级。冻结child SHA=7e8ceb1b32701316bac0df2d4c5fc5a9d819c68de1d4c675edf13d1ea1dc9135，parent两批均为R23 e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31。"
+        },
+        {
+          "id": "r27-peel-first-key-canonical-pass-not-promoted",
+          "label": "R27首key完整D peeled softmax核对，PASS但近频收益不足晋级",
+          "operation": "由已确认R23派生的真实源r27-peel-softmax-init/solution.py，SHA=aa7a6b44c87cfd0fb78f1105709838c29173493180c512504576b6b7560fcf02。首个枚举selected/local key保持完整D q·k归约，随后m=s、denom=1、每V-D acc直接取V_j；剩余key均仍完整D且各V-D独立归一，不跨key混合dot、不跨channel归一。公共small S1/65/127/129/513均zero invalid，经R4_SMOKE_PASS；同SHA完整原始canonical在公共问题目录真实输出cuda_language/global_kernel、末行PASS，process_exit=0，旧public SHA182fba58已查验恢复。two R27原六档测量分别1.466349143079573和1.3864456907106126ms，SM分别2317/2422MHz，不能跨频作收益。近频R23→R27→R23分别1.390429273740549、1.3883596624113403、1.3878174166540262ms，child较前者改善0.14885%，较后者回退0.03907%，双亲geo参考1.3891231797426137ms仅0.05497%小正值。因此不能确认持续收益，当前不晋级。"
+        },
+        {
+          "id": "r28-unroll2-keys-tiny-change-not-promoted",
+          "label": "R28 selected-key loop add #pragma unroll 2; tiny three-shot variation not promoted",
+          "operation": "From the confirmed R23 source e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31, the sole R28 change adds #pragma unroll 2 immediately before the selected/local attention physical-key loop; the byte diff is exactly one line and R28 SHA256 is dd39af0832430128fa6484e194539ebb3863bbdf80ccc85a685c0f6c3af7e0b6. Each selected physical key still owns a full-D 32-lane reduction and independently normalized V output channels, not a joined-group approximation. The sequential original-six-shape R23->R28->R23 geomeans are 1.3826541063998115, 1.381600774341506 and 1.3835186837582818 ms. The child is 0.076182% below the first parent and 0.138625% below the closing parent, or 0.107413% below their arithmetic mean (1.3830863950790466 ms). One child window at that magnitude is not meaningful repeatable evidence of improvement, so R28 is not_promoted and R23 remains the current legal parent. R28 has not been canonical-run; only the reported common small-reference cases S1/65/127, D128 and S513 returned zero invalid."
+        },
+        {
+          "id": "r29-scalar-ldg-inputs-not-promoted",
+          "label": "R29 scalar __ldg K/V inner-attention loads; no repeatable speedup",
+          "operation": "From R23 e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31, R29 only replaces the two inner attention scalar BF16 K/V expressions with __bfloat162float(__ldg(kp+r*32+l)) and __bfloat162float(__ldg(vp+r*32+l)); identity is 7edda9ee01216cc42436301302db6de528b70c8bc36cf1b789ee17604c878774. Same real selected/local keys, causal bounds, full-D score, FP32 XOR reduction and independent own per-query V channel normalization. Original smoke passes all five cases with zero invalid. Sequential original six-shape R29 geomeans are 1.3790305491331991,1.3789134134429015,1.3794424665105267ms; adjacent R23 controls 1.3811166507527800 and 1.3767039869233720ms. All high-clock selections 2422MHz. Best R29 is 0.000224423937% slower than the control arithmetic mean 1.3789103188380758ms, no demonstrable improvement; not promoted."
+        },
+        null,
+        {
+          "id": "r31-fullunion-pointer-ownership-repaired-not-promoted",
+          "label": "R31 full-D WMMA：修正全 warp union、逐 query max/den 与 V 通道，numerical 通过后原生严重回退",
+          "operation": "R31 K-row start SHA=65598241d84a53... 的 S1/QK=0但64D ref=-4.20260048，odd output NaN。firsthand ordinary float pointer instrumentation 区分这类kernel缺陷与先前helper签名/workflow错误；BF16 WMMA primitive 支持已被实测。新 final source SHA=53bb3f10af5b5f266506bb1ade0bc66e2a64ba974b7efdd47a8f8ff919f14434：先对各 row selected-bit/top8 或实际 last64 local 形成 whole-warp OR union，再由 qr=lane author 独立受每个当前 query selectedBit/local-tail/因果 j<=qt predicate控制完整D QK 后的P/max/den。每 row 单独 current-block blockMax/blockDenom 即本轮 block stats，private cumulative m/den；两侧交替 V-D accumulators 独立，不显式按0片 D或物理key混合/共享分母。Padding P=0。"
+        },
+        {
+          "id": "r32-down-tree-native-regression-not-promoted",
+          "label": "R32 down-tree plus lane0 broadcast: public-reference valid but native regression",
+          "operation": "Only the full-D reduction layout of each actual selected physical key changes from symmetric XOR to down-tree plus lane0 broadcast on legitimate R23. Every selected j still evaluates all 64/128 embedding dimensions for its own q·k before its private query max/denominator update. Each output V-D separately accumulates normalized weight for the same actual entity. selected/local causal overlaps contribute at most once; top8 importance/index ranking, tail mean/real causal end, K/V stepped pointers and BF16 input/output relationships remain unchanged. No partial dimension of another physical key or a shared V-channel is used to replace a required complete-D score or its private row normalization. Public small-reference differentials pass with no invalid. Original parent/child/parent CUDA-event comparison makes all six shapes slower than both adjacent R23 controls."
+        },
+        {
+          "id": "r33-stable-exponential-coefficient-negative-not-promoted",
+          "label": "R33 stable-max coefficient alternative: math passes but original native slowdown",
+          "operation": "R33 changes only the old-max scale calculation in R23 from conditional initial / always exponential to skip exp(0) when old max==new max, adding the explicit first-key -INFINITY special case. Every selected physical j still computes its own complete 64/128-dimensional qK before its per-query maximum/denominator/weighted V-D per-channel is updated. Selected/local overlap counted at most once, real causal tail mean count and original top8 importance/block-index ordering remain unchanged; no other keys partial D or alternate V output channel substituted. Frozen source was public-smoke valid. Direct compiled SASS identifies real added FSETP/predicated branches/BSSY/BSYNC control operations from changed path, not simple negligible expense shortcut; performance itself is negative and must not be presented as an optimization win."
+        },
+        {
+          "id": "r34-den-first-original-canonical-pass",
+          "label": "R34 denominator-first online softmax condition receives original canonical all-shape PASS",
+          "operation": "R34 derives from validated R23 and changes only old online-softmax coefficient initialization from m==-INFINITY to denom==0.0f. It does NOT omit any actual selected entity complete full 64/128-D dot product. Same key XOR folding precedes every softmax exp coefficient, separate output V-D independent normalized weighted accumulation belongs to that exact chosen key. Local-last64/selected union overlap is counted once, original top8 tie order and real tail causal mean preserved. Future keys cannot contribute. Initial zero denom scales previous empty numerator with c=0, e at completed s−nm gives 1; denom positive afterwards maintains exp old-m − new-m exactly. Original S1,S65,S127,S129D128,S513 pass with unchanged tolerances zero invalid. Original whole fixed public 6-shape first group gain vs adjacent parent controls 1.002391x and repeated same-bytes vs later nearest R23 1.002434x; small reproducible gain, not claimed to reach leaderboard production target. Exact source itself passes original canonical entirety, not inherited parent status."
+        },
+        {
+          "id": "r35-q4lane8-native-regression-not-promoted",
+          "label": "R35 four-row attention subgroup full-D forms; measured whole-six-shape regression",
+          "operation": "R35 changes only attention scheduling from R34 one-row-per-warp into four intra-warp queries with eight lanes each. Each lane holds every eight output space for own current query. Dot reduction gathers all 64/128D for each physically actual selected or local key on that row before the complete scalar enters that row m/denom and separate V-D normalization. No D partials across analogous or future entity keys mixed, local/tail+selected overlaps counted at most once, original top8 importance/index tie order and true-tail causal means unchanged; no approximate shared LSE. Reference passed original common S1/65/127/129D128/513, zero invalid, R4_SMOKE_PASS. Original full-six native repr returns about 8.0% slower than two closing validated R34 controls, not an improvement."
+        },
+        null,
+        {
+          "id": "r37-bfloat2-native-original-canonical-pass",
+          "label": "R37 attention paired BF16 direct-field memory packing earns 7.32 percent latency reduction and original canonical PASS",
+          "operation": "Clone R34 den-first and transform only attention q/k/v all-tensor coupled stored calls to aligned `__nv_bfloat162` pairs, read each .x/.y as scalars FP32 without BF16 arithmetic. R=D/64, adjacency base r*64+2*l; no cross-keys D partials or value-channel sharing. All selected physical j completely scores its own64/128 embedding-D in mutable dot before 5-stage full warp XOR scalar to its related one-query private maximum and divisor. Norm accumulators acc[2*r] and acc[2*r+1] keep each actual V-D output independently normalized by different same-key softmax factors. Selected/top8 + last64 causal union overlap counted once and tail actual means unchanged, future cannot enter denom. Original public small five ref cases all invalid0, R4_SMOKE_PASS. The original full six-shape median geo 1.3629897072339499 ms beats two local R34 controls by~1.079x and7.32 percent. Genuine original all-shape canonical echoes cuda_raw/global_kernel PASS; rc0. Same source cb88a... is frozen for scoring and checking; old public source restored 182fba58 and node accepted as update rather than state inherited from R34."
+        },
+        {
+          "id": "r38-supplement-e9f7503f",
+          "label": "R38 · BF mean · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 0.802752, 1.705312, 1.945888, 3.207200, 0.639040, 1.186368。取几何均值。"
+        },
+        {
+          "id": "r39-supplement-22308da2",
+          "label": "R39 · uint2 BF · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 1.001376, 2.082112, 2.338400, 5.718336, 0.810976, 1.488320。取几何均值。"
+        },
+        null,
+        null,
+        {
+          "id": "r42-supplement-b0d789e5",
+          "label": "R42 · mean ILP · 六档延迟几何均值 · ms ↓",
+          "operation": "各档 solution 实测值为 0.750688, 1.597280, 1.823552, 2.976640, 0.602336, 1.112480。取几何均值。"
+        },
+        {
+          "id": "r43-mma-keybatch-native-canonical-pass",
+          "label": "R43 BF16 tensor 16-key batches with exact complete D per chosen physical entity and original canonical PASS",
+          "operation": "Legacy parent is R37 correct bf162 packed-read memory and denominator-first valid source cb88. Candidate adds BF16 WMMA16key×16D batching only to selected physical full64-token block, plus strict full D fallback for all other blocks. Each A is16 permitted distinct actual keys with strideD; qdup properly packs 16 cols of same*private* query at each embedding chunk (stride16) to let every C row produce each selected key from own D product. Accumulation runs4or8 multiple D16 chunks per full D required score before *any* private max/denom/per-Vdim norm; *no* mixing partial D score belonging to someone else or coalescing output V channels. Scalar dtype transforms independently yield normalized Vi weighted same key score. Shared selector/block mean,first/local-only and end cap of actual causal token counts,top8 rank(importance,id),Selected∨last64 union overlap counts once remain byte-equivalent correct. Complete-block branch is allowed only selected & end-first==64 (genuinely all valid≤t), otherwise exact R37 full‑warp XOR per key rather than future padding or half-key mixing. Across first 16 actual keys at t64 we saw matrix solution exactly agrees CPU scalar all64D score and OUT_zeroerror; original standard public small reference suite S1/65/127/129D128/513 all invalid0 ends R4_SMOKE_PASS. Scored geo1.315427082994712, two R37 parents~1.3629+1.36226 median ~3.4606% benefit; canonical all-shape checker matched source with real raw wmma PASS, not CUDALANG alias/different parent pass. Child sha remains 978de088a936758f3517c16c874ed7b9929b26debda9b0ef23c7bfee7e581146."
+        },
+        {
+          "id": "r44-d64-mma-native-canonical-pass",
+          "label": "R44 D64 WMMA specialization + full-D D128 scalar fallback; verified native and canonical",
+          "operation": "Clone confirmed R43 exactly, use if constexpr(D==64) for Qdup initialization and full‑D M16N16K16 matrix groups over physical 64‑token selected block. For every selected physical key full embedding point completes before same private q m/denom and individually normalized V-D weighted accumulations. The duplicate‑query B matrix uses corrected col‑major stride16 with copies of only the same local q, A uses actual selected key rows D stride; all D‑chunk accumulations precede scoring, no joining other keys or other V channel. D128 retains R37 aligned-packed scalar full‑D per entity before private q online max and d dividers. selected/local union, top8 importance/block-index tie ordering, true causal tail means/end clipping and overlap counted once remain unchanged, no future tokens. Existing full64-branch enabled only selected and full end‑first ==64, no ornaments for fake padding hypothetical future. This is a real dim‑dimension‑case execution change to avoid D128 from full‑mma regressions, not joint global mean/shared-incomplete-D normalization. Public 5 reference cases all before timing with R4_SMOKE_PASS zero invalid. Final actual measured full‑six mean geomead 1.3010716659399824 ms versus parentR43 1.3023643852607063 (first) and1.3165879396669775(last). Parent arithmetic1.309476162463842ms, relative ratio1.0064596722408736 (~0.6418%). Real full canonical native `check.py` PASS on whole six graded shapes with framework=cuda_wmma evidence=global_kernel,wmma, process_exit0 and exact child SHA. Public backup old original=182fba58009c9a restorer confirmed by digest, not mere traceback label."
+        },
+        {
+          "id": "r45-balanced-queryfill-fullcanon",
+          "label": "R45 balanced 32-lane exact duplicate-private-Q D64 tensor buffer fill, full-six and canonical PASS",
+          "operation": "Start from canonical validated R44. For D64 only genuine selected full-64 causal block, keep original M16N16K16 BF16 tensor route whose A rows are real selected physical keys holding D stride, all D16 fragments finished before a single C scalar feeding private q max/denominator and per-V-D independent normalization. No incomplete key partial-D exchange, cross-V generic denominator, future key or selection manipulation allowed. D128 still complete packed scalar 128D per actual chosen key before private-q normalization. The patch solely replaces inactive-half-warp nested D64-Qdup code with lane-index direct dispatch of same duplicated-Q content, mapping old(row=part*16 +col*16+dim)=new [jc*16+dim] for jc=part+col≤D. Same true causal selected bitmask top8 and real-tail averages, local-only overlaps counted exactly once; not union-read permission of different score or short‑D. Fixed original five ref smokes pass zero bad before recording (R4). Entire original six output medians through actual benchmark.py gave 1.296199132792083ms child versus 1.300085663896379 before and1.3002470345513795 after (parent control 1.300166349223879; 1.0030606535149045x,0.30513% less). Matching 6d4e source went through actual original check.py at original problem root and **all-graded correct outputs PASS** with recognized cuda_wmma/global_kernel,wmma (process_exit=0), old public original restored full sha 182f and checked. Frozen from exact root source confirms all same bytes."
+        },
+        {
+          "id": "r46-packed-private-q-native-near-tie-not-promoted",
+          "label": "R46 pairs private-Q BF16 staging; legal but no consistent native benefit",
+          "operation": "From valid R45, exact raw-bit paired 32-bit load/stores for two adjacent embedding elements in the same duplicated-private-query B matrix. Does not change physical selected key whole-D q·k product prior to its private-query norm, no half-D join or normalization across V channels. D128 uses unchanged complete packed scalar all 128D; true causal selection/tail means, selected/local dedup and future exclusion preserved. Original five reference checks all pass, S65 zero error. Algebraic exact-copy scheduling nonetheless only roughly tied: total full‑six candidate geometry 1.2991204528649234ms versus R45 first 1.3013501064093824ms, R45 last 1.2976051746004964ms, so closing parent is faster. Do not promote and no full canonical attempted. The previous proper parent is retained; not external first achievement."
+        },
+        null,
+        {
+          "id": "r48-blocked-exp-native-regression-not-promoted",
+          "label": "R48 private-query block-exponent reassociation slower on entire original six shapes",
+          "operation": "Change only D64 post-full-D-selected-score normalizer path: after all 16 genuine selected physical key whole D products (each four D16 chunks accumulated) are stored, group maximum of current private q, compute one exp per selected key, sum via warp xor, then broadcast each key exp to its own independent V‑Dim weighted output. Standard online‑softmax block reassociation into denom*c + sum_e and acc_d*c + sum(e_j*V_jd). No joining different-key D partials, no cross-V-d/query denominator change or future tokens. D128 and incomplete/local tails use retained full‑D per-key behavior; selected/local precedence and whole64 cap are not fabricated. Strict public references all zero invalid but true complete‑six **slower** (1.26501204ms vs parents1.25356515 /1.22958899ms, parent control1.24157707ms). Hence **not promote**. This is independent measured-performance rejection, not hiding pressed partial‑D normalization shortcuts."
+        },
+        {
+          "id": "r49-shared-exp-full-shape-canonical",
+          "label": "R49 shared-private-Q post-full-D coefficient transport; modest full-native gain and true original PASS",
+          "operation": "R49 independently completes every selected physical key own all embedding D (D64 group per four D16 chunks finished before score use), then computes each key exponent under only current private query block max. Shared exp cache broadcasts correct same selected key exponent to V-D weighted output for that key and updates m/denom of this one q, without joining different-key embedding D partials or normalizing across V‑D. D128 and all local-only/partial cases perserve wholeD scalar per-key then private-q max/denom and independent output dimensions. Top8/block-id ties, genuine partial causal mean count, selected-local union dedup and future exclusion unchanged; only post-full-D softmax rescale/exp transport changed. All original five public ref cases zero invalid R4_SMOKE_PASS. After true whole-six proper timing, candidate full native geo1.2973350722140857 ms versus R45 before1.3010854986631215 and after1.2983759113404516. Arithmetic parent control1.2997307050017865, relative ratio1.001846411 (computed below in verified metrics), measured ~0.18433% lower total six median geometry in adjacent window. Exact matching source c7f1bcb... ran original real problem-root `check.py`, all graded public shapes, which emitted `cuda_wmma/global_kernel,wmma`, `PASS` and process_exit0. Old public restored to 182fba58 verified from backup. D64 resources measured 76 registers and 4160 shared bytes; D128 51 registers and zero shared; stack/local zero as read from the actual R49 ELF. This step is legitimate optimized coefficient sharing defined on completed per-key scalar, not halved-dim group normalization."
+        },
+        {
+          "id": "r50-common-selected-full-six-original-canonical-pass",
+          "label": "R50 authorized common fully causal selected block full-D score prepass; real full-native gain and matching-source canonical PASS",
+          "operation": "Derived from real legal R49. For each up-to-eight active independent private query, precompute a shared 16-physical-key by multi-private-query BF16 WMMA patch ONLY when EVERY active query independently has that block selected and its full 64 tokens are causal for the EARLIEST query. Four D16 MMA chunks complete each actual key own embedding64D q·K before publishing its raw scalar; published values are consumed by the same physical key at score[key*16] before that private query own m/denom and separate normalized output V-D accumulations. No different-key D fragments, cross-V-D denominators, query-union memory authorization or future keys are admitted. All partial/local-only cases retain full-D scalar per actual key, D128 remains unchanged whole128D packed scalar. selected/last64 dedup and top8 importance/block-id ties unchanged. The obsolete early drafts failed; live per-key trace found the consumer writing cache as scores[i] while R49 semantics expects first-query-column score[i*16]. Correcting that exact placement made true linked original public S1/S65/S127/S129(D128)/S513 all zero-invalid, R4_SMOKE_PASS. Official original six-shape full-forward timing R49→R50→R49: 1.295473968091685 / 1.276421851487437 / 1.299709692629954 ms; parent-control 1.29759183036082 ms. Child native full-six median geometric mean 1.276421851487437 ms, ratio 1.0165854093211526. Same exact SHA 4d2d21fe07b6b50b8b70d2dccff44f1e0a605fd1d985628fbef5bf7922293700 then truly ran original problem-directory check.py and yielded cuda_wmma evidence=global_kernel,wmma terminal PASS and process_exit=0; old public source restored as 182fba58009c9a70a1be87eeefe4e371eb32bbbb1848fbc9f8ff2354de4f5e2f (host independently rechecked)."
+        },
+        null
+      ]
+    }
+  ],
+  "description": "DeepSeek NSA · RTX PRO 6000 · GPU7",
+  "note": "R0 到 R50 延迟下降 62.56%，约 2.67×。R48 的 1.2650 ms 在同窗口慢于父版，未通过晋级条件。R51 仅生成候选。 目标 < 0.072 ms，未达到。",
+  "operator": {
+    "name": "DeepSeek NSA",
+    "result_id": "r50-common-selected-full-six-original-canonical-pass",
+    "target": "< 0.072 ms",
+    "gpu": 7,
+    "candidate": "R50",
+    "cli": "deepseek-harness",
+    "model": "kimi-3.1-pro",
+    "focus_ids": [
+      "r0-official-baseline-3.409357ms",
+      "r6-selector-pair-2.758621ms",
+      "r13-block-inner-hoist-2.305560ms",
+      "r15-smaller-ca-usal-special-case-2.184158ms",
+      "r17-selected-bitmap-confirmed-fullcheck-pass",
+      "r18-four-query-kmean-tile-confirmed-pass",
+      "r19-eight-query-tile-confirmed-canonical-pass",
+      "r23-iter-pointer-confirmed-canonical-pass",
+      "r34-den-first-original-canonical-pass",
+      "r37-bfloat2-native-original-canonical-pass",
+      "r43-mma-keybatch-native-canonical-pass",
+      "r44-d64-mma-native-canonical-pass",
+      "r45-balanced-queryfill-fullcanon",
+      "r49-shared-exp-full-shape-canonical",
+      "r50-common-selected-full-six-original-canonical-pass"
+    ]
+  }
+}

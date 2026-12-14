@@ -1,0 +1,171 @@
+{
+  "schema": "r29-five-original-scorer-runs",
+  "sequential_protocol": "R29-first -> R29-repeat -> R23-parent-first -> R29-child -> R23-parent-again; original tools/score_candidate.sh; 10 warmup, 15 CUDA-event timed medians, 128 MiB flush, seed 2026",
+  "geomeans_ms": {
+    "first": 1.3790305491331991,
+    "repeat": 1.3789134134429015,
+    "parent-first": 1.38111665075278,
+    "near-child": 1.3794424665105267,
+    "parent-again": 1.376703986923372
+  },
+  "six_shape_medians_ms": {
+    "first": [
+      0.820704,
+      1.73696,
+      1.974784,
+      3.038304,
+      0.662304,
+      1.214112
+    ],
+    "repeat": [
+      0.821536,
+      1.741376,
+      1.977888,
+      3.03584,
+      0.659936,
+      1.212608
+    ],
+    "parent-first": [
+      0.819968,
+      1.741952,
+      1.97664,
+      3.042592,
+      0.663776,
+      1.217184
+    ],
+    "near-child": [
+      0.823392,
+      1.74272,
+      1.978368,
+      3.03776,
+      0.65888,
+      1.212608
+    ],
+    "parent-again": [
+      0.817184,
+      1.736,
+      1.972064,
+      3.037312,
+      0.66048,
+      1.21312
+    ]
+  },
+  "parent_arithmetic_mean_ms": 1.3789103188380758,
+  "best_child_minus_parent_mean_ms": 3.0946048257263215e-06,
+  "worst_child_minus_parent_mean_ms": 0.0005321476724509111,
+  "best_child_latency_change_percent": 0.0002244239370341461,
+  "worst_child_latency_change_percent": 0.038591898630446764,
+  "source_identity": {
+    "parent_sha256": "e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31",
+    "candidate_sha256": "7edda9ee01216cc42436301302db6de528b70c8bc36cf1b789ee17604c878774",
+    "local_frozen_matches_candidate": true,
+    "difference": "scalar __ldg(kp+r*32+l) and __ldg(vp+r*32+l) in the two inner attention K/V expressions only"
+  },
+  "raw_clock_power": {
+    "first": {
+      "raw_median_sm_mhz": 180.0,
+      "raw_median_power_watts": 37.87,
+      "raw_median_temperature_c": 45.0,
+      "raw_clock_event_reasons": [
+        "0x0000000000000000",
+        "0x0000000000000001"
+      ]
+    },
+    "repeat": {
+      "raw_median_sm_mhz": 180.0,
+      "raw_median_power_watts": 37.14,
+      "raw_median_temperature_c": 46.0,
+      "raw_clock_event_reasons": [
+        "0x0000000000000000",
+        "0x0000000000000001"
+      ]
+    },
+    "parent-first": {
+      "raw_median_sm_mhz": 180.0,
+      "raw_median_power_watts": 37.14,
+      "raw_median_temperature_c": 47.0,
+      "raw_clock_event_reasons": [
+        "0x0000000000000000",
+        "0x0000000000000001"
+      ]
+    },
+    "near-child": {
+      "raw_median_sm_mhz": 180.0,
+      "raw_median_power_watts": 32.75,
+      "raw_median_temperature_c": 47.0,
+      "raw_clock_event_reasons": [
+        "0x0000000000000000",
+        "0x0000000000000001"
+      ]
+    },
+    "parent-again": {
+      "raw_median_sm_mhz": 180.0,
+      "raw_median_power_watts": 32.75,
+      "raw_median_temperature_c": 47.0,
+      "raw_clock_event_reasons": [
+        "0x0000000000000000",
+        "0x0000000000000001"
+      ]
+    }
+  },
+  "high_clock_selected_power": {
+    "first": {
+      "raw_row_count": 553,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 31,
+      "sm_mhz_median": 2422.0,
+      "sm_mhz_min": 2422.0,
+      "sm_mhz_max": 2422.0,
+      "power_watts_median": 124.4,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "repeat": {
+      "raw_row_count": 536,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 29,
+      "sm_mhz_median": 2422.0,
+      "sm_mhz_min": 2422.0,
+      "sm_mhz_max": 2422.0,
+      "power_watts_median": 132.32,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "parent-first": {
+      "raw_row_count": 538,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 31,
+      "sm_mhz_median": 2422.0,
+      "sm_mhz_min": 2422.0,
+      "sm_mhz_max": 2422.0,
+      "power_watts_median": 126.1,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "near-child": {
+      "raw_row_count": 531,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 42,
+      "sm_mhz_median": 2422.0,
+      "sm_mhz_min": 2422.0,
+      "sm_mhz_max": 2422.0,
+      "power_watts_median": 112.095,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "parent-again": {
+      "raw_row_count": 568,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 43,
+      "sm_mhz_median": 2422.0,
+      "sm_mhz_min": 2422.0,
+      "sm_mhz_max": 2422.0,
+      "power_watts_median": 105.42,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    }
+  },
+  "status": "not_promoted",
+  "note": "No canonical claim here. Raw benchmark RESULT OK is not substituted for full original check. No clocks were changed; independent asynchronous NVML samples do not prove constant frequency.",
+  "process_rc_verified_all_zero": true
+}

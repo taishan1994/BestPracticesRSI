@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "r7-full-native-baseline-0787",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 6,
+  "recorded_at": "2026-12-11T14:09:00+08:00",
+  "title": "原 scored R7 全局 7.87%，small-GEMV 保持大形状优势",
+  "summary": "R7 small-GEMV 候选完成原生六形状计分。T=4096=12.539ms/29.59%、T=4127=12.613ms/29.64%、T=1=0.598720ms/0.15%、T=8192=18.217ms/40.74%、T=512=9.620ms/4.82%、T=1000=9.949ms/9.11%；原生 geomean peak_fraction=0.0787。",
+  "workload": "原始 benchmark.py，冻结 shapes/problem.yaml/score formulas，单 GPU6。Small gate/up/weighted down 全部真实路由 Experts + shared，不设假输出耗时。完整原检PASS未有。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r6-full-native-baseline-0686",
+  "metrics": {
+    "roofline_geomean_percent": 7.87,
+    "achieved_tflops": 147.967,
+    "latency_ms": 12.539,
+    "relative_speedup": 1.14723
+  },
+  "decision": "R7 small-GEMV 的优化从配对兑现到原生全套 score，候选超过 R6 但尚未超过公开榜首11.30%；继续优化其它小形状kernel，不重写参照规则。",
+  "limitations": "这是当前最优实测研发的观察点；仍然没有完整原 check.py PASS。非锁频，单形状与全局geomean分开。Dashboard 指标跨进制 percent 对齐，不能把0.0787当0.787%。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r7/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/paired-small.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "完整原 score 六形状收齐后换算兼容口径，不把局部 speedup 或预测 geomean 当作确认领先。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "已缩小 T1 优化空间后，T512/1000 的路径主导剩余差距；需减少每专家表的读取和按需列运算，并保持 T>8192 与较小 T 场景上的性能切换正确。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-metrics-v1"
+  ],
+  "candidate_label": "R7",
+  "scene_label": "主轨迹"
+}

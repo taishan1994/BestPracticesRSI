@@ -1,0 +1,118 @@
+git : warning: in the working copy of 'projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r19/na
+ive_kernels.cu', LF will be replaced by CRLF the next time Git touches it
+At line:1 char:570
++ ... ashes.log'; git diff --no-index -- projects/dsh_kimi31pro_megaqwen-de ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r21/naive_ke
+rnels.cu', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r19/solution
+.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r21/solution
+.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r19/naive_kernels.cu b/projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r21/naive_kernels.cu
+index af05565..d7245b7 100644
+--- a/projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r19/naive_kernels.cu
++++ b/projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r21/naive_kernels.cu
+@@ -9,6 +9,8 @@
+ 
+ namespace {
+ constexpr int H=1024, I=3072, NQ=16, D=128, W=8;
++constexpr int NORM_THREADS=128, NORM_W=NORM_THREADS/32;
++static_assert(NORM_W==4 && H%(NORM_THREADS*8)==0,"four-warp RMS reduction");
+ constexpr float EPS=1e-6f, AS=0.08838834764831845f;
+ using bf=__nv_bfloat16;
+ __device__ __forceinline__ float f(bf x) {return __bfloat162float(x);}
+@@ -34,41 +36,48 @@ __device__ __forceinline__ float dot_fixed(const bf *row,const float *x,int lane
+ __global__ void input_norm_kernel(const bf *previous,const bf *noise,const bf *w,float *norm) {
+   // Exact R2 entry: FP32 half mix once per decode step, BF16 round, then FP32.
+   // noise==nullptr is the other layers' exact BF16->FP32 conversion.
+-  float x[4];
+-  __shared__ float red[W];
++  float x[8];
++  __shared__ float red[NORM_W];
+   float sum=0;
+ #pragma unroll
+-  for(int j=0;j<4;++j){
+-    int i=threadIdx.x*4+j;
++  for(int j=0;j<8;++j){
++    int tile=j>>2,k=j&3;
++    int i=threadIdx.x*4+tile*(NORM_THREADS*4)+k;
+     x[j]=(noise!=nullptr)?f(__float2bfloat16(.5f*f(previous[i])+.5f*f(noise[i]))):f(previous[i]);
+     sum+=x[j]*x[j];
+   }
+-  // Same 256-thread per-four indices, warp shuffle then eight-warp tree as R2.
++  // Two parent four-dimension tiles per thread; four initialized warp slots.
+   sum=rsum(sum);
+   if((threadIdx.x&31)==0)red[threadIdx.x>>5]=sum;
+   __syncthreads();
+   if(threadIdx.x<32){
+-    float s=threadIdx.x<W?red[threadIdx.x]:0;s=rsum(s);
++    float s=threadIdx.x<NORM_W?red[threadIdx.x]:0;s=rsum(s);
+     if(threadIdx.x==0)red[0]=rsqrtf(s/float(H)+EPS);
+   }
+   __syncthreads();
+   const float inv=red[0];
+ #pragma unroll
+-  for(int j=0;j<4;++j){int i=threadIdx.x*4+j;norm[i]=x[j]*inv*f(w[i]);}
++  for(int j=0;j<8;++j){
++    int tile=j>>2,k=j&3;
++    int i=threadIdx.x*4+tile*(NORM_THREADS*4)+k;
++    norm[i]=x[j]*inv*f(w[i]);
++  }
+ }
+ __global__ void norm_kernel(const float *x,const bf *w,float *norm) {
+-  __shared__ float red[W];
++  __shared__ float red[NORM_W];
+   float sum=0;
+-  for(int j=threadIdx.x;j<H;j+=blockDim.x){float z=x[j];sum+=z*z;}
++#pragma unroll
++  for(int j=0;j<8;++j){int i=threadIdx.x*8+j;float z=x[i];sum+=z*z;}
+   sum=rsum(sum);
+   if((threadIdx.x&31)==0)red[threadIdx.x>>5]=sum;
+   __syncthreads();
+   if(threadIdx.x<32){
+-    float s=threadIdx.x<W?red[threadIdx.x]:0;s=rsum(s);
++    float s=threadIdx.x<NORM_W?red[threadIdx.x]:0;s=rsum(s);
+     if(threadIdx.x==0)red[0]=rsqrtf(s/float(H)+EPS);
+   }
+   __syncthreads();
+-  for(int j=threadIdx.x;j<H;j+=blockDim.x)norm[j]=x[j]*red[0]*f(w[j]);
++#pragma unroll
++  for(int j=0;j<8;++j){int i=threadIdx.x*8+j;norm[i]=x[i]*red[0]*f(w[i]);}
+ }
+ __global__ void qkv_kernel(const float *x,const bf *q,const bf *k,const bf *v,float *qo,float *ko,float *vo) {
+   int row=blockIdx.x*W+(threadIdx.x>>5),lane=threadIdx.x&31;
+@@ -579,7 +588,7 @@ void step(std::vector<torch::Tensor> w,std::vector<torch::Tensor> s,
+     bf *output = outputs[l];
+     // One noise mix at model entry only. Layer 3 still reads pre-layer s1;
+     // down writes previous only after that O residual has been consumed.
+-    input_norm_kernel<<<1,256,0,stream>>>(input,(l==0)?entry_noise:nullptr,bfptr(w[l*11]),fptr(s[3]));
++    input_norm_kernel<<<1,NORM_THREADS,0,stream>>>(input,(l==0)?entry_noise:nullptr,bfptr(w[l*11]),fptr(s[3]));
+     qkv_kernel<<<512,256,0,stream>>>(fptr(s[3]),bfptr(w[l*11+1]),bfptr(w[l*11+2]),bfptr(w[l*11+3]),fptr(s[4]),fptr(s[5]),fptr(s[6]));
+     qk_rope_cache_kernel<<<3,256,0,stream>>>(fptr(s[4]),fptr(s[5]),fptr(s[6]),bfptr(w[l*11+4]),bfptr(w[l*11+5]),fptr(co),fptr(si),bfptr(k[l]),bfptr(v[l]),position,maxSeq);
+     
+@@ -604,7 +613,7 @@ void step(std::vector<torch::Tensor> w,std::vector<torch::Tensor> s,
+ 
+     }
+     o_kernel<<<128,256,0,stream>>>(fptr(s[7]),bfptr(w[l*11+6]),input,(l==0)?entry_noise:nullptr,fptr(s[8]));
+-    norm_kernel<<<1,256,0,stream>>>(fptr(s[8]),bfptr(w[l*11+7]),fptr(s[3]));
++    norm_kernel<<<1,NORM_THREADS,0,stream>>>(fptr(s[8]),bfptr(w[l*11+7]),fptr(s[3]));
+     gateup_kernel<<<384,256,0,stream>>>(fptr(s[3]),bfptr(w[l*11+8]),bfptr(w[l*11+9]),fptr(s[9]));
+     down_kernel<<<128,256,0,stream>>>(fptr(s[9]),bfptr(w[l*11+10]),fptr(s[8]),output);
+     // `input` is the prior layer BF16 state, not a final caller output scratch.
+diff --git a/projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r19/solution.py b/projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r21/solution.py
+index ce7697f..3e49acb 100644
+--- a/projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r19/solution.py
++++ b/projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r21/solution.py
+@@ -18,7 +18,7 @@ def _extension():
+     if _ext is None:
+         source = Path(__file__).with_name("naive_kernels.cu").read_text(encoding="utf-8")
+         _ext = load_inline(
+-            name="rsi_mqa_r25_combined_fixed_gemv_warp_merge_v1", cpp_sources="", cuda_sources=source,
++            name="rsi_mqa_r27_norm_higher_block_width_v1", cpp_sources="", cuda_sources=source,
+             extra_cuda_cflags=["-O3", "-std=c++17", "-arch=sm_120a", "--expt-relaxed-constexpr"],
+             verbose=True,
+         )

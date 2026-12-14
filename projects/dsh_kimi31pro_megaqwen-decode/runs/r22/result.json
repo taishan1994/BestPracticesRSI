@@ -1,0 +1,120 @@
+{
+  "candidate": "r22",
+  "parent": "r21",
+  "unique_module": "rsi_mqa_r28_dual_pair_dot_v1",
+  "original_check_pass": true,
+  "original_per_seed_ctx_max_abs": "Not printed by original checker when passing. Full PASS covers 42/123/456 at C128/D8, C256/D8, C512/D4 and 42 at C8192/D16. No per-case numeric error invented.",
+  "check_and_bench_order": "Original full check completed and printed literal PASS before any original benchmark process. Benchmark then loaded the same named compiled source, with no fixture edits.",
+  "original_scorer_exit": [
+    "FIN_RC=1",
+    "BENCHMARK_RC=127",
+    "BENCHMARK_RC=0",
+    "ORIGINAL_RESULT=RESULT: OK"
+  ],
+  "helper_failure_disclosure": "Two pre-CUDA staging retries and several benchmark launch retry helpers exited before performance; the post-check src path probe failed after PASS. They produced no scores. The final original benchmark exit is BENCHMARK_RC=0.",
+  "source_sha256": {
+    "solution.py": "6aadcca0fa71aaae8d8f0b5d6fd1a9f2fae3fa947074241f9dd6429f970a4f0a",
+    "naive_kernels.cu": "dbaeca0a4e464e3ebc22bd5fd91ac5d58c131cfa770da177d87459d10765bc8e"
+  },
+  "compiled_so_sha256": "51ddffc651726213738ae848b250614384029a12539ca11b3b6bdc01e47b707f",
+  "generated_cuda_sha256": "d63d380ef6186bff4d89fa50b7d7bbf99da1a39e3b3fb54f8d966cfffdfc25b9",
+  "compiled_input_equals_three_includes_plus_R22": true,
+  "gpu_uuid": "GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b",
+  "image": "nvcr.io/nvidia/pytorch:26.03-py3",
+  "image_id": "sha256:3c90e38f5ec51e51d1c73bd7eb3d83674a254f451147c5cadc4344314258a112",
+  "checker_cid": "216b53c8ce56b6d3483a05a955e2d1374f",
+  "benchmark_cid": "c6a15b54e8dad548d21fe4a1bd3813f6d0b1034e2e1f2fb5a7eca56a35ecc7f6",
+  "benchmark_python_pid": 3886231,
+  "benchmark_end_gpu5": "No UUID compute owner, idle 180MHz, 0MiB at completion.",
+  "no_clock_or_power_changes": true,
+  "same_original_five_trial_protocol": true,
+  "benchmark": [
+    {
+      "shape": "0",
+      "variant": "solution",
+      "ctx_len": 2048,
+      "decode_steps": 64,
+      "tok_s": 4556.944,
+      "decode_wall_s": 0.014,
+      "prefill_wall_s": 0.808,
+      "peak_fraction": 0.0911
+    },
+    {
+      "shape": "1",
+      "variant": "solution",
+      "ctx_len": 8192,
+      "decode_steps": 64,
+      "tok_s": 2329.231,
+      "decode_wall_s": 0.0275,
+      "prefill_wall_s": 2.58,
+      "peak_fraction": 0.0466
+    },
+    {
+      "shape": "2",
+      "variant": "solution",
+      "ctx_len": 32768,
+      "decode_steps": 32,
+      "tok_s": 1706.335,
+      "decode_wall_s": 0.0188,
+      "prefill_wall_s": 14.45,
+      "peak_fraction": 0.0341
+    },
+    {
+      "shape": "3",
+      "variant": "solution",
+      "ctx_len": 131072,
+      "decode_steps": 16,
+      "tok_s": 554.454,
+      "decode_wall_s": 0.0289,
+      "prefill_wall_s": 122.877,
+      "peak_fraction": 0.0111
+    }
+  ],
+  "tok_s": [
+    4556.944,
+    2329.231,
+    1706.335,
+    554.454
+  ],
+  "direct_geomean_tok_s": 1780.1394233791486,
+  "direct_peak_fraction": 0.035602788467582976,
+  "raw_display_peak_fraction": "0.0356",
+  "parent_tok_s": [
+    4592.208,
+    2340.852,
+    1699.505,
+    554.961
+  ],
+  "parent_direct_geomean_tok_s": 1784.4118738616503,
+  "relative_by_shape": [
+    -0.00767909467515393,
+    -0.0049644317539082605,
+    0.0040188172438444525,
+    -0.000913577710866309
+  ],
+  "relative_geomean_delta": -0.0023943185679747847,
+  "in_run_not_official_rank": true,
+  "target_greater_than_4000_attained": false,
+  "promoted_confirmed_improvement": false,
+  "NVML": {
+    "samples": 1042,
+    "period_ms": 1000,
+    "sm_MHz_min_max_mean": [
+      180.0,
+      2430.0,
+      2389.4030710172747
+    ],
+    "mem_MHz_min_max": [
+      405.0,
+      12481.0
+    ],
+    "power_W_min_max_mean": [
+      32.61,
+      404.22,
+      313.15007677543184
+    ],
+    "scope": "Whole check and benchmark plus compile, untimed prefills and cleanup; not a locked-frequency benchmark proof."
+  },
+  "raw_check_benchmark_sha256": "87b90251623bd4909c38f2bbe5d130267d774e14eeec5d202991c26c2bba4366",
+  "original_check_raw_sha256": "f814a03eee82a6aba1a12e5c1ccf2c5d52f1edb67f394be3b1cac421941f4c84"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "r7-large-profile-grouped-gemm-priority",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 7,
+  "recorded_at": "2026-12-11T14:55:00+08:00",
+  "title": "分段 profiler 确认各 stage 的热点在 grouped GEMM",
+  "summary": "对R路遥原始公式的 T=512 forward 使用 record_function 逐段标注。gate/up BMM 约 1.174ms、down BMM 约 0.592ms，而 weighted-scatter 约 0.034ms。路由侧非确定性的 bincount、metadata 与参数同步被识别，但总体不主导。下一项针对实际小 M 分组的代价，不继续优化已经只有数十微秒的某条 scatter。",
+  "workload": "T=512, E=256, topk=8, shared=1, H=4096, I=2048，同一参考 state 和模型参数，不改变原始公式。R7 已由原版 check.py 全部形状+seed+压力例 PASS；该profile只是开发诊断，不作为至正式计分。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r7-full-native-baseline-0787",
+  "metrics": {
+    "latency_ms": null,
+    "achieved_tflops": null,
+    "roofline_geomean_percent": null
+  },
+  "decision": "下一项以 CUTLASS C++ grouped GEMM 的真实 per-expert M 直接接入已验证 source_flat/counts/no-output 格架，或测试其他降低padding的方式。新增candidate不会覆盖R7最优配方。",
+  "limitations": "profile 中有 profiler 与 direct call 影响，不能据此变换原生 score。这是T512数值差异验证已通过的子阶段检视。R7 geomean=7.87%的原值仍存在，下一项要同频率在本机展开官方score核对，不把按 profile 猜测的倍率写为提高。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/profile-large.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/t512-bottleneck-resources.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/check-pass.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "在写候选 WMMA/CUTLASS 路径之前读取目标 SM 的 shared-memory/opt-in、寄存器与L2，要求后续实际指令/资源和同构的 CUDA score，不以形式上的 tensor cores 代表收益。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "尽量减少最大M所产生的 padding 和重复表读，是T512/1000最可能有可观收益的方向；如果新型小M分组获得级联加速，它还需要保持R7已通过的小形状和长形状路径正确。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-geomean-v2"
+  ],
+  "candidate_label": "R7",
+  "scene_label": "检查与未完成尝试"
+}

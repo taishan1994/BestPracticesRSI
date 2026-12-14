@@ -1,0 +1,126 @@
+{
+  "stages": [
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30"
+  ],
+  "tracks": [
+    {
+      "metric": "roofline_geomean_percent",
+      "description": "六档 Roofline 几何均值 · % ↑",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "r6-full-native-baseline-0686",
+          "label": "原生六形状最大分组基线 geomean 6.86%",
+          "operation": "R6 maximal-M single-active-expert bucket以完整原始 benchmark.py 完成六形状：T4096=12.677ms/29.27%、T4127=12.613ms/29.64%、T1=1.342ms/0.07%、T8192=18.234ms/40.70%、T512=9.645ms/4.81%、T1000=9.950ms/9.10%，geomean峰roofline 0.0686，RESULT OK。利用正确的 valid/source_flat 映射，而不是 R1 无效前缀存取路径。"
+        },
+        {
+          "id": "r7-full-native-baseline-0787",
+          "label": "原 scored R7 全局 7.87%，small-GEMV 保持大形状优势",
+          "operation": "R7 small-GEMV 候选完成原生六形状计分。T=4096=12.539ms/29.59%、T=4127=12.613ms/29.64%、T=1=0.598720ms/0.15%、T=8192=18.217ms/40.74%、T=512=9.620ms/4.82%、T=1000=9.949ms/9.11%；原生 geomean peak_fraction=0.0787。"
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "r12-full-native-warp-down-0846",
+          "label": "R12 完整原生六形状 geomean 8.46%，超过R7",
+          "operation": "R12对small_weighted_down使用四warp并行专家归约并移除18KiB staging。原始check.py完整PASS，再原始benchmark六shape peak_fraction=0.0846，对应8.46%。T1原生从R7的0.59872ms到0.383104ms。"
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "r17-m8-native-0844-hot-bmm",
+          "label": "R17 中T M8候选完整原检PASS；原生8.44%未晋级且定位主BMM热点",
+          "operation": "从已通过原检的R12派生，仅在16<T<=1024时将全局active-expert M的粒度8对齐，其它shape保留R12。原始check.py完整PASS，再运行原benchmark六形状总分0.0844。T1000同频A/B曾有约0.5%-0.7%改善，但完整原生总分没有超过R12的0.0846。随后用真实R12输入和权重进行独立阶段计时，确信routed expert的两个BMM及down层面是中T主成本，不是metadata/shared。"
+        },
+        null,
+        null,
+        {
+          "id": "r20-selective-cutlass-r12-fallback-0850",
+          "label": "R20 限定低T的有效CUTLASS路径，经全套原检PASS取得原生全局8.50%",
+          "operation": "依据真实kernel/CPU profile，R19在T512上替换per-expert `.item<T>()` host元数据解码为CPU data_ptr直读，并保留已有CUTLASS exact-M grouped GEMM；它以完整forward在两中等shape显示明显不同趋势。R20据此仅对16<T<=512采用该路径，T<=16沿用R12四warp weighted-down，T1000和大T退回原来有效的R12分组BMM。既无额外权重子集复制，也无按caller/input pointer/timing阶段选择或缓存输出。完整原 `check.py PASS` 后，原六形状 benchmark peak_fraction=0.0850，RESULT: OK。"
+        },
+        null,
+        {
+          "id": "r22-contiguous-device-metadata-0852",
+          "label": "R22 连续打包同一套GEMM参数：原检PASS并达到原生全局8.52%",
+          "operation": "以已经全套验收的R20为父候选，只改变每个grouped GEMM调用的参数上传。原先coords、A/B/C/D GPU指针和四组leading dimension共9组独立的小tensor切分复制，改为按byte offset复制**其内容**至一块CPU staging buffer，然后一次上传至新的GPU allocation并由原G::Arguments使用。不是直接传CPU vector位置；每个expert的实际矩阵指针、当前row offset/N/K和raw BF16权重仍为真且被完整执行。R12的四warp小tokenweighted-down、SwiGLU、shared/scatter与T1000/大T主路径保留。完成实模型T1/129/512/1000差分、同频A/B之后，原版全检PASS；原生全六形状peak_fraction=0.0850之上的新实测为0.0852，RESULT: OK。"
+        },
+        {
+          "id": "r23-remove-redundant-count-sum-0853",
+          "label": "R23 去除重复GPU counts总量求和：原检PASS且六形状原生8.53%",
+          "operation": "以独立原检PASS、原生全六形状8.52%的R22为父候选，仅删除grouped_routed前导重复的packed.size(0) == counts.sum().item<int64_t>()检查。仍把本轮active/counts复制到CPU，逐expert构造row_offsets并累加total_rows，随后保留TORCH_CHECK(total_rows == packed.size(0))。连续设备参数blob、当前BF16原始weights、两次真实Grouped GEMM、SwiGLU、shared expert及weighted FP32 scatter均不变。完整原版check.py在同一wrapper包上PASS，原生六形状peak_fraction=0.0853、RESULT: OK，成为当前有效最佳；不是把单形状或跨run最快值拼成的全局分数。"
+        },
+        null,
+        null,
+        null,
+        {
+          "id": "r27-cutlass-n256-native-0847",
+          "label": "R27 CUTLASS N tile 128→256：完整原检PASS且原生8.47%，低于R23不晋级",
+          "operation": "以完整原生8.53%的R23为父版，只将CUTLASS grouped threadblock 32×128×32改为32×256×32并对应将warp16×64×32改为16×128×32；M/K=32、5 stages、kDeviceOnly、CPU累计total_rows强校验、current BF16/raw weights、row owners/offsets、两次Grouped GEMM、SwiGLU/shared/weighted FP32 scatter保持。同一SHA的完整check.py PASS且六形状RESULT: OK，native geomean 0.0847=8.47%。这是真实原厂完整结果的低分快照，不是把单形状配对提升冒充全局收益。"
+        },
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "description": "GLM-5.3 Fused MoE · RTX PRO 6000 · GPU6",
+  "note": "R6 到 R23 提升 1.67 个百分点。R27 全量通过但仅 8.47%，R29 超出共享内存上限，R30 缺少完整原检结论。 目标 > 11.30%，未达到。",
+  "operator": {
+    "name": "GLM-5.3 Fused MoE",
+    "result_id": "r23-remove-redundant-count-sum-0853",
+    "target": "> 11.30%",
+    "gpu": 6,
+    "candidate": "R23",
+    "cli": "deepseek-harness",
+    "model": "kimi-3.1-pro",
+    "focus_ids": [
+      "r6-full-native-baseline-0686",
+      "r7-full-native-baseline-0787",
+      "r12-full-native-warp-down-0846",
+      "r20-selective-cutlass-r12-fallback-0850",
+      "r22-contiguous-device-metadata-0852",
+      "r23-remove-redundant-count-sum-0853",
+      "r27-cutlass-n256-native-0847"
+    ]
+  }
+}

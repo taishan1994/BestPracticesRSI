@@ -1,0 +1,15 @@
+schema_version: 1
+project: projects/dsh_kimi31pro_glm-5.3-fused-moe
+operator:
+  name: 01_glm52_fused_moe
+  display_name: "GLM-5.3 Fused MoE"
+  source_harness: https://github.com/Infatoshi/kernelbench.com
+  revision: abdcfe5932140a10da8cb27795000e34f6734425
+  harness_ref: benchmarks/kernelbench-cuda/problems-rtxpro6000/01_glm52_fused_moe
+hardware:
+  gpu_model: NVIDIA RTX PRO 6000 Blackwell Server Edition
+  gpu_count: 1
+  gpu_physical_index: 6
+target:
+  metric: roofline_geomean_percent
+  threshold: "> 11.30%"

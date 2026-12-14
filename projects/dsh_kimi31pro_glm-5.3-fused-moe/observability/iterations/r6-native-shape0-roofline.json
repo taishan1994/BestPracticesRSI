@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "r6-native-shape0-roofline",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 5,
+  "recorded_at": "2026-12-11T13:32:20+08:00",
+  "title": "原生 benchmark 首 shape 取得 29.27% roofline",
+  "summary": "对 R6 maximal-M grouped BF16 GEMM + CUDA weighted scatter 使用原始 benchmark.py 计时，不改任何评分文件。T=4096 官方输出 ms=12.676864、146.363 TFLOPS、peak_fraction=0.2927。这个结果与开发同频测量同量级，但它来自冻结官方入口，不是先前作废 R1 的结果。",
+  "workload": "形状 T=4096 / E=256 / topk=8 / shared=1 / H=4096 / I=2048；10 warmup、15 median CUDA event、原版 L2 flush；单 GPU6。后续 shape 和数值门禁尚待。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": null,
+  "metrics": {
+    "achieved_tflops": 146.363,
+    "roofline_fraction_percent": 29.27,
+    "latency_ms": 12.677
+  },
+  "decision": "首 shape 记录保留作为 R6 优化链的官方证据。尚未把完整六 shape 正式得分、PASS 或领先判断并入此项。",
+  "limitations": "只记录当前首个形状；不写超榜首的声明。锁频未实施，take actual clocks; 原六 shape 和精确性尚未完成。原 benchmark 构造和 warm-up 不计入该得分。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r6/native-benchmark-partial.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r6/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/bench/grader-manifest.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "改从原 score driver 取形状 ms 和 fraction，而不是只复述候选矩阵倍率或开发状态，把正式计分与各轮 failure 分开。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "如果后续小形状也保住原生 T=4096 的去除重复权重表收益，就能继续推进；T=1 的低延迟 dispatch 依然是主瓶颈，不能由大 shape 单点替代总分。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-metrics-v1"
+  ],
+  "candidate_label": "R6",
+  "scene_label": "其他测量与诊断"
+}

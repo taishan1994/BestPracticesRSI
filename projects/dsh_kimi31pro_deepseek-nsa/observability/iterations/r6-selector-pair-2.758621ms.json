@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "r6-selector-pair-2.758621ms",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 6,
+  "recorded_at": "2026-12-11T14:24:00+08:00",
+  "title": "R6双lane完整block评分将几何延迟降至2.758621ms",
+  "summary": "R0选择的一线程全D循环改为每个block由两条lane并行D半区求和，四个block并行处理，再按真实优先级+(高分 index大)进行top8。当前尾块逐key直接累计后除实际因果count，mean物理地址修正显式。原attention逐key原序不变；21shape开发和长上下文差分全通过，原benchmark六shape均加速。",
+  "workload": "NVIDIA RTX PRO 6000 physical GPU7,NSA public six shapes,benchmark stock10warm15median,128MiB L2 eviction;FROZEN single source 2d658296, original scorer logs and global clocks file captured jointly.",
+  "status": "observed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r0-official-baseline-3.409357ms",
+  "metrics": {
+    "latency_ms": 2.7586210351682894,
+    "achieved_tflops": null,
+    "roofline_fraction_percent": 3.57
+  },
+  "decision": "relative R0 improves ~19.04% from3.409212 to2.758621ms; this is candidate improvement not full original check yet, not target0.072 reached. Need originalcheck, phase profiling and repeated confirmation before claim confirmed. Continue next immediate attention step fromthis new parent.",
+  "limitations": "未执行此候选原完整allshapecheck，原PASShash当前parentR0不可外推；stage group合成D=64/128非 bit exact R0导致FP32 roundingactualtolerance test mandatory. R6 first perf timing not3independent pairs yet. Don't assign public leaderback to preserved shared hardware.",
+  "stages": [
+    {
+      "name": "独立reference门21shape",
+      "status": "completed"
+    },
+    {
+      "name": "原benchmark几何时延",
+      "status": "completed"
+    },
+    {
+      "name": "原始六shape完整checks",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r6/benchmark-first.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "保持候选单一变量scope并保留全套差分+正常整个scorer，选定并行分解先检查语义未错，再优先真实性能晋级。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "每块4线程并行D域的分离相比每query多线程互重载Q可从阶段selection的0.887ms实测成本显著改善，同时不需要在attention那侧混并独立key/V通道。下一步attention继续同等correct reduction rather than 32Shfl per selected key.",
+  "scene_label": "主轨迹",
+  "candidate_label": "R6"
+}

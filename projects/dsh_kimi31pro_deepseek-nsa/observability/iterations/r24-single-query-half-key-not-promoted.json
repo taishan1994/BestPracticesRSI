@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "r24-single-query-half-key-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 24,
+  "recorded_at": "2026-12-11T23:15:00+08:00",
+  "title": "R24单query半warp不同键并行，数学可行但原几何回退至1.631609ms",
+  "summary": "在已验收R23原地址步进候选之上，以warp的两条16lane分支分别选取同一query的不同真实j：每组负责各自j的完整D点积，sh=8,4,2,1仅在当前组的D部分归约；奇偶互补之后用log-sum-exp精确重组互斥key子集的m、denominator和同维V分子，只有half0写最终同channel以免双写。small/smoke和补测S2/3/63/64/129，D64/128均zero invalid；max error最大为S129D128的0.0009765625。原生六档为0.993792/2.096832/2.331488/3.371424/0.794816/1.449184ms，精确几何1.631608542231536ms，较R23两次1.466521401与1.466487604ms慢11.26%。记录正确但很慢，不晋级。",
+  "workload": "自有CUDA sm_120，GPU7原始六档公共形状与旧original公共reference。seed2026、10 warmups、每shape15 event medians、128MiB L2 flush不变；原生计时与native时钟在runs/r24/*。冻结 candidateSHA=1332f073468830209014ba75cf24ea47f8b9cdc1b769773d95ef7a7340588e9b。原timing SM中位2310MHz，独立记录，没有修改频率默认值。原始公共文件的旧备份、原公共reference/checker/benchmark、GPU资源策略未改。",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.631608542231536,
+    "roofline_fraction_percent": null
+  },
+  "decision": "不纳入优化父线。两条子warp各自完整D组内归约和最终softmax状态合并是能通过公共小case的数学重排，但并未能像R23纯地址加法一样降低实际全六档时延，增加部分归一化状态、寄存器和half-wire协调成本。如此一律回退正规parent并归类为性能负例，不能潜名为canonicalFAIL。为避免再用耗时canonical包装负例，完整原始check.py这在较慢子候选上未运行。",
+  "limitations": "small参考与supplemental只是局部数值验证，不能代替原生完整正确性或性能。没有全shape canonicalPASS，慢版未延续。原始tee stream来自本项目自有r24native容器，保留原benchmark/clocks/source和process文件供查证；子代理初始session host script command中多写1个helper参数的路径错误是一次无效发起，续由正确remote_run参数实际执行，不是算法性能失败。外部榜第一0.072ms仍严格未完成，下一代不照着这个额外half-normalizer方法扩展。",
+  "stages": [
+    {
+      "name": "在独立R24复制R23并分解同query两组physical key",
+      "status": "completed"
+    },
+    {
+      "name": "公共小形状与额外seed2026 D64/D128数差分",
+      "status": "completed"
+    },
+    {
+      "name": "完整原六档15 trial median及GPU7风采样",
+      "status": "completed"
+    },
+    {
+      "name": "核实全部原始shape回退后，拒绝这种widened state",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r24/native-benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r24/native-source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r24/native-process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r24/native-summary.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r24/correctness-output.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r24/small_reference_seed2026.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r24-half-key/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "将联合选择的语义拆归同一query和每keyfull-D，使用log-sum-exp归并时明确V-D不重分配；由小case到原六档擦净，凭实际原生退回而不是把代数重组当作提速。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "每warp两半各自处理一个键，可能减少每key归约树深度并重叠更多物理j的张算；但得到结果时必须同时调整本query不同互斥key子集的归一化状态，并复制qv/acc和工作量，因此实际native时延整体退后，立刻拒绝而不是往更大的组推。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R24"
+}

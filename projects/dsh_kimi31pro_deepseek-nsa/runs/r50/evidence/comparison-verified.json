@@ -1,0 +1,139 @@
+{
+  "status": "confirmed_complete_original_six_native_coupled_measurement_for_this_source",
+  "protocol": {
+    "scope": "entire original operation including mean, select, shared precompute, attending private online softmax and normalized V-D outputs",
+    "seed": 2026,
+    "warmups_per_shape": 10,
+    "timed_cuda_event_trials_per_shape": 15,
+    "per_shape_statistic": "median",
+    "flush_l2_per_timed_call_bytes": 134217728,
+    "aggregation": "CPU recomputed exp(mean(log(all six shape median_ms)))",
+    "parent_comparison": "immediately adjacent parent/child/parent, not disjoint clocks"
+  },
+  "sources": {
+    "parent_first": "c7f1bcbdf405f97be6cbc65da33b5ae868640ee596ac6dcbfd76cdb956330e89",
+    "child": "4d2d21fe07b6b50b8b70d2dccff44f1e0a605fd1d985628fbef5bf7922293700",
+    "parent_last": "c7f1bcbdf405f97be6cbc65da33b5ae868640ee596ac6dcbfd76cdb956330e89"
+  },
+  "source_matches": {
+    "scorer_hashes": {
+      "parent_first": "c7f1bcbdf405f97be6cbc65da33b5ae868640ee596ac6dcbfd76cdb956330e89",
+      "child": "4d2d21fe07b6b50b8b70d2dccff44f1e0a605fd1d985628fbef5bf7922293700",
+      "parent_last": "c7f1bcbdf405f97be6cbc65da33b5ae868640ee596ac6dcbfd76cdb956330e89"
+    },
+    "child_matches_frozen_and_candidate": true,
+    "both_parent_scorers_match_R49_frozen": true,
+    "all_process_exit": 0
+  },
+  "latency_ms_and_clocks": {
+    "parent_first": {
+      "geomean_ms": 1.2954739680916851,
+      "clocks": {
+        "raw_row_count": 570,
+        "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+        "sample_count": 34,
+        "sm_mhz_median": 2325.0,
+        "sm_mhz_min": 2310.0,
+        "sm_mhz_max": 2325.0,
+        "power_watts_median": 112.00999999999999,
+        "policy_changed": false,
+        "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency.",
+        "gpu_temp_median_high_clock_subset_c": 33.5,
+        "gpu_temp_max_c": 40.0,
+        "raw_includes_idle_and_ramp": true,
+        "frequency_changed_by_agent": false
+      }
+    },
+    "child": {
+      "geomean_ms": 1.276421851487437,
+      "clocks": {
+        "raw_row_count": 574,
+        "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+        "sample_count": 33,
+        "sm_mhz_median": 2310.0,
+        "sm_mhz_min": 2302.0,
+        "sm_mhz_max": 2310.0,
+        "power_watts_median": 115.45,
+        "policy_changed": false,
+        "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency.",
+        "gpu_temp_median_high_clock_subset_c": 36.0,
+        "gpu_temp_max_c": 42.0,
+        "raw_includes_idle_and_ramp": true,
+        "frequency_changed_by_agent": false
+      }
+    },
+    "parent_last": {
+      "geomean_ms": 1.299709692629954,
+      "clocks": {
+        "raw_row_count": 565,
+        "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+        "sample_count": 32,
+        "sm_mhz_median": 2310.0,
+        "sm_mhz_min": 2310.0,
+        "sm_mhz_max": 2325.0,
+        "power_watts_median": 121.875,
+        "policy_changed": false,
+        "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency.",
+        "gpu_temp_median_high_clock_subset_c": 39.0,
+        "gpu_temp_max_c": 44.0,
+        "raw_includes_idle_and_ramp": true,
+        "frequency_changed_by_agent": false
+      }
+    }
+  },
+  "parent_control_geomean_ms": 1.2975918303608196,
+  "relative_speedup_parent_control_divided_by_child": 1.0165854093211526,
+  "lower_latency_percent_vs_parent_control": 1.63148213313703,
+  "child_lower_than_each_adjacent_parent": true,
+  "per_shape_child_medians": [
+    {
+      "shape": 0,
+      "timestamp": "2026-12-13T02:07:53.242355+00:00",
+      "elapsed_seconds": 0.135,
+      "median_ms": 0.723168
+    },
+    {
+      "shape": 1,
+      "timestamp": "2026-12-13T02:07:53.725364+00:00",
+      "elapsed_seconds": 0.042,
+      "median_ms": 1.614368
+    },
+    {
+      "shape": 2,
+      "timestamp": "2026-12-13T02:07:54.209379+00:00",
+      "elapsed_seconds": 0.048,
+      "median_ms": 1.88544
+    },
+    {
+      "shape": 3,
+      "timestamp": "2026-12-13T02:07:55.172631+00:00",
+      "elapsed_seconds": 0.082,
+      "median_ms": 3.215968
+    },
+    {
+      "shape": 4,
+      "timestamp": "2026-12-13T02:07:55.406798+00:00",
+      "elapsed_seconds": 0.015,
+      "median_ms": 0.532832
+    },
+    {
+      "shape": 5,
+      "timestamp": "2026-12-13T02:07:55.748441+00:00",
+      "elapsed_seconds": 0.03,
+      "median_ms": 1.146592
+    }
+  ],
+  "public_references": {
+    "S1/S65/S127/D128S129/S513_invalid": 0,
+    "terminal": "R4_SMOKE_PASS",
+    "note": "Necessary but not full native or canonical acceptance"
+  },
+  "mathematical_constraint": "Each genuinely selected physical key independently finishes its own ENTIRE embedding-64/128D dot with its actual private query BEFORE that query private m/denom and each normalized output-V-dim update; shared raw only for every actual q genuine selected bit and fully causal complete64 block (never union authorization). Consumer was corrected to first WMMA query-column scores[key*16]. D128/partials retain original full-D scalar route. Cross-shared D-fragments and cross-V-D normalization are not shortcuts.",
+  "canonical": {
+    "status": "verified original problem-root full-shape PASS",
+    "process_exit": 0,
+    "source_sha256": "4d2d21fe07b6b50b8b70d2dccff44f1e0a605fd1d985628fbef5bf7922293700",
+    "check": "cuda_language: ok framework=cuda_wmma evidence=global_kernel,wmma",
+    "public_original_restored_and_host_verified_sha": "182fba58009c9a70a1be87eeefe4e371eb32bbbb1848fbc9f8ff2354de4f5e2f"
+  }
+}

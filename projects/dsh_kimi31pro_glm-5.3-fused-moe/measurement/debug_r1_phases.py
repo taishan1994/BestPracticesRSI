@@ -1,0 +1,53 @@
+"""Synchronous, phase-by-phase non-timed diagnosis of the compact R1 forward."""
+from pathlib import Path
+import importlib.util, sys, torch, torch.nn.functional as F, time
+sys.path.insert(0, '/kb/bench/problems-rtxpro6000/01_glm52_fused_moe')
+import reference
+spec = importlib.util.spec_from_file_location('cand', '/kb/work/r1/solution.py')
+cand = importlib.util.module_from_spec(spec); spec.loader.exec_module(cand)
+reference.T = 4127
+torch.manual_seed(777)
+ref = reference.Model(*reference.get_init_inputs()).cuda().eval()
+sol = cand.Model(*reference.get_init_inputs()).cuda().eval()
+sol.load_state_dict(ref.state_dict())
+torch.manual_seed(2026)
+x, expert_ids, expert_weights = [a.cuda() for a in reference.get_inputs()]
+E, K, H = sol.E, sol.top_k, sol.H
+sol._prepare()
+flat = expert_ids.reshape(-1)
+counts = torch.bincount(flat, minlength=E).to(torch.int32)
+order = torch.argsort(flat)
+offsets = (torch.cumsum(counts, 0) - counts).to(torch.int64)
+mps = (counts + 63) // 64 * 64
+pos = (torch.cumsum(mps, 0) - mps).to(torch.int32)
+print('routing', 'active', int((counts > 0).sum()), 'max', int(counts.max()), 'min', int(counts.min()), 'm', int(pos[-1]+mps[-1]) // E, flush=True)
+packed = torch.full((E, int(pos[-1]+mps[-1]) // E, H), float('nan'), device=x.device, dtype=torch.bfloat16)
+cand._ext.pack(x, order, offsets, pos, counts, packed, K)
+torch.cuda.synchronize()
+assert packed.isfinite().all()
+print('pack_done', packed.shape, flush=True)
+gu = torch.bmm(packed, sol._w1)
+torch.cuda.synchronize()
+print('gemm1_done', gu.shape, bool(gu.isfinite().all()), flush=True)
+hidden = torch.empty_like(gu[..., :sol.I])
+cand._ext.swiglu(gu, hidden)
+torch.cuda.synchronize()
+print('swiglu_done', bool(hidden.isfinite().all()), flush=True)
+down = torch.bmm(hidden, sol._w2)
+torch.cuda.synchronize()
+print('gemm2_done', down.shape, bool(down.isfinite().all()), flush=True)
+accum = torch.zeros(x.size(0), H, device=x.device, dtype=torch.float32)
+cand._ext.scatter(down, order, offsets, pos, counts, expert_weights, accum, K)
+torch.cuda.synchronize()
+print('scatter_done', bool(accum.isfinite().all()), float(accum.abs().mean()), flush=True)
+gs = torch.matmul(x, sol._w1s)
+shared = torch.matmul(F.silu(gs[:, :sol.I]) * gs[:, sol.I:], sol._w2s)
+out = torch.empty(x.size(0), H, device=x.device, dtype=torch.bfloat16)
+cand._ext.merge(out, accum, shared)
+torch.cuda.synchronize()
+print('output_done', bool(out.isfinite().all()), float(out.float().abs().mean()), flush=True)
+with torch.no_grad():
+    a = ref(x, expert_ids, expert_weights)
+diff = (a.float() - out.float()).abs()
+allowed = .08 + .08 * a.float().abs()
+print('bad', int((diff > allowed).sum()), 'max', float(diff.max()), flush=True)

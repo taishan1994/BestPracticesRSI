@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "r18-four-query-kmean-tile-confirmed-pass",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 18,
+  "recorded_at": "2026-12-11T20:02:00+08:00",
+  "title": "R18四query重用K均值并独立计分，canonical全shape PASS，几何降至约1.57-1.63ms",
+  "summary": "在已完整验收的R17 attention之前，把重要性选择改为一个32-lane warp处理4个相邻query。每个64-token物理K块的平均向量在同head的tile内复用，但每row的D-half lane只合并自己query与该物理块的点积分量，形成完整D重要性并独立top-8。尾部仍按该query真实因果key数目求平均，selected/local union与各V通道累积不变。",
+  "workload": "固定Infatoshi abdcfe590 DeepSeek NSA六档形状；GPU7为RTX PRO 6000 SM120，CUDA 13.2。每轮10次warmup、每shape15个CUDA event计时后取中位，逐个timed invocation前刷新128 MiB L2，再取六档几何。源SHA=d7d29d4009ab359793ce65c3af9e98dec9f6a250703e5280786c9251d1effb63；同一源在原公共目录通过完整check.py与cuda_raw/global_kernel语言门。每轮记录原始SM、功率与温度，未改变时钟策略。",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r17-selected-bitmap-confirmed-fullcheck-pass",
+  "metrics": {
+    "latency_ms": 1.566536802514077,
+    "roofline_fraction_percent": 6.29,
+    "relative_speedup": 1.354483
+  },
+  "decision": "采纳R18为合法的新父候选。首轮geo=1.5665368025ms，第二轮geo=1.6288446796ms，两轮均显著低于R17已完整验收父线的 ~2.12与2.186ms；不把较低一份虚写为唯一恒定倍率。其余较慢或错误的大score/WMMA/query-count竞例无法视为达标；已经取得canonical原验收和重复原生测量，不复制其它模特races。外部榜首严格0.072ms仍未完成，后续还需以full source/new variants尝试继续推进。",
+  "limitations": "两次原计时的几何结果为1.566537与1.628845ms，相差约4%。负载SM中位分别约2325与2310MHz且存在正常波动，不能声称恒频或任意恒定加速倍率。此为自有实现通过本地原scorer与全形状canonical验收，不是维护者隔离复核或官网正式提交。外部榜首0.072ms仍未被严格超过。",
+  "stages": [
+    {
+      "name": "R17 selected/local common attention inheritance",
+      "status": "completed"
+    },
+    {
+      "name": "four adjacent independent scoring and shared-block-mean tile",
+      "status": "completed"
+    },
+    {
+      "name": "original full-shape canonical PASS",
+      "status": "completed"
+    },
+    {
+      "name": "原始六档几何重复计时",
+      "status": "completed"
+    },
+    {
+      "name": "超过榜首0.072ms的获得并证明",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r18/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r18/benchmark-repeat.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r18/original-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r18/original-process.rc"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "以profile所指出的selection重用机会为切点，在不改变每个row实际完整点积和top8/tie的前提下做均值材料共享，而不是把不同key或不同V channel混成单一归约。先通过公共oracle和原始canonical全数验，再确认基于同一SHA的原生双次性能提升。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "相邻query在同head中共享物理K块的以及平均分数。用一份tile平均向量提供给四个query，可以减少重复读取并提高选择核利用；每row仍单独完成含所有D分量的小key内积、尾部因果均值与top-8。原始计时复现和全shape检查支撑这种优化，但它本身不构成已到0.072ms的证据。",
+  "scene_label": "主轨迹",
+  "candidate_label": "R18"
+}

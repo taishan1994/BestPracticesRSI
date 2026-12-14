@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "r0-baseline-validated-initial",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 0,
+  "recorded_at": "2026-12-11T13:32:00+08:00",
+  "title": "修复decode随机序列与层状态传递后建立R0合法基线",
+  "summary": "原始记录创建时计时尚在运行。归档时从已完成的四档日志补录几何均值，排除 eager_ref。",
+  "workload": "MegaQwen Decode four-block numeric model; original C128/C256/C512 multi-seed plus C8192/16 gate; initialexternalperformance four contexts 2k/8k/32k/128k original5-trial median, only D portions counted",
+  "status": "baseline",
+  "comparison_key": "gpu5-sm120-baseline-original-scorer-r0",
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": 220.34905080134646,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "decision": "原检通过，后续四档计时 RESULT: OK。",
+  "limitations": "硬件满载HBM/GEMM/PCIe参数未全部复验，频率 window 采样未与全 baseline key 对齐。没有原四shape完整集合时不得报告geomean。其它模型optimization trace未读取/使用。",
+  "stages": [
+    {
+      "name": "混入/算术修复",
+      "status": "completed"
+    },
+    {
+      "name": "四档测量",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r0/archive/benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r0/archive/result.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r0/naive_kernels.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r0/solution.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r0/baseline-proof.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r0/baseline-summary.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r0/iteration-record.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r0/solution.py"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先冻结算子契约，并逐阶段对比原始数学、状态/ETensor布局，不将修复冒充加速"
+    },
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "独立测试相同reference的随机序列、内存bound、runtime与score identity，已完成.util consecutive check coverage before production scoring."
+    },
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "固定官方scoring and environment version; subsequentA/A withclockfrequency check decoupled from candidate, no historical model trace."
+    }
+  ],
+  "change_refs": [],
+  "future_running_identifier": "baseline-original-benchmark-20261211",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R0"
+}

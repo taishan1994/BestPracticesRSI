@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "r50-multi-private-q-complete-d-wmma-probe-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 50,
+  "recorded_at": "2026-12-13T00:24:55.954002+08:00",
+  "title": "Real 16 actual keys x8 private-Q full-64D WMMA memory semantics and permission-gate proof; not promoted",
+  "summary": "Built and ran a standalone CUDA primitive using the supplied exact 16 real physical K rows and 8 actual different private-Q vectors (64D). It shows that B fields for matrix_b,col_major,ldm16 must be serialized per D16 block at [chunk*16 + column*16 + local_d], each corresponding to actual independent query[64D], NOT [global_d*16+q]. The previous wrong row-major B produced max raw-D error 5.0. After correcting only physical column mapping and four complete D16 blocks before C readout, actual GPU source7aba0... has COMPLETE_D_EXACT_MAXERR=0.0 for all 128 key/query pairs. Altering q0 only changes its own raw score column and leaves others bit-identical; COMPLETE_D_CHANGED_MAXERR also 0.0. Local-tail permissions use every individual real q [t-63,t] intersection; shared local8..15 for t64..71 is valid, earlier keys and future keys outside every q range require scalar fallback. Fully chosen causal64 block permission separately needs every actual query selected bit; a true t191/block2 is allowed but a q missing its bit rejects. No future, partial‑D ownership substitution or normalization derived from union readability. PRIMITIVE ONLY; no full-normalization, full-original-six timing or original canonical was run.",
+  "workload": "Diagnostic unit, not a full-forward benchmark and not selector-only latency. Authorized physical GPU7 RTXPRO6000 only through existing Docker-7 remote path, own BF16WMMA resources. 16 genuine supplied physical keys x64D and 8 real distinct private q vectors x64D. Integer-representable BF16 Q/K inputs let exact full 64D products distinguish layout errors from low rounding tolerances. CPU reference is direct k@q.T for each supposed (Q,K), and q0 changed-column isolation is checked. R49 source used as math reference only, its SHA unchanged. Seed2026 only for reproducibility here; this is NOT the original six shape benchmark nor exact kernelbyte verification for a full-candidate because this is a standalone probe. No clocks changed and no other model solutions/traces read.",
+  "status": "not_promoted",
+  "baseline_id": "r49-shared-exp-full-shape-canonical",
+  "metrics": {
+    "latency_ms": null,
+    "relative_speedup": null,
+    "roofline_fraction_percent": null
+  },
+  "decision": "Validate the minimal mathematical layout before attempting reuse. Correct physical B columns mean each (actual q,actual selected physical k) receives its OWN full 64D raw scalar ONLY after all four D16 MMAs; nothing permits another key to supply partial-D for it. Query-level private maximum/denominator and independently normalized output V‑D are still obligations for later forward implementation, not derived from plausibility of this probe. Do not add a performance trajectory point; no original full-shape canonical check reports PASS for this probe. It does NOT replace R49 best_parent. A candidate will exploit only provably shared selected fully causal blocks; real 16-q coverage is only0.100068635... of parents full-selected computations and broad readable union shortcut is explicitly rejected. Need all-original public differential and native timing before any current-parent decision. Canonical original check is `not_run` for this diagnostic.",
+  "limitations": "No full operator, no normalized V-D forward chain benchmarked, no R50 full-six native median geometry, no original canonical pass and no claimed >0.072 target. Synthetic matrix fixture and predicates do not alone prove a key is selected in every original shape; full implementation must preserve top8/(importance,blockid) tie order, last‑64 actual membership and selected/local dedup once. Incomplete/fullmask group boundaries have not yet been exercised in a candidate full forward. D128 remains untouched full‑D scalar and receives no claimed WMMA benefit. R47 overlap stats freshly regenerated and retrieved; earlier claimed local evidence filenames were initially missing and had not been mutated into improvised evidence. Narrow raw numerical layout proof is no latency proof.",
+  "stages": [
+    {
+      "name": "Isolate complete-D WMMA q-row/column identity and guard membership with a new diagnostic file, without touching frozen R49",
+      "status": "completed"
+    },
+    {
+      "name": "Reject wrong row-major B under declared column-major loader; record actual raw max error5.0 and per Q/key residual arrays",
+      "status": "completed"
+    },
+    {
+      "name": "Correct B to per-chunk/col-private query memory and check whole four D16 rawC values match CPU full-D every (Q,K)",
+      "status": "completed"
+    },
+    {
+      "name": "Perturb one real Q and ensure remaining private-Q raw columns stay exact; test real per-q local-tail and per-q selected-block permissions plus exclusions",
+      "status": "completed"
+    },
+    {
+      "name": "Redo/retrieve own R47 selected-set content diagnostics from scripts; avoid promising broad negligible-overlap union fusion or perf gains",
+      "status": "completed"
+    },
+    {
+      "name": "Full differential, full forward timing and matching-source original canonical for next real candidate",
+      "status": "planned"
+    },
+    {
+      "name": "Promote this raw primitive as optimized parent",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r50/full_d_probe.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r50/probe-final.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r50/invalid-raw-layout.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r50/design-and-proof.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r47/evidence/coverage.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r47/evidence/pair-overlap.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r47/coverage_probe.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r47/pair_overlap_probe.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r49-shared-exp/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "With the corrected real-private-Q column layout, reuse across the subset of full-selected blocks genuinely owned by all qs might eliminate redundant whole-D score calculation. This hypothesis currently covers only raw tensor existence/layout, not a speed theorem. Authorization must remain intersection of actual per-Q selected roles, not tile readability-union; all private norms and weighted output vdi ms are evaluated only after matching fullD scalar of the same actual key. Sparse selected overlap statistics argue against unions/padding/precompute-future shortcuts, and native full-six cost of newly sharing bookkeeping still must be measured against R49.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard",
+    "nsa-shell-lf-temporary-upload-immutable-source"
+  ],
+  "scene_label": "检查与未完成尝试",
+  "candidate_label": "R50"
+}

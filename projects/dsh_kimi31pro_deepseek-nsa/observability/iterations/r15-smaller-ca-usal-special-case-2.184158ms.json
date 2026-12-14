@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "r15-smaller-ca-usal-special-case-2.184158ms",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 15,
+  "recorded_at": "2026-12-11T19:04:00+08:00",
+  "title": "R15小因果块mask特化，原全check PASS",
+  "summary": "在R13基础上对不超过8个真实因果块的query直接构造必然完整的selected mask，跳过多余mean评分与top-8排序；超过8块仍保留原完整选择。通过GPU7上关键小shape与公共reference校验，原始六shape全shape check以fixed cuda_framework/raw/global_evidence通过。首份原生几何2.184157945ms，次份2.177819576ms，两次实测差异保留，不作为稳定恒幅承诺。",
+  "workload": "单GPU7，固定公KernelBench-CUDA DeepSeek NSA六档原协议，原版event median and L2 flush，source SHA490f7c4a，raw stdout and independent clocks；没有更改评分协议或时钟。",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r13-block-inner-hoist-2.305560ms",
+  "metrics": {
+    "latency_ms": 2.184157945144449,
+    "roofline_fraction_percent": 4.51
+  },
+  "decision": "认可前代父线，R13同属性保留完整原check；不把running或setup错误日志重述为当前verified branch。",
+  "limitation": "这是自有源在指定物理GPU和相同CUDA protocol的验收，不是公共维护者重新审查或官网提交。超过0.072ms目标仍未达成，且fast path只限因果块<=8的数学必然作mask-case，必须保留源顺序与Vdim身份。",
+  "stages": [
+    {
+      "name": "小因果mask exact proof",
+      "status": "completed"
+    },
+    {
+      "name": "原六shape原生评测twice",
+      "status": "completed"
+    },
+    {
+      "name": "原始完整检查",
+      "status": "completed"
+    },
+    {
+      "name": "below public headline0.072",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r15/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r15/benchmark-repeat.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r15/original-check.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "当query的因果块总数不足8个时 top‑8 的结果必然包含所有存在的块，此掩码直接构造去除冗余块的Q-dot mean和优先排序；本行为经过公共原创六个边沿与完整原环境验收。非数据驱动 approximation。",
+  "scene_label": "主轨迹",
+  "candidate_label": "R15"
+}

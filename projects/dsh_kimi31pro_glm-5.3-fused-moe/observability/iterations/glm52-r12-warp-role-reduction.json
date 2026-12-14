@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "glm52-r12-warp-role-reduction",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 8,
+  "recorded_at": "2026-12-11T16:20:00+08:00",
+  "title": "按warp并行处理专家，减少小形状的重复归约",
+  "summary": "在已通过原check的R7上，仅改T<=16的 small_weighted_down CUDA kernel。原每个expert role都全block执行block_sum并拷18KiB hidden staging；R12用4 warps独立处理各role，lane内reduce，只将每role值的最后结果再做FP32加权归并，移去重复全block同步和隐式动态共享内存传输。大token路径保留R7不变。",
+  "workload": "固定GLM MoE，小token E256,K8,H4096,I2048。T=1/T7/T129差分 all-zero violation, max0.03125。same-process三次R7/R12配对，起止SM/MEM精确一致；T=512用于读回保证未改大token路径。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r7-full-native-baseline-0787",
+  "metrics": {
+    "latency_ms": 0.614,
+    "relative_speedup": 1.6
+  },
+  "decision": "小路径三组pair均成立，T=1 约0.616ms→0.385ms，倍率1.59-1.62；下一步进入完整原版check.py及原生全六形状score。未在检查落地前将它改写为已验收或完整geomean个人最佳。",
+  "limitations": "这是少量域A/B，不是完整六形状score；输出累加次序与原不同故仍需官方全套数值压力验算。GPU频率不作锁断；T=512三pair接受，另1个因显式双SM前后不一致拒绝而保留，不用来生产加速。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r12/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r12/cached-diff.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "先以同一time_fn、冷L2、事件边界定位占主要设备成本的small_weighted_down，再只改变减少全block调步的设计并保留完整输出。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "warp并行降低全block归约和staging开销，小形状T=1已实测近0.385ms；须原检PASS才可晋升。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-geomean-v2"
+  ],
+  "candidate_label": "R12",
+  "scene_label": "其他测量与诊断"
+}

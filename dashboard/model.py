@@ -14,6 +14,10 @@ from functools import cache, partial
 from pathlib import Path
 
 METRICS = {
+    "latency_ms": {"label": "算子延迟", "unit": "ms", "direction": "lower"},
+    "achieved_tflops": {"label": "算子实测算力", "unit": "TFLOPS", "direction": "higher"},
+    "roofline_fraction_percent": {"label": "Roofline 达成率", "unit": "%", "direction": "higher", "maximum": 100},
+    "roofline_geomean_percent": {"label": "全形状 Roofline 几何均值", "unit": "%", "direction": "higher", "maximum": 100},
     "throughput_tok_s": {"label": "吞吐（来源口径）", "unit": "tok/s", "direction": "higher"},
     "input_tok_s_per_gpu": {"label": "每卡输入吞吐", "unit": "tok/s/GPU", "direction": "higher"},
     "output_tok_s_per_gpu": {"label": "每卡输出吞吐", "unit": "tok/s/GPU", "direction": "higher"},
@@ -160,7 +164,7 @@ def snapshot(root: Path):
         try:
             path = resolve_ref(ref)
             if not path.is_file(): return {"path": ref, "available": False}
-            if path.suffix.lower() not in {".md", ".txt", ".log", ".csv", ".json", ".yaml", ".yml", ".py", ".html", ".js", ".css"}:
+            if path.suffix.lower() not in {".md", ".txt", ".log", ".csv", ".json", ".yaml", ".yml", ".py", ".html", ".js", ".css", ".cu", ".cuh", ".sha", ".sha256", ".rc", ".diff", ".err"}:
                 return {"path": ref, "available": False}
             raw = path.read_bytes()
             if len(raw) > MAX_DOCUMENT_BYTES:

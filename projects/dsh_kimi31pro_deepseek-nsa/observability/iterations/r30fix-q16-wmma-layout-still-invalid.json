@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "r30fix-q16-wmma-layout-still-invalid",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 30,
+  "recorded_at": "2026-12-12T04:38:40+08:00",
+  "title": "R30fix Q16 BF16 WMMA K/PV focused staging and S1 nonfinite failure",
+  "summary": "R30fix validates lead's focused K transpose and tries only precise QK/PV panel/source-index fixes while leaving R23 selector/top8 unchanged. The lead bytes sha6d165a..., the bounding corrected QK/PV/source a53f..., and distinct QK panel final sha19b8513e5b70235c8caa62369ad0c3495ae52ba87f0a2b358cdba35b41384b2e all fail original smoke at (S=1,D=64) finite assertion before any max-error sample. p=1/bd=1 in an earlier instrumented copy is not V correctness proof. Exact final bytes kept as failed source only, not promoted and no freeze. Isolated one-hot PV primitive does pass eight D64/D128 row/token identities (zero invalid) under shared vT[d*64+local key] and B vT+kt*16 layout; its scope is not the full output pass and cannot legalize R30 timing.",
+  "workload": "DeepSeek NSA numerical-reference small development gate only on physical GPU7, original tools/smoke_candidate.py source path, reference unchanged. Scheduled cases (1,1,1,64),(1,1,65,64),(1,1,127,64),(1,1,129,128),(1,1,513,64), original finite and invalid criteria .1+.1*abs. Actual original script at initial and final exact candidate hashes stops at S1D64 finite assertion; process_exit=1; S65/127/129/513 not reached and there is no R4_SMOKE_PASS. R23 parent e1bb01... is preserved. Six full original benchmark configurations ten warmup 15 event medians, 128MiB flush seed2026 were NOT executed for invalid child. Clocks/benchmark/canonical were not changed and no GPU job was overlapped with mine.",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": null,
+    "relative_speedup": null
+  },
+  "decision": "Reject numeric-correctness gate and do not promote or benchmark this R30fix. Final distinct QK physical input panels and retained separate V chunks' correctness in full candidate remains falsified by nonfinite S1, an algorithmic invalidity, not merely slower candidate. No timings, geomeans, power/temp/clock comparisons, full-shape or canonical PASS exist; original canonical never ran, so not canonical-failed run either. The explicit public original upstream source SHA182fba58 remains untouched after this work, its read-only hash evidence retained. R23 remains parent; trajectory promotion unchanged.",
+  "limitations": "Final smoke process_exit1 stops at S1D64 finite assertion, not output near tolerance, so later planned four original small cases did not execute. PV primitive test passes row0..3/token0,1,17,63 both D types but is not selected/fullscore/causal normalization or full candidate pass. Earlier Q-major S1 debug has qk=0 vs expected60.933048, then p=1/bd=1, PV acc0/1=0, final0/nan; that applies to its named debug source not frozen final. Flat I*B direct probe passes after fixing its FP32 store; provider bug general assertion is not proved. SASS shows BF16 HMMA but doesn't certify unsupported stride/wide panel handling. Root pytest five identity guard functions truly 5 passed 0.14s; earlier ../../../ no-test and mistaken file commands are retained in harness-events without claims. Provider-forwarding retrieved file zero-length and is not viable evidence. No other models' artifacts or clock controls used. Native strict below 0.072ms goal remains active and ongoing.",
+  "stages": [
+    {
+      "name": "Read project mandates, exact candidate bytes/provider mma header, calculate hash, inspect R23 unchanged selector",
+      "status": "completed"
+    },
+    {
+      "name": "Upload original R30fix exact source and execute GPU7 original reference smoke for all scheduled cases",
+      "status": "completed"
+    },
+    {
+      "name": "Confirm nonfinite initial/base corrected/final candidates at S1D64; isolate tested PV primitive independently",
+      "status": "completed"
+    },
+    {
+      "name": "Diagnose residual QK source/panel issue without approximate or substitute attention implementation",
+      "status": "completed"
+    },
+    {
+      "name": "Benchmark not run: invalid numerical gate requires source freeze first",
+      "status": "skipped"
+    },
+    {
+      "name": "Canonical not run: candidate invalid and not benchmarked",
+      "status": "skipped"
+    },
+    {
+      "name": "Register numeric-failing not_promoted and retain R23 parent; strict target remains active",
+      "status": "completed"
+    },
+    {
+      "name": "Run five real CPU identity guard tests via correct repo-root pytest",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r30-q16-mma/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r23-iter-ptr/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/smoke-initial.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/smoke-distinct-panel.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/smoke-distinct-panel-process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/source-distinct-panel.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/pv-probe-corrected-fill.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/flat-identity-float-output.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/debug-s1.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30fix/remote-final-identity.utf8.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Can a literal, physically exact embedding16-per-D-chunk QK stage, distinct K panels, and separated local token V matrix pass unmodified reference while preserving selected/local exact per-row softmax? Not in observed full Q16 kernel: S1 nonfinite persists after these bounded corrections. Isolated shared PV proves the specific one-hot PV operand arrangement but does not prove causal masking/QK or normalization. Timing must wait until actual valid new source is available. No permitted approximate group sum, Python/reference substitution, public tolerance mutation or alternative server/GPU is allowed.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "检查与未完成尝试",
+  "candidate_label": "R30"
+}

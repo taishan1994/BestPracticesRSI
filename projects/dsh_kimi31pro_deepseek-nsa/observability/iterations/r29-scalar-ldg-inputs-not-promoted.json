@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "r29-scalar-ldg-inputs-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 29,
+  "recorded_at": "2026-12-11T17:52:32.566549Z",
+  "title": "R29 scalar __ldg K/V inner-attention loads; no repeatable speedup",
+  "summary": "From R23 e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31, R29 only replaces the two inner attention scalar BF16 K/V expressions with __bfloat162float(__ldg(kp+r*32+l)) and __bfloat162float(__ldg(vp+r*32+l)); identity is 7edda9ee01216cc42436301302db6de528b70c8bc36cf1b789ee17604c878774. Same real selected/local keys, causal bounds, full-D score, FP32 XOR reduction and independent own per-query V channel normalization. Original smoke passes all five cases with zero invalid. Sequential original six-shape R29 geomeans are 1.3790305491331991,1.3789134134429015,1.3794424665105267ms; adjacent R23 controls 1.3811166507527800 and 1.3767039869233720ms. All high-clock selections 2422MHz. Best R29 is 0.000224423937% slower than the control arithmetic mean 1.3789103188380758ms, no demonstrable improvement; not promoted.",
+  "workload": "physical GPU7 NVIDIA RTX PRO 6000 Blackwell sm120; original benchmark.py SHA256 7d1b3d5a3ad7981b8582d7a0f4a9124b4b28040c06dcf208a1730f497c71e8f9, seed2026, 10 warmups,15 CUDA-event medians per original shape,128MiB flush; original five-shape smoke before immutable freeze. Each original six-shape run process_exit=0; all high-clock selected samples 2422MHz, selected power medians first/repeat/parent-first/child/parent-again 124.40/132.32/126.10/112.095/105.42W. No clocks altered. Raw high clock and raw median statistics plus reasons preserved.",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.3789134134429015,
+    "relative_speedup": null
+  },
+  "decision": "Do not promote R29; explicit scalar __ldg has no meaningful benefit on actual RTX PRO 6000 sm120 for this unchanged R23 semantics. All three R29 windows fail to prove improvement, best being 0.000224% slower than two-parent arithmetic mean and third being slower than parent-again. Canonical check.py was not run because the candidate is not a meaningful consistent improvement; no canonical PASS or full-shape correctness claim. R23 remains valid parent. Strict <0.072ms global goal remains unmet at 1.379ms current observed branch.",
+  "limitations": "Correctness limited to the five common public small-reference cases, not substitute for full original canonical validation. Separate scalar read-only instructions preserved semantics but no meaningful benefit can be claimed from near-noise geomeans. NVML is asynchronous, raw samples include idle compile time; not locked-frequency or per-trial proof. Several launcher script errors are documented in harness-events.md and none is fabricated as kernel result. No public source/check/reference/tools altered, no access to other solutions/leaderboard traces, no other jobs/clocks affected. Original check not run, so no public backup/swap was attempted. The global optimization objective remains running.",
+  "stages": [
+    {
+      "name": "R23-parent exact identity, two-expression-only R29 edit, frozen-byte verification",
+      "status": "completed"
+    },
+    {
+      "name": "Actual physical GPU7 original five small-reference smoke; zero invalid",
+      "status": "completed"
+    },
+    {
+      "name": "Three R29 and two adjacent R23 original six-shape GPU7 measurements with raw clocks",
+      "status": "completed"
+    },
+    {
+      "name": "Independent original summarize calculation and no-promotion decision; canonical skipped",
+      "status": "completed"
+    },
+    {
+      "name": "Original five CPU identity guard pytest; 5 passed",
+      "status": "completed"
+    },
+    {
+      "name": "Continue from validated R23 towards strict native six-shape geomean below 0.072ms",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r23-iter-ptr/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r29-ldg-inputs/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/source-identity.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/smoke-utf8.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/first/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/first/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/first/identity-start.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/first/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/first/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/repeat/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/repeat/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/repeat/identity-start.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/repeat/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/repeat/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-first/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-first/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-first/identity-start.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-first/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-first/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/near-child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/near-child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/near-child/identity-start.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/near-child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/near-child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-again/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-again/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-again/identity-start.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-again/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r29/parent-again/summary.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Can explicit scalar __ldg read-only instructions reduce inner-attention K/V load overhead without changing exact full-D-softmax semantics? Smoke validates source implementation; three R29 measurements spanning 1.378913-1.379442ms versus adjacent R23 1.381117 and 1.376704ms falsify meaningful repeatable benefit. Do not promote, avoid replacing it with packed misaligned or approximated joins, and continue bottleneck-driven optimizations from R23.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R29"
+}

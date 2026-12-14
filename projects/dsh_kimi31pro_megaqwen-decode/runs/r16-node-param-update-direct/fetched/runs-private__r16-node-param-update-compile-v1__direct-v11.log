@@ -1,0 +1,76 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: The SHMEM allocation limit is set to the default of 64MB.  This may be
+   insufficient for PyTorch.  NVIDIA recommends the use of the following flags:
+   docker run --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 ...
+
+CUDA_RUNTIME_INDEX 0
+TORCH 2.11.0a0+a6c236b9fd.nv26.03.46836102 CUDA 13.2
+SOURCE_HASHES solution.py=bdad89401fdfdd19041d6ee909e6da6e68593505267c7b017f02d5c270c9e674 naive_kernels.cu=d9a602f0e6391bde9a116d829f8c00605d67a60816e30206b25859fd43541931
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=rsi_mqa_r20_graph_node_update_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 -arch=sm_120a --expt-relaxed-constexpr -c /mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/cuda.cu -o cuda.cuda.o 
+/mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/cuda.cu:173:9: warning: #pragma once in main file
+  173 | #pragma once
+      |         ^~~~
+/mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/cuda.cu:173:9: warning: #pragma once in main file
+  173 | #pragma once
+      |         ^~~~
+/mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/cuda.cu:173:9: warning: #pragma once in main file
+  173 | #pragma once
+      |         ^~~~
+/mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/cuda.cu(113): warning #177-D: function "<unnamed>::attention_kernel" was declared but never referenced
+            void attention_kernel(const float *q,const bf *kc,const bf *vc,float *out,int len,int maxSeq) {
+                 ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/cuda.cu(192): warning #177-D: function "<unnamed>::gqa_shared_detail::warp_sum" was declared but never referenced
+                            float warp_sum(float x) {
+                                  ^
+
+/mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/cuda.cu(113): warning #177-D: function "<unnamed>::attention_kernel" was declared but never referenced
+            void attention_kernel(const float *q,const bf *kc,const bf *vc,float *out,int len,int maxSeq) {
+                 ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/cuda.cu(192): warning #177-D: function "<unnamed>::gqa_shared_detail::warp_sum" was declared but never referenced
+                            float warp_sum(float x) {
+                                  ^
+
+[2/2] c++ main.o cuda.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o rsi_mqa_r20_graph_node_update_v1.so
+EXTENSION /mnt/run/torch-ext-v4-pyb11/rsi_mqa_r20_graph_node_update_v1/rsi_mqa_r20_graph_node_update_v1.so
+EXPORTED ['sequence_create', 'sequence_stats', 'sequence_update', 'step']
+COMPILE_PASS
+FIRST_GRAPH [36, 16, 1, 1, 96]
+MINIMAL_GRAPH_EXECUTED 1.3902020454406738
+ninja: no work to do.
+PARENT_HIDDEN_ABS_ERROR 0.0
+MINIMAL_GRAPH_NUMERIC_PASS
+NEW_KV_HIDDEN_ABS_ERROR 0.0
+DIRECT_NODE_UPDATE_NUMERIC_PASS

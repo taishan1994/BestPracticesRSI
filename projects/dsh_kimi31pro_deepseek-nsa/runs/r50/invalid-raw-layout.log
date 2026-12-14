@@ -1,0 +1,12 @@
+Real diagnostic source SHA256 (read from stdout):
+7c42ab98ed063aa97779fe6c7976804f9faa73a95a05a2195299b710022b53e0
+Old B-staging was qmat[global_dim*16 + query], but matrix_b was declared col_major/ldm16. This PHYSICALLY means col*16+within_D for that D-fragment, not global_dim*16+private_query. Wrong rows/Qs appear in the resulting raw scores.
+COMPLETE_D_EXACT_MAXERR = 5.0
+PER_PRIVATE_QUERY_ERROR_MAX [1.0, 5.0, 3.0, 5.0, 3.0, 1.0, 5.0, 3.0]
+PER_PHYSICAL_KEY_ERROR_MAX [5.0, 3.0, 5.0, 5.0, 3.0, 5.0, 5.0, 3.0, 5.0, 5.0, 3.0, 5.0, 5.0, 3.0, 5.0, 5.0]
+CPU_FIRST_KEY [1.0, -3.0, -2.0, 4.0, 0.0, 1.0, -3.0, -2.0]
+GPU_FIRST_KEY [2.0, 1.0, 0.0, -1.0, -2.0, 2.0, 1.0, 0.0]
+CPU_FIRST_QUERY [1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0]
+GPU_FIRST_QUERY [2.0, -1.0, -1.0, 2.0, -1.0, -1.0, 2.0, -1.0, -1.0, 2.0, -1.0, -1.0, 2.0, -1.0, -1.0, 2.0]
+WORST_CELL_KEY_QUERY_EXPECTED_GPU 0 3 4.0 -1.0
+Old path was rejected, never promoted, and never processed by the original full-shape canonical gate. Legal parent unchanged.

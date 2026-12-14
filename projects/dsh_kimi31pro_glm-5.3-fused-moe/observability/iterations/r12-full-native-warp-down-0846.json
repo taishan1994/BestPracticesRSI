@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "r12-full-native-warp-down-0846",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 8,
+  "recorded_at": "2026-12-11T16:54:00+08:00",
+  "title": "R12 完整原生六形状 geomean 8.46%，超过R7",
+  "summary": "R12对small_weighted_down使用四warp并行专家归约并移除18KiB staging。原始check.py完整PASS，再原始benchmark六shape peak_fraction=0.0846，对应8.46%。T1原生从R7的0.59872ms到0.383104ms。",
+  "workload": "原始KernelBench GLM MoE 六shape、原15次CUDA event每形状中位数与10warmup，计分前每trial刷新128MiB L2。GPU6源文件SHA=d338e9f4c59f8edc512a53d4ceff24d9d84197db10b9d80634ee4e6ad40b36fc。",
+  "status": "confirmed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "metrics": {
+    "roofline_geomean_percent": 8.46,
+    "relative_speedup": 1.07497,
+    "achieved_tflops": null,
+    "latency_ms": 0.383104
+  },
+  "decision": "R12为该原生项目基线新最佳，取代R7的全六形状geomean，但距离公开榜首11.30%还需继续优化。不能把真实全局8.46%写成夺冠或任务完成。下一步允许串行比较gate/up的新kernel，与R12本体对比并另行完整验证。",
+  "limitations": "T=8192该次18.400255ms，fraction0.4033，比R7某次40.74%弱一些；它是唯一全域主要退步，单权重大shape的natural DVFS/缓存变化需要同频继续细查，不能为小token任意追锁频或滤除。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r12/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r12/check-pass.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r12/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r12/resources.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "用实测GPU事件、冷L2与同频Clock匹配选取小token归约优化，并审视真sm120寄存器/共享内存占用及全局分数，而不是仅看 warp 名称或CUDA形式。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "更小token gate/up也可能从逐专家并行warp归约减少全blockbarriers；需作为独立coupled优化做数值全check、同频A/B和全套native。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-geomean-v2",
+    "glm52-cuda-sidecar-manifest-v1"
+  ],
+  "candidate_label": "R12",
+  "scene_label": "主轨迹"
+}

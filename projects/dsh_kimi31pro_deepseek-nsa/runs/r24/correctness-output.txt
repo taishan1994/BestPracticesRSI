@@ -1,0 +1,54 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+SOURCE_SHA=1332f073468830209014ba75cf24ea47f8b9cdc1b769773d95ef7a7340588e9b
+REFERENCE_SHA=120ee6708da3e1bbd58b21fe7ac29c3a05ee4bc79b249b26e670935878c7ee97
+SMOKE_SHA=d2c2f2d2fd66f46594b282066a2f2f01f0e46f2f50713e9694833ed348050bfc
+SMALL_TEST_SHA=bc1016aba49569533474cf39614911a7deea4c12e61c6046bf6b35c50fac3a6b
+GPU7_UUID_BOUND=GPU-41827f44-8b72-f5f4-5750-84337c9fcb73
+[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=ne554c9a9edaaf547 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -fPIC -std=c++17 -c /workspace/runs/r24/build/e554c9a9edaaf547/main.cpp -o main.o 
+[2/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=ne554c9a9edaaf547 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --use_fast_math -gencode=arch=compute_120,code=sm_120 -c /workspace/runs/r24/build/e554c9a9edaaf547/cuda.cu -o cuda.cuda.o 
+[3/3] c++ main.o cuda.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o ne554c9a9edaaf547.so
+SMOKE 1 64 0.0 0
+SMOKE 65 64 0.0 0
+SMOKE 127 64 0.0 0
+SMOKE 129 128 0.000244140625 0
+SMOKE 513 64 0.000244140625 0
+R4_SMOKE_PASS
+ninja: no work to do.
+SMALL_SEED2026 S=2 D=64 maxerr=0 invalid=0
+SMALL_SEED2026 S=3 D=64 maxerr=0 invalid=0
+SMALL_SEED2026 S=63 D=64 maxerr=0 invalid=0
+SMALL_SEED2026 S=64 D=64 maxerr=0 invalid=0
+SMALL_SEED2026 S=129 D=64 maxerr=0 invalid=0
+SMALL_SEED2026 S=2 D=128 maxerr=0 invalid=0
+SMALL_SEED2026 S=3 D=128 maxerr=0 invalid=0
+SMALL_SEED2026 S=63 D=128 maxerr=0 invalid=0
+SMALL_SEED2026 S=64 D=128 maxerr=0 invalid=0
+SMALL_SEED2026 S=129 D=128 maxerr=0.0009765625 invalid=0
+R24_SMALL_SEED2026_PASS

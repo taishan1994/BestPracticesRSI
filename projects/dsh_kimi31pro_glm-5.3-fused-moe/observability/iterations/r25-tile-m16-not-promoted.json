@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "r25-tile-m16-not-promoted",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 42,
+  "recorded_at": "2026-12-13T10:36:02+08:00",
+  "title": "R25 仅将threadblock M32→16：四shape正确但T512明显回退，不晋升",
+  "summary": "由R23派生，CUTLASS threadblock tile由32×128×32变为16×128×32，K维持32、warp维持16×64×32、流水线5 stages不变；其余当前路由、连续参数上传、BF16权重及两次真实Grouped GEMM保持。T=1/129/512/1000原模型开发差分bad=0。三组同频T512测试R23=9.206112/9.203776/9.272096ms，R25=10.275648/10.281504/10.400064ms，约慢11.62%–12.16%，因此不晋升。",
+  "workload": "GLM Fused MoE GPU6，R23为A、R25为B；同一原state SHA=20ce20fe56de9b308d12b647e5bc3108ef34061b88981a2632aa12e6cc83c9a2，time_fn为10 warmup、15 CUDA-event median并刷新128MiB L2。三次合法接受样本两端SM/MEM均一致且稳定在2272/12481MHz，另1次B臂末SM为2272而前SM2280的拒绝样本原样保存。R25 wrapper SHA=6eb8abcbfb65af1431f2e5b8e2c2b3c3703f5007aeed4a100ae7a5eb6728d9c9。",
+  "status": "not_promoted",
+  "comparison_key": "kb-cuda-glm52-gpu6-paired-2272-12481-v1",
+  "baseline_id": "r23-remove-redundant-count-sum-0853",
+  "metrics": {
+    "roofline_geomean_percent": null,
+    "latency_ms": 10.281504,
+    "relative_speedup": 0.895405,
+    "achieved_tflops": null
+  },
+  "decision": "R25不进入best trajectory，也不替换R23的全六形状最佳8.53%。将threadblock M由32缩为16并没有因为更小的M而自动变得适合真实小M分布；保留原始K/warp/stages的三组实际forward测量显示约11%回退。此记录归档一个明确的tile负例，不作为R25自身完整有效成绩。",
+  "limitations": "仅完成四shape原模型开发差分与T512三组同频配对，没有自己的完整原版check.py或原生六形状score。relative_speedup由逐对六位A时延的中位9.206112除以B时延的中位10.281504计算，latency_ms为R25 T512中位数。三次合法样本不是对所有tile、shape或路由分布的通用证明；只否定该特定替换的晋级，不改成较高分记录。",
+  "stages": [
+    {
+      "name": "threadblock M32→16，K32、warp16×64×32及5 stages不变",
+      "status": "completed"
+    },
+    {
+      "name": "四shape开发差分bad=0，保留实际数学语义",
+      "status": "observed"
+    },
+    {
+      "name": "T512三组同频R25约慢11.62%–12.16%，不晋升",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r25/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r25/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r25/paired.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r25-tile-m16-not-promoted.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r25/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r25/r25_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "小M的per-expert问题并不自动偏好更浅threadblock tile；改变M后调度粒度、每tile负载和并行度均需由真实forward检验。正式保留tile变化必须不仅数值正确而且在同频完整forward、完整原检和原生全局score中各自通过。",
+  "candidate_label": "R25",
+  "scene_label": "其他测量与诊断"
+}

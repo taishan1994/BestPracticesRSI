@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "id": "r37-bfloat2-native-original-canonical-pass",
+  "round": 37,
+  "recorded_at": "2026-12-12T04:28:51.168375+00:00",
+  "title": "R37 attention paired BF16 direct-field memory packing earns 7.32 percent latency reduction and original canonical PASS",
+  "summary": "Clone R34 den-first and transform only attention q/k/v all-tensor coupled stored calls to aligned `__nv_bfloat162` pairs, read each .x/.y as scalars FP32 without BF16 arithmetic. R=D/64, adjacency base r*64+2*l; no cross-keys D partials or value-channel sharing. All selected physical j completely scores its own64/128 embedding-D in mutable dot before 5-stage full warp XOR scalar to its related one-query private maximum and divisor. Norm accumulators acc[2*r] and acc[2*r+1] keep each actual V-D output independently normalized by different same-key softmax factors. Selected/top8 + last64 causal union overlap counted once and tail actual means unchanged, future cannot enter denom. Original public small five ref cases all invalid0, R4_SMOKE_PASS. The original full six-shape median geo 1.3629897072339499 ms beats two local R34 controls by~1.079x and7.32 percent. Genuine original all-shape canonical echoes cuda_raw/global_kernel PASS; rc0. Same source cb88a... is frozen for scoring and checking; old public source restored 182fba58 and node accepted as update rather than state inherited from R34.",
+  "workload": "Only physical GPU7 SM120 RTX PRO 6000. Public upstream Infatoshi abdcfe590 complete six fixed shapes. Original benchmark.py unchanged with seed2026, ten warmup, fifteen CUDA-event timed trials median per shape,128MiB L2 clear before each one. CPU formal geometric sums all six medians of mean/select/attention phases so no partial-phase performance represents full forward. Exact scoring/candidate/canonical byte-link SHA cb88a729... identical. Parent first 1.4710097484161064, last R34 1.470188532420145ms; arithmetic control mean1.4705991404181256ms vs new 1.3629897072339499ms. Raw power/temp/clock CSV for parent first/child/closing-parent retained; high-clock-sampling median2321/2317/2317 MHz and selected power122.19/123.32/120.22W respectively but original observations include ramping, not a managed-per-clock lock, no other GPU. Original canonical actual problem root `check.py` executed, PASS plus cuda language correct original raw global_kernel proof, transformed old public restored hash verified.",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r34-den-first-original-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.3629897072339499,
+    "relative_speedup": 1.07895102407087
+  },
+  "decision": "Promote correct packed direct-field BF16 attention (r37-bfloat2-native) to next legal parent, due 1.07895102407087x geo speed-up relative to pair of close R34 timers (7.317387 percent less net forward median latency). Every actual chosen kernel dimension generated wholly on current selected physical key before norm; no partial mixed D or mixed V-channel weights. New candidate original canonical `check.py` executed at authentic public problem root provides `cuda_language: ok framework=cuda_raw evidence=global_kernel` and PASS plus process_exit0 rather than mere smoke/source-return. Public solution original restored hash182fba58 matches on-machine check. This is a real local net improvement but not external first or strict total six-shape geometric under0.072ms. Continue with this legal candidate parent for next incremental work under unchanged protocol.",
+  "limitations": "Original narrow five real-reference smoke already compatible including D128 stress and S65 preservation but canonical separately proved all shapes. Measured control source R34 left/tail clocks are related but not identical to R34 old snapshots; correct comparison uses its own bounded parents. NVML selected subsets always approximation asynchronous observations; never claim all invocations run at constant fast clock. Small peak speed fractions are not performance total. Original check took real1:10min? no accurate time claim; no elapsed window converted to model score. Early helper-only errors/bad packed generated candidates are not counted as original mathematically device test-pass. Current R37 tested `cb88` is exact correct direct-field grade: no mixed-key partialD, no scalar-before-full-score normalizing, no futures used in denominator. No other models optimization traces used, no public evaluators deleted/substituted. Must keep proving strict global <0.072ms unmet; this promotion alone does not finish user objective.",
+  "stages": [
+    {
+      "name": "Read canonical R34 and derive aligned BF16 pair scalar load packing only",
+      "status": "completed"
+    },
+    {
+      "name": "Compile correct direct-field pack form and pass all five original public reference cases, invalid0, R4_SMOKE_PASS",
+      "status": "completed"
+    },
+    {
+      "name": "Collect native complete R34/R37/R34 whole-six measurements verified source hashes and independent clocks",
+      "status": "completed"
+    },
+    {
+      "name": "Recompute all-six median geometry from exact raw drivers including real child 1.3629897072339499ms, control mean1.4705991404181256ms => 1.078951x local benefit",
+      "status": "completed"
+    },
+    {
+      "name": "Backup public old source, match cb88 scored+copy exact bytes and run original check.py: cuda_raw/global_kernel PASS; process_exit0",
+      "status": "completed"
+    },
+    {
+      "name": "Restore public original solution and verify hash182fba58",
+      "status": "completed"
+    },
+    {
+      "name": "Register confirmed new parent but explicit target <0.072 remains unfinished",
+      "status": "completed"
+    },
+    {
+      "name": "Framework q-oriented identity-test root guard validates exact raw/root binding, five passed in run",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/cpu-guard-tests.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/source-identity-tests.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/canonical-check/check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/canonical-check/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/canonical-check/public-restored.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/canonical-check/public-original.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/canonical-check/during.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/canonical-check/install.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r37-bfloat2-native/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentfirst/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentfirst/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentfirst/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentfirst/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentfirst/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37child/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentlast/benchmark-late-verified.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentlast/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentlast/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentlast/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r37/evidence/r37parentlast/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Narrow memory-width requires proof, not scalar-channel approximate reduction: pairing adjacent bf16 elements under correct R=D/64 ownership merges reading instructions but independent FP32 x/y is still opt each same selected physical entity across its complete D before masked online normalization. Preserve actual ndarray per-channel values, causal tail (last64/picked) count once and future rejection; no tile-read union or copied-GZIP creates legal partial rows. Live measured whole native full six-shape geo around 7.32% speed gain with cb88a hash exactly matching semantic and canonical validation makes this useful current step. It must not be confused with an optimized partialD eval, a cross-deno Reduction shortcut, false blocked FFT half-node, or finished external 0.072ms goal.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "主轨迹",
+  "candidate_label": "R37"
+}

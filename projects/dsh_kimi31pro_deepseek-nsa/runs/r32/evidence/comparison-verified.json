@@ -1,0 +1,91 @@
+{
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "protocol": {
+    "gpu": "physical GPU7",
+    "seed": 2026,
+    "warmups": 10,
+    "trials_per_shape": 15,
+    "events": "CUDA events + median per shape",
+    "l2_flush_bytes": 134217728,
+    "clock_policy": "unchanged"
+  },
+  "source_sha": {
+    "parent": "e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31",
+    "child": "426b6ff2d332f6921a134f353f7e39017d80de07e0c9bc9edc63ee3b6ea26ec9"
+  },
+  "benchmark_sha256": "7d1b3d5a3ad7981b8582d7a0f4a9124b4b28040c06dcf208a1730f497c71e8f9",
+  "shape_medians_ms": {
+    "r32parentb": [
+      0.831168,
+      1.749536,
+      1.9848,
+      3.04496,
+      0.66288,
+      1.215648
+    ],
+    "r32childnative": [
+      0.878208,
+      1.866144,
+      2.107808,
+      3.099072,
+      0.712256,
+      1.30656
+    ],
+    "r32parentlast2": [
+      0.821728,
+      1.74224,
+      1.978432,
+      3.042464,
+      0.664576,
+      1.2176
+    ]
+  },
+  "geomean_ms": {
+    "parent_first": 1.385773119353831,
+    "child": 1.4668818055981663,
+    "parent_last": 1.3822035025720614
+  },
+  "control_arithmetic_mean_ms": 1.383988310962946,
+  "child_over_control": 1.0598946493829453,
+  "control_geomean_over_child": 0.9434899974088793,
+  "high_clock_selection_sm_mhz_gte": 2200,
+  "clock_summary": {
+    "r32parentb": {
+      "raw_row_count": 513,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 33,
+      "sm_mhz_median": 2422.0,
+      "sm_mhz_min": 2212.0,
+      "sm_mhz_max": 2422.0,
+      "power_watts_median": 119.96,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "r32childnative": {
+      "raw_row_count": 571,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 36,
+      "sm_mhz_median": 2422.0,
+      "sm_mhz_min": 2422.0,
+      "sm_mhz_max": 2422.0,
+      "power_watts_median": 119.87,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "r32parentlast2": {
+      "raw_row_count": 591,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 32,
+      "sm_mhz_median": 2422.0,
+      "sm_mhz_min": 2422.0,
+      "sm_mhz_max": 2422.0,
+      "power_watts_median": 120.64500000000001,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    }
+  },
+  "all_six_shapes_slower_than_both_parents": true,
+  "canonical": "not_run because native full-six-shape improvement is negative",
+  "frozen_sha256": "426b6ff2d332f6921a134f353f7e39017d80de07e0c9bc9edc63ee3b6ea26ec9",
+  "decision": "not_promoted"
+}

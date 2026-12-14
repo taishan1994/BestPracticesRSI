@@ -1,0 +1,15 @@
+schema_version: 1
+project: projects/dsh_kimi31pro_deepseek-nsa
+operator:
+  name: 02_deepseek_nsa
+  display_name: "DeepSeek NSA"
+  source_harness: https://github.com/Infatoshi/kernelbench.com
+  revision: abdcfe5932140a10da8cb27795000e34f6734425
+  harness_ref: benchmarks/kernelbench-cuda/problems-rtxpro6000/02_deepseek_nsa
+hardware:
+  gpu_model: NVIDIA RTX PRO 6000 Blackwell Server Edition
+  gpu_count: 1
+  gpu_physical_index: 7
+target:
+  metric: latency_ms
+  threshold: "< 0.072 ms"

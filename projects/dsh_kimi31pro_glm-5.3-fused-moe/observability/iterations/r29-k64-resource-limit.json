@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "r29-k64-resource-limit",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 46,
+  "recorded_at": "2026-12-13T11:18:03+08:00",
+  "title": "R29 grouped K32→64且5 stages：184336B shared超过GPU启动上限，无有效成绩",
+  "summary": "R29意图由R27的TB/warp 32×256×32、16×128×32仅改K为64，保持5 stages、kDeviceOnly及所有BF16/raw owner、两次Grouped GEMM/SwiGLU/shared/weighted FP32 scatter。开发T1 bad=0后T129在G::sufficient(blocks>0)保护报no valid schedule。真实installed CUTLASS CUDA probe显示K32/N256/5stage shared=92176B、attr cudaSuccess、active=1；K64/N256/5stage shared=184336B超过per-block optin101376B及per-SM102400B，attr cudaErrorInvalidValue，occupancy API虽success但active=0。该配置在当前GPU无法启动，不能删保护宣称passed或速度差。",
+  "workload": "GPU6 UUID映射的只读挂载容器，执行既有CUDA resource probe二进制（nvcr.io/nvidia/pytorch:26.03-py3），不运行checker/benchmark/forward计时、不锁频或更改硬件。R29 wrapper SHA=a50e9a12b167159303a02d63456bb75e75cb3c74e430bbd6bae5ebfa6d7b1b61，helper SHA=a8f5dcf4d9a7780fe4fb1caa689d29bd74808a091375fed7ae7aa429e88bbea4；probe_k64_schedule.cu SHA=3d5748df8a13223b2d238da0de9912991547520207b787ce972afe93710dd676，远端既有probe binary SHA=0d419c981b82422cbaaccd5bd70b56384c9cfe9d72033655526a86a2d9291f7d。source-derived K::SharedStorage及CUDA API真实返回：K32 92176B/active1；K64 184336B/attr cudaErrorInvalidValue/active0。额外K32 stage4 probe源SHA=8a54f8e009e2b2028db2edf2144b7a64a9d8e6097a5dca7dc13891ce844d52c0、既有远端binary SHA=0cc59303437d0f86900d81631261aa98c8b5c681264d8c9a3212e8966d7141bd，shared73744B/active1。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": "r27-cutlass-n256-native-0847",
+  "metrics": {
+    "roofline_geomean_percent": null,
+    "latency_ms": null,
+    "relative_speedup": null,
+    "achieved_tflops": null
+  },
+  "decision": "K64/N256/5stage在当前GPU shared-memory资源下不能启动，是资源受限失败而不是性能测量，status=failed/no promotion。无原生score、无可接受latency或speedup、不进入bestpoint，R23=8.53%保持当前最佳。未删TORCH_CHECK(blocks>0)、未通过混调stage使R29‘求生’，也没有等待或登记R30任何结果。",
+  "limitations": "本记录不是完整check/benchmark失败后的score，而是开发差分早停与CUDA资源API证据；不能给出R29速度、FLOPs、SM利用率或DRAM占用率。这是CUDA resource/occupancy query，不是硬件profiler及占用率量测。额外K32 stage4 shared73744B仍active1，不表明更多active blocks、利用率增加或更快，也没有将它合入原R29 5stage配置。真实基类文件是tools/cutlass/base_grouped.h的BaseGrouped::maximum_active_blocks/sufficient，非base_gemm_grouped.h；其检查不可删除用于伪称PASS。probe使用已编译既有二进制，本地无ELF副本，binary hash仅指记录的远端产物。",
+  "stages": [
+    {
+      "name": "保持TB N256/warp N128/M32/stages5/device-only，将K及warp K改64",
+      "status": "completed"
+    },
+    {
+      "name": "开发T1后T129 grouped调度保护报错，无完整PASS或计时",
+      "status": "failed"
+    },
+    {
+      "name": "真实CUDA API确认K64 shared184336B超过optin101376B且active=0",
+      "status": "observed"
+    },
+    {
+      "name": "资源限制使具体配置不可用，不修改保护或无依据晋升",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r29/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r29/probe-k64.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r29/probe-k32-stage4.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/tools/probe_k64_schedule.cu",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/tools/probe_k32_stage4_schedule.cu",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r29-k64-resource-limit.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r29/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r29/r29_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "用于R29资源审计与结论边界：按实际grouped实例的SharedStorage和CUDA接口查询区分shared bytes/active blocks的可启动性与性能，不将名义tile或occupancy查询当作SM/DRAM占用率及端到端提升；据resource probe结论保留blocks>0检查。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "若扩大K-tile能降低迭代数，仍需先满足实际SharedStorage和CUDA启动资源。K64/N256/5stage真实shared需求184336B超过optin101376B，最大活跃blocks为0即证伪可启动前提；不能删除G::sufficient保护、不能从更低stage probe推出本配置的性能。",
+  "candidate_label": "R29",
+  "scene_label": "检查与未完成尝试"
+}

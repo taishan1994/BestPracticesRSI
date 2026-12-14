@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "r18-grouped-m-probe-failed",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 27,
+  "recorded_at": "2026-12-11T21:02:10+08:00",
+  "title": "R18两组M探针：局部offsets重构数值错误；保留全局source后正确但forward大幅变慢",
+  "summary": "先在measurement/grouped_m_probe.py的按count<=32分组与local offsets重构上测试：T=512真实forward对照bad=1,313,761、max_abs=2.4140625，global/split=9.813920/27.660864ms，数值错误并已否决。随后measurement/grouped_m_direct.py保留R12全局source_flat/valid，只按owner和M_group切片；此版开发差分bad=0、max=0.015625，但同次global/split=9.798944/27.772575ms。保留两份日志区分数值错误与数学通过但很慢，不把任何一支升级成全局测点或完整原检候选。",
+  "workload": "GLM Fused MoE单卡T=512（原生shape4），冻结seed=2026、reference真实输入与reference_dev_9981.pt权重；同一开发脚本的R12 super().forward control与split变体各按time_variant warmup10/repeat15/median计时。E=256、top_k=8、shared=1；按counts<=32与>32分两group，小group宽min(globalM,32)，其它沿用globalM。此开发日志没有同频时钟接受门槛，不是完整六形状benchmark。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": "r12-full-native-warp-down-0846",
+  "metrics": {
+    "latency_ms": 27.772575,
+    "relative_speedup": 0.352838,
+    "roofline_geomean_percent": null
+  },
+  "decision": "局部offsets版因1,313,761个超容差元素而作废；保留全局source/valid版虽bad=0仍比同次R12 control慢约2.834倍， rejected，保持R12=8.46%完整原生最佳。不继续简单重写M grouping：实际完整R12 global packing仍在，两个owner的_weight[owner]子集索引和两个CUTLASS/grouped kernel调度/parameter table成本足够抵消较小数学M。当前只有结构成本观察，未把损伤定位唯一归因给参数表复制；需另做二进制/调度级消融。不能把减少padding、开发数值通过或单臂27ms声称性能改善。",
+  "limitations": "只有T=512开发差分与同脚本计时，无全套六形状、三遍独立完整benchmark、原版check.py PASS或严格同频speedup attribution，因此comparison_key与全局geomean为null。logs不含source SHA/lock-clock/完整active owner资源证据；R12全局path由开发subclass control提供，不能代替原生候选验证。两个分支的代价/正确性不可混写。",
+  "stages": [
+    {
+      "name": "grouped_m_probe local offsets重构：数值错误并否决",
+      "status": "failed"
+    },
+    {
+      "name": "grouped_m_direct保留全局source/valid的M_group切片：开发正确性通过",
+      "status": "observed"
+    },
+    {
+      "name": "完整forward相对同次R12 control显著更慢：不晋升",
+      "status": "failed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/grouped_m_probe.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/grouped_m_direct.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r18-group-probe/two-group-detailed.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r18-group-probe/preserved-source-correct-but-slower.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/protocol.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "按代表shape先筛选、单个shape正确不能当作全场景通过的契约，把local offsets的百万级数值错与保留全局source/valid后的bad=0分支拆开，并保留父版、失败原因与真实forward计时；不把后者开发正确性晋级为完整原检PASS。"
+    },
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "按真实target kernel的时间判定而不仅看减少数学padding的解释；由于尚无与计时相同二进制的指令/资源和表复制消融，本轮只记录参数表复制为候选结构成本，不作确定归因。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "R17定位的BMM热点并不证明切小M必然提速。保留全局routing能修复owner/local offset错配，但拆分weight表、global packing与两次grouped launch的固定成本可能压倒小M减少的计算；可证伪条件是隔离这些结构成本后，同源同协议完整forward和完整六形状仍实际改善。",
+  "candidate_label": "R18",
+  "scene_label": "其他测量与诊断"
+}

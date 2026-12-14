@@ -1,0 +1,41 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+{"T": 512, "M_global": 48, "active_experts": 256, "gate_in": [256, 48, 4096], "gate_w": [256, 4096, 4096], "down_w": [256, 2048, 4096]}
+benchmark_event event=variant_start shape=4 variant=gate_up_bmm_only ts=2026-12-11T12:23:11.801090+00:00
+benchmark_event event=variant_end shape=4 variant=gate_up_bmm_only ts=2026-12-11T12:23:11.955790+00:00 elapsed_s=0.155 ms=5.902752
+{"stage": "gate_up_bmm_only", "ms": 5.902751922607422}
+benchmark_event event=variant_start shape=4 variant=swiglu_only ts=2026-12-11T12:23:11.955855+00:00
+benchmark_event event=variant_end shape=4 variant=swiglu_only ts=2026-12-11T12:23:11.967717+00:00 elapsed_s=0.012 ms=0.139936
+{"stage": "swiglu_only", "ms": 0.13993600010871887}
+benchmark_event event=variant_start shape=4 variant=down_bmm_only ts=2026-12-11T12:23:11.967767+00:00
+benchmark_event event=variant_end shape=4 variant=down_bmm_only ts=2026-12-11T12:23:12.043859+00:00 elapsed_s=0.076 ms=3.000416
+{"stage": "down_bmm_only", "ms": 3.0004160404205322}
+benchmark_event event=variant_start shape=4 variant=weighted_scatter_only ts=2026-12-11T12:23:12.043906+00:00
+benchmark_event event=variant_end shape=4 variant=weighted_scatter_only ts=2026-12-11T12:23:12.049336+00:00 elapsed_s=0.005 ms=0.182880
+{"stage": "weighted_scatter_only", "ms": 0.1828799992799759}

@@ -1,0 +1,79 @@
+--- r14/naive_kernels.cu
++++ r18/naive_kernels.cu
+@@ -347,26 +347,51 @@
+   using namespace gqa_shared_detail;
+   const int head = static_cast<int>(blockIdx.x);
+   const int d = static_cast<int>(threadIdx.x);
++  const int lane = d & 31;
++  const int active_splits = splits < len ? splits : len;
++  extern __shared__ float merge_scale[];
++  __shared__ float merge_denominator;
++  if (d < 32) {
++    float local_m = -INFINITY;
++    for (int s = lane; s < active_splits; s += 32)
++      local_m = fmaxf(local_m, ms[static_cast<long long>(s) * NQ_GQA + head]);
++    float global_m = local_m;
++#pragma unroll
++    for (int offset = 16; offset; offset >>= 1)
++      global_m = fmaxf(global_m, __shfl_xor_sync(0xffffffffu, global_m, offset));
++#pragma unroll
++    for (int base = 0; base < active_splits; base += 32) {
++      const int s = base + lane;
++      float scale = 0.0f;
++      float contribution = 0.0f;
++      if (s < active_splits) {
++        const long long row = static_cast<long long>(s) * NQ_GQA + head;
++        const float m = ms[row];
++        if (m > -INFINITY) {
++          // Every partial max remains relative to the Q-head global maximum.
++          scale = expf(m - global_m);
++          contribution = ls[row] * scale;
++        }
++      }
++      merge_scale[s] = scale;
++      float total = contribution;
++#pragma unroll
++      for (int offset = 16; offset; offset >>= 1)
++        total += __shfl_xor_sync(0xffffffffu, total, offset);
++      if (lane == 0) {
++        if (base == 0) merge_denominator = total;
++        else merge_denominator += total;
++      }
++    }
++  }
++  __syncthreads();
+   if (d < D_GQA) {
+-    const int active_splits = splits < len ? splits : len;
+-    float global_m = -INFINITY;
+-    for (int s = 0; s < active_splits; ++s)
+-      global_m = fmaxf(global_m, ms[static_cast<long long>(s) * NQ_GQA + head]);
+-
+-    float denominator = 0.0f;
+     float sum = 0.0f;
+     for (int s = 0; s < active_splits; ++s) {
+       const long long row = static_cast<long long>(s) * NQ_GQA + head;
+-      const float m = ms[row];
+-      if (m > -INFINITY) {
+-        // Relative weights preserve the online-softmax numerator at global_m.
+-        const float scale = expf(m - global_m);
+-        denominator += ls[row] * scale;
+-        sum += part[row * D_GQA + d] * scale;
+-      }
+-    }
+-    // nonempty len/partition => some m is finite and denominator > 0.
+-    out[head * D_GQA + d] = sum / denominator;
++      sum += part[row * D_GQA + d] * merge_scale[s];
++    }
++    out[head * D_GQA + d] = sum / merge_denominator;
+   }
+ }
+ 
+@@ -551,7 +576,7 @@
+     gqa_shared_attention<<<8*splits,256,gqa_shared_detail::shared_bytes,stream>>>(
+         fptr(s[4]),bfptr(k[l]),bfptr(v[l]),fptr(s[10]),fptr(s[11]),fptr(s[12]),
+         ctx,maxSeq,splits,gqa_shared_detail::shared_bytes);
+-    gqa_shared_merge<<<16,128,0,stream>>>(fptr(s[10]),fptr(s[11]),fptr(s[12]),
++    gqa_shared_merge<<<16,128,128*sizeof(float),stream>>>(fptr(s[10]),fptr(s[11]),fptr(s[12]),
+         fptr(s[7]),ctx,splits);
+ 
+     }

@@ -29,7 +29,7 @@
     page: 1,
   });
   const num = value => typeof value === "number" && Number.isFinite(value) ? value.toLocaleString("zh-CN",{maximumFractionDigits:2}) : "—";
-  const metricNumber = (value, metric) => metric==="relative_speedup"&&Number.isFinite(value)
+  const metricNumber = (value, metric) => ["relative_speedup","latency_ms"].includes(metric)&&Number.isFinite(value)
     ? value.toLocaleString("zh-CN",{maximumFractionDigits:5}) : num(value);
   const date = value => value ? new Date(value).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}) : "未记录时间";
   const pill = value => `<span class="pill ${esc(value)}">${esc(labels[value] || value || "未记录")}</span>`;
@@ -40,9 +40,9 @@
   const changes = () => data.changes.filter(item => (!state.project||(!item.project&&!item.source_project)||item.project===state.project||item.source_project===state.project) && searchable(item));
   const projectTitle = id => data.projects.find(p=>p.id===id)?.title || id || "跨项目";
   const seriesKey = row => `${row.project}::${row.workload}::${row.comparison_key || row.source.path}`;
-  const scenarioKey = row => `${row.project}::${row.workload}`;
-  const scenarioLabel = row => row.project===deepseekProject
-    ? ({"8192/1":"Prefill 场景 · 8192→1","8192/1024":"Decode 场景 · 8192→1024"}[row.workload]||row.workload) : row.workload;
+  const scenarioKey = row => `${row.project}::${row.scene_label || row.workload}`;
+  const scenarioLabel = row => row.scene_label || (row.project===deepseekProject
+    ? ({"8192/1":"Prefill 场景 · 8192→1","8192/1024":"Decode 场景 · 8192→1024"}[row.workload]||row.workload) : row.workload);
   const filteredRounds = rows => rows.filter(row=>(!state.status||row.status===state.status)&&(!state.scene||scenarioKey(row)===state.scene));
   const persist = () => {try {localStorage.setItem("bprsi-dashboard-v1",JSON.stringify(state));} catch (_) {}};
   function options(element, items, selected) {
@@ -50,9 +50,62 @@
     element.value = items.some(([value])=>value===selected) ? selected : (items[0]?.[0] || "");
     return element.value;
   }
+  function experimentName(operator) {
+    return [operator?.cli,operator?.model].filter(Boolean).join(" + ");
+  }
+  function renderAttempts(trajectory) {
+    const panel=$("operator-attempts");
+    panel.hidden=!trajectory?.operator?.focus_ids;
+    if(panel.hidden) return;
+    const {stages,tracks,operator}=trajectory, {points,metric}=tracks[0];
+    const records=data.iterations.filter(r=>r.project===state.project);
+    const groups=Map.groupBy(records,r=>Number(r.candidate_label?.match(/\d+/)?.[0] ?? r.round));
+    const count=points.filter(Boolean).length;
+    panel.innerHTML=`<p><b>逐轮记录</b> · ${stages.length} 轮 · ${count} 轮有全档成绩 · ${records.length} 条记录</p>
+      <p>点击查看操作和证据。虚线跨过无全档成绩的轮次，口径不同或未标明时断开。局部配对的倍数仅用于诊断。</p>
+      <div class="attempt-grid">${stages.map((stage,i)=>{
+        const items=groups.get(Number(stage.match(/\d+/)?.[0]))||[];
+        const main=items.find(r=>r.id===points[i]?.id) || items.find(r=>r.metrics.relative_speedup) || items[0];
+        if(!main) return `<span>${esc(stage)} · 无记录</span>`;
+        const kept=main.id===operator.result_id;
+        const value=points[i]?metricNumber(main.metrics[metric],metric):
+          main.metrics.relative_speedup?metricNumber(main.metrics.relative_speedup,"relative_speedup")+"×":
+          main.id.endsWith("-supplement-source")?"仅源码":labels[main.status];
+        const label=kept?"保留":points[i]?data.metrics[metric].unit:main.metrics.relative_speedup?"局部":"";
+        return `<button type="button" data-round="${esc(main.uid)}" title="${esc(main.title)}" class="${kept?"kept":points[i]?"measured":"auxiliary"}">
+          <span>${esc(stage)} <small>${esc(label)}</small></span><b>${esc(value)}</b></button>`;
+      }).join("")}</div>
+      <details><summary>查看全部 ${records.length} 条记录，包括同轮复测和对照</summary>
+      ${[...groups].sort(([a],[b])=>a-b).flatMap(([,rows])=>rows.map(r=>`<button type="button" data-round="${esc(r.uid)}"><b>${esc(r.candidate_label)}</b> ${esc(r.title)} · ${esc(labels[r.status])} · ${roundMetric(r)}</button>`)).join("")}</details>`;
+  }
+  function renderOperators() {
+    const panel = $("operator-results");
+    const operators = data.projects.filter(p => p.trajectory?.operator);
+    panel.hidden = !operators.length || Boolean(state.project && !operators.some(p => p.id === state.project));
+    if (panel.hidden) return;
+    panel.innerHTML = operators.map(project => {
+      const {operator, tracks} = project.trajectory;
+      const metric = tracks[0].metric;
+      const row = data.iterations.find(r => r.project === project.id && r.id === operator.result_id);
+      if (!row) return "";
+      const meta = data.metrics[metric];
+      return `<a href="?project=${encodeURIComponent(project.id)}" aria-current="${project.id===state.project?"page":"false"}">
+        <span>${esc(operator.name)} <small>GPU ${esc(operator.gpu)}</small></span>
+        <small>${esc(experimentName(operator))}</small>
+        <strong>${metricNumber(row.metrics[metric],metric)} <small>${esc(meta.unit)} ${meta.direction==="higher"?"↑":"↓"}</small></strong>
+        <small>保留 ${esc(operator.candidate)} · 目标 ${esc(operator.target)}</small>
+      </a>`;
+    }).join("");
+  }
+  function roundMetric(row) {
+    const operator = data.projects.find(p => p.id === row.project)?.trajectory?.operator;
+    const keys = operator ? ["roofline_geomean_percent","output_tok_s_per_gpu","latency_ms","achieved_tflops","relative_speedup","throughput_tok_s"] : ["throughput_tok_s"];
+    const key = keys.find(k => Number.isFinite(row.metrics?.[k]));
+    return key ? `${metricNumber(row.metrics[key],key)} <small>${esc(data.metrics[key].unit)}</small>` : "—";
+  }
   function render() {
     if (state.project && !data.projects.some(p=>p.id===state.project)) state.project="";
-    options($("project-filter"),[["","全部项目"],...data.projects.map(p=>[p.id,p.title])],state.project);
+    options($("project-filter"),[["","全部项目"],...data.projects.map(p=>[p.id,[p.title,experimentName(p.trajectory?.operator)].filter(Boolean).join(" · ")])],state.project);
     $("search").value=state.search;
     document.querySelectorAll(".nav").forEach(button=>{button.classList.toggle("active",button.dataset.view===state.view);button.setAttribute("aria-current",button.dataset.view===state.view?"page":"false");});
     const [title,description]=headings[state.view];
@@ -72,7 +125,7 @@
     $("warnings").hidden=!data.warnings.length;
     $("warnings").textContent=data.warnings.length ? `数据提示（${data.warnings.length}）：${data.warnings.join("；")}` : "";
     options($("status-filter"),[["","全部状态"],...Object.entries(labels).filter(([key])=>data.iterations.some(r=>r.status===key))],state.status);
-    renderHardware(); renderChart(); renderRounds(rows); renderKnowledge(ks); renderChanges(cs); persist();
+    renderHardware(); renderOperators(); renderChart(); renderRounds(rows); renderKnowledge(ks); renderChanges(cs); persist();
   }
   function renderHardware() {
     const reports=(data.hardware||[]).filter(r=>(!state.project||r.project===state.project)&&searchable(r));
@@ -113,6 +166,17 @@
       if (project.trajectory) {
         const byId=new Map(owned.map(row=>[row.id,row]));
         let {stages, tracks:projectTracks} = project.trajectory;
+        const operator = project.trajectory.operator;
+        if (operator?.focus_ids && state.project) {
+          const filter=$("chart-track-filter");
+          filter.hidden=false;
+          chartTrack=options(filter,[["all","完整轨迹"],["focus","原主线"]],chartTrack);
+          if (chartTrack==="focus") {
+            const selected=projectTracks[0].points.map((p,i)=>p && operator.focus_ids.includes(p.id)?i:-1).filter(i=>i>=0);
+            stages=selected.map(i=>stages[i]);
+            projectTracks=projectTracks.map(track=>({...track,points:selected.map(i=>track.points[i])}));
+          }
+        }
         const groups = Map.groupBy(projectTracks, track=>track.comparison_key || "");
         if (state.project && groups.size > 2) {
           const lastStage = group=>Math.max(...group.map(track=>track.points.findLastIndex(Boolean)));
@@ -124,7 +188,7 @@
         }
         projectTracks.forEach(track=>tracks.push({
           metric:track.metric, description:state.project?track.description:`${project.title} · ${track.description}`,
-          stages, showStages:true,
+          stages, showStages:true, fullHistory:Boolean(operator?.focus_ids && (!state.project || chartTrack!=="focus")),
           series:track.points.map(point=>point ? {...byId.get(point.id),chartLabel:point.label,chartOperation:point.operation||""}:null),
         }));
         continue;
@@ -155,7 +219,9 @@
     const chart = $("chart"), zoom = $("chart-zoom"), hint = $("chart-scroll-hint");
     chartWidth = chart.clientWidth;
     const trace=chartSeries();
-    $("chart-description").textContent=trace?.description||"";
+    const trajectory=data.projects.find(p=>p.id===state.project)?.trajectory;
+    renderAttempts(trajectory);
+    $("chart-description").textContent= [trace?.description,experimentName(trajectory?.operator)].filter(Boolean).join(" · ");
     zoom.hidden = !trace;
     if (!trace) {
       chartScope = "";
@@ -165,7 +231,7 @@
       return;
     }
     let {tracks,stages,note}=trace;
-    if (!$("chart-track-filter").hidden) {
+    if (!$("chart-track-filter").hidden && !trajectory?.operator) {
       const first = Math.min(...tracks.map(track=>track.series.findIndex(Boolean)));
       const end = Math.max(...tracks.map(track=>track.series.findLastIndex(Boolean)))+1;
       tracks = tracks.map(track=>({...track, stages:track.stages.slice(first,end), series:track.series.slice(first,end)}));
@@ -176,7 +242,7 @@
     const showLatest = scope !== chartScope ? Boolean(state.project) : previousOverflow - previousOffset < 4;
     chartScope = scope;
     const longest = Math.max(...tracks.map(track=>track.series.length));
-    const W = Math.max(360, Math.ceil(chartWidth * (chartZoom ? 1.4 : 1)), 145 + (longest-1) * (chartZoom ? 78 : 32));
+    const W = Math.max(360, Math.ceil(chartWidth * (chartZoom ? 1.4 : 1)), 145 + (longest-1) * (chartZoom ? 78 : tracks[0].fullHistory ? 15 : 32));
     const H = 335;
     const panels=tracks.map((track,index)=>renderTrack(track,track.stages||stages,track.showStages??(index===tracks.length-1),W,H));
     chart.innerHTML=`<svg width="${W}" height="${H*tracks.length}" viewBox="0 0 ${W} ${H*tracks.length}" role="group" aria-label="优化轨迹">${panels.map((panel,index)=>`<g class="chart-track" transform="translate(0 ${H*index})">${panel}</g>`).join("")}</svg>`;
@@ -205,7 +271,7 @@
       }
     }
   }
-  function renderTrack({series,metric,description},stages,showStages,W,H) {
+  function renderTrack({series,metric,description,fullHistory},stages,showStages,W,H) {
     const values=series.map(row=>row?.metrics?.[metric]).filter(Number.isFinite);
     let low=Math.min(...values),high=Math.max(...values),pad=(high-low)*.25 || Math.abs(high)*.1 || 1;
     low=Math.max(0,low-pad);
@@ -218,9 +284,16 @@
       svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="chart-gridline" stroke-dasharray="3 5"/>`;
       ticks+=`<text class="chart-label" x="${L-13}" y="${yy+5}" text-anchor="end">${esc(num(v))}</text>`;
     }
-    let segment=[];const segments=[];
-    series.forEach((row,i)=>{if(Number.isFinite(row?.metrics?.[metric]))segment.push(`${x(i)},${y(row.metrics[metric])}`);else{if(segment.length)segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);
-    segments.forEach(points=>{svg+=`<polyline points="${points.join(" ")}" fill="none" class="chart-line" stroke-width="2"/>`;});
+    let previous=-1;
+    series.forEach((row,i)=>{
+      if(!Number.isFinite(row?.metrics?.[metric])) return;
+      if(previous>=0) {
+        const before=series[previous], gap=i>previous+1;
+        const connect=fullHistory ? row.comparison_key && row.comparison_key===before.comparison_key : !gap;
+        if(connect) svg+=`<polyline points="${x(previous)},${y(before.metrics[metric])} ${x(i)},${y(row.metrics[metric])}" fill="none" class="chart-line" stroke-width="2" ${gap?'stroke-dasharray="5 5"':""}/>`;
+      }
+      previous=i;
+    });
     const last = series.length-1;
     const labelEvery = Math.max(1, Math.ceil(72 * last/w));
     const firstPoint = series.findIndex(row=>Number.isFinite(row?.metrics?.[metric]));
@@ -248,7 +321,15 @@
     const scenarios=new Map();
     data.iterations.filter(row=>!state.project||row.project===state.project).forEach(row=>scenarios.set(scenarioKey(row),`${state.project?"":projectTitle(row.project)+" · "}${scenarioLabel(row)}`));
     state.scene=options($("scenario-filter"),[["","全部场景"],...scenarios],state.scene);
-    const visible=filteredRounds(rows).sort((a,b)=>(Date.parse(b.recorded_at)||0)-(Date.parse(a.recorded_at)||0));
+    const operator = data.projects.find(p => p.id === state.project)?.trajectory?.operator;
+    const visible=filteredRounds(rows).sort((a,b)=>{
+      if (operator) {
+        const candidate = row => Number(row.candidate_label?.match(/\d+/)?.[0] ?? row.round);
+        const order = candidate(b) - candidate(a);
+        if (order) return order;
+      }
+      return (Date.parse(b.recorded_at)||0)-(Date.parse(a.recorded_at)||0);
+    });
     state.pageSize=[10,20,50].includes(Number(state.pageSize))?Number(state.pageSize):10;
     const pages=Math.max(1,Math.ceil(visible.length/state.pageSize));
     state.page=Math.max(1,Math.min(pages,Number.isInteger(state.page)?state.page:1));
@@ -259,7 +340,7 @@
     $("page-number").textContent=`第 ${state.page} / ${pages} 页`;
     $("page-summary").textContent=visible.length?`共 ${visible.length} 条 · 显示 ${offset+1}–${offset+pageRows.length} 条`:"共 0 条";
     $("round-count").textContent=`${visible.length} RECORDS`; $("round-empty").hidden=visible.length>0;
-    $("rounds-body").innerHTML=pageRows.map(row=>`<tr><td><span class="round-code">${esc(String(row.round).startsWith("Baseline")?"BASELINE":"R"+row.round)}</span><span class="cell-sub">${esc(scenarioLabel(row))}${!state.project?" · "+esc(projectTitle(row.project)):""}</span>${row.recorded_at?`<time class="cell-sub" datetime="${esc(row.recorded_at)}">${esc(date(row.recorded_at))}</time>`:""}</td><td><span class="change-title">${esc(row.title)}</span><span class="explanation">${esc(row.summary||row.hypothesis||"尚未记录优化意图")}</span></td><td><span class="metric-value">${num(row.metrics?.throughput_tok_s)}</span></td><td>${pill(row.status)}<span class="cell-sub">${esc(row.source_status||"")}</span></td><td><span class="link-count">${row.knowledge_refs?.length||0} 经验 · ${row.change_refs?.length||0} 变更</span></td><td><button class="text-button" data-round="${esc(row.uid)}">审阅 ↗</button></td></tr>`).join("");
+    $("rounds-body").innerHTML=pageRows.map(row=>`<tr><td><span class="round-code">${esc(row.candidate_label || (String(row.round).startsWith("Baseline")?"BASELINE":"R"+row.round))}</span><span class="cell-sub">${esc(scenarioLabel(row))}${!state.project?" · "+esc(projectTitle(row.project)):""}</span>${row.recorded_at?`<time class="cell-sub" datetime="${esc(row.recorded_at)}">${esc(date(row.recorded_at))}</time>`:""}</td><td><span class="change-title">${esc(row.title)}</span><span class="explanation">${esc(row.summary||row.hypothesis||"尚未记录优化意图")}</span></td><td><span class="metric-value">${roundMetric(row)}</span></td><td>${pill(row.status)}<span class="cell-sub">${esc(row.source_status||"")}</span></td><td><span class="link-count">${row.knowledge_refs?.length||0} 经验 · ${row.change_refs?.length||0} 变更</span></td><td><button class="text-button" data-round="${esc(row.uid)}">审阅 ↗</button></td></tr>`).join("");
   }
   function renderBenchmarks() {
     const range = values => (Array.isArray(values) ? values : [values]).map(num).join(" / ");
@@ -326,7 +407,7 @@
   const filteredChanges = items => items.filter(item=>(!state.evolutionOwner||evolutionOwner(item)===state.evolutionOwner)&&(!state.evolutionFramework||frameworkLabels(item).includes(state.evolutionFramework)));
   function renderChanges(items) {
     const projects=data.projects.filter(p=>!state.project||p.id===state.project);
-    const owners=[["__global__","公共改进 / 来源未登记"],...projects.map(p=>[p.id,p.title])];
+    const owners=[["__global__","公共改进 / 来源未登记"],...projects.map(p=>[p.id,[p.title,experimentName(p.trajectory?.operator)].filter(Boolean).join(" · ")])];
     state.evolutionOwner=options($("evolution-owner-filter"),[["","全部项目与公共改进"],...owners],state.evolutionOwner);
     const frameworks=[...new Set(items.flatMap(frameworkLabels))];
     state.evolutionFramework=options($("evolution-framework-filter"),[["","全部框架"],...frameworks.map(x=>[x,x])],state.evolutionFramework);
@@ -356,7 +437,7 @@
     const row=data.iterations.find(item=>item.uid===uid);if(!row)return;
     const baseline=data.iterations.find(item=>item.project===row.project&&item.id===row.baseline_id);
     const comparable=baseline&&baseline.status==="baseline"&&row.comparison_key&&baseline.comparison_key===row.comparison_key&&baseline.workload===row.workload;
-    const metrics=Object.entries(data.metrics).map(([key,meta])=>{
+    const metrics=Object.entries(data.metrics).filter(([key])=>Number.isFinite(row.metrics?.[key])).map(([key,meta])=>{
       let difference="";const value=row.metrics?.[key],base=baseline?.metrics?.[key];
       if(comparable&&typeof value==="number"&&typeof base==="number") {
         const accuracy=key==="accuracy_pct";
@@ -459,6 +540,15 @@
   $("close-dialog").onclick=()=>$("detail-dialog").close();
   $("detail-dialog").addEventListener("click",event=>{if(event.target===$("detail-dialog")){const rect=event.target.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)event.target.close();}});
   [["project-filter","project"],["status-filter","status"],["knowledge-filter","category"],["scenario-filter","scene"],["evolution-owner-filter","evolutionOwner"],["evolution-framework-filter","evolutionFramework"],["chart-group-filter","chartGroup"],["chart-metric-filter","chartMetric"]].forEach(([id,key])=>$(id).addEventListener("change",()=>{state[key]=$(id).value;state.page=1;if(key==="project"){state.scene="";state.chartGroup="";state.evolutionOwner="";state.evolutionFramework="";}render();}));
+  $("operator-results").addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const url = new URL(link.href);
+    Object.assign(state, {project:url.searchParams.get("project"), scene:"", chartGroup:"", search:"", status:"", page:1});
+    history.replaceState(null, "", url);
+    render();
+  });
   $("search").addEventListener("input",()=>{state.search=$("search").value;state.page=1;render();$("search").focus();});
   $("page-prev").onclick=()=>{state.page--;render();};
   $("page-next").onclick=()=>{state.page++;render();};

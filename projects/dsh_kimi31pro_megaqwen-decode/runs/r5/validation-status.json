@@ -1,0 +1,25 @@
+{
+  "candidate": "r5-per-warp-shared-softmax-exp",
+  "parent": "r2-gqa-single-complete",
+  "original_check": "PASS on exact f338d326e8f9bb08cc5a291a33aad1630503683570d568746eba5a6461759261 corrected CU",
+  "fix": "Wrong old_weight at a new maximum restored to FP16-free exact FP32 expf(m_old - m_new); no cache/output reuse",
+  "original_fourshape_in_run": {
+    "ctx_2048_tok_s": 2285.147,
+    "ctx_8192_tok_s": 1963.308,
+    "ctx_32768_tok_s": 1594.235,
+    "ctx_131072_tok_s": 523.336,
+    "peak_fraction": 0.0278,
+    "result": "OK"
+  },
+  "parent_R2_in_run": {
+    "ctx_2048_tok_s": 2549.705,
+    "ctx_8192_tok_s": 2215.651,
+    "ctx_32768_tok_s": 1641.226,
+    "ctx_131072_tok_s": 541.631,
+    "peak_fraction": 0.0299
+  },
+  "classification": "MAT CORRECT, PERFORMANCE NOT PROMOTED",
+  "reason": "Every original shape is lower than direct R2 under the original protocol. Extra lane broadcasts or alternated dependency after single-lane exponent evaluation do not make this version a proven speedup regardless of exp call count.",
+  "not_leaderboard_or_final_acceptance": true,
+  "no_other_model_trace_used": true
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "r20-selective-cutlass-r12-fallback-0850",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 29,
+  "recorded_at": "2026-12-11T22:05:00+08:00",
+  "title": "R20 限定低T的有效CUTLASS路径，经全套原检PASS取得原生全局8.50%",
+  "summary": "依据真实kernel/CPU profile，R19在T512上替换per-expert `.item<T>()` host元数据解码为CPU data_ptr直读，并保留已有CUTLASS exact-M grouped GEMM；它以完整forward在两中等shape显示明显不同趋势。R20据此仅对16<T<=512采用该路径，T<=16沿用R12四warp weighted-down，T1000和大T退回原来有效的R12分组BMM。既无额外权重子集复制，也无按caller/input pointer/timing阶段选择或缓存输出。完整原 `check.py PASS` 后，原六形状 benchmark peak_fraction=0.0850，RESULT: OK。",
+  "workload": "GPU6上的原版GLM-5.3 Fused MoE 六形状真实数值检查（3 seed×数值压力）与全六形状原生计分：每形状10 warmup、15个CUDA-event median，每次trial前原timing函数刷新128MiB L2。R12/R20开发对照再以双方SM/MEM两端一致为准，拒绝并保留异频采样。所有routed experts、top-k与shared expert都按当前BF16输入和原始参数表计算，scatter在FP32累加。wrapper SHA=ac766dd47f55417010d828a7d2daec6dfaeea39aa02756d125fa40f9a183a63b，sidecar CUDA SHA=6a84027b2e1460aa85d47739e929222c990b7af9133487108aa789d58cec303f。",
+  "status": "confirmed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r12-full-native-warp-down-0846",
+  "metrics": {
+    "roofline_geomean_percent": 8.5,
+    "latency_ms": 9.392224,
+    "relative_speedup": 1.004728,
+    "achieved_tflops": null
+  },
+  "decision": "R20为当前新的完整native最佳，R12的8.46%保留为历史有效基线。原生全局8.50%是真实完整分数，而不是只快T512且把单点能量外推为整体冠军。它仍没有超过公开首位11.30%，无以本次小幅提升宣称任务完结。下一步沿已验收R20继续针对主BMM和大/中形状资源路径实测优化。",
+  "limitations": "latency_ms此处为T512的原生中位时间，T1000同配对的median约10.047200ms、R12约10.049184ms，接近中性；不把不同shape的值混入同一延迟字段。单pair的NVML两端一致不等价于锁频，不能将自然动态频率视作人为fixed clock。独立全六形状benchmark没有与前一次R12独立run在所有shape上形成完全同频配对，且其中的自然DVFS/cache改动不任意挑选。全检通过并不保证超过榜首。目标公开11.30%仍待完成。",
+  "stages": [
+    {
+      "name": "R19 C++ host scalardata_ptr修正和两端同频区分 T512正向/T1000负向",
+      "status": "observed"
+    },
+    {
+      "name": "R20保留正负方向有意义的低T分支及其余R12路径",
+      "status": "confirmed"
+    },
+    {
+      "name": "原版完整数值检查PASS",
+      "status": "confirmed"
+    },
+    {
+      "name": "原版全六形状原生roofline几何均值8.50%",
+      "status": "confirmed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r20/check-pass.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r20/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r20/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r20/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r20/diagnosis-before.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r20/diagnosis-after.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/R20-valid-result.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r20/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r20/r20_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md",
+    "knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "以实际CUTLASS/CUDA kernel、cuBLAS BMM阶段、CPU profile与寄存器/tile形状理解，而不是因模板称为tensor core、WMMA或exact-M就推断整体更快；R11两主kernel约8.666ms，CPU per-scalar .item调用成为明确子目标的依据之一。"
+    },
+    {
+      "ref": "knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md",
+      "usage": "采用隔离阶段profile与clean time_fn分开的观察方式，区分R12 metadata+pack、grouped GEMM/down、shared/scatter与完整forward；不把profiler CPU总窗直接当原benchmark性能。仅使用方法提炼，未称复现作者软件/工具吞吐。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "中T主要时间确实位于每expert矩阵核心；较小M不是单独的利润。部分范围内可以使用CUTLASS减少padding和host scalar处理，而其它形状需要与cuBLAS路径选择。R20的四形状差分和组基线采样已证实这一选择性策略的部分正当性；更加后的表现只能由原全局计分确定，故下一优化应从这条确认过的R20出发。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-geomean-v2",
+    "dashboard-idempotent-record-v1"
+  ],
+  "candidate_label": "R20",
+  "scene_label": "主轨迹"
+}

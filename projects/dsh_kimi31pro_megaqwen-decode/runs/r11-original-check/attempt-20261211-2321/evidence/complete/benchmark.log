@@ -1,0 +1,27 @@
+MAIN_BENCHMARK_COMMAND=cd /mnt/work/benchmarks/cuda/problems-rtxpro6000/03_megaqwen_decode && python -u benchmark.py
+BENCHMARK_START=2026-12-11T15:26:46+00:00
+CONTAINER_HOSTNAME=45cae6d2b984
+TORCH_EXTENSIONS_DIR=/cache/torch
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, 757 MHz, 12481 MHz, 44.64 W
+30e9826cd2a2f1d822ddbc2e29a67be76a552fb1adc8b3bcefe4a69fe44fd865  solution.py
+fd799950d2664abdee824af6724b56132c4a5443180304e032352c59be5943c5  naive_kernels.cu
+52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  check.py
+9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  reference.py
+ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  shapes.py
+bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  problem.yaml
+77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  benchmark.py
+ninja: Entering directory `/cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1'
+ninja: no work to do.
+BUILD_REUSE_NINJA_RC=0
+1e3e30bb6a4195ac6f11d2f231b8adf33176a775db6c372228fb5c7228285586  /cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/cuda.cuda.o
+13db349eb84eef8fdac63be01c82eb15e42eef0f439d8bccc155e2d07c12f8d0  /cache/torch/rsi_mqa_r15_dualq_halfwarp_attention_v1/rsi_mqa_r15_dualq_halfwarp_attention_v1.so
+ninja: no work to do.
+shape=0 variant=solution ctx_len=2048 decode_steps=64 tok_s=4265.222 decode_wall_s=0.0150 prefill_wall_s=0.7663 peak_fraction=0.0853
+shape=0 variant=eager_ref tok_s=277.099 decode_wall_s=0.0577
+shape=1 variant=solution ctx_len=8192 decode_steps=64 tok_s=2254.135 decode_wall_s=0.0284 prefill_wall_s=2.7185 peak_fraction=0.0451
+shape=2 variant=solution ctx_len=32768 decode_steps=32 tok_s=1669.141 decode_wall_s=0.0192 prefill_wall_s=15.0219 peak_fraction=0.0334
+shape=3 variant=solution ctx_len=131072 decode_steps=16 tok_s=544.765 decode_wall_s=0.0294 prefill_wall_s=125.9566 peak_fraction=0.0109
+peak_fraction: 0.0344
+RESULT: OK
+ORIGINAL_BENCHMARK_PYTHON_RC=0
+BENCHMARK_END=2026-12-11T15:43:58+00:00

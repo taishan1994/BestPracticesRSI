@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "r17-m8-native-0844-hot-bmm",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 27,
+  "recorded_at": "2026-12-11T20:51:44+08:00",
+  "title": "R17 中T M8候选完整原检PASS；原生8.44%未晋级且定位主BMM热点",
+  "summary": "从已通过原检的R12派生，仅在16<T<=1024时将全局active-expert M的粒度8对齐，其它shape保留R12。原始check.py完整PASS，再运行原benchmark六形状总分0.0844。T1000同频A/B曾有约0.5%-0.7%改善，但完整原生总分没有超过R12的0.0846。随后用真实R12输入和权重进行独立阶段计时，确信routed expert的两个BMM及down层面是中T主成本，不是metadata/shared。",
+  "workload": "GPU6原KernelBench六形状、原版3 seeds检查及15次CUDA event每形状中位数/10warmup/每trial128MiB L2 flush。同频A/B把双方起止NVML SM、MEM都相同的样本才接纳。原始源SHA=c5e96745861c4900c4c423953d6060fb0ec59500e26eddfb7950fbd4bf164210。",
+  "status": "confirmed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2272-12481-v1",
+  "baseline_id": "r12-full-native-warp-down-0846",
+  "metrics": {
+    "roofline_geomean_percent": 8.44,
+    "latency_ms": 9.972416,
+    "relative_speedup": 0.99763
+  },
+  "decision": "该候选保持为正确但未晋升：R12=8.46%仍为最佳valid全局score。它的完整数值链防止把局部M8小收益冒充全局收益，不把单元probe或局部时间加入全局最强轨迹。下一步针对已量化的expert BMM成本，在真正current weights/inputs上subject结构效率本身。",
+  "limitations": "部分开发对比来自deterministic frozen seed 2026与可再现同频时钟，不等于完整六项。global8.44与8.46的原生比较跨独立运行有frequency/缓存差，因此不以它们差0.02个百分点宣称所有shape一定更慢或更快。T=512的metadata/分科helper staged观察不能逐相加作为独立global分数。目标11.30%未达到。",
+  "stages": [
+    {
+      "name": "R12 小token四warp归约与最终验证",
+      "status": "confirmed"
+    },
+    {
+      "name": "R17 中T M8",
+      "status": "confirmed"
+    },
+    {
+      "name": "中T热区分段",
+      "status": "observed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r17/check-pass.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r17/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r17/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r17/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r17/phase-t512-R12.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r17/diagnosis-after.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r17/hot-bmm-t512.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md",
+      "usage": "使用隔离的R12 T=512 metadata/pack、grouped gate/down/scatter、shared、完整forward以及细分BMM阶段计时；不把各阶段开发探针的简单求和当完整得分，最终性能仍以无探针原始time_variant和完整六形状benchmark决策。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "globalM=48包含多余padding，既可能降低计算密度，也可能只为每 expert表读趋同权重而并不能允许直接用每 expert group M替换。由此应先减少或跨调真正physical weight和计算开销，不多复制完整权重表。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-geomean-v2",
+    "glm52-cuda-sidecar-manifest-v1"
+  ],
+  "candidate_label": "R17",
+  "scene_label": "其他测量与诊断"
+}

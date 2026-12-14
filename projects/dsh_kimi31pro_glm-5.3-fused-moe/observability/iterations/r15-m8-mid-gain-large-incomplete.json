@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "r15-m8-mid-gain-large-incomplete",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 9,
+  "recorded_at": "2026-12-11T19:00:00+08:00",
+  "title": "R15 M8桶：中T有一致小幅收益；高T必须保留待决而不是称全局提升",
+  "summary": "由已验收R12只将每expert M=max(count)向16的倍数补齐改为向8的倍数补齐。对应小token weighted-down仍沿用R12，原始CUDA与接口没改。T=1/7/129/512/1000/4096全部开发差分通过，最大误差0.03125。实际冷L2与原始time_fn比较显示中T有正使，但高T同频抽样不足。",
+  "workload": "GPU6 fixed UUID、未锁定频率，每个A/B起止四项 SM/MEM必须完全等值才接受。原始time_fn warmup10/repeat15/median并每轮 flush 128MiB L2。PairR15相对新R12，不用旧R7线外做提升。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r12-full-native-warp-down-0846",
+  "metrics": {
+    "relative_speedup": 1.00894,
+    "latency_ms": 9.556768,
+    "achieved_tflops": null,
+    "roofline_geomean_percent": null
+  },
+  "decision": "R15仅可作为中T积极向上的后续候选，尚不能取代R12的全局成绩8.46%，亦不视为完整原版验证。其T=512三次约9.557ms (相对R12~9.640ms、约0.87%-0.97%快)，T=1000约9.89ms（R12~9.975ms，约0.8%-0.9%快）。大T再采样T4096与T8192均20/20拒绝，严格保留为无法形成的配对，不进行“持平”或“加速”推断。",
+  "limitations": "大shape按相同同频门槛永远不够三对因此不能作端到端确认。T4096/8192筛查探针的8行削减确实发生在max-count前提下，但各档时刻不同的SM影响不能与符合规则A/B等同。尚未原check.py PASS；需另全量验证通过再决定要不要新score。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r15/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r15/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r15/bucket-4096.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r15/bucket-8192.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r15/solution.py"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "跟踪真实桶大小与SM变化，而不是用同一模板名或少量padding降低推想性能；对于大T的不一致SM，像拒绝样本明示，拒绝把不可比采样写成提速。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "若大T确能同时从更紧bucket获益，可将有效核验的R15送原版check与servicenative score；若收益只发生在中T而大T不满足比较规则，则保留R12而不伪整全体增益。",
+  "archived_change_ids": [
+    "glm52-cuda-sidecar-manifest-v1",
+    "glm52-dashboard-operator-geomean-v2"
+  ],
+  "candidate_label": "R15",
+  "scene_label": "其他测量与诊断"
+}

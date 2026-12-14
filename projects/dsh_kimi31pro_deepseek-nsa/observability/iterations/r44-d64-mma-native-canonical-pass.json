@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "r44-d64-mma-native-canonical-pass",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 44,
+  "recorded_at": "2026-12-12T06:20:25.972725+00:00",
+  "title": "R44 D64 WMMA specialization + full-D D128 scalar fallback; verified native and canonical",
+  "summary": "Clone confirmed R43 exactly, use if constexpr(D==64) for Qdup initialization and full‑D M16N16K16 matrix groups over physical 64‑token selected block. For every selected physical key full embedding point completes before same private q m/denom and individually normalized V-D weighted accumulations. The duplicate‑query B matrix uses corrected col‑major stride16 with copies of only the same local q, A uses actual selected key rows D stride; all D‑chunk accumulations precede scoring, no joining other keys or other V channel. D128 retains R37 aligned-packed scalar full‑D per entity before private q online max and d dividers. selected/local union, top8 importance/block-index tie ordering, true causal tail means/end clipping and overlap counted once remain unchanged, no future tokens. Existing full64-branch enabled only selected and full end‑first ==64, no ornaments for fake padding hypothetical future. This is a real dim‑dimension‑case execution change to avoid D128 from full‑mma regressions, not joint global mean/shared-incomplete-D normalization. Public 5 reference cases all before timing with R4_SMOKE_PASS zero invalid. Final actual measured full‑six mean geomead 1.3010716659399824 ms versus parentR43 1.3023643852607063 (first) and1.3165879396669775(last). Parent arithmetic1.309476162463842ms, relative ratio1.0064596722408736 (~0.6418%). Real full canonical native `check.py` PASS on whole six graded shapes with framework=cuda_wmma evidence=global_kernel,wmma, process_exit0 and exact child SHA. Public backup old original=182fba58009c9a restorer confirmed by digest, not mere traceback label.",
+  "workload": "Physical GPU7 only RTXPRO6000 Blackwell SM120 UUID41827f44. `original/benchmark.py` unchanged original hash 7d1b3d5a... on six complete original public shape configurations. Standard public seed2026, 10 warmups, 15 CUDA events each shape median (15 timed trials), each timed invocation cold L2 flush by128MiB. CPU exp(mean(log6 median ms)) measured entire forward phases mean/select/attention not fractional stage estimate. Immutable batch opensC? no open when compile kernel. Parent-first, child only 97e7ed new byte, parent repeat source correctly via scorer identity. Power/SM/temperature actual clock rows read from wrapper each independent PNG(bar) as selected by NVML, selected high‑clock medianSM2310MHz. Parent power121.1, child116.5, parent-repeat120.15W (raw consumed stock NGC power mode variable; no modifications and never predict some trial always lockedboost). Public canonical original question-root consumes matching frozen and caller‑installed public slot byte identity with sha check. After evaluate checksum restore original old source ordinary history digest182fba58009c9a70a1be87eeefe4e371eb32bbbb1848fbc9f8ff2354de4f5e2f verified. No other models trace / extra GPU tricks.",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r43-mma-keybatch-native-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.3010716659399824,
+    "relative_speedup": 1.0064596722408736
+  },
+  "decision": "Promote R44 as next legal parent on matched whole‑six net benefit. Relative control fast core-child 1.3010716659399824 ms (child vs both neighbors): parent control 1.309476162463842 =>1.0064596722408736x (0.641821269055%). Dimension specialization reduces full-count whole-module runtime without violating every selected physical j D complete before current-query private max/zipper gating V‑D independent normalized multiplier. Real original canonical all shapes emits cuda_wmma/global_kernel,wmma, PASS exit0; copy/signature child=actual public plugin datab same SHA 97e7ed as original frozen scorer. Entire graded pipeline actually ran, not mere fallback small-case; original public old SHA `182fba58009c9a...` restored live verification. Own chronology pointer does not derive strength from previous failed memory‑union packing ones, no global first claim. Strict target <0.072ms NOT met; continue dedicated R44 parent-op work, preserving current true baseline and whole-six median metrics.",
+  "limitations": "Measured gain is small, with meaningful observed temporal SM/power variation and other D128 baseline variability: preserve parent-first, child, parent-last whole‑six event traces instead of relying old faster parents. D128 regressed under whole‑tensor path (~3.44ms vs near ~3.20ms parent) hence only use tensor D64; actual D128 path preserves exactly packed complete D with original private q m/denom + per-channel normalizing accumulators and does not shorten embedding. R4 reference maxerr ranges match exactlypublic common tolerance but not independently enough to imply full canonical, formal canonical check was performed and is the evidence separately. Early reversed proof typo original digest C versus F blocked before any public backup/new copy or checker, then correct guard launched successful actual check (no CUDA compile or tested method FAIL). High‑clock sample median bilingual2310 MHz not pretended same every trial under default clock policy. No submission/leader claimed first. External strict full six native median geomean total below 0.072 ms is still unmet, important limitation;goal remains active. D128 full‑D field communication scalar: no union producing wrong key partial D or private row‑shared max/denom at variance from original. No other model trace or benchmark tolerance manipulations anywhere.",
+  "stages": [
+    {
+      "name": "Clone validated R43 source and guard WMMA to D64; preserve full‑D D128 fallback",
+      "status": "completed"
+    },
+    {
+      "name": "Compile and original public five differentials, zero invalid R4_SMOKE_PASS matching exact new bytes",
+      "status": "completed"
+    },
+    {
+      "name": "Run full original fixed-six parent/child/parent native timing with source digest checks and observed clocks",
+      "status": "completed"
+    },
+    {
+      "name": "Recompute six median geometric mean 1.3010716659399824 child and control comparison",
+      "status": "completed"
+    },
+    {
+      "name": "Actual root guard package-root/hashes/equality tests: 5 passed in final check",
+      "status": "completed"
+    },
+    {
+      "name": "Register matching R44 temporary public hash 97e7ed and run original problem-directory canonical pass",
+      "status": "completed"
+    },
+    {
+      "name": "Restore old public solution verified (hash 182fba58) and retain child frozen copy matching evaluator",
+      "status": "completed"
+    },
+    {
+      "name": "Register operative document that global below 0.072ms objective remains far unmet",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r44-d64-mma/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/canonical-check/check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/canonical-check/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/canonical-check/expected-candidate.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/canonical-check/temporary-canonical-slot.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/canonical-check/public-before-check.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/canonical-check/public-restored.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/canonical-check/source-bindings.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/canonical-check/cuda_language.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/cpu-guard-tests.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/source-identity-tests.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentfirst/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentfirst/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentfirst/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentfirst/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentfirst/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44child/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentlast/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentlast/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentlast/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentlast/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r44/evidence/r44parentlast/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "D64 WMMA and D128 direct-packed scalar specializations separately may better utilize friendly full-D scalar reduction requirements if D‑dependent matrix-copy/setup overhead dissolves overall payoff. Each actual selected entity remains individually full D before independent output V‑dim normalization with *private* q m/denom. Never confuse tensor grouping or copied-query columns with other source‑row embedding scores or greater‑row‑wide partial‑D union as valid for each selected physical key individual full‑D obligation. This preserved selection/top importance/block id and strict causal local‑tail counts bit semantic while correcting mismatch found by Qdup indexing inspection. Two adjacent exact‑ID parents frame known real geometric latency; full canonical is mandatory because narrower differential probes are insufficient. No final global low threshold reached.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "主轨迹",
+  "candidate_label": "R44"
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "r28-exact-t1024-not-promoted",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 45,
+  "recorded_at": "2026-12-13T11:18:03+08:00",
+  "title": "R28 exact-count上限512→1024：准备序列差分通过但T1000同频回退，不晋级",
+  "summary": "在R27同一CUTLASS N256 helper上，仅将exact-count grouped范围及是否需要BMM准备的功能边界同步从T≤512/T>512改为T≤1024/T>1024，使T1000/T1024首次forward不先做旧转置准备，T>1024首次BMM前仍准备当前实际权重；load_state_dict仍令_ready=False。六个顺序状态切换bad=0,max=.03125且SEQUENCE_DIFFERENTIAL_PASS，但三组T1000 R27/R28接受配对R28慢约1.04%–1.17%，所以修复准备路径不是性能提升。",
+  "workload": "GLM Fused MoE GPU6，R27为A、R28为B，同一原始state SHA=20ce20fe56de9b308d12b647e5bc3108ef34061b88981a2632aa12e6cc83c9a2；time_fn 10 warmup、15 CUDA-event median、128MiB L2 flush。R28 wrapper SHA=be0a9fbc433a5349f4e0e1b673a95e901e6d6623035794f46050e1bb202c6e76；helper与R27相同，SHA=1f781689c6873ec4f7dd1d8d941b5c4ac6b3674c766140b22133e716051f1e29。T1000三组A/B=10.12492847442627/10.23971176147461、10.138463973999023/10.24403190612793、10.13379192352295/10.252351760864258ms；双方每臂首末SM/MEM均2272/12481MHz。reject attempt0的A before=[2280,12481]、after=[2272,12481]，A=10.160544395446777/B=10.257535934448242ms，原样保留不计入有效配对。sequence依次T1000(False)、T1024(False)、T4096(True)、T1000(True)，重新load state后T1000(False)、T4096(True)，均bad0/max.03125。",
+  "status": "not_promoted",
+  "comparison_key": "kb-cuda-glm52-gpu6-paired-2272-12481-v1",
+  "baseline_id": "r27-cutlass-n256-native-0847",
+  "metrics": {
+    "roofline_geomean_percent": null,
+    "latency_ms": 10.244031906,
+    "relative_speedup": 0.989238614,
+    "achieved_tflops": null
+  },
+  "decision": "R28的准备边界已修复，不再把最终状态写成OOM限制；最终负面依据是T1000完整forward接受样本的实测回退，中位10.13379192352295→10.24403190612793ms，A/B=.9892386138958592、候选约慢1.0878%。不进入best-point，不继承R27=8.47%或R23=8.53%的独立原生结果，也没有自己的全检/原生六shape成绩。R23仍为当前最佳。",
+  "limitations": "证据仅包含开发T1/129/512的旧路径差分、初始T1000准备OOM历史、最终六步sequence以及T1000三组matched-clock配对，没有R28自身完整原check.py和原生六score；latency_ms为R28 T1000接受样本的中位，relative_speedup为R27/R28逐臂中位数之比。三组接受的时钟一致样本是自然档匹配而非锁频。旧runs/r28/diff.log代表初始错误阈值的T1000申请8GiB OOM，被最终sequence修复证据分开保留，不能误写成最终candidate仍不可运行。已有T1000容量统计BMM 16384/真实8000=2.048、ceil(Mi/32)rows 11840/真实8000=1.48，只是载荷估计，不能当作FLOPS、DRAM流量或时延比例证明。",
+  "stages": [
+    {
+      "name": "保留R27 helper，将准备及grouped分派的功能阈值同步512→1024",
+      "status": "completed"
+    },
+    {
+      "name": "首次exact T1000/T1024不经BMM准备、大T准备及load state序列均bad0/.03125",
+      "status": "observed"
+    },
+    {
+      "name": "T1000三组接受配对R28回退，保留1个时钟不匹配样本",
+      "status": "observed"
+    },
+    {
+      "name": "性能未改善，不晋级，不生成R28原生全场成绩",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r28/sequence.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r28/paired-t1000.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r28/paired-t1000.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r28/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/tools/verify_r28_sequence.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/tools/analyze_route_padding.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r28-exact-range-not-promoted.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r28/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r28/r28_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若T1000旧BMM路径的行padding代价显著，则exact-count grouped覆盖到1024可能减少该部分无效行，但不得跳过实际权重准备或owner/scatter。matched-clock完整forward若不支持，就不能把容量差异记作提升；重新载入state也必须强制重新准备而不是跨状态复用旧权重。",
+  "candidate_label": "R28",
+  "scene_label": "其他测量与诊断"
+}

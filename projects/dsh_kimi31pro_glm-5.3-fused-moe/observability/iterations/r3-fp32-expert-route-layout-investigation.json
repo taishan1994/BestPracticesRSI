@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "r3-fp32-expert-route-layout-investigation",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 3,
+  "recorded_at": "2026-12-11T12:47:00+08:00",
+  "title": "FP32 全 expert 路径排除精度误解，并定位 pack 空块调查",
+  "summary": "R2 使用 FP32 accumulator 但 BF16 中间值；R3 将 expert gate/up、SwiGLU hidden 及 down GEMM 全部提升为 FP32。完整 T=1 在开发差分仍有约 1.15 偏差，否定单纯精度不足。实际逐 slot 探针发现除首个 block 外为零；正在以辅助 kernel 直接观察对应的 block/count/flat。原 check.py 的 CUDA 语言门已通过，随后因 39.62 GiB 额外申请触发 OOM，未产生有效全量数值 PASS。",
+  "workload": "开发诊断 T=1，E=256,topk=8,shared=1,H=4096,I=2048。参考为原版 reference；cache 都是 development-only。原 check.py 在 shape=0、seed=42 初始化后的首次 candidate forward 中止于 OOM。",
+  "status": "failed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "拒绝 R3 全权重 FP32 化为发布路径；不改容差、不宣称通过。BF16 GEMM 回退后先解决 pack 空块，之后完成全部形状的正确性门禁。",
+  "limitations": "独立 expert 公式与简化 scatter 均有成功迹象，但完整 forward 仍错；需以本机阶段张量对照而不是猜测闭合。原测试只有 CUDA 语言门禁通过，没有全 matrix 数值 PASS；还没有正式计分或领先证据。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r2-r3-debug-status.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/pack_observation.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/route_probe.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r3/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "对精度改动逐 stage 差分并保留负例，未首形状伏击不将 CUDA 语言通过当作完整正确性通过，避免用局部数学公式漏掉真实 pack 空块。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "pack 的实际 block/slot/count/flat 读值与预期不一致，导致除首块外空输入。辅助 pack probe 将逐块读取验证，再决定 block owner/offset 或调用接口的具体修复。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-metrics-v1"
+  ],
+  "candidate_label": "R3",
+  "scene_label": "检查与未完成尝试"
+}

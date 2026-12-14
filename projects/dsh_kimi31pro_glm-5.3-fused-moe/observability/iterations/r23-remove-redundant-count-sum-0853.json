@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "r23-remove-redundant-count-sum-0853",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 40,
+  "recorded_at": "2026-12-13T10:36:02+08:00",
+  "title": "R23 去除重复GPU counts总量求和：原检PASS且六形状原生8.53%",
+  "summary": "以独立原检PASS、原生全六形状8.52%的R22为父候选，仅删除grouped_routed前导重复的packed.size(0) == counts.sum().item<int64_t>()检查。仍把本轮active/counts复制到CPU，逐expert构造row_offsets并累加total_rows，随后保留TORCH_CHECK(total_rows == packed.size(0))。连续设备参数blob、当前BF16原始weights、两次真实Grouped GEMM、SwiGLU、shared expert及weighted FP32 scatter均不变。完整原版check.py在同一wrapper包上PASS，原生六形状peak_fraction=0.0853、RESULT: OK，成为当前有效最佳；不是把单形状或跨run最快值拼成的全局分数。",
+  "workload": "原版GLM-5.3 Fused MoE，GPU6 UUID映射；冻结check覆盖全部六shape、seed 42/123/456与数值压力。原始benchmark逐shape执行10 warmup、15次CUDA-event测量取中位，原timing内每trial刷新128MiB L2。R22→R23的T512开发A/B采用同一原state和time_fn，双方首末NVML SM/MEM相等才接受，另保留1个不匹配样本。wrapper SHA=ceab2f523103e5c536fd910edfa5911456ee158fa83b6ba9a2437ba5bc2aadd5；本地实际CUDA sidecar SHA=a8266c5393fc6272c76806b7501295aba1cd9d159aa5abc56540b70d311fdf71。",
+  "status": "confirmed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r22-contiguous-device-metadata-0852",
+  "metrics": {
+    "roofline_geomean_percent": 8.53,
+    "latency_ms": 9.2104,
+    "relative_speedup": 1.002204,
+    "achieved_tflops": null
+  },
+  "decision": "R23是完整原版check通过且有独立的原生六形状RESULT: OK支持的当前最佳8.53%；R22保留历史有效8.52%，不抹掉其独立证据。该差别只省掉已有CPU总量校验之前的重复GPU汇总/主机读取，不删除每expert计算、shared专家或FP32 scatter。后续R24–R26负向分支保留为各自轮次记录，不进入有效best轨迹。公开目标超过11.30%尚未实现，本记录不构成任务完成声明。",
+  "limitations": "latency_ms=9.210400是R23独立原生T512中位延迟，而非六形状平均值；relative_speedup=1.002204来自runs/r23/paired.json同频R22/R23 T512中位数9.209535598754883/9.189279556274414，不是全六形状加速比。独立原生R22/R23 run并非所有shape都形成同频配对，保留自然DVFS/cache差异，无锁频声明。四shape bad=0的开发差分不代替完整原检。NCU因ERR_NVGPUCTRPERM无SM/DRAM占用值，timeline远端日志因SSH认证失败未获读取，未将其duration或路径作为已核验证据。R23仍未超过11.30%。",
+  "stages": [
+    {
+      "name": "保留R22路径并审查当前counts总量约束与实际Grouped GEMM资源",
+      "status": "completed"
+    },
+    {
+      "name": "删除重复GPU counts.sum().item，保留CPU逐expert累加和total_rows==packed.size(0)",
+      "status": "confirmed"
+    },
+    {
+      "name": "T512三组时钟一致配对，中位9.209536→9.189280ms，保留1条拒绝样本",
+      "status": "observed"
+    },
+    {
+      "name": "同一包完整原版check.py PASS且原生六形状geomean8.53%、RESULT: OK",
+      "status": "confirmed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r23/check-pass.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r23/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r23/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r23/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r23/profile-swiglu-ncu.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/R23-valid-result.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/R23-kernel-timeline.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r23/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r23/r23_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若紧邻在counts总量校验之后已必然读取同一份当前counts并在CPU累计row_offsets，则前导GPU求和及.item同步不增加额外正确性保障，是可省的外围成本。若完整forward配对、完整原检或六形状原生结果任一不支持，就不能晋升。真正Grouped GEMM、权重读取与输出语义需原样执行，后续不得把这个小比例的外围收益外推为已达到11.30%。",
+  "candidate_label": "R23",
+  "scene_label": "主轨迹"
+}

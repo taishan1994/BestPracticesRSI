@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "r16-direct-node-partial-in-run",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 16,
+  "recorded_at": "2026-12-12T02:51:00+08:00",
+  "title": "R16直接使用CUDA Graph执行节点参数更新；短验零点误差，官方验证受GPU独占阻塞",
+  "summary": "保留R14各kernel数学及step prefill，仅在decode sequence使用稳定persistent previous/noise slots与typed graph-node args；每次replay先覆写actual hidden/noise，并替换caller K/V。单token在物理GPU5实测原始R14相同K/V及新分配K/V均零最大误差，correctness gate/performance均不把这个short proof当作原官方PASS。",
+  "workload": "MegaQwenDecode R16 graph-node update debug smoke；C1 prefill+单token graph replay，source hash=bdad8940/d9a602f0；物理GPU5 UUID matched；不是四shape/trial评分口径",
+  "status": "observed",
+  "superseded_by": "r16-original-pass-five-trials",
+  "superseded_note": "Historical checkpoint when full checker/metric were pending. Same-source current test subsequently completed with original check PASS, benchmark 0.0336 OK. Do not interpret this partial snapshot as latest result.",
+  "metrics": {
+    "latency_ms": null,
+    "throughput_tok_s": null
+  },
+  "decision": "保留direct cudaGraphExecKernelNodeSetParams以执行稳定节点参数更新，仅在图new allocation样本上error0.0。等待完成真实state mutation、原fullcheck与original benchmark；不晋级、不写优化曲线测点。",
+  "limitations": "完整原check.py未完成，四shape原benchmark完全未跑。多轮rootlock OWNER_BUSY来自同GPU其他任务；没有借用或读取它们的results，没有kill、换GPU、silent eager fallback或冠以checked。观测性不代替全shape比较，无final current score与CPU IDclock correction. Graph identity和serial execution按task要求，调用者可版本changed/weights updated invalidates.",
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-current/status.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r16-node-param-update-direct/fetched/runs-private__r16-node-param-update-compile-v1__direct-v11.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r16/solution.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r16/naive_kernels.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "scene_label": "检查与未完成尝试",
+  "candidate_label": "R16"
+}

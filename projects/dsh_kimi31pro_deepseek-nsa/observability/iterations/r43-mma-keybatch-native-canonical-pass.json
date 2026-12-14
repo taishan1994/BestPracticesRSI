@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "r43-mma-keybatch-native-canonical-pass",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 43,
+  "recorded_at": "2026-12-12T05:49:40.368147+00:00",
+  "title": "R43 BF16 tensor 16-key batches with exact complete D per chosen physical entity and original canonical PASS",
+  "summary": "Legacy parent is R37 correct bf162 packed-read memory and denominator-first valid source cb88. Candidate adds BF16 WMMA16key×16D batching only to selected physical full64-token block, plus strict full D fallback for all other blocks. Each A is16 permitted distinct actual keys with strideD; qdup properly packs 16 cols of same*private* query at each embedding chunk (stride16) to let every C row produce each selected key from own D product. Accumulation runs4or8 multiple D16 chunks per full D required score before *any* private max/denom/per-Vdim norm; *no* mixing partial D score belonging to someone else or coalescing output V channels. Scalar dtype transforms independently yield normalized Vi weighted same key score. Shared selector/block mean,first/local-only and end cap of actual causal token counts,top8 rank(importance,id),Selected∨last64 union overlap counts once remain byte-equivalent correct. Complete-block branch is allowed only selected & end-first==64 (genuinely all valid≤t), otherwise exact R37 full‑warp XOR per key rather than future padding or half-key mixing. Across first 16 actual keys at t64 we saw matrix solution exactly agrees CPU scalar all64D score and OUT_zeroerror; original standard public small reference suite S1/65/127/129D128/513 all invalid0 ends R4_SMOKE_PASS. Scored geo1.315427082994712, two R37 parents~1.3629+1.36226 median ~3.4606% benefit; canonical all-shape checker matched source with real raw wmma PASS, not CUDALANG alias/different parent pass. Child sha remains 978de088a936758f3517c16c874ed7b9929b26debda9b0ef23c7bfee7e581146.",
+  "workload": "Only physical GPU7 RTX PRO6000 SM120 UUID41827f... as task requires. Original complete fixed native six-shape forward (B,H,S,D) prod, original benchmark.py seed 2026,10 warmup,15 CUDA-event trials for each actual shape median each chain, every timed invocation preceded 128MiB L2 flush. Whole geometry based sum logs of real per-shape medians /6, never select part mean only. Runs R37 parentfirst/r43child/r37 parentlast all cohort exit 0 with matching hashes and independent SM/power/temperature. High‑clock selected NVML subsets were median2310/2317/2317 MHz, power127.195/117.45/121.03W respectively, raw ramp/idle numbers preserved not fixed all troil clock. Authentic check.py in original public problem root with backup-corresponding validated before/tmp public SHA=978de088a same as scorer: actual output cuda_language ok framework=cuda_wmma evidence global_kernel,wmma, PASS, process_exit0, then source public original recovered 182fba58 and rehashed successfully. No unknown other models/archived optimization traces employed, no global clock changes, no other devices/standalone timers.",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r37-bfloat2-native-original-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.315427082994712,
+    "relative_speedup": 1.0358468538783863
+  },
+  "decision": "Accept R43 as next legal parent due materially consistent native benefit (~3.46% less total median geo) and exact original canonical all shapes matching bytes. It is legitimate complete D q dot computation for actual selected physical keys triggered only when full valid≥16-block includes 64 causal keys (all original K/V globs read permission correct); no future tokens substitution. Private query max and normalization each independent output V‑D are unaffected, not cross‑entity D fragments or mixed V‑dim values normalized together. New tensor way out versions respecting dtype float compute supported by canonical cuda_wmma framework (original check says matches legitimate global kernel,wmma), complete path PASS/process_exit0. Original sha restore182f confirmed. Global strict sub0.072ms external first is NOT reached, this is useful increment ~1.36x? no exact ratio1.035846853877372x only; continue bounded new optimization calling R43 parent, never claim simply was global leaderboard first. Additional independent D64 consideration needed because D128 modestly regressed on tensor path; investigate retaining packed R37 for D128 using full complete D per selected key (no D reduction) rather than claim all vector depth sends default merge faster without evidence. Goal remains active.",
+  "limitations": "Mixed dimension impact: D64 direct per-key speedups match operator created fewer reductions; D128 tensor child latency3.443712ms versus parent roughly3.20ms. Do not understate or erase it: preserving full D mandatory constrain kernel batching and dim change is not guarantee win on D128. Public original small differentials are necessary not all‑shape canonical; later full6 shapes formally passed exact cuda_wmma/PASS with log and exit0. Individual raw clock/power/thermal are asynchronous observations not locked all-times, nor claim external submit/1st place. Early meta-training/debug abandoned figures/stage error not canonical FAIL because genuine call started only matching newbyte is complete and CURRENT canonical semantics pristine. Candidate function `qdup` and mma A strideD chunk accumulation is complete whole-D score before norm, not tiled Union substituting raw scores or shadow dim. CUDA raw .h code from public SDK is irrelevant to ranking; no external data/model replacements. More speed required to strict <0.072ms full public six shapes, and D128 branch needs future exact source validation before any newclaimed optimum.",
+  "stages": [
+    {
+      "name": "Derive from canonical R37 without changing mean block,top8,selected/local/causal tail encoded state",
+      "status": "completed"
+    },
+    {
+      "name": "Implement actual 16 current selected physical key rows A || column-copied private query B with full accumulation to 64 or128 dimensions",
+      "status": "completed"
+    },
+    {
+      "name": "Prove actual full-D matrix scores versus exact public reference 64-key group and original five public differential cases, with R4_SMOKE_PASS",
+      "status": "completed"
+    },
+    {
+      "name": "Run genuine serial R37-parent/R43/R37 original full-sixshape native statistics and freeze identical scored SHA",
+      "status": "completed"
+    },
+    {
+      "name": "CPU reparse all six timings: 1.078951024 control? Reject stale parse; real child 1.315427082994712 vs neighbor avg1.362581005, ratio1.035846853877372 (~3.4606% lower geo)",
+      "status": "completed"
+    },
+    {
+      "name": "Backup public original, execute unmodified original question-root `check.py` with exact matching hash 978de, true cuda_wmma/whole-shape PASS and rc0",
+      "status": "completed"
+    },
+    {
+      "name": "Restore public old solution and verify 182fba58 digest guard; freeze exact candidate bytes in r37? No r43 Artifact matched current probe/source proof original",
+      "status": "completed"
+    },
+    {
+      "name": "Repository identity/root/expected-error tests 5 passed",
+      "status": "completed"
+    },
+    {
+      "name": "Adopt for next kernel optimization; global <0.072 objective not completed",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r43-mma-keybatch/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/canonical-check/check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/canonical-check/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/canonical-check/public-restored.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/canonical-check/during.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/canonical-check/install.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/canonical-check/cuda_language.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/canonical-check/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/canonical-check/original-public-solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/source-identity-tests.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentfirst/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentfirst/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentfirst/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentfirst/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentfirst/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43child/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentlast/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentlast/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentlast/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentlast/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/evidence/r43parentlast/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r43/cpu-guard-tests.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Grouping sixteen actual selected key rows per private-query by BF16 M16N16K16 WMMA should preserve each own complete embedding D score before privately normalizing V-D outputs, reduces repeated warp scalar dot computation without merging different selected keys D partials. Partial blocks remain exact full Dtype original whole warp XOR no causal overlap duplication. End-proof exact SHA check prevents using one partial float or arbitrary query extra to replace required same selected key complete D. This is a legal memory/compiler scheduling optimization when C row mapping and col-major q copies match input, now detected via small probe + native six-shape sum pair and original full canonical. It does not prove external first target; retain raw profile, parent-neighbor control, fresh frozen hashes and public source restore for reproducibility.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "主轨迹",
+  "candidate_label": "R43"
+}

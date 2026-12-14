@@ -1,0 +1,47 @@
+{
+  "source_input_shape": [
+    1,
+    16,
+    2048,
+    64
+  ],
+  "random_seed": 2026,
+  "parent": 9,
+  "heads_analyzed": [
+    0,
+    7,
+    15
+  ],
+  "first_query_at_least": 64,
+  "qualification": "Full output bitwise identical to the calling R19. Only exported masks and pure metadata derived after the run. NOT a benchmark or latency estimate.",
+  "sharing_semantics": "K/V positions are just inputs; any candidate must perform each q/key full-D dot and q-owned independent V-D softmax exactly once.",
+  "runs": {
+    "adjacent_query_tile_4": {
+      "count_tiles": 1488,
+      "needed_keys_total": 2844453,
+      "unique_keys_total": 1324215,
+      "unique_to_needed_ratio": 0.4655429356716388,
+      "unique_to_needed_tile_median": 0.4550658965877736,
+      "same_adjacent_selected_fraction": 0.23275089605734767,
+      "unique_blocks_per_tile_median": 15.0
+    },
+    "adjacent_query_tile_8": {
+      "count_tiles": 744,
+      "needed_keys_total": 2844453,
+      "unique_keys_total": 759816,
+      "unique_to_needed_ratio": 0.26712200904708217,
+      "unique_to_needed_tile_median": 0.24775297747187325,
+      "same_adjacent_selected_fraction": 0.23214285714285715,
+      "unique_blocks_per_tile_median": 17.0
+    },
+    "adjacent_query_tile_16": {
+      "count_tiles": 372,
+      "needed_keys_total": 2844453,
+      "unique_keys_total": 395168,
+      "unique_to_needed_ratio": 0.13892583213714552,
+      "unique_to_needed_tile_median": 0.12630241320659377,
+      "same_adjacent_selected_fraction": 0.23207885304659498,
+      "unique_blocks_per_tile_median": 17.0
+    }
+  }
+}

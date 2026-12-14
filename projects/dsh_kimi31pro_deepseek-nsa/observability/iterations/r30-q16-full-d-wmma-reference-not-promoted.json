@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "r30-q16-full-d-wmma-reference-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 30,
+  "recorded_at": "2026-12-12T03:29:40+08:00",
+  "title": "R30 Q16 WMMA attention attempted; earliest reference fails, not promoted",
+  "summary": "From validated R23 e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31, R30 attempts sixteen-query warp attention with complete-D BF16 WMMA QK, per-row selected/local causal gating, per-row grouped LSE, and P-token-V-embedding reduction to distinct V-D accumulators. Selector source region is verified identical to R23. Final failed development source SHA is 615862e55df0f0e2423024cf7704ed328de7b3361d72149f01836dccbc34eb98. First original smoke case S1 D64 still has non-finite outputs and process_exit=1; in-source diagnostic's manual full-D dot 60.933048 disagrees with computed stored QK 0, while only valid-row scalar-owner P=1/denom=1 is observed and PV numerator=0. This is an unresolved implementation failure, not a BF16 P precision excuse or any accepted complete-D/selected-local correctness claim.",
+  "workload": "Physical GPU7 RTX PRO 6000 Blackwell (UUID GPU-41827f44-8b72-f5f4-5750-84337c9fcb73) only through existing environment-authenticated remote helpers. Original tools/smoke_candidate.py five-case reference suite with public original 0.1 absolute+relative BF16 tolerance plus intended additional D128 boundary checks; no tolerance or public scorer changes. Actual result stops at first public S1 D64 reference, so D128 boundary and all six-shape median timings did not run. No six-shape geomean was computed for R30 or new current-neighbor R23; selected high-clock benchmark evidence was not produced. Device initial sample at failed smoke was GPU7 180MHz /31.95W /31C, while an earlier attempt sampled2422MHz/107.58W/47C; these isolated samples are not a frequency-matched benchmark. Canonical original check.py and scorer were not run due to explicit correctness rejection.",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": null,
+    "relative_speedup": null,
+    "roofline_fraction_percent": null
+  },
+  "decision": "Do not promote R30. The attention tile must prove every selected real physical key's complete-D reduction, every row's selected/local causal valid weight and own logsumexp before any timing; it currently fails earliest reference. R23 remains parent and existing validated score. Six-shape parent/child benchmarking and full canonical check are not run for this known broken implementation, rather than marking them erroneous failures. Final public solution slot is unchanged and verified as 182fba58009c9a70a1be87eeefe4e371eb32bbbb1848fbc9f8ff2354de4f5e2f. R30 is not added to trajectory.json; strict <0.072ms active target remains unmet.",
+  "limitations": "There are no R30 or new current-neighbor six-shape medians/geomeans and no R30 canonical/full-shape PASS. Only development source and small-reference failing evidence exist, mixed across clearly identified wrong drafts. Static/simulated working tile performance must not be assumed. Compute-sanitizer diagnostic returned99 with trace unchanged but no candidate-specific memory-violation diagnosis; it is not a reference pass. D128 extra boundary checks did not execute after S1 failure. CPU identity tests only guard process/source identity, not CUDA numerical correctness. No archived public leaderboard profile, other solution/model trace, or third-party traceback was used. No clocks modified or other users' jobs terminated. No foreign pending R30 compute job remains.",
+  "stages": [
+    {
+      "name": "Read parent, public task/timing paths, provider API and produce before diagnosis",
+      "status": "completed"
+    },
+    {
+      "name": "Implement independent Q16 complete-D matrix tile and scalar row-LSE experiment",
+      "status": "completed"
+    },
+    {
+      "name": "Compile on physical GPU7 and check original small-reference S1/D128 boundaries",
+      "status": "failed"
+    },
+    {
+      "name": "Byte-identical frozen source and serial six-shape parent/child benchmark",
+      "status": "skipped"
+    },
+    {
+      "name": "Full canonical original problem-directory check and public restore",
+      "status": "skipped"
+    },
+    {
+      "name": "Record rejection and retain R23 trajectory toward strict original geomean below0.072ms",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r30-q16-mma/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r23-iter-ptr/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/evidence-identity.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/boundary_d128.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/gpu-smoke-proven-kcol-wrapper.utf8.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/gpu-smoke-rowlse-wrapper.utf8.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/trace-actual-wrapper.utf8.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/trace-chunks-bound-wrapper.utf8.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/debug_actual.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/sanitize-wrapper.utf8.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/cpu-guard.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r30/remote-closure.utf8.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "The hypothesis that one Q16x64 embedding-chunk matrix tile plus per-query block-LSE/PV will improve attention was not supported because the full-D score is demonstrably wrong. Need local materialization proof mapping q row/physical key embedding chunks to every resulting C score, then one guaranteed exact single-key V backstop and public smoke before any timing. No profile-derived benefit or old R23 geometry is borrowed for R30, and no earlier WMMA layout experiment is presented as win.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "检查与未完成尝试",
+  "candidate_label": "R30"
+}

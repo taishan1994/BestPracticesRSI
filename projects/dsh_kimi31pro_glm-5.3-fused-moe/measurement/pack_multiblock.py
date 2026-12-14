@@ -1,0 +1,18 @@
+"""Low-level multi-block pack diagnostic without model weights or reference."""
+import importlib.util, torch
+spec = importlib.util.spec_from_file_location('cand', '/kb/work/r3/solution.py')
+sol = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sol)
+x = torch.ones((1, 4096), device='cuda', dtype=torch.bfloat16)
+order = torch.tensor([4, 0, 6, 1, 5, 7, 2, 3], device='cuda', dtype=torch.int64)
+offsets = torch.arange(8, device='cuda', dtype=torch.int64)
+owners = torch.arange(8, device='cuda', dtype=torch.int32)
+starts = torch.zeros(8, device='cuda', dtype=torch.int32)
+counts = torch.ones(8, device='cuda', dtype=torch.int32)
+out = torch.full((8, 16, 4096), float('nan'), device='cuda', dtype=torch.bfloat16)
+print('CPU_ORDER', order.cpu().tolist(), 'owners', owners.cpu().tolist(), 'starts', starts.cpu().tolist(), 'counts', counts.cpu().tolist(), flush=True)
+sol._ext.pack(x, order, offsets, owners, starts, counts, out, 8)
+torch.cuda.synchronize()
+print('block first h', out[:, 0, 0].float().cpu().tolist(), flush=True)
+print('block first max', out[:, 0, :4].float().abs().max(dim=1).values.cpu().tolist(), flush=True)
+print('nonzero counts', [(out[i] > 0).sum().item() for i in range(8)], flush=True)

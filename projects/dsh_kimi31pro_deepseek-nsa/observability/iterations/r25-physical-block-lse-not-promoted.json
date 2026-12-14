@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "r25-physical-block-lse-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 25,
+  "recorded_at": "2026-12-11T15:52:03Z",
+  "title": "R25物理块LSE实现经小形状差分，但六档总几何回退至1.537023ms，不晋级",
+  "summary": "从已canonical确认R23派生，在每个实际枚举物理块内先用共享64-score数组保存每个真实key各自完整D q·k归约，再求block max、exp-weighted denominator和每个V-D的加权分子，最后与该query的global m/denominator/同channel accumulator合并。每个selected key仍完整计算D；selected/local并集和causal t+1截尾不变，不跨key混合dot，也不跨V输出通道归一。初始多一个右括号的无效代码已在真正smoke/timing之前修复，实际冻结计时SHA=8e6fbbb7c97c725874b2662576510f040f3685cea6a060697aeac372c2a8b921；公共S1/65/127 D64、S129 D128、S513 D64均zero invalid。原六档median为0.914752/1.969984/2.227584/3.194528/0.745344/1.379488ms，独立由raw重算几何1.5370226131911107ms，较R23已测约1.4665ms整体回退，拒绝晋级。D128 shape3为3.194528ms，但本批SM中位2422MHz，不同于R23的2321/2325MHz采样，不能把其单档读数解释为固定百分比收益。",
+  "workload": "自有CUDA sm_120，物理GPU7，固定Infatoshi abdcfe590原公共任务与scorer。shape0=(B1,H16,S2048,D64)，shape1=(1,16,4127,64)，shape2=(1,8,8192,64)，shape3=(1,8,8191,128)，shape4=(4,8,1024,64)，shape5=(2,8,3000,64)。原始协议seed2026、每shape 10 warmups、15 CUDA event timed trials取median、每次128MiB L2 flush，六个median取几何均值；不改公共计时器/抽样、无inference或本轮新GPU作业。冻结candidate和远程frozen timing source均经本地SHA256核验为8e6fbbb7c97c725874b2662576510f040f3685cea6a060697aeac372c2a8b921。六median完整保存在raw log和tools/summarize_native_run.py输出；独立NVML高频选择为SM>=2200MHz，32样本中位2422MHz（范围2325–2422）、power中位121.055W、raw CSV 574行；只观察、policy_changed=false，不代表锁频或15 trial恒定频率。",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.5370226131911107,
+    "roofline_fraction_percent": 6.41
+  },
+  "decision": "按全六档真实原生几何判为性能回退并拒绝作为新父版，不是canonical失败。共享物理块score与block LSE可能在D128减少归一化更新，但score缓存、两遍K/V和warp同步等成本在本实现未换来整体提升。D128仅留下近频验证问题，不能跨不同SM窗口宣称稳定加速；R26已另作验证。未向外部榜单提交或代理发布本接受度结果，严格原生六档几何<0.072ms目标仍未达成。",
+  "limitations": "本分支的全shape原始canonical check.py未运行，故不称为canonical PASS或canonical FAIL，也不继承R23的通过。公共small smoke是局部差分，不是完整canonical；本记录没有声称独立原始source.sha/run process.rc可下载，证据为已取得的raw benchmark/clocks、真实frozen执行副本、候选源代码及CPU重算summary。初始语法问题不是有效计时结果，不采用其旧SHA。R25 D128 3.194528ms只可与所记录2422MHz环境一起解释，不是与R23原3.269ms等频对照。",
+  "stages": [
+    {
+      "name": "R23派生：每物理块完整D score、block LSE与逐V-D状态合并",
+      "status": "completed"
+    },
+    {
+      "name": "在真实验证前修复初始多余右括号并冻结最终源",
+      "status": "completed"
+    },
+    {
+      "name": "五个公共小形状参考差分zero invalid",
+      "status": "completed"
+    },
+    {
+      "name": "原六档原生计时与独立SM/power采样",
+      "status": "completed"
+    },
+    {
+      "name": "重算总几何并判为性能回退；原canonical未运行",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r25/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r25/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r25/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/tools/smoke_candidate.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r25-block-lse/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "在保持每个真实key完整D dot、每V-D独立softmax累积语义下实际重排块LSE；从小case到原六档实测并以独立同时段SM上下文否定增益，而非仅凭代数或单档时钟较高的读数晋级。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "每实体key先求完full-D score、再以物理块而不是逐key更新global m/denominator可能节约常数；但block_scores、syncwarp和额外score/V读取存在成本。真实全六档总体回退且D128落在不同SM窗口反驳直接晋级的想法；须在恒定可比环境的独立分支验证D128，而不得以频率换算补齐。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R25"
+}

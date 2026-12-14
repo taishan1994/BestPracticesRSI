@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "r12-original-four-shape-pass",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 12,
+  "recorded_at": "2026-12-11T15:06:11+08:00",
+  "title": "入口融合叠加自适应均衡K/V分片：原检PASS，in-run原四shape完整测得0.0349",
+  "summary": "R12把62两个已经各自通过全套原检的源路径组合：R10把模型/层入口就地BF16直接进行RMS，以同一式复算此前BF16残差，省去额外mix/unround和临时激活，但不漏掉任何一层FP32/scratch残差与最后BF16 rounding；R9按输入位置选择均衡K/V分区，每个分块保留FP32online-softmax m/l/weighted及末合并，不改cache自身。R12自身通过原完整check；随后原benchmark完整覆盖全部四shape，in-run均高于其父R9对应档。",
+  "workload": "GPU5固定物理型号：RTX PRO 6000 Blackwell 188SM，冻结原始check.py/multi-seed contexts；反调原始benchmark.py C2048/D64/C8192/D64/C32768/D32/C131072/D16，五次trial中位读), prefill真实合法计算但不计时且H2D仍在decode窗口；host锁顺序运行。所有原检查/fixtures未修改。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": 1743.7072316078327,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "context_results": [
+    {
+      "ctx": 2048,
+      "decode_steps": 64,
+      "tok_s": 4410.755,
+      "decode_wall_s": 0.0145
+    },
+    {
+      "ctx": 8192,
+      "decode_steps": 64,
+      "tok_s": 2267.535,
+      "decode_wall_s": 0.0282
+    },
+    {
+      "ctx": 32768,
+      "decode_steps": 32,
+      "tok_s": 1694.931,
+      "decode_wall_s": 0.0189
+    },
+    {
+      "ctx": 131072,
+      "decode_steps": 16,
+      "tok_s": 545.35,
+      "decode_wall_s": 0.0293
+    }
+  ],
+  "official_peak_fraction": 0.0349,
+  "decision": "观察到本组合in-run合法laststate/pass及完整四档；尚不是超过第一证明。父R9原四维in-run约1732.62，R12按同样tok/s公式约1745.06，真实增益已比早期事例有意义，但目标总几何均值>4000/0.08没有实现。需要另起同源同锁和实际SM/MHz/Power记录期的R2/R12交替比较、检查输入/状态变异，才能确定当前最佳与净收益稳定性。",
+  "limitations": "旧记录为 1745.064337 tok/s，归档按原日志的四档 solution 重新计算。这次caller FINAL_RC=0，GPU5最后空闲，但私有脚本没有产生预期clock-power文件且owners-fin为空。绝不称时钟功耗已收集或用缺少的文件证明同样频率。已有前三形状的0 tick数持续到本次末档前，_CURRENT_RAW_OUTPUT_在 command终始可供核查。未执行全量R2/R9↔R12匹配3轮比对，未做独立发布审计或榜一认证。",
+  "stages": [
+    {
+      "name": "精确BF16入口融合、复算旧线性层默认mix only once",
+      "status": "completed"
+    },
+    {
+      "name": "移植KV ranges m/l/V-完整权达到128 split上边界内的均衡partition",
+      "status": "completed"
+    },
+    {
+      "name": "原始整checker",
+      "status": "completed"
+    },
+    {
+      "name": "全部四shape同solver原始计分",
+      "status": "completed"
+    },
+    {
+      "name": "真正配频配对复测、owner/clock同源证明与state变异",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r12/fetched/runs__r12-fusion-balanced-performance-144734__benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r12/fetched/runs__r12-fusion-balanced-check__check.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r12/solution.py"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "把分区/归约和先前融合路径当作分离的优化收益进行原检，避免把模块组合的期待值当再实测；在保证K/V full math情况下检查每层的BF16 rounding和列接口。"
+    },
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "使用冻结boundary的原始原评测值及对应源码哈希，标注in-run和缺少后续同频采样，不用单一微核计时器推断全部四维达成。"
+    }
+  ],
+  "change_refs": [],
+  "archived_change_ids": [
+    "gpu5-lock-ownership-frequency-discipline-source"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R12"
+}

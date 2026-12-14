@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "r20-attnreduce-canonical-pass-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 20,
+  "recorded_at": "2026-12-11T23:15:00+08:00",
+  "title": "R20同一实键全D的对称XOR归约，canonical通过但原计时与父亲接近",
+  "summary": "在R19的合法注意力循环中，将单个真实物理key的全部D部分改以butterfly XOR归约。归约只覆盖该j的D分量，且每query各自m、denominator和V-D independent accumulator保留。源SHA为32d650ff...。两次原生几何为1.501551456/1.500825779ms，而R19两轮为1.505007835/1.499170545ms。自身canonical验证确有CUDA raw/global-kernel和末行PASS。作为R21/R22的源分支，独立记录其check结果，但不把近乎相同的测量定为稳定优胜。",
+  "workload": "固定Infatoshi abdcfe590、RTXPRO6000 GPU7, seed2026，原raw六档10 warmups、15 CUDA events median、128MiB L2 flush。两批独立时钟原始数据保存在runs/r20。原版canonical在正确PUBLIC目录通过原check.py，不沿用父亲验收。",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r19-eight-query-tile-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.5008257792562265,
+    "roofline_fraction_percent": null
+  },
+  "decision": "保存R20为合法的受测XOR归约分支，不宣称稳定超过R19。R23由这一归约版本派生，因此父子与每份source身份要分别保存；此record不代表把新后代PASS带入旧节点，也不加入最佳父线。",
+  "limitations": "原两批SM中位分别为2317、2325MHz，未锁频且不曾是相同boost状态。此变体原canonical已自身通过，但按当前观测不与R19有明确稳定差异。外部0.072ms目标未实现。",
+  "stages": [
+    {
+      "name": "将每个实键全D归约改为butterfly并复核算术归属",
+      "status": "completed"
+    },
+    {
+      "name": "公共小形状与原六档计时复测",
+      "status": "completed"
+    },
+    {
+      "name": "原公共目录自身canonical语言与数值PASS",
+      "status": "completed"
+    },
+    {
+      "name": "保留本分支，但不晋级优于R19的新父",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r20/original-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r20/validation-source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r20/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r20/benchmark-repeat.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r20-attnreduce/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "独立评估同key全D的归约结构，不把相近但无稳定差异的原生几何伪当新最优；作为后续R23的源身份父版仍保留自身的canonical验证。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "butterfly可以减少父级每实体key的lane零广播步骤，若有实际收益仍需在全六档原时延与独立canonical中体现；不能仅由重新排列原始每lane D分量推断更好。",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R20"
+}

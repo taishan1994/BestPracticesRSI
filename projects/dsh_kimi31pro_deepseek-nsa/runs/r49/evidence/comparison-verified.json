@@ -1,0 +1,57 @@
+{
+  "first_parent_ms": 1.3010854986631215,
+  "child_ms": 1.2973350722140857,
+  "last_parent_ms": 1.2983759113404516,
+  "arithmetic_control_ms": 1.2997307050017866,
+  "control_over_child": 1.0018465798381695,
+  "lower_complete_geo_percent": 0.1843176266038582,
+  "child_faster_than_both_parent_runs": true,
+  "source_child_sha256": "c7f1bcbdf405f97be6cbc65da33b5ae868640ee596ac6dcbfd76cdb956330e89",
+  "parent_source_sha256": "6d4e1a9f90c66dbfd3e3134ff3fcce3657ef3d5b7c83a533868a29d0440c7d13",
+  "benchmark_protocol": "Whole original benchmark, seed 2026, ten warmups, fifteen CUDA event timed calls median per shape, enforced 128MiB L2 flush prior timed forward. Six median geometric mean taken on CPU. No phase-only metrics.",
+  "clocks": {
+    "r49parentfirst": {
+      "raw_row_count": 507,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 37,
+      "sm_mhz_median": 2310.0,
+      "sm_mhz_min": 2310.0,
+      "sm_mhz_max": 2332.0,
+      "power_watts_median": 112.93,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "r49child": {
+      "raw_row_count": 558,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 32,
+      "sm_mhz_median": 2310.0,
+      "sm_mhz_min": 2302.0,
+      "sm_mhz_max": 2325.0,
+      "power_watts_median": 119.575,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "r49parentlast": {
+      "raw_row_count": 344,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 31,
+      "sm_mhz_median": 2310.0,
+      "sm_mhz_min": 2302.0,
+      "sm_mhz_max": 2325.0,
+      "power_watts_median": 123.94,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    }
+  },
+  "original_canonical": {
+    "PASS": true,
+    "process_exit": 0,
+    "framework": "cuda_wmma",
+    "global_kernel_wmma": true,
+    "restoration_matches_public_backup_sha": true
+  },
+  "observed_resources": "D64 76 registers and 4160 bytes shared. D128 51 registers and 0 shared. Both stack/local zero, from cuobjdump of this R49 build.",
+  "strict_external_target_ms": 0.072,
+  "global_target_achieved": false
+}

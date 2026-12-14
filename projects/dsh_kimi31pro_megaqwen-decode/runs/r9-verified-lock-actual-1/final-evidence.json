@@ -1,0 +1,72 @@
+{
+  "candidate": "r9",
+  "checked_remote_host": "[private-host]",
+  "remote_run": "/home/redacted1/rsi-megaqwen-kimi/runs/r9-verified-lock-actual-1",
+  "physical_gpu": 5,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_uuid": "GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b",
+  "host_lock": "/home/redacted1/rsi-megaqwen-kimi/run-locks/megaqwen-gpu5-sole.lock",
+  "source_sha256": {
+    "solution.py": "163c0174ccbc8911b8a448658e641fc5ad06cf49945b2dad69123cb81872a5d8",
+    "naive_kernels.cu": "a64f861015f2c171fc681908d7b47605e01564e511a9e8ea0ed0cecdf3bd0598"
+  },
+  "fixture_sha256": {
+    "check.py": "52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206",
+    "reference.py": "9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b",
+    "shapes.py": "ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346",
+    "problem.yaml": "bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e",
+    "benchmark.py": "77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0"
+  },
+  "check": {
+    "cid": "39d25c80f20ccb48044549d07f11cd708438e7e7be651f6e4d047d9ce7060f4e",
+    "caller_pid": 2115521,
+    "run_start_utc": "2026-12-11T13:15:17+00:00",
+    "complete_observed_utc": "2026-12-11T13:18:09+00:00",
+    "exit_code": 0,
+    "result": "PASS",
+    "language": "cuda_raw",
+    "real_compile": true,
+    "original_command": "python -u check.py",
+    "remote_log": "/home/redacted1/rsi-megaqwen-kimi/runs/r9-verified-lock-actual-1/check.log",
+    "caller_log": "/home/redacted1/rsi-megaqwen-kimi/driver/mqa-r9-actual-check.log"
+  },
+  "benchmark": {
+    "cid": "79eb0b00f0a18254c95e834f754742cb869cca6521d6f2fe41b39d9c86508fd8",
+    "caller_pid": 2122983,
+    "start_utc": "2026-12-11T13:18:23+00:00",
+    "complete_utc": "2026-12-11T13:35:40+00:00",
+    "exit_code": 0,
+    "script": "original python -u benchmark.py",
+    "separate_hold_of_same_host_lock_after_check": true,
+    "same_source_and_cache_snapshot": true,
+    "final_log": "/home/redacted1/rsi-megaqwen-kimi/runs/r9-verified-lock-actual-1/benchmark.log",
+    "clock_power_log": "/home/redacted1/rsi-megaqwen-kimi/runs/r9-verified-lock-actual-1/clock-power.log",
+    "clock_interval": "nvidia-smi --loop-ms=1000",
+    "clock_sample_count": 1016,
+    "clock_sm_mhz_window_median": 2422.0,
+    "clock_mem_mhz_window_median": 12481.0,
+    "clock_sm_mhz_window_max": 2430.0,
+    "window_power_max_w": 409.89,
+    "clock_footer_after_gpu_release": "5 ... GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, 0 MiB, 180 MHz, 405 MHz, 37.48 W",
+    "after_bench_gpu5_compute_owner_absent": true,
+    "official_peak_fraction": 0.0341,
+    "official_result": "OK",
+    "shapes": [
+      {"ctx": 2048, "dec": 64, "tok_s": 4236.250, "decode_wall_s": 0.0151, "prefill_wall_s": 0.7562},
+      {"ctx": 8192, "dec": 64, "tok_s": 2216.191, "decode_wall_s": 0.0289, "prefill_wall_s": 2.7576},
+      {"ctx": 32768, "dec": 32, "tok_s": 1649.622, "decode_wall_s": 0.0194, "prefill_wall_s": 15.2286},
+      {"ctx": 131072, "dec": 16, "tok_s": 543.293, "decode_wall_s": 0.0295, "prefill_wall_s": 126.2899}
+    ],
+    "derived_four_shape_geomean_tok_s": 1703.1458063503035,
+    "derived_full_precision_peak_fraction": 0.034062916127006064
+  },
+  "identity_unchanged_after_check_and_benchmark": true,
+  "official_files_edited_by_this_agent": false,
+  "candidate_sources_edited_by_this_agent": false,
+  "other_model_solutions_traces_used": false,
+  "old_workloads_terminated_by_this_agent": false,
+  "r2_r9_paired_benchmark_performed": false,
+  "ranking_or.publishable_audit_claimed": false,
+  "execution_note": "Successful checks and official benchmark ran sequentially with separate host-lock holds, same own snapshot, not same shell. remote-canonical-run.sh is saved as a not-yet-executed future single-shell recovery command, not claimed as current execution evidence.",
+  "dashboard_record": "projects/dsh_kimi31pro_megaqwen-decode/observability/iterations/r9-independent-original-regrade.json"
+}

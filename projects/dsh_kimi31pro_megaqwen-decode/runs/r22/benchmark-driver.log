@@ -1,0 +1,71 @@
+LOCK_ACQUIRED_UTC=2026-12-12T07:32:56Z
+/home/redacted1/rsi-megaqwen-kimi/runs/r22-pairdot-immutable-v1/source/problems-rtxpro6000/03_megaqwen_decode/solution.py: OK
+/home/redacted1/rsi-megaqwen-kimi/runs/r22-pairdot-immutable-v1/source/problems-rtxpro6000/03_megaqwen_decode/naive_kernels.cu: OK
+/home/redacted1/rsi-megaqwen-kimi/runs/r22-pairdot-immutable-v1/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu: OK
+/home/redacted1/rsi-megaqwen-kimi/runs/r22-pairdot-immutable-v1/source/problems-rtxpro6000/03_megaqwen_decode/benchmark.py: OK
+/home/redacted1/rsi-megaqwen-kimi/runs/r22-pairdot-immutable-v1/source/problems-rtxpro6000/03_megaqwen_decode/check.py: OK
+51ddffc651726213738ae848b250614384029a12539ca11b3b6bdc01e47b707f  /home/redacted1/rsi-megaqwen-kimi/runs/r22-pairdot-immutable-v1/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/rsi_mqa_r28_dual_pair_dot_v1.so
+RUNTIME_STAGE=/home/redacted1/rsi-megaqwen-kimi/runs/r22-pairdot-immutable-v1/source/problems-rtxpro6000/03_megaqwen_decode/r22-benchmark-container.sh
+BENCHMARK_START_UTC=2026-12-12T07:32:58Z
+GPU-a1f23cd9-9604-f48a-76dd-a6721a7d568c, 3883039, 29034 MiB
+GPU-a0eb5209-d614-f897-9ae0-2989eafa334d, 3883038, 29034 MiB
+GPU-29d9cab2-0bcb-f320-3844-5613ebea94be, 3883041, 29034 MiB
+GPU-7149f118-fb9f-974f-b47b-bb6840ce6660, 3883040, 29034 MiB
+BENCHMARK_END_UTC=2026-12-12T07:50:00Z
+BENCHMARK_RC=0
+GPU-41827f44-8b72-f5f4-5750-84337c9fcb73, 3917777, 820 MiB
+ORIGINAL_RESULT=RESULT: OK
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+CONTAINER_RUNTIME=uid=569004649 gid=569004649 groups=569004649
+CUDA_VISIBLE_DEVICES=0 USER=runtime LOGNAME=runtime HOME=/cache TORCH_EXTENSIONS_DIR=/cache/torch
+GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, NVIDIA RTX PRO 6000 Blackwell Server Edition
+52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  check.py
+77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  benchmark.py
+9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  reference.py
+ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  shapes.py
+bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  problem.yaml
+6aadcca0fa71aaae8d8f0b5d6fd1a9f2fae3fa947074241f9dd6429f970a4f0a  solution.py
+dbaeca0a4e464e3ebc22bd5fd91ac5d58c131cfa770da177d87459d10765bc8e  naive_kernels.cu
+ninja: no work to do.
+MODULE=rsi_mqa_r28_dual_pair_dot_v1
+COMPILED_SO=/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/rsi_mqa_r28_dual_pair_dot_v1.so
+SO_SHA256=51ddffc651726213738ae848b250614384029a12539ca11b3b6bdc01e47b707f
+COMPILED_CUDA=/cache/torch/rsi_mqa_r28_dual_pair_dot_v1/cuda.cu
+COMPILED_CUDA_SHA256=d63d380ef6186bff4d89fa50b7d7bbf99da1a39e3b3fb54f8d966cfffdfc25b9
+COMPILED_CONTENT_STANDARD_THREE_INCLUDES_PLUS_R22=TRUE
+ninja: no work to do.
+shape=0 variant=solution ctx_len=2048 decode_steps=64 tok_s=4556.944 decode_wall_s=0.0140 prefill_wall_s=0.8080 peak_fraction=0.0911
+shape=0 variant=eager_ref tok_s=280.322 decode_wall_s=0.0571
+shape=1 variant=solution ctx_len=8192 decode_steps=64 tok_s=2329.231 decode_wall_s=0.0275 prefill_wall_s=2.5800 peak_fraction=0.0466
+shape=2 variant=solution ctx_len=32768 decode_steps=32 tok_s=1706.335 decode_wall_s=0.0188 prefill_wall_s=14.4500 peak_fraction=0.0341
+shape=3 variant=solution ctx_len=131072 decode_steps=16 tok_s=554.454 decode_wall_s=0.0289 prefill_wall_s=122.8770 peak_fraction=0.0111
+peak_fraction: 0.0356
+RESULT: OK
+LOCK_RELEASE_UTC=2026-12/12T07:50:00Z

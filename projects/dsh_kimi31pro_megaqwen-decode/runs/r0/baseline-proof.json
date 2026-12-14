@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "r0-valid-baseline-01",
+  "recorded_at": "2026-12-11T13:27:06+08:00",
+  "command": "In original 03_megaqwen_decode problem directory, official unchanged check.py; assigned local Docker physical GPU5 and cuda:0 inside the mask",
+  "uuid": "GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b",
+  "user_agent_module": "rsi_mqa_r4_scoped_layer_state",
+  "language_gate": "cuda_raw accepted with global_kernel,cuda_header evidence",
+  "result": "PASS",
+  "coverage": "Original checker, all three seeds 42/123/456, ctx 128/256/512 with multi-step decode plus seed 42 ctx 8192 / 16",
+  "performance_score": null,
+  "interpretation": "First valid correctness baseline, not measured above-leader score. Any candidate optimization now requires same state/dtype semantics, flags and independent original five-trial measurements at matching clocks",
+  "causal_notes": ["Direct BF16 CPU generation vs prior float32→cast is necessary but not sufficient", "Mix fresh hidden with old output exactly once at run entry, not separately before every block", "Each layer rounds back to BF16; next residual begins from that rounded hidden", "Explicit three-state ping-pong: scratch1/scratch2/scratch1/caller_hidden returns correct final state"]
+}

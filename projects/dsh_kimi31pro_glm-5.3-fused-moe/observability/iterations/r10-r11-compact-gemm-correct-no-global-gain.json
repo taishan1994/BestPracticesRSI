@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "r10-r11-compact-gemm-correct-no-global-gain",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 7,
+  "recorded_at": "2026-12-11T16:10:00+08:00",
+  "title": "真实 CUTLASS per-expert M 分组已正确但T512/1000未升分",
+  "summary": "R10/R是低T直接紧凑source_flat +原始BF16 experts表+FP32 accumulation的两段CUTLASS grouped GEMM。T129/512/1000的 development差分全是 bad=0,max=0.03125。R10针对T129三次从26.68ms到9.43ms(2.83x)，R11 tile32x128x32五stage却仍T129 9.58ms(2.79x)。但R7的T512/1000仍更快约1%-6%，所以这些不是全局geomean超越。",
+  "workload": "真实完整GLM MoE forward，不是纯GEMM的缩略微观计时；每形状三代同进程NVML匹配SM/MEM，所有rejected clock samples均原样保留。R10寄存器128；R11 sa11R的grouped为TB32x128x32,5stage,122 registers。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-native-2272-12481-v1",
+  "baseline_id": "r7-full-native-baseline-0787",
+  "metrics": {},
+  "decision": "保持R7的7.87%原score和完整原check PASS为最佳certified基线。不把R10/R11数学上更少的padding或T129单一非计分点加速冒充全局提升。小M结构可留作后续局部reward研究，但当前不满足晋升门槛，完整原检不应作为已完成合格候选。",
+  "limitations": "路径的新增动态metadata、指针/stride数据搬迁、device schedule与tile效率是尚待冷启动/稳态分解的实际成本。只对16&lt;T&lt;=1024适用CUTLASS，大T仍R7。没有完整原check就明确表示该候选未验收。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r10/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r11/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r10/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r11/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r11-resources.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r11/r11_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "收集实际sm120 kernel入口、寄存器、栈与tile形状，同时以T512/1000与门槛样本时钟一致的整套forward计时，而不是声称静态资源减少就自动获得更高score。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "剩余需要在原计分shape上减少通用scheduling或挑选更适当的小M实现；CUTLASS模板的数学行数减少尚不是免费提速。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-geomean-v2",
+    "glm52-dashboard-operator-metrics-v1",
+    "glm52-cuda-sidecar-manifest-v1"
+  ],
+  "candidate_label": "R10",
+  "scene_label": "检查与未完成尝试"
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "r8-partition-validation-and-timing-contamination",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 8,
+  "recorded_at": "2026-12-11T13:08:48+08:00",
+  "title": "注意力均衡分片原检PASS，但发现自有R8宣读器重复计时污染，禁止按高值晋级",
+  "summary": "在自有R2 GQA完整数学与态上，将长CTA的K/V范围拆作更多均衡连续区间，不减少K/V或softmax工作。单kernel CUDA事件观察到不同分片计时有显著差异；完整原check PASS。随后发现两条本项目启动的R8 performance容器在GPU5重叠运行，第二个计时容器由本 agent 主动撤销，原购买首个worker保留下。这些wall measurements不能作为严格同频比较。",
+  "workload": "原始check覆盖C128/C256/C512多seed与C8192/D16；级数不等同全四层score。原benchmark已看到C2048/C8192/C32768部分，存在同一GPU的自有计时并发，不能参加严格A/B或排名使用。",
+  "status": "inconclusive",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": null,
+    "throughput_tok_s": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "decision": "口径明确分开：check.py的PASS保持；独立单kernel事件用作partition profiling，保留所有K/V原m/l/V归并进信息源。但是计时重叠的raw/in-run结果全部不作确认或rank。项目后续必须为自身计时持锁且单计算owner；接下来用相同源与seed重新R2/Rx评审，而不是取最高trial。",
+  "limitations": "首次R8原始记录末尾C131072尚未读出，且后期启动重复的second wrapper时有并发动程竞争；因此两个时间 4336.836与3696.665（C2048）均未认定为等价窗口。误差比较仅由checker statistic支持，不应由wall得出加速或优胜结论。",
+  "stages": [
+    {
+      "name": "均衡连续KV部分并不是减少K/V或改变softmax数学",
+      "status": "completed"
+    },
+    {
+      "name": "原始完整check",
+      "status": "completed"
+    },
+    {
+      "name": "第二个自有计时容器撤销、重叠测量隔离标记",
+      "status": "completed"
+    },
+    {
+      "name": "单GPU拥有者+匹配SM/MEM功耗的三轮原始时间复验",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/configs/profile-gqa-parallel.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r8/naive_kernels.cu"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "核对原始计时、数值和GPU拥有者的完整来源，发现当前凭证指代两个同期实际benchmark进程后，排除公平性不足的读数，不用in-run优越值替代最终评审。"
+    }
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "change_refs": [],
+  "scene_label": "检查与未完成尝试",
+  "candidate_label": "R8"
+}

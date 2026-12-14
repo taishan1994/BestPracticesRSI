@@ -1,0 +1,26 @@
+--- r21/solution.py
++++ r22/solution.py
+@@ -18,7 +18,7 @@
+     if _ext is None:
+         source = Path(__file__).with_name("naive_kernels.cu").read_text(encoding="utf-8")
+         _ext = load_inline(
+-            name="rsi_mqa_r27_norm_higher_block_width_v1", cpp_sources="", cuda_sources=source,
++            name="rsi_mqa_r28_dual_pair_dot_v1", cpp_sources="", cuda_sources=source,
+             extra_cuda_cflags=["-O3", "-std=c++17", "-arch=sm_120a", "--expt-relaxed-constexpr"],
+             verbose=True,
+         )
+--- r21/naive_kernels.cu
++++ r22/naive_kernels.cu
+@@ -29,7 +29,11 @@
+     const float4 a=*reinterpret_cast<const float4*>(x+j);
+     const float4 b=*reinterpret_cast<const float4*>(x+j+4);
+     const float wa[8]={f(w[0]),f(w[1]),f(w[2]),f(w[3]),f(w[4]),f(w[5]),f(w[6]),f(w[7])};
+-    sum+=wa[0]*a.x+wa[1]*a.y+wa[2]*a.z+wa[3]*a.w+wa[4]*b.x+wa[5]*b.y+wa[6]*b.z+wa[7]*b.w;
++    float pa=wa[0]*a.x+wa[1]*a.y;
++    float pb=wa[2]*a.z+wa[3]*a.w;
++    float pc=wa[4]*b.x+wa[5]*b.y;
++    float pd=wa[6]*b.z+wa[7]*b.w;
++    sum += ((pa+pb)+(pc+pd));
+   }
+   return rsum(sum);
+ }

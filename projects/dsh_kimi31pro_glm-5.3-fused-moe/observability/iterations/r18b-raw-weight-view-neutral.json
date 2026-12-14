@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "r18b-raw-weight-view-neutral",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 27,
+  "recorded_at": "2026-12-11T21:02:10+08:00",
+  "title": "R18B routed大权重复用raw transpose view：T512/1000同频无收益，不晋升",
+  "summary": "从R12派生，仅把_prepare内routed _w1/_w2的transpose().contiguous()改为直接保留transpose view；shared权重的contiguous准备与其余R12数学path不变，extension cache build name为r18b。开发差分T=129/512/1000均为bad=0、max=0.03125。按paired.json三次同频接受样本，T=512 A中位数=9.655776ms、B中位数=9.688512ms（B/A=1.003391），T=1000 A中位数=9.976064ms、B中位数=10.013248ms（B/A=1.003727）；T=512另有一次因双端时钟不匹配拒绝。该raw-weight view实验稍慢/中性，不晋升、不拿新getter名义宣称native peak提升。",
+  "workload": "GLM Fused MoE GPU6，R12为A、R18B为B，同进程相同state SHA=20ce20fe56de9b308d12b647e5bc3108ef34061b8417a2632aa12e6cc83c9a2；每对四次NVML起止SM/MEM一致才接受，T=512/1000有效各三人组均SM=2272MHz、MEM=12481MHz；每组原始time_fn为10 warmup、15 CUDA event中位数并flush 128MiB L2。A/B源SHA分别为d338e9f4c59f8edc512a53d4ceff24d9d84197db10b9d80634ee4e6ad40b36fc和5d694f29eaf8c63cb70ddc32b345327d2752c353bb2badd035173dccc7fb2234。",
+  "status": "not_promoted",
+  "comparison_key": "kb-cuda-glm52-gpu6-paired-2272-12481-v1",
+  "baseline_id": "r12-full-native-warp-down-0846",
+  "metrics": {
+    "latency_ms": 10.013248,
+    "relative_speedup": 0.996301,
+    "roofline_geomean_percent": null
+  },
+  "decision": "R18B保留作raw weight layout的负/中性观察，不写入trajectory，不替换R12=8.46%完整全局最佳。它未减少稳态forward的全部必要成本，省去routed权重大contiguous物化没有被测量证明转化为BMM加速；后续若改layout，应从真实native BMM读取与launch/stride契约做隔离测量，不重复用getter/cache名制造能力或分数。",
+  "limitations": "只完成T=129/512/1000开发差分和T=512/1000各三组可接受配对，不代表完整六shape或原版check.py PASS，无原版geomean；本地runs/r18b/diff.log不存在，数值结果仅为已有background run远端记录，不新增或伪造测试日志。paired.json里T=1000 B的实际median_ms为10.013248443603516ms（对应三次中的最大微差），即使任务口头摘要写成9.986528ms也保留JSON原值。T512/1000的B/A约1.0034/1.0037，样本不足以断言普遍稳定回退，只足以拒绝晋升。绝对时钟为自然2272/12481而非锁频，不可拿来与完整原生2422/12481的geomean拼接。",
+  "stages": [
+    {
+      "name": "_prepare routed权重去contiguous、保留transpose view",
+      "status": "completed"
+    },
+    {
+      "name": "T129/512/1000开发输出差分bad=0、max=0.03125",
+      "status": "observed"
+    },
+    {
+      "name": "T512/1000同频whole-forward中性偏慢，保留R12",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r18b/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r18b/paired.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "沿用该文档保存绝对A/B延迟、冻结CUDA event/L2协议与逐样本起止SM/MEM的方法；剔除唯一时钟不匹配的T512试次，按三次合法接受样本的中位数决策，不以另一种布局或新cache名称代替完整得分。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "保留大块routed transpose view可避免准备阶段拷贝，但非连续stride的BMM底层布局未必改善稳态读取，还可能引入兼容执行成本；只有在同频率完整forward复测为正、随后完整原版正确性和六shape评分同时通过后才可晋升。",
+  "candidate_label": "R18b",
+  "scene_label": "其他测量与诊断"
+}

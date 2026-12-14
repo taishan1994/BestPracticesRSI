@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "r19-eight-query-tile-confirmed-canonical-pass",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 19,
+  "recorded_at": "2026-12-11T20:29:00+08:00",
+  "title": "R19八querytile完整原canonical PASS，近频A/B相较R18改善",
+  "summary": "将已完整验收R18的相邻query tile从4扩到8，32lane变成八个4-lane子组。每row的两对D-half lane各自结合为一物理K块完整q·mean score，八行独立top8与tail均值，物理K均值被共享只是数据材料而不是共享分数/掩码。随后原selected/local64位图遍历和逐key全D在线归一化不变。独立静态数据流审计未见跨query、跨key或V通道混归约。首轮原计时geo1.505007834590ms、复测1.499170544735ms，同源canonical原check报告cuda_raw/global_kernel与末PASS。",
+  "workload": "固定Infatoshi abdcfe590的GPU7六档公共shape；source frozen SHA9ced842c2b9adf17da6654e34cf907f55984a6a9e09f42d9c26e620a9645b7ba，计分与canonical使用byte identical copy，原始10 warmup、15.event median、128MiB flush与seed2026保持。另用同宿主计分工具按R18父→R19子→R18父重读三批衡量频率与算法对比，不用改写外部榜的参考、semantics/scorer或夸称此本地评分为提交名次。",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r18-four-query-kmean-tile-confirmed-pass",
+  "metrics": {
+    "latency_ms": 1.4991705447350627,
+    "roofline_fraction_percent": 6.58,
+    "relative_speedup": 1.047923
+  },
+  "decision": "接受R19为当前完整的合法新父版：它的canonical自身已PASS，并且initial/repeat相近。它没有让V 输出通道和不同physical/key片段合到另一分数，必需尾部按实际因果key求平均。早期两次低几何保留为更好观察窗口；另作临近同协议近频三批结论R18=1.6278168和1.6288695ms，而R19=1.5901115ms，以该比较解释约2.3%的持续更小改进。continue优化而非声称final0.072ms达成。",
+  "limitations": "单批原测的高低负载SM不完全相同，先前R19的2422MHz高样本不能整体与R18旧窗按恒定频率交流。well‑matched A/B下父两次为1.627817/1.628869ms，子1.590111ms，平均改善约2.3%不是宣称外部第一；维持多个时段而非只取首轮。后续已用ATen CUDAEvent stage探针完成mean/selection/attention的有效median诊断，普通nsa与phase副本输出torch.equal；shape3 D128为mean0.027648ms、selection0.759552ms、attention2.958272ms。以上是辅助诊断而非原始六档总forward评分；parent源9ced842c、phase插桩源1a201596保持分离。早期初始化错误不是算法数值或性能失败，也不再描述成无有效阶段timing。外部strict0.072ms尚未达到，未正式向网站submission。",
+  "stages": [
+    {
+      "name": "R18父亲selection/attention数据流复核",
+      "status": "completed"
+    },
+    {
+      "name": "8query-4lane tile原實裝與small public差分",
+      "status": "completed"
+    },
+    {
+      "name": "两次原六档原版计分与独立时钟",
+      "status": "completed"
+    },
+    {
+      "name": "自有canonical原全shape和CUDA语言PASS",
+      "status": "completed"
+    },
+    {
+      "name": "近协议近频率父-子-父三批比较",
+      "status": "completed"
+    },
+    {
+      "name": "剩余阶段成本和严格榜首目标",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/original-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/original-process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/check-source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/benchmark-repeat.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/ab-r18-parent/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/ab-r19-child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/ab-r18-reread/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/phase/phase-output.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/phase/shape3.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/reuse/source-generation.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/reuse/mask-stats.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "只扩大同物理K块平均分的邻域复用，不减少完整D积和每query自有选块/局部窗口。如性能出现增益，不复制先前大scoretable/WMMA失败框架，而固定候选SHA、原六档native comparision与同批clock独立重复。以本代独立原canonical PASS作为确认依据，不从父代继承合格称号。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "八个邻行共享两份物理K均值的同时保留不同world每query、每block全部D分量独立归约，能稍进一步削减selection开销。一次较小约2.3%近频父子节余支持大方向，但真实剩余attention和选择阶段数据必须来自独立经验tools/non‑score，不是从大型观耗时猜。超过外部榜一到0.072ms仍需后续严格原生六档证据。",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "主轨迹",
+  "candidate_label": "R19"
+}

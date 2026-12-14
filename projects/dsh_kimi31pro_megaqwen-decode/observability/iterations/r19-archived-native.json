@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "r19-archived-native",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 19,
+  "recorded_at": "2026-12-14T07:20:28+00:00",
+  "title": "R19 合并入口与固定归约",
+  "summary": "原检 PASS，四档 solution 吞吐分别为 4550.897 / 2331.764 / 1708.428 / 556.531 tok/s。",
+  "metrics": {
+    "output_tok_s_per_gpu": 1782.2429690138458
+  },
+  "status": "observed",
+  "comparison_key": "megaqwen-decode-original-physical-gpu5-five-native-trials",
+  "workload": "上下文 2K / 8K / 32K / 128K，分别解码 64 / 64 / 32 / 16 步，取四档 solution 的 tok/s 几何均值，越高越好。",
+  "decision": "保留完整原始成绩，低于 R24。",
+  "limitations": "归档补录时间，原日志未注明完整运行时间。单次测量，未认定稳定提升。",
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r19/archive/benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r19/archive/result.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r19/archive/exit.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r19/naive_kernels.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r19/solution.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r19-actual-native-final/fetched/runs__r19-combined-fixed-merge-v1__evidence__check-benchmark.log"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [],
+  "scene_label": "其他测量 · 补录",
+  "candidate_label": "R19"
+}

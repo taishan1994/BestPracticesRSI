@@ -1,0 +1,15 @@
+schema_version: 1
+project: projects/dsh_kimi31pro_megaqwen-decode
+operator:
+  name: 03_megaqwen_decode
+  display_name: "MegaQwen Decode"
+  source_harness: https://github.com/Infatoshi/kernelbench.com
+  revision: abdcfe5932140a10da8cb27795000e34f6734425
+  harness_ref: benchmarks/kernelbench-cuda/problems-rtxpro6000/03_megaqwen_decode
+hardware:
+  gpu_model: NVIDIA RTX PRO 6000 Blackwell Server Edition
+  gpu_count: 1
+  gpu_physical_index: 5
+target:
+  metric: output_tok_s_per_gpu
+  threshold: "> 4,000 tok/s/GPU"

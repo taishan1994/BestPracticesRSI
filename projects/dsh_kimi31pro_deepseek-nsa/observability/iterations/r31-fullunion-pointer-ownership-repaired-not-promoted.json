@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "r31-fullunion-pointer-ownership-repaired-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 31,
+  "recorded_at": "2026-12-12T07:06:58.480981+08:00",
+  "title": "R31 full-D WMMA：修正全 warp union、逐 query max/den 与 V 通道，numerical 通过后原生严重回退",
+  "summary": "R31 K-row start SHA=65598241d84a53... 的 S1/QK=0但64D ref=-4.20260048，odd output NaN。firsthand ordinary float pointer instrumentation 区分这类kernel缺陷与先前helper签名/workflow错误；BF16 WMMA primitive 支持已被实测。新 final source SHA=53bb3f10af5b5f266506bb1ade0bc66e2a64ba974b7efdd47a8f8ff919f14434：先对各 row selected-bit/top8 或实际 last64 local 形成 whole-warp OR union，再由 qr=lane author 独立受每个当前 query selectedBit/local-tail/因果 j<=qt predicate控制完整D QK 后的P/max/den。每 row 单独 current-block blockMax/blockDenom 即本轮 block stats，private cumulative m/den；两侧交替 V-D accumulators 独立，不显式按0片 D或物理key混合/共享分母。Padding P=0。",
+  "workload": "GPU7 only, original tool/smoke_candidate.py S1,S65,S127,S513D64 +S129D128 all maxabs<=0.0078125,bad=0,R4_SMOKE_PASS. Extra selected-late-query D64/D128 differential all reference tolerance clean. S1 exact qKref/qKwmma=-4.202600479125977 selected0=union0=1 score=-0.5253250598907471 P=1/den=1 paddingP=0；blockAcc[0..7]==V0[0..7]且both owner den=1；最终所有64输出逐 BF16 bytes 相等 reference。Original score_candidate.sh frozen R23 parent1 -> 53bb full-union child -> R23 parent2，seed2026，10 warmups，15 CUDA event median，128MiB L2 flush，six original shapes，source each hashesPrinted；process_exit=0。未修改 benchmark/reference/checker、未锁频；SM/power/temp见三份raw CSV。",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 3.942778273992005,
+    "relative_speedup": 0.3502480044217132
+  },
+  "decision": "Numerically repaired full-union candidate is not promoted. Its original six-shape medians are [1.71152, 5.342848, 8.45072, 16.28656, 0.938624, 3.180128] ms CPU geomean=3.942778273992005ms. Exact R23 parent r31parent timed1 shape values [0.821376, 1.741408, 1.978304, 3.044864, 0.662368, 1.212288] g=1.3803888320010298; closest repeat r31fullunionparentrepeat [0.8224, 1.74144, 1.97472, 3.040896, 0.663968, 1.217536] g=1.3815118409967848, parent geometric mean/child=0.3502480044217132. This is clear actual native regression, far from 0.072ms; canonical original check.py not_run no positive trajectory. Public original still 182fba58009c9a70a1be87eeefe4e371eb32bbbb1848fbc9f8ff2354de4f5e2f. af212e89 lane0-only was intermediate not final. No remote clock changes.",
+  "limitations": "S1 stageproof plus five original smoke cases and steered selection case of local+selected old blocks provide only listed-case differential reference proof, no exhaustive arbitrary query proof. raw SM varies with power/temperature as CSV; no fixed frequency or global superiority asserted. Ordinary debug pointer only at separate diagnostics; previous global helper signature etc were workflow failures not WMMA support evidence. earlier dangling runs/solution.py diagnostic shadow quarantined under own r31debug, after valid original score metric. no auto benchmark inherit parent / pass. overall target remains incomplete.",
+  "stages": [
+    {
+      "name": "Direct same-kernel ordinary-pointer original error capture",
+      "status": "completed"
+    },
+    {
+      "name": "Physical-key permission and complete warp union plus row-private LSE/V ownership",
+      "status": "completed"
+    },
+    {
+      "name": "Exact S1 stage proof and full original smoke plus selected-tail differential",
+      "status": "completed"
+    },
+    {
+      "name": "Six-shape original raw R23-child-R23 comparison and independent CPU geomean",
+      "status": "completed"
+    },
+    {
+      "name": "Enumeration-space overhead confirmed native regression: canonical not_run/not_promoted",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r31-row-corrected/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r31debug/final_stage_probe.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r31debug/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r31debug/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r31debug/evidence/native_summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r31debug/evidence/parent1_benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r31debug/evidence/child_benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r31debug/evidence/parent2_benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r31debug/evidence/final-native-summary.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Warp mma requires uniform materialization and query-row private statistic ownership. Xor/OR shuffle maintenance across every lane enables full selected/local material union without granting permissions between query rows. Each physical entity completes all D before entering its own softmax; the actual blockFull materialization is high cost at larger S and directly produced the native regression. Future optimization must reduce enumeration while keeping exact public reference predicates.",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R31"
+}

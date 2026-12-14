@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "r46-packed-private-q-native-near-tie-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 46,
+  "recorded_at": "2026-12-12T06:58:27.522101+00:00",
+  "title": "R46 pairs private-Q BF16 staging; legal but no consistent native benefit",
+  "summary": "From valid R45, exact raw-bit paired 32-bit load/stores for two adjacent embedding elements in the same duplicated-private-query B matrix. Does not change physical selected key whole-D q·k product prior to its private-query norm, no half-D join or normalization across V channels. D128 uses unchanged complete packed scalar all 128D; true causal selection/tail means, selected/local dedup and future exclusion preserved. Original five reference checks all pass, S65 zero error. Algebraic exact-copy scheduling nonetheless only roughly tied: total full‑six candidate geometry 1.2991204528649234ms versus R45 first 1.3013501064093824ms, R45 last 1.2976051746004964ms, so closing parent is faster. Do not promote and no full canonical attempted. The previous proper parent is retained; not external first achievement.",
+  "workload": "Fixed local authorized physical GPU7 RTXPro SM120; original benchmark.py unchanged, seed2026, ten warmups then 15 timed CUDA events median per shape, every event preceded by128MiB L2 flush, and all six full-forward timings from actual six batch logs. Parent R45 before/e7f5 child/R45 after, per-batch source.sha and process rc ensure ABI/source identity; copied rejected child from real scorer. CPU parser extracts every ms median from original six and computes true geometry control plus child. Independent NVML raw records remain, selected high-clock SM medians all2310 MHz with power109.79/122.365/124.64W for parentfirst/R46/R45parentlast respectively. Frequency policy unchanged and no resetting clocks. Raw incomplete malformed timestamps are never rewritten to improve data. The five public small reference checks use same curated original small inputs with tolerance0.1+abs(ref)*0.1, zero invalid. No original check.py was run for this no-benefit child, so canonical status explicitly not_run.",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r45-balanced-queryfill-fullcanon",
+  "metrics": {
+    "latency_ms": 1.2991204528649234,
+    "relative_speedup": 1.000274945744429
+  },
+  "decision": "Do not promote R46. All-six parent‑child‑parent values are parent first 1.3013501064093824ms, child 1.2991204528649234ms, parent last 1.2976051746004964ms. Parent arithmetic control mean 1.2994776405049394ms is only0.027456% over child (child a hairs faster than first slow parent, explicitly **slower than faster adjacent parent last**). No consistent material native gain. Therefore new whole-shape canonical PASS was not earned and not run; borrow no parent PASS, do not mark external-first target done, do not insert positive trajectory point. Continue future work from **valid R45 6d4e**, not moving to a Qcopy branch solely because its local instructions are nicer. Preserve truthful non-positive source at read‑only reuse rejected-source and legitimate oblate data number fields unchanged; all six medians and independent observe ruling decide, not name or SASS fantasy.",
+  "limitations": "Original complete six-shape canonical was NOT run here because no reliable improvement from adjacent fixed protocol. That means **not_run** is not `canonical_failed` or inherited proof of full-shape validation. Five public small diffs all pass and preserve complete-entity raw qK contract independently normalized V‑Dims, thus algorithm was physically legal, but speed not material/reliable, closing parent is faster. Parameters/statistics must not be cherry-picked to declare a benefit from obviously different local timing windows; two adjacent controls19? yes same clock policy and raw independent samples included but no locked frequency. **External strict six-median total <0.072ms remains unfulfilled**. Nothing from other models/private archives was read or used, no modified evaluator, reference or tolerance. CPU guard five passes supports root/source identity only; GPU delta measurement captured explicitly, not a Canon missing target equivalent. Negative status intended to stop recycling this copy variant (packing stage followed full‑selected‑D score unchanged), not to falsely label native output corrupt.",
+  "stages": [
+    {
+      "name": "Derive legal paired-query staging from validated R45 with each selected entity full-D before query-private normalization and no local/future-mask change",
+      "status": "completed"
+    },
+    {
+      "name": "Compile exact e7f5 bytes and run original five differentials: R4_SMOKE_PASS, zero invalid",
+      "status": "completed"
+    },
+    {
+      "name": "Run original all-six R45/R46/R45 timing, matching-source verification, unchanged clock policy, collect actual raw clock row always including idle/ramp",
+      "status": "completed"
+    },
+    {
+      "name": "Compute all six median geo means: candidate 1.2991204528649234ms, later R45 control 1.2976051746004964ms faster; positive effect not consistently proven",
+      "status": "completed"
+    },
+    {
+      "name": "Root/source/evaluator package guard tests 5 passed, child source hash exact e7f5 source referenced only negative",
+      "status": "completed"
+    },
+    {
+      "name": "Reject promotion; canonical not_run; retain legal R45 and do not add positive trajectory point",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r46-packed-d64-qfill/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/rejected-source/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/rejection-note.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/cpu-guard-tests.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/source-identity-tests.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentfirst/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentfirst/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentfirst/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentfirst/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentfirst/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46child/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentlast/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentlast/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentlast/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentlast/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r46/evidence/r46parentlast/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "32-bit pairs for private-query exact same fields may lessen the common Q staging instruction stream without touching every actual selected physical key full-D product or private-q normal scaling. But improved raw data movement is not enough: near-tie where closing parent faster proves no repeatable overall benefit from this candidate. Proper total-six median timing and source-bound evidence trumps assumed faster instruction type. Register negative so not wasted next attempt partial-type change.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R46"
+}

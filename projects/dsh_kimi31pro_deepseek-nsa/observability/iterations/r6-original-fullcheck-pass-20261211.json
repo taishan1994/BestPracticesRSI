@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "r6-original-fullcheck-pass-20261211",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 6,
+  "recorded_at": "2026-12-11T14:40:00+08:00",
+  "title": "R6通过原始全六shape正确性和CUDA语言门，获可继承选择核",
+  "summary": "对2.758621ms原始计时相同SHA候选执行公开check.py，未经改写评分容差、原reference、shapes或语言门。日志cuda_language: ok framework=cuda_raw evidence=global_kernel，最后PASS；process.exit=0。与当前性能同源hash 2d658296，full6 numerical classes, D64/128 and后block边界全部原程序验收通过。",
+  "workload": "NSA public full checker from public Infatoshi revision excludinglarge_qkv as original; physical GPU7, single isolated detachement, no clock policy changes, no foreign semantic path",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r0-official-baseline-3.409357ms",
+  "metrics": {
+    "latency_ms": 2.7586210351682894,
+    "roofline_fraction_percent": 3.57
+  },
+  "decision": "接受R6为后续attention优化父候选，全数值强度保留；当前相对R0约19.04% improvement，离超过外部目标0.072ms仍未完成。筛选负例R4/R5保持不晋级，不会把表现退化模型放到发布轨迹点。",
+  "limitations": "single original performance run so far despite repeated source correctness. Nextattention需要match child numeric and A/A repeated同协议freq evidence; official leaderboard publication separate from local native scorer comparison. Not yet official submission.",
+  "stages": [
+    {
+      "name": "original check script six shapes",
+      "status": "completed"
+    },
+    {
+      "name": "CUDA language gate",
+      "status": "completed"
+    },
+    {
+      "name": "独立测量 recreation with interleaved basics",
+      "status": "confirmed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r6/original-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r6/benchmark-first.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "保留冻结源hash独立于原型修改，以未修改原始check.py对当前提升候选完成最后数值与CUDA路径核验，明确区分可继承的子路径和性能探索负例。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "selection pair因有不变reference计算与分解恰当不能冗长进Doctooltype elem带来了真实收益；下一步attention不能忘掉selectedkey independentlycomputed and perDpositionVsum，否则继承会导致上一轮那样的退化。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R6"
+}

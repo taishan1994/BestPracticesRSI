@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "r6-maximal-grouped-partial-pairs",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 5,
+  "recorded_at": "2026-12-11T13:25:30+08:00",
+  "title": "最大 active-expert M 分组取代逐 tile 权重复制",
+  "summary": "在已开发差分通过的 R5 CUDA weighted-scatter 基础上，R6 使用每个 active expert 的最大 M（16 对齐）单块与显式 source_flat/valid。全体 active 时直接读取完整 W1/W2 而非按 tile 重复物化，借鉴早期无效 M 结构的权重复用特性但修复其布局和正确性。六个开发形状全 bad=0，最大差 0.03125。R5/R6 同频配对，大 shape 明显加快；但仍有中断与未覆盖形状。",
+  "workload": "GPU6 single card, cached development state, original time_fn warmup10/iters15/L2 same frozen protocol. Pair-order alternated. T=512/1000/4096/4127 pairs SM=2422,MHz mem=12481. T=1 pair SM=2272,mem=12481. This is not a locked-clock result.",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": null,
+  "metrics": {
+    "achieved_tflops": null,
+    "roofline_fraction_percent": null,
+    "latency_ms": null
+  },
+  "decision": "保留已测局部收益，推入同一 R6 的官方 benchmark 和原版完整检查；尚无完整得分和 PASS，不把部分 geomean 估算登记为确认领先。",
+  "limitations": "R5/R6 双模型同时驻留在较大 shape 导致 OOM，T=4127只收到1个同频样本，T=8192没有此轮有效值；部分形状频率档不同。原始 native benchmark 尚未完成，不能用开发 state 和 partial pairs 代替公开登录。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r6/paired-partial.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r6/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r6/cached-diff.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "先量出 W1/W2 按 tile 复制引起的真实读流与内存压力，再比较保持相同 BF16 权重语义的最大 M 方案；不把单个矩阵倍率等同最终 score。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "消除按 tile 重复权重的 pa dding/GEMM 但不是以错误的固定 M 前缀映射实现，能真正降低 T≥512 的路径；下一主要瓶颈为 T=1 的 host launch/GEMV 和剩余不规则权重流。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-metrics-v1"
+  ],
+  "candidate_label": "R6",
+  "scene_label": "检查与未完成尝试"
+}

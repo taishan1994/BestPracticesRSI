@@ -1,0 +1,79 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+CONTAINER_ROLE=unmodified_check_then_caller_audit_then_benchmark
+VISIBLE_DEVICES=0
+0, GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, NVIDIA RTX PRO 6000 Blackwell Server Edition
+f2a15791081da0590d2cb9088abbec3722979cd70ac1035342f790a6b00a58a3  solution.py
+8d7a4cf9d118ada3ba8e344f17efd1f9979dc9dca5b63343a1f43c58838039aa  naive_kernels.cu
+52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206  check.py
+77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0  benchmark.py
+9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b  reference.py
+ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346  shapes.py
+bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e  problem.yaml
+BEGIN_UNMODIFIED_CHECK=2026-12-11T20:11:33+00:00
+cuda_language: ok framework=cuda_raw evidence=global_kernel,cuda_header
+ninja: no work to do.
+PASS
+END_UNMODIFIED_CHECK_RC=0 time=2026-12-11T20:13:10+00:00
+BEGIN_HOST_METAMORPHIC=2026-12-11T20:13:10+00:00
+ninja: no work to do.
+ninja: no work to do.
+STEP_BYTES_EQUAL_VERIFIED_R14
+MATCH seed42_pos1_n7 full hidden/K/V exact
+MATCH seed123_pos1023_n2 full hidden/K/V exact
+MATCH seed456_pos1024_n2 full hidden/K/V exact
+MATCH renewed weights, in-place input, two successive calls 1
+MATCH renewed weights, in-place input, two successive calls 2
+MATCH boundary_0_1_1030 full hidden/K/V exact
+MATCH boundary_1023_1_1025 full hidden/K/V exact
+MATCH boundary_1024_1_1025 full hidden/K/V exact
+MATCH boundary_1025_1_1026 full hidden/K/V exact
+MATCH boundary_0_2_2 full hidden/K/V exact
+MATCH boundary_1023_2_1025 full hidden/K/V exact
+MATCH boundary_1099_1_1100 full hidden/K/V exact
+EXPECTED_ERROR invalid_range_-1_1 decode start_pos must be nonnegative
+EXPECTED_ERROR invalid_range_0_-1 decode n_steps must be nonnegative
+EXPECTED_ERROR invalid_range_1101_0 decode positions exceed max_seq
+EXPECTED_ERROR invalid_range_1099_2 decode positions exceed max_seq
+EXPECTED_ERROR invalid_range_1101_1 decode positions exceed max_seq
+EXPECTED_ERROR noncontiguous_noise noise 0
+EXPECTED_ERROR missing_vector_element noise count must equal n_steps
+EXPECTED_ERROR noise_numel noise 0
+HOST_METAMORPHIC_PASS True
+END_HOST_METAMORPHIC_RC=0 time=2026-12-11T20:13:55+00:00
+BEGIN_UNMODIFIED_BENCHMARK=2026-12-11T20:13:55+00:00
+ninja: no work to do.
+shape=0 variant=solution ctx_len=2048 decode_steps=64 tok_s=4436.541 decode_wall_s=0.0144 prefill_wall_s=0.7364 peak_fraction=0.0887
+shape=0 variant=eager_ref tok_s=272.001 decode_wall_s=0.0588
+shape=1 variant=solution ctx_len=8192 decode_steps=64 tok_s=2300.880 decode_wall_s=0.0278 prefill_wall_s=2.6455 peak_fraction=0.0460
+shape=2 variant=solution ctx_len=32768 decode_steps=32 tok_s=1691.947 decode_wall_s=0.0189 prefill_wall_s=14.7316 peak_fraction=0.0338
+shape=3 variant=solution ctx_len=131072 decode_steps=16 tok_s=547.499 decode_wall_s=0.0292 prefill_wall_s=124.7300 peak_fraction=0.0109
+peak_fraction: 0.0351
+RESULT: OK
+END_UNMODIFIED_BENCHMARK_RC=0 time=2026-12-11T20:30:53+00:00

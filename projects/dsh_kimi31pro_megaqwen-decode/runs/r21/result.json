@@ -1,0 +1,89 @@
+{
+  "candidate": "r21",
+  "module": "rsi_mqa_r27_norm_higher_block_width_v1",
+  "remote_pid": 3793085,
+  "original_check_pass": true,
+  "shapes": [
+    {
+      "ctx_len": 2048,
+      "decode_steps": 64,
+      "tok_s": 4592.208,
+      "decode_wall_s": 0.0139,
+      "prefill_wall_s": 0.7152,
+      "display_peak_fraction": 0.0918
+    },
+    {
+      "ctx_len": 8192,
+      "decode_steps": 64,
+      "tok_s": 2340.852,
+      "decode_wall_s": 0.0273,
+      "prefill_wall_s": 2.5642,
+      "display_peak_fraction": 0.0468
+    },
+    {
+      "ctx_len": 32768,
+      "decode_steps": 32,
+      "tok_s": 1699.505,
+      "decode_wall_s": 0.0188,
+      "prefill_wall_s": 14.3981,
+      "display_peak_fraction": 0.034
+    },
+    {
+      "ctx_len": 131072,
+      "decode_steps": 16,
+      "tok_s": 554.961,
+      "decode_wall_s": 0.0288,
+      "prefill_wall_s": 122.6588,
+      "display_peak_fraction": 0.0111
+    }
+  ],
+  "tok_s": [
+    4592.208,
+    2340.852,
+    1699.505,
+    554.961
+  ],
+  "direct_geomean_tok_s": 1784.41187386165,
+  "direct_peak_fraction": 0.035688237477233,
+  "parent_tok_s": [
+    4550.897,
+    2331.764,
+    1708.428,
+    556.531
+  ],
+  "parent_direct_geomean": 1782.242969,
+  "target_tok_s_greater_than": 4000.0,
+  "target_attained": false,
+  "nvml_samples": 1123,
+  "sm_mhz": {
+    "min": 180.0,
+    "max": 2430.0,
+    "mean": 2408.2511130899375
+  },
+  "power_w": {
+    "min": 35.08,
+    "max": 405.71,
+    "mean": 315.36311665182546
+  },
+  "source_sha256": {
+    "solution.py": "5a86cae16b09effbf4918ce4b30bbd58985bb221331052f7420a72561676938a",
+    "naive_kernels.cu": "139878d8401f7c5f4cab413051e2a1097f359147dcd515dfa967b0704a2439b4"
+  },
+  "final_state": "FIN_RC=0",
+  "target_gpu_uuid": "GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b",
+  "no_clock_or_power_control": true,
+  "parent_raw_geomean_recomputed": 1782.2429690138463,
+  "geomean_relative_delta": 0.0012169523939846716,
+  "shape_relative_deltas": [
+    0.00907755108498387,
+    0.0038974784755232417,
+    -0.0052229300854352845,
+    -0.002821046806017913
+  ],
+  "promoted": false,
+  "clock_scope": "Full run including untimed prefill, idle setup and cleanup; not locked frequency evidence.",
+  "isolation": "Exclusive file lock, GPU5 UUID had no owner immediately before compute and immediately after cleanup; current benchmark PID resolved to own container during execution.",
+  "raw_benchmark_peak_fraction_display": "0.0357",
+  "target_statement": "Not attained: direct geomean must be >4000 tok/s and peak_fraction must be >0.0800.",
+  "conclusion": "PASS, native original four-shape observed; near-zero net geometric change and dynamic-clock single-run evidence do not establish improvement. Not promoted."
+}

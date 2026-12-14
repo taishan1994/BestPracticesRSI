@@ -1,0 +1,51 @@
+{
+  "candidate": "r16",
+  "extension": "rsi_mqa_r20_graph_node_update_v1",
+  "scope": "in-run, measured but no promotion, baseline comparison not repeated tonight",
+  "overall": "ACTUAL FULL ORIGINAL CHECK PASS; ACTUAL FULL ORIGINAL BENCHMARK OK; state mutation max err 0.0",
+  "sources": {
+    "wrapper_sha256": "bdad89401fdfdd19041d6ee909e6da6e68593505267c7b017f02d5c270c9e674",
+    "sidecar_sha256": "d9a602f0e6391bde9a116d829f8c00605d67a60816e30206b25859fd43541931",
+    "compiled_binary_sha256": "9cab267b07e2a5e3629f67fec9e55789470238a47e9aca9f6cea8b1ae8352a5a",
+    "generated_cuda_sha256": "464fdfd3d94957d34da3538a731ce21a39e8b2f539c48503d12b35a8a44ac874",
+    "kernel_math_vs_r14": "byte-equivalent kernels and eager step, direct nodes replicate exact calls/order",
+    "local_source_history": "unexpected parent wrapper/copy replacements were detected after tests and restored from the fetched exact remote source; unexpected local parents were kept for provenance. The final local candidate has correct hashes. No remote tested file altered."
+  },
+  "gpu": {
+    "physical_index": 5,
+    "uuid": "GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b"
+  },
+  "offload_preference": "docker NVGPU only index maps to zero in container, GPU5 UID selected",
+  "official_check": {
+    "status": "PASS",
+    "exit": 0,
+    "hashes": {
+      "check.py": "52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206",
+      "reference.py": "9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b",
+      "benchmark.py": "77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0",
+      "shapes.py": "ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346"
+    },
+    "log": "runs/r16-node-param-update-original-v1/fetched/runs-private__r16-node-param-update-compile-v1__original-only-check-v1.log"
+  },
+  "official_benchmark": {
+    "status": "OK",
+    "exit": 0,
+    "peak_fraction": 0.0336,
+    "log": "runs/r16-node-param-update-original-v1/fetched/runs-private__r16-node-param-update-compile-v1__original-benchmark-v1.log",
+    "source_behavior": "benchmark.py called directly, five uninstrumented trials per original code"
+  },
+  "mutation_checks": {
+    "exit": 0,
+    "all_hidden_max_errors": 0.0,
+    "all_kv_prefix_max_errors": 0.0,
+    "same_address_mutations": "pass",
+    "new_alloc_kv_corrections": "pass",
+    "same_addresses_new_values": "pass",
+    "continuation_n_steps": "pass",
+    "zero_steps": "pass",
+    "boundary_positions": [0, 1, 1023, 1024, 1025],
+    "dynamic_weight_delta": "pass",
+    "log": "runs/r16-node-param-update-state-v1/fetched/runs-private__r16-node-param-update-compile-v1__state-report-v1.log"
+  },
+  "contamination": "no external optimization traces/results, no official files edited, no killing other owners"
+}

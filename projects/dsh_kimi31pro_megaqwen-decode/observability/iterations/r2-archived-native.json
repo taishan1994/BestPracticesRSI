@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "r2-archived-native",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 2,
+  "recorded_at": "2026-12-14T07:20:28+00:00",
+  "title": "R2 独立运行四档解码",
+  "summary": "原检 PASS，四档 solution 吞吐分别为 2549.705 / 2215.651 / 1641.226 / 541.631 tok/s。",
+  "metrics": {
+    "output_tok_s_per_gpu": 1496.9793087137764
+  },
+  "status": "observed",
+  "comparison_key": "megaqwen-decode-original-physical-gpu5-five-native-trials",
+  "workload": "上下文 2K / 8K / 32K / 128K，分别解码 64 / 64 / 32 / 16 步，取四档 solution 的 tok/s 几何均值，越高越好。",
+  "decision": "保留完整原始成绩，低于 R24。",
+  "limitations": "归档补录时间，原日志未注明完整运行时间。单次测量，未认定稳定提升。",
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r2/archive/benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r2/archive/result.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r2/gqa_pair_complete.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r2/naive_kernels.cu",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r2/solution.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r2/fetched/runs__r2-isolated-original__check-and-benchmark.log"
+  ],
+  "knowledge_refs": [],
+  "change_refs": [],
+  "scene_label": "其他测量 · 补录",
+  "candidate_label": "R2"
+}

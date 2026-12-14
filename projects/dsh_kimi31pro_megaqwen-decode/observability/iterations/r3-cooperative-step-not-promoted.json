@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "r3-cooperative-step-not-promoted",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 3,
+  "recorded_at": "2026-12-11T18:55:30+08:00",
+  "title": "构建整个四层cooperative step；数学PASS但原协议短筛未晋级",
+  "summary": "从真实的host-launch诊断出发试做单步cooperative kernel。硬支持查询在物理GPU5得到coop=1、188SM、64blocks（3blocks/SM）。随后修正V投影负行、全局RMS重复求和与softmax归约，完整原check.py PASS。独立五trial对真实BF16随机输入进行真实四层prefill/decode，同协议R3在2k和8k只有905.448与329.967 tok/s，低于R0与R2，不宣称是有益优化。",
+  "workload": "MegaQwenDecode候选筛选；GPU5单worker；ctx=2048/D64及8192/D64；5trial median，真实合法prefill/缓存最早热身；真实layer间BF16状态，过程与数学PASS分开记录，原官方四shape另测",
+  "status": "not_promoted",
+  "comparison_key": "gpu5-candidate-independent-five-trials",
+  "baseline_id": null,
+  "metrics": {
+    "latency_ms": 70.6833
+  },
+  "decision": "不被launch次数及coop特性保证的性能代替真实评估。R3为有效但较慢失败分支，拒绝在该路径升级；给R2后续全shape资源，保留其完整check和短命benchmark需要待验证。",
+  "limitations": "仅是in-run短筛，不是官方completeheadline/独立同频三轮确认。GPU5 hardware load验收尚未PASS，错误normal_byte已定位但未重测；该co-op差路径证明减少launch不充分，避免新matvec/同步误解的收益提取。",
+  "stages": [
+    {
+      "name": "cooperative支持与占用查询",
+      "status": "completed"
+    },
+    {
+      "name": "完整原check合法四层",
+      "status": "completed"
+    },
+    {
+      "name": "原生五trial筛选与未晋级",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r3/status.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r0/fetched/runs__r3-coop-direct-check__check.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r3/cooperative_step.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "把正确合法实现与性能晋升分离，保留失败/退化分支及精确sourcehash和probe，不拿单kernel/特殊GRID条件替代整体分数。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "大量globalbarrier及低并行归约可能state优化抵消host启动减少，通过独立eval是否更慢予以证伪。真实2k/8kR3为905/330，下一步以R2shared GQA而非全步同步为保留路径。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R3"
+}

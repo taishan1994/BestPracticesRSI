@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "r21-norm-block-workload-v1",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 21,
+  "recorded_at": "2026-12-12T15:14:52+08:00",
+  "title": "R21 两个1024维RMS改为128线程八维ILP：原检PASS，净几何差约持平",
+  "summary": "仅复制R19两源到R21并给两个1024维RMSNorm使用独立NORM_THREADS=128/NORM_W=4。input_norm保留FP32 half mix、一次BF16舍入和每个线程两个原四维chunk（t*4+tile*512+j，t<128）完整覆盖全部1024维；post norm每线程八个连续维度完整覆盖。两核都warp reduce然后四有效slot shared归约。全局W=8、Q/K RMS、矩阵/GQA/softmax/残差和所有真实K/V未改；module改为rsi_mqa_r27_norm_higher_block_width_v1。",
+  "workload": "Decode · MegaQwen四层BF16。原始check.py 42/123/456 × C128/D8 C256/D8 C512/D4，加seed42 C8192/D16，实际PASS；原始benchmark.py四档C2048/D64 C8192/D64 C32768/D32 C131072/D16，各五trial fresh real prefill取中位墙时，无图、无fake baseline。物理GPU5 UUID约束，同flock先检后bench、目标compute owner首末为空。",
+  "status": "observed",
+  "comparison_key": "megaqwen-decode-original-physical-gpu5-five-native-trials",
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": 1784.41187386165,
+    "ttft_ms": null,
+    "tpot_ms": 0.5604426726179079,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "context_results": [
+    {
+      "ctx": 2048,
+      "decode_steps": 64,
+      "tok_s": 4592.208,
+      "decode_wall_s": 0.0139
+    },
+    {
+      "ctx": 8192,
+      "decode_steps": 64,
+      "tok_s": 2340.852,
+      "decode_wall_s": 0.0273
+    },
+    {
+      "ctx": 32768,
+      "decode_steps": 32,
+      "tok_s": 1699.505,
+      "decode_wall_s": 0.0188
+    },
+    {
+      "ctx": 131072,
+      "decode_steps": 16,
+      "tok_s": 554.961,
+      "decode_wall_s": 0.0288
+    }
+  ],
+  "official_peak_fraction": 0.0357,
+  "direct_peak_fraction": 0.035688237477233,
+  "decision": "原始完整检查PASS与未缩短四档native benchmark完成；直接tok/s几何均值1784.411874，相对R19同一原指标的1782.242969仅+0.1217%。四档变化混合(+0.908%,+0.390%,-0.522%,-0.282%)，证明局部更少线程与ILP没有产生有意义的整网净收益。不晋级，假称超过4000/0.0800或稳定提升均不成立。",
+  "limitations": "一份R21原生运行与既有R19源记录比较，未做本轮A/A与三轮配对确认；动态SM 180–2430MHz、Power35.08–405.71W的1123一秒样本全包含未计时prefill及清理，不是锁频证明。原墙时四位小数，峰值0.0357只是四舍五入展示。没有发布审计或榜单声明。",
+  "stages": [
+    {
+      "name": "仅R19两源复制及索引覆盖验证",
+      "status": "completed"
+    },
+    {
+      "name": "原始多seed与8192长上下文正确性",
+      "status": "completed"
+    },
+    {
+      "name": "原四档五次中位完整native实测",
+      "status": "completed"
+    },
+    {
+      "name": "配对复验、净收益证明及4000目标",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/check-benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/result.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/source-hashes.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/device-map.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/clock-power.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/final-state.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/start-end.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/diagnosis-before.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/diagnosis-after.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/r14-rms-profile-source-summary.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r21/r19-to-r21.diff",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r21/solution.py",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r21/naive_kernels.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "自有R14非矩阵profile显示两1024维RMS在C128/C512/C1025约占所列CUDA总时14.75%/11.44%/10.65%，故试图把原256线程映射改为128线程八维且四warp归约，减少单block微内核固定成本并改善ILP；原check虽通过但整网四shape几乎持平且有混合方向，该worker映射假设未获得可晋级的端到端证据。下一轮仍须独立面向真正瓶颈，不能宣称达标。",
+  "scene_label": "主轨迹",
+  "candidate_label": "R21"
+}

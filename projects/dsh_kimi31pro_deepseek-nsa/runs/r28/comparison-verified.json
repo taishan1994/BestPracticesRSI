@@ -1,0 +1,69 @@
+{
+  "schema": "r28-three-original-runs",
+  "status": "not_promoted",
+  "sequential_protocol": "R23 -> R28 -> R23; six native benchmark medians per run; geometric mean each run",
+  "parent_first_geomean_ms": 1.3826541063998115,
+  "child_geomean_ms": 1.381600774341506,
+  "parent_again_geomean_ms": 1.3835186837582818,
+  "parent_two_run_arithmetic_mean_of_geomeans_ms": 1.3830863950790466,
+  "parent_two_run_geometric_mean_of_geomeans_ms": 1.3830863275223462,
+  "child_minus_parent_mean_ms": -0.0014856207375406605,
+  "child_latency_change_percent": -0.10741344451268287,
+  "parent_mean_over_child_speedup": 1.0010752894505641,
+  "child_vs_parent_first_latency_change_percent": -0.07618189201695769,
+  "child_vs_parent_again_latency_change_percent": -0.13862548003803488,
+  "raw_and_high_clock_selected_power": {
+    "parent-first": {
+      "raw_csv_median_sm_mhz": 180.0,
+      "raw_csv_median_power_watts": 37.87,
+      "summarizer_selected": {
+        "raw_row_count": 558,
+        "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+        "sample_count": 33,
+        "sm_mhz_median": 2422.0,
+        "sm_mhz_min": 2422.0,
+        "sm_mhz_max": 2422.0,
+        "power_watts_median": 118.97,
+        "policy_changed": false,
+        "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+      }
+    },
+    "child": {
+      "raw_csv_median_sm_mhz": 180.0,
+      "raw_csv_median_power_watts": 33.73,
+      "summarizer_selected": {
+        "raw_row_count": 524,
+        "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+        "sample_count": 46,
+        "sm_mhz_median": 2422.0,
+        "sm_mhz_min": 2422.0,
+        "sm_mhz_max": 2422.0,
+        "power_watts_median": 108.11500000000001,
+        "policy_changed": false,
+        "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+      }
+    },
+    "parent-again": {
+      "raw_csv_median_sm_mhz": 180.0,
+      "raw_csv_median_power_watts": 32.65,
+      "summarizer_selected": {
+        "raw_row_count": 563,
+        "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+        "sample_count": 45,
+        "sm_mhz_median": 2422.0,
+        "sm_mhz_min": 2422.0,
+        "sm_mhz_max": 2422.0,
+        "power_watts_median": 111.11,
+        "policy_changed": false,
+        "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+      }
+    }
+  },
+  "source_identity": {
+    "parent_sha256": "e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31",
+    "candidate_sha256": "dd39af0832430128fa6484e194539ebb3863bbdf80ccc85a685c0f6c3af7e0b6",
+    "benchmark_sha256": "7d1b3d5a3ad7981b8582d7a0f4a9124b4b28040c06dcf208a1730f497c71e8f9",
+    "difference": "one pragma unroll 2 immediately before the selected/local attention physical-key loop"
+  },
+  "interpretation": "Both neighbors are fractionally lower but one child observation cannot establish reproducible, meaningful benefit. Not a canonical run or a full-shape correctness result."
+}

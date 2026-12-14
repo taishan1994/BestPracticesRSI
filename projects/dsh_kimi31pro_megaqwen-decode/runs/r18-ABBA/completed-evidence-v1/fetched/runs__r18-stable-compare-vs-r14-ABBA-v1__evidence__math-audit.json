@@ -1,0 +1,22 @@
+{
+  "inputs": {
+    "r14": {
+      "solution.py": "ce7c8185d571936f8a936935838700c3a25169819612b82a2128aa9e8ae28c55",
+      "naive_kernels.cu": "c6724df94b0e3214031cf41757a60c3bf5d5678d0ec12cefee6f9db9dea6664a"
+    },
+    "r18": {
+      "solution.py": "3fa3271ac4d10cb1fb90eac9bdca9648b6be5dc085a65900fd903a63c22d36f6",
+      "naive_kernels.cu": "6399929c60ffc57225491d830a73b317ba2d44d106b95e6779f35197f3bcb26c"
+    }
+  },
+  "code_ident": "R14=7a7d96694db0346740526f4e5553a72dc989933074c1b0fc4c0638e877e93343:40c6fe2cb0777abe8b0b3b731650b3192a34d1415e1b225f2da32c0510c4e8e1;R18=8e54959f7364d24cacf899236f2bd21b0b7b80fc919d1e8e1710a3b87a5c74d7:08003b846cc969bc54faeccba48dd9c798a6d55ee75cf668b7aceac492c5799d",
+  "python_change_only_extension_identity": true,
+  "cuda_change_only_gqa_shared_merge_body": true,
+  "same_parent_qkv_attention_new_m_l_v_cache_entry_fusion": true,
+  "split_m_relative_exp": "scale = expf(m - global_m)",
+  "numerator_scale": "sum += part[row * D_GQA + d] * merge_scale[s]",
+  "denominator_scale": "contribution = ls[row] * scale",
+  "r14_merge_threads": "one sequential sequentially accumulated m/l/numerator per feature",
+  "r18_merge_threads": "first warp global_m, l scale and denominator; all 128 feature threads use each split scale",
+  "nonempty_split_len_one_path_uses_gqa_pair_complete": true
+}

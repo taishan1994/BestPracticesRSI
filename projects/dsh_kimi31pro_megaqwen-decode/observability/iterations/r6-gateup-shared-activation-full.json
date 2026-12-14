@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "r6-gateup-shared-activation-full",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 6,
+  "recorded_at": "2026-12-11T20:50:30+08:00",
+  "title": "FFN gate/up共享激活读与成对归约：原检PASS，总分基本持平未晋级",
+  "summary": "将相同row的gate/up BF16 matvec从先后两个dot改成一次激活读、分别FP32累积，并交错两个sum的独立shuffle归约；其余GQA、所有K/V、权重、RoPE和层bf16状态不变。原完整check PASS，但原四shape的实测与R2基本持平。",
+  "workload": "物理GPU5，原完整check.py与原benchmark.py；原四档decode、五trial中位数、原始seed对应。不是只测一个kernel的吞吐。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": 1498.928,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "context_results": [
+    {
+      "ctx": 2048,
+      "tok_s": 2498.724
+    },
+    {
+      "ctx": 8192,
+      "tok_s": 2190.934
+    },
+    {
+      "ctx": 32768,
+      "tok_s": 1660.444
+    },
+    {
+      "ctx": 131072,
+      "tok_s": 542.436
+    }
+  ],
+  "decision": "原benchmark peak_fraction 0.0298，对比R2约0.0299；总体几乎持平，且短档并无超越，不将它作为新最佳。",
+  "limitations": "in-run结果不是正式rank或最终三轮同频重复验收；不同时段/不同seed的绝对值不可互相伪拼，汇总=按原始四shape global geometric mean of tok/s≈1498.93，而不是算术平均或取max档。",
+  "stages": [
+    {
+      "name": "共享 FP32 activation 加载与双独立matvec",
+      "status": "completed"
+    },
+    {
+      "name": "原始完整数值检查",
+      "status": "completed"
+    },
+    {
+      "name": "全四shape原始评测",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r2-gqa-profile/fetched/runs__r6-gateup-shared-x__benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/kernels/megaqwen_decode/candidates/r6/naive_kernels.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R6"
+}

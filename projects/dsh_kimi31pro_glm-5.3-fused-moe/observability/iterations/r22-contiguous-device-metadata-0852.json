@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "r22-contiguous-device-metadata-0852",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 39,
+  "recorded_at": "2026-12-11T23:05:51+08:00",
+  "title": "R22 连续打包同一套GEMM参数：原检PASS并达到原生全局8.52%",
+  "summary": "以已经全套验收的R20为父候选，只改变每个grouped GEMM调用的参数上传。原先coords、A/B/C/D GPU指针和四组leading dimension共9组独立的小tensor切分复制，改为按byte offset复制**其内容**至一块CPU staging buffer，然后一次上传至新的GPU allocation并由原G::Arguments使用。不是直接传CPU vector位置；每个expert的实际矩阵指针、当前row offset/N/K和raw BF16权重仍为真且被完整执行。R12的四warp小tokenweighted-down、SwiGLU、shared/scatter与T1000/大T主路径保留。完成实模型T1/129/512/1000差分、同频A/B之后，原版全检PASS；原生全六形状peak_fraction=0.0850之上的新实测为0.0852，RESULT: OK。",
+  "workload": "原版GLM-5.3 Fused MoE，GPU6；所有六shape、三seed及数值压力的原原检PASS。原始完整benchmark每空间10 warmups、15 CUDA events取median，128MiB L2 flush在原timing内。原参数数组均由当前call的active/row count构造。同频开发A/B选择原T的是当前R20→R22的full forward，要求双方首尾NVML SM/MEM一致；不匹配也保留下发记录。wrapper SHA=60a7cd99a77523497bebc5d18b7d4c17129fab5ed666fba9efafdb59d9bb8fa6，真实sidecar CUDA SHA=bfd5716a60b337b15d7420086d3f6d2017ae19198f7366529f9dadd3e5d086e3。",
+  "status": "confirmed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r20-selective-cutlass-r12-fallback-0850",
+  "metrics": {
+    "roofline_geomean_percent": 8.52,
+    "latency_ms": 9.228416,
+    "relative_speedup": 1.002353,
+    "achieved_tflops": null
+  },
+  "decision": "R22在其实测时是当前有效新最好，现已作为历史完整原生8.52%基准被已验收R23=8.53%接替；R20保持历史有效基准8.50%。这个增量不只是将metadata从模板名改写为丝更高效的设置；原全检PASS与原始six-shape总成绩均通过独立帧输出验证。当前不能称为已经越过榜首11.30%，因此不宣告整体任务完结。后续的优化需从R22的具体source与本份最终score开始，而不是用单T约2%从微小shape直接外推总体达到11.30%。",
+  "limitations": "latency_ms字段是T512的原生中位延迟（peak_fraction 0.0503），T1000原始为9.985760ms/0.0907，不把不同shape混为同一平均tick。最新全六形状为独立native run，未与上一run所有shape完全相同SM/MEM形成唯一同频pair，存在自然DVFS/cache差异；接受同频发展A/B不等于可以宣称锁频2400。参数封装 CF仅减少当前调用资料表准备，不删除两次真实grouped GEMM、原始矩阵读取或shared expert。`bad=0`的开发diff不能视为原检PASS，本记录使用真正的check-pass与benchmark原始score。距离11.30%仍有差距。",
+  "stages": [
+    {
+      "name": "R19/R20 host标量与低T选择",
+      "status": "confirmed"
+    },
+    {
+      "name": "R22将九组参数为完整值连续打包，数学保持不变",
+      "status": "confirmed"
+    },
+    {
+      "name": "T512三正同频A/B，另有拒绝样本留存",
+      "status": "observed"
+    },
+    {
+      "name": "完整原数验PASS及全六形状原生geomean8.52%",
+      "status": "confirmed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r22/check-pass.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r22/benchmark.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r22/paired.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r22/diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r20/diagnosis-before.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/R22-valid-result.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r22/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r22/r22_cutlass_grouped.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md",
+    "knowledge/methodologies/weaveprofiler-intra-kernel-profiling.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "先依据实际kernel时间、CPU标量访问以及现场CUTLASST(t)的参数构建剖面分析提升机会。把指针值按原义打包并粘贴原设备分配，而不是把改变register/tile数目或M几何本身说成获得整体高比例。最后仍通过完整forward、原始score和重要clock匹配确认实际成果。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "R22验证了减少额外gemm参数表的临时构建/copy结构同样能实际贡献整体优化。相邻考虑的是**真正存在**的setup/调度/搬运成本；更多候选必须照常保留当前active owner/coords，且经足足溝前向证明能获胜。若进一步tile或layout打败基线可能很少甚至倒退，则不允许当做本地pass性成果。最大目标仍未达11.30%。",
+  "candidate_label": "R22",
+  "scene_label": "主轨迹"
+}

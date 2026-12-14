@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "r28-unroll2-keys-tiny-change-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 28,
+  "recorded_at": "2026-12-11T17:24:17Z",
+  "title": "R28 selected-key loop add #pragma unroll 2; tiny three-shot variation not promoted",
+  "summary": "From the confirmed R23 source e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31, the sole R28 change adds #pragma unroll 2 immediately before the selected/local attention physical-key loop; the byte diff is exactly one line and R28 SHA256 is dd39af0832430128fa6484e194539ebb3863bbdf80ccc85a685c0f6c3af7e0b6. Each selected physical key still owns a full-D 32-lane reduction and independently normalized V output channels, not a joined-group approximation. The sequential original-six-shape R23->R28->R23 geomeans are 1.3826541063998115, 1.381600774341506 and 1.3835186837582818 ms. The child is 0.076182% below the first parent and 0.138625% below the closing parent, or 0.107413% below their arithmetic mean (1.3830863950790466 ms). One child window at that magnitude is not meaningful repeatable evidence of improvement, so R28 is not_promoted and R23 remains the current legal parent. R28 has not been canonical-run; only the reported common small-reference cases S1/65/127, D128 and S513 returned zero invalid.",
+  "workload": "GPU7, original benchmark.py SHA256 7d1b3d5a3ad7981b8582d7a0f4a9124b4b28040c06dcf208a1730f497c71e8f9, seed 2026, each shape 10 warmups then 15 timed CUDA events with median, and a 128 MiB L2 flush on each timed call. All six original geometries are retained in native order: (1,16,2048,64), (1,16,4127,64), (1,8,8192,64), (1,8,8191,128), (4,8,1024,64), (2,8,3000,64). Timestamps confirm sequential R23-first, R28, R23-again runs, each process_exit=0 and RESULT: OK. Raw medians in six-shape order: R23-first 0.825312/1.743776/1.977280/3.047360/0.661792/1.217472 ms, child 0.821920/1.739296/1.977280/3.048032/0.663712/1.216256 ms, R23-again 0.823040/1.744256/1.979104/3.050432/0.663808/1.219008 ms. tools/summarize_native_run.py selected independent SM>=2200 MHz telemetry: all three high-clock sample groups were exactly 2422 MHz with counts 33/46/45 and power medians 118.970/108.115/111.110 W; raw complete CSV samples 558/524/563 have SM medians 180/180/180 MHz and power medians 37.870/33.730/32.650 W. These are asynchronous NVML observations, not locked-clock or per-trial proof; no clocks or benchmark tools were altered. Root test_evaluation_identity.py has five pytest-style plain functions: default unittest discovery returns Ran 0, while proper FunctionTestCase adaptation runs exactly those original functions and reports Ran 5/OK, and pytest separately reports 5 passed. This structural source-identity guard is not an R28 kernel pass.",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.381600774341506,
+    "relative_speedup": 1.0010752894505641
+  },
+  "decision": "Do not promote R28. The single compiler-hint child is only marginally below both adjacent R23 geomeans and has no reciprocal repeat establishing repeatability; parent_R23_geomean_arithmetic_mean / child_R28_geomean = 1.0010752894505641. This is not a failure, canonical correctness claim, official win, or global optimization completion. R27 remains a separate canonical-PASS but not-promoted branch, and neither R25 nor R26 is this candidate's parent. The global strict native original-six-shape target below the external 0.072 ms remains unmet; the task is ongoing beyond this one variation.",
+  "limitations": "R28 has NOT undergone the canonical full-shape run, so no full canonical PASS is claimed. Incorrectness evidence is limited to common small cases S1/65/127, D128 and S513 with zero invalid; that does not establish a time benefit, and original benchmark RESULT: OK is not substituted for canonical correctness. Only one child timing is available, so a 0.107413% latency decrease relative to the two-parent arithmetic mean cannot establish repeatable benefit; two 2422 MHz neighbors improve comparability but sampling does not prove locked clocks or remove measurement uncertainty. Directly calling pytest-style functions as positional unittest names produced TypeError calling function returned None; default unittest discovery found zero tests. These are harness/loader mismatches, not algorithmic results. Proper invocation of the original five guards passed without modifying them. An initial remote multi-file inspect command failed bash parsing before inspecting measurements, and initial PowerShell UTC enumeration used invalid parameter syntax; those command failures did not run GPU work or affect the original saved logs. All twelve original benchmark/source/clock/exit artifacts were subsequently retrieved nonempty through tools/remote.py; no failure inside these three measured jobs is indicated by their process_exit=0 files.",
+  "stages": [
+    {
+      "name": "Confirmed R23 source identity and exact one-pragma-only diff to R28",
+      "status": "completed"
+    },
+    {
+      "name": "Common public small cases S1/65/127, D128 and S513 zero invalid; no canonical claim",
+      "status": "completed"
+    },
+    {
+      "name": "Original R23 -> R28 -> R23 full six-shape CUDA-event median timing artifacts",
+      "status": "completed"
+    },
+    {
+      "name": "CPU root identity guards loaded by actual callable style: Ran 5/OK",
+      "status": "completed"
+    },
+    {
+      "name": "Tiny observed variation insufficient; keep R23 as parent and do not promote this branch",
+      "status": "completed"
+    },
+    {
+      "name": "Global task remains ongoing to reach strict <0.072 ms",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r23-iter-ptr/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r28-unroll2-keys/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/parent-first/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/parent-first/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/parent-first/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/parent-first/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/parent-again/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/parent-again/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/parent-again/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/parent-again/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r28/cpu-guard-tests.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Does a compiler request for a two-key unroll of the inherited physical-key attention loop reduce actual original-six-shape timing under the same event-median protocol? The measurement shows only marginal lower aggregates against both R23 neighbors, with shape 2 tied and shapes 3/4 slightly slower than R23-first, so the three-shot data do not establish a repeatable loop-control gain; the change is not promoted pending stronger evidence or another independent optimization direction.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R28"
+}

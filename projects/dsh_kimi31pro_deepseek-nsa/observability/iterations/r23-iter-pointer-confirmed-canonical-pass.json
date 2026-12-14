@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "r23-iter-pointer-confirmed-canonical-pass",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 23,
+  "recorded_at": "2026-12-11T23:15:00+08:00",
+  "title": "R23逐物理键K/V地址步进，原计时和自身canonical均通过",
+  "summary": "在20版每实键全D XOR归约的合法源上，将attention中每个chosen物理块的k/v地址初始化为off+first*D，其后每完成一个真实物理key的完整D归约及该query自己各V-D softmax加权后，以D步进指针，代替重复求off+j*D。selected/local并集、last-64真实因果截尾、每j的完整D、private m/denom以及每V-D归一化归属严格维持。两次原六档几何1.4665214009524816与1.4664876043714676ms；近频R19→R23→R19为1.5875153135466704 /1.4697424144352156 /1.587698680811231ms，子比附近双亲均快，不以旧窗频率论固定boost。",
+  "workload": "GPU7 RTXPRO6000，固定Infatoshi abdcfe590六档公共形状。原版raw benchmark：seed2026、10 warmups、每shape15 CUDA event trials取中位、128MiB L2 flush，最后取六档中位的几何均值。冻结并计分、canonical的全部源同SHA=e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31。初始两次采样SM中位2321/2325MHz，近频三次2317/2325/2325MHz，独立观察而非锁定。 Canonical在原公共问题目录的原check.py执行，reference SHA=120ee670...，checkerSHA=6c21cc7...。旧公共solution验证后已检查恢复为182fba58...。canonical fixed备份→安装本题源→实际公共hash一致才执行→退出trap还原；先前没有安装candidate的失配运行作废，作废记录不计为通过后验收。 ",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r20-attnreduce-canonical-pass-not-promoted",
+  "metrics": {
+    "latency_ms": 1.4664876043714676,
+    "roofline_fraction_percent": 6.72,
+    "relative_speedup": 1.080194
+  },
+  "decision": "接收R23为当前合法的新父版：同源两次原计时持续优于前父，近频父→子→父三批次中R23相对附近双亲的均值几何比约1.080194x。原始canonical原公共问题目录下对该确切源发出cuda_raw/global_kernel和末行PASS，process_exit=0。纯寻址改动不应视作跨key合归约或将D分量放进另V通道的允许，它们从未改变。后续继续注意力剩余热区优化，不以这一新父版宣称已经低于外部第一0.072ms。",
+  "limitations": "两次近1.4665ms及第三根1.4697424ms是窗口的实际值，不是恒定的boost换算。第一和近频对照中SM不严格完全一致，有独立SM/power/temperature原CSV，未操纵时脈。没有向网站提交或独立公众验证外部名次，目前原计时仍远高于0.072ms。失配的r23-original-check没有安装被测源码，其源实际是旧公共182fba58，不能把它的任何PASS算给R23；正确验证据在runs/r23/canonical。",
+  "stages": [
+    {
+      "name": "复制已canonical的R20源并只改写K/V按D递增寻址",
+      "status": "completed"
+    },
+    {
+      "name": "公共小形状原参考差分全过",
+      "status": "completed"
+    },
+    {
+      "name": "两轮原始六档原生计时，原SHA和独立SM存档",
+      "status": "completed"
+    },
+    {
+      "name": "R19→R23→R19近频父子窗口逐shape对照",
+      "status": "completed"
+    },
+    {
+      "name": "同一冻结源在原公共目录原canonical全shape PASS",
+      "status": "completed"
+    },
+    {
+      "name": "继续合法优化主注意力瓶颈并追赶严格0.072ms",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/benchmark-repeat.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/clocks-first.csv",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/clocks-repeat.csv",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/canonical/check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/canonical/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/canonical/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/canonical/clocks.csv",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/near-parent-first/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/near-child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/near-parent-repeat/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/near-parent-first/clocks.csv",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/near-child/clocks.csv",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/near-parent-repeat/clocks.csv"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "保留父代的逐物理key全D、每D输出位独立归一化，只定位真实attention loop中的重复j*D寻址成本；以同协议原六档和近频父子验证本代，不用单点或标称广播/内存优化代替测量。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "主瓶颈是选后注意力而不是selector；重复64-bit键地址算术有可简化空间。将K/V通过完整同一实体j租约一区且随后步进，可省出常数而不增迭代union、跨key归约或其他V输出dimension混归；由六档都较小支撑，但若新增类型包装/read置换或lane协调让runtime回退，不晋级。",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "主轨迹",
+  "candidate_label": "R23"
+}

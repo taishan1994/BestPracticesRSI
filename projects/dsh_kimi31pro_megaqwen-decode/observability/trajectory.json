@@ -1,0 +1,171 @@
+{
+  "stages": [
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28"
+  ],
+  "tracks": [
+    {
+      "metric": "output_tok_s_per_gpu",
+      "description": "四档解码吞吐几何均值 · tok/s/GPU ↑",
+      "points": [
+        {
+          "id": "r0-baseline-validated-initial",
+          "label": "修复decode随机序列与层状态传递后建立R0合法基线",
+          "operation": "原始记录创建时计时尚在运行。归档时从已完成的四档日志补录几何均值，排除 eager_ref。"
+        },
+        null,
+        {
+          "id": "r2-archived-native",
+          "label": "R2 独立运行四档解码",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 2549.705 / 2215.651 / 1641.226 / 541.631 tok/s。"
+        },
+        null,
+        null,
+        {
+          "id": "r5-negative-softmax-complete",
+          "label": "每warp共享softmax指数纠正旧状态缩放后原检PASS，但全四档负收益",
+          "operation": "R5将每个warp中各Q头相同的new_m/两个FP32 exp计算放到lane0后广播；首次实现在最大值上升时错误置old_weight=1，原检查seed42最大差3.07031。恢复到m<newm?expf(m-old-newm):1后原完整check PASS，但原四维performance都低于R2。"
+        },
+        {
+          "id": "r6-gateup-shared-activation-full",
+          "label": "FFN gate/up共享激活读与成对归约：原检PASS，总分基本持平未晋级",
+          "operation": "将相同row的gate/up BF16 matvec从先后两个dot改成一次激活读、分别FP32累积，并交错两个sum的独立shuffle归约；其余GQA、所有K/V、权重、RoPE和层bf16状态不变。原完整check PASS，但原四shape的实测与R2基本持平。"
+        },
+        null,
+        null,
+        {
+          "id": "r9-independent-original-regrade",
+          "label": "R9同一份候选完成原始完整check，并顺序完成原四shape独立测频",
+          "operation": "辅助实施代理不改候选或数学，仅修复私有运行器容器cd缺少cuda路径分量、固定独立CID与全新run目录。锁定同一根megaqwen-gpu5-sole.lock，保留gate原legacy PID等待策略。实际完成[1/3]C++、[2/3]nvcc sm_120a、[3/3]链接，原始完整check.log末尾为PASS且caller CHECK_RC=0；未使用其他模型solution/result/trace。"
+        },
+        {
+          "id": "r10-supplement-8aa5c45f",
+          "label": "R10 · fused entry · 四档解码吞吐几何均值 · tok/s/GPU ↑",
+          "operation": "各档 solution 实测值为 2631.514, 2267.944, 1673.664, 548.493。取几何均值。"
+        },
+        {
+          "id": "r11-original-halfwarp-validation-20261211",
+          "label": "R11现行双Q半warp独立K/V映射：真实编译原check PASS，完成原四shape",
+          "operation": "不改本地R11候选，只核对当前双Q half-warp mapper：Q1位于lanes16-31，16 lane xor归约后xor16交换两score；K为p*128+(lane&15)*8的uint4，V独立为p*128+lane*4的uint2。保留原split计数、Q/K RMS/RoPE、所有cache与权重语义。用精确本地源建立一次唯一孤立run，原check真实sm_120a编译完整PASS，随后同快照在原benchmark完整跑四shape；未做近似的mapper修补。"
+        },
+        {
+          "id": "r12-original-four-shape-pass",
+          "label": "入口融合叠加自适应均衡K/V分片：原检PASS，in-run原四shape完整测得0.0349",
+          "operation": "R12把62两个已经各自通过全套原检的源路径组合：R10把模型/层入口就地BF16直接进行RMS，以同一式复算此前BF16残差，省去额外mix/unround和临时激活，但不漏掉任何一层FP32/scratch残差与最后BF16 rounding；R9按输入位置选择均衡K/V分区，每个分块保留FP32online-softmax m/l/weighted及末合并，不改cache自身。R12自身通过原完整check；随后原benchmark完整覆盖全部四shape，in-run均高于其父R9对应档。"
+        },
+        null,
+        {
+          "id": "r14-archived-native",
+          "label": "R14 合并入口并拆分查询",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 4443.147 / 2307.530 / 1691.547 / 548.319 tok/s。"
+        },
+        null,
+        {
+          "id": "r16-cpp-host-batch-v1",
+          "label": "R16 C++ 主机批循环调度与全量实测",
+          "operation": "以已验证的 R14 为父，把 Python decode 每 token 一次 ext.step 改为一次性 ext.decode_steps，C++ 主机循环逐 token 调用原不变 step；校验 start/n/max_seq、向量数、各 noise/contiguous 以及所有真实 K/V buffer。原四层与全部 kernels 不改，无 graph、值缓存、mask 缓存、额外流、GIL 或同步变化。"
+        },
+        {
+          "id": "r17-archived-native",
+          "label": "R17 主机循环候选",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 4398.585 / 2303.574 / 1677.543 / 548.419 tok/s。"
+        },
+        {
+          "id": "r18-archived-native",
+          "label": "R18 按 warp 合并注意力结果",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 4479.722 / 2299.472 / 1688.047 / 554.509 tok/s。"
+        },
+        {
+          "id": "r19-archived-native",
+          "label": "R19 合并入口与固定归约",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 4550.897 / 2331.764 / 1708.428 / 556.531 tok/s。"
+        },
+        null,
+        {
+          "id": "r21-norm-block-workload-v1",
+          "label": "R21 两个1024维RMS改为128线程八维ILP：原检PASS，净几何差约持平",
+          "operation": "仅复制R19两源到R21并给两个1024维RMSNorm使用独立NORM_THREADS=128/NORM_W=4。input_norm保留FP32 half mix、一次BF16舍入和每个线程两个原四维chunk（t*4+tile*512+j，t<128）完整覆盖全部1024维；post norm每线程八个连续维度完整覆盖。两核都warp reduce然后四有效slot shared归约。全局W=8、Q/K RMS、矩阵/GQA/softmax/残差和所有真实K/V未改；module改为rsi_mqa_r27_norm_higher_block_width_v1。"
+        },
+        {
+          "id": "r22-pairdot-immutable-v1",
+          "label": "R22 narrow FP32 paired dot tree: original PASS and full benchmark, slight net negative in-run",
+          "operation": "Only from own validated R21: unique module rsi_mqa_r28_dual_pair_dot_v1, and dot_fixed<N> FP32 eight-product arithmetic grouping pa/pb/pc/pd then ((pa+pb)+(pc+pd)). Same j=lane*8 stride 256, real uint4 (16B) weights BF16-to-FP32 all eight, float4a/b and N=1024 QKV 2048 O 3072 down. Original row-lane pointer ownership and rsum fullwarp unchanged. RMS128 shared gate/up F32input and global attention stat merges remain unchanged. No graph, dimension omission, lower precision, cached results or foreign models."
+        },
+        null,
+        {
+          "id": "r24-fast-gqa-exp-v1-rc0",
+          "label": "R24两处GQA在线softmax expf改__expf：原整检PASS，单轮geo 1798.63 tok/s",
+          "operation": "完整复制r21两源，cuda仅在gqa_shared_attention/gqa_pair_complete的F32 FM old_weight/new_weight四处使用CUDA __expf。保持exp(m-oldmax)和new score-new_m原语义、FP32 m/l/weighted及所有K/V处理，半warpQ0/Q1、swap、splits、merge/global-max/GateUp-sigmoid/非目标attention、residual、cache、noise、BF16全未改。改名rsi_mqa_r30_fast_gqa_exp_v1。在指定物理GPU5与serial flock零owner下编译并完成完整原checker和benchmark，long C131072/D16未省略。单轮四个tok_s [4603.780,2367.347,1715.158,559.866]，乘积四次根geo=1798.6272854640467 tok/s。"
+        },
+        {
+          "id": "r25-archived-native",
+          "label": "R25 双累加器分拆点积",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 4569.281 / 2345.344 / 1702.964 / 561.172 tok/s。"
+        },
+        {
+          "id": "r26-archived-native",
+          "label": "R26 共享输出投影数据",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 4585.140 / 2358.280 / 1700.189 / 560.293 tok/s。"
+        },
+        {
+          "id": "r27-archived-native",
+          "label": "R27 查询内部切片",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 4588.427 / 2361.623 / 1712.378 / 561.718 tok/s。"
+        },
+        {
+          "id": "r28-archived-native",
+          "label": "R28 标量广播替代重复读取",
+          "operation": "原检 PASS，四档 solution 吞吐分别为 4456.870 / 2157.101 / 1676.593 / 545.695 tok/s。"
+        }
+      ]
+    }
+  ],
+  "description": "MegaQwen Decode · RTX PRO 6000 · GPU5",
+  "note": "R24 相对 R21 单轮提高 0.80%。R25–R28 均通过原检，四档几何均值均低于 R24。单轮观测尚未独立复验。 目标 > 4,000 tok/s/GPU，未达到。",
+  "operator": {
+    "name": "MegaQwen Decode",
+    "result_id": "r24-fast-gqa-exp-v1-rc0",
+    "target": "> 4,000 tok/s/GPU",
+    "gpu": 5,
+    "candidate": "R24",
+    "cli": "deepseek-harness",
+    "model": "kimi-3.1-pro",
+    "focus_ids": [
+      "r16-cpp-host-batch-v1",
+      "r21-norm-block-workload-v1",
+      "r22-pairdot-immutable-v1",
+      "r24-fast-gqa-exp-v1-rc0",
+      "r25-archived-native",
+      "r26-archived-native",
+      "r27-archived-native",
+      "r28-archived-native"
+    ]
+  }
+}

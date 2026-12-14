@@ -1,0 +1,1273 @@
+OFFICIAL_UNCHANGED problems-rtxpro6000/03_megaqwen_decode/check.py 52b77f84a377e2ddcf814d195b6b56ab3f38a3783c248fe044e1ae562e19c206
+OFFICIAL_UNCHANGED problems-rtxpro6000/03_megaqwen_decode/benchmark.py 77273f9d565c0122c9aab40572c17c8ab02fc257ba2e77c29db862799fec65a0
+OFFICIAL_UNCHANGED problems-rtxpro6000/03_megaqwen_decode/reference.py 9ff6e2fd7c52f06f06eca469f36c4345ebb6844905c5b242c94b51658dc3e04b
+OFFICIAL_UNCHANGED problems-rtxpro6000/03_megaqwen_decode/shapes.py ff099771097fadd9ecfc70a3b18d2eae5f601dde00b67c71839210895789b346
+OFFICIAL_UNCHANGED problems-rtxpro6000/03_megaqwen_decode/problem.yaml bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e
+OFFICIAL_UNCHANGED problems-rtxpro6000/03_megaqwen_decode/PROMPT.txt 80da4d9dff0160e8aba5a4dd68d7d0c6bfa658b2902a0acf9419bff194bacdb8
+OFFICIAL_UNCHANGED problems-rtxpro6000/03_megaqwen_decode/BASELINE.md cf02240588ffb2bbc8a04538c49147c1e0e8edb2cbc6e689e60e17c597d8796e
+OFFICIAL_UNCHANGED src/eval/correctness.py 481489a2936761dc6e5d3a03037b532be4154ded512eb727587b942874d6a2d8
+OFFICIAL_UNCHANGED src/eval/cuda_language.py 8b77b4a17660ad9fe62fc255453492176c8f5f80a26f8d07d810229fd7a2cc55
+STAGE_COMPLETE /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1
+19a94896dd7bdb600bf3cece2eac1ff4ed65d5be1d5be571926308fc3f224f04  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/audit/audit_state_finalize.py
+aea3192bb30154806788e0f72b598e1c50f0dd542ed56dcbf065b52f11598119  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/audit/container_pipeline.sh
+2026/12/11 21:18:39.125, GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, P8, 0 %, 0 MiB, 180 MHz, 33.70 W
+FULL_CHAIN_CID=a201c62ad57775ed7d9f57a81a3fa1fbd5dd13c23ada2228339816932b9405c6
+DIAGNOSIS_END_RESULT
+{
+  "pass": true,
+  "orig_check_retained_as_separate_precondition": true,
+  "cases": [
+    {
+      "ctx": 128,
+      "decode_steps": 4,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.0625,
+          "mismatches": 511,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.0234375,
+            "mismatches": 53396,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.017578125,
+            "mismatches": 51657,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 52978,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.0234375,
+            "mismatches": 53092,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 52520,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 51997,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 52465,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 52112,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.0625,
+      "pass_": true
+    },
+    {
+      "ctx": 128,
+      "decode_steps": 8,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.046875,
+          "mismatches": 513,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.0234375,
+            "mismatches": 55951,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.017578125,
+            "mismatches": 54180,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 55568,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.0234375,
+            "mismatches": 55640,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 55074,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 54584,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 55010,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 54648,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.046875,
+      "pass_": true
+    },
+    {
+      "ctx": 512,
+      "decode_steps": 4,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.03125,
+          "mismatches": 544,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.0234375,
+            "mismatches": 300239,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 298673,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 294016,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 299710,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 299028,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 299599,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 299383,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 298022,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.03125,
+      "pass_": true
+    },
+    {
+      "ctx": 512,
+      "decode_steps": 8,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.046875,
+          "mismatches": 528,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.0234375,
+            "mismatches": 302867,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 301239,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 296496,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 302323,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 301606,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 302235,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 301945,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 300499,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.046875,
+      "pass_": true
+    },
+    {
+      "ctx": 1023,
+      "decode_steps": 4,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.0625,
+          "mismatches": 689,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 750125,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 751752,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 756911,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 753644,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.017578125,
+            "mismatches": 751302,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.017578125,
+            "mismatches": 739086,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.01953125,
+            "mismatches": 742354,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.017578125,
+            "mismatches": 757537,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.0625,
+      "pass_": true
+    },
+    {
+      "ctx": 1023,
+      "decode_steps": 8,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.0625,
+          "mismatches": 732,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 753077,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 754737,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 759863,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 756628,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.017578125,
+            "mismatches": 754282,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.017578125,
+            "mismatches": 741951,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.01953125,
+            "mismatches": 745261,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.017578125,
+            "mismatches": 760496,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.0625,
+      "pass_": true
+    },
+    {
+      "ctx": 1024,
+      "decode_steps": 4,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.0625,
+          "mismatches": 550,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 626677,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.0244140625,
+            "mismatches": 633015,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 624583,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 627588,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 632685,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 626757,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 623964,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 634355,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.0625,
+      "pass_": true
+    },
+    {
+      "ctx": 1024,
+      "decode_steps": 8,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.046875,
+          "mismatches": 528,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 629250,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.0244140625,
+            "mismatches": 635613,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 627087,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 630109,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 635249,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 629278,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 626493,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 636935,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.046875,
+      "pass_": true
+    },
+    {
+      "ctx": 1025,
+      "decode_steps": 4,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.03125,
+          "mismatches": 522,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 609040,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 595932,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 603897,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 609162,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 606582,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 605195,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 594490,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 615224,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.03125,
+      "pass_": true
+    },
+    {
+      "ctx": 1025,
+      "decode_steps": 8,
+      "differences": {
+        "h": {
+          "shape": [
+            1024
+          ],
+          "max_abs": 0.03125,
+          "mismatches": 530,
+          "pass": true
+        },
+        "K": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 611660,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 598508,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 606462,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.03125,
+            "mismatches": 611783,
+            "pass": true
+          }
+        ],
+        "V": [
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 609214,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 607754,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 597044,
+            "pass": true
+          },
+          {
+            "shape": [
+              8,
+              1100,
+              128
+            ],
+            "max_abs": 0.015625,
+            "mismatches": 617849,
+            "pass": true
+          }
+        ]
+      },
+      "max_abs": 0.03125,
+      "pass_": true
+    }
+  ],
+  "source_hashes": {
+    "r14": {
+      "solution.py": "7a7d96694db0346740526f4e5553a72dc989933074c1b0fc4c0638e877e93343",
+      "naive_kernels.cu": "40c6fe2cb0777abe8b0b3b731650b3192a34d1415e1b225f2da32c0510c4e8e1"
+    },
+    "r17": {
+      "solution.py": "38f2faa1f265743cce4823cf42933ec6a5c09c10e88e7cd82d0012f7ce9010b9",
+      "naive_kernels.cu": "bae8f9a5fbe0babea068fc49e80fdaf45fd91fb354d812166f0e685e75b72eca"
+    }
+  },
+  "direct_down_exact": {
+    "kernel_literal_selected": true,
+    "input": "x[j]=j%7 -3; BF16 w[row,j]=(row%128)+1; res[row]=row%128",
+    "expected_per_row": "BF16 exactly representable FP32 sums; all product groups zero negative/positive cancellations",
+    "rows_0_1_2_3": [
+      -3.0,
+      -5.0,
+      -7.0,
+      -9.0
+    ],
+    "last_rows": [
+      -243.0,
+      -245.0,
+      -247.0,
+      -249.0,
+      -251.0,
+      -253.0,
+      -255.0,
+      -256.0
+    ],
+    "max_abs": 0.0,
+    "mismatch_count": 0,
+    "first_mismatch_rows": [],
+    "pass": true
+  },
+  "same_address_new_values_new_address_equal_values": {
+    "r14": {
+      "same_address": true,
+      "fresh_address_differs": true,
+      "values_equal_before_new_noise": true,
+      "output_changed_at_position_17": 1.328125
+    },
+    "r17": {
+      "same_address": true,
+      "fresh_address_differs": true,
+      "values_equal_before_new_noise": true,
+      "output_changed_at_position_17": 1.328125
+    }
+  },
+  "weight_pointer_and_version": {
+    "R14_h_vs_R17_h": {
+      "shape": [
+        1024
+      ],
+      "max_abs": 0.0,
+      "mismatches": 0,
+      "pass": true
+    },
+    "R14_full_kv": [
+      {
+        "shape": [
+          8,
+          1100,
+          128
+        ],
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          1100,
+          128
+        ],
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          1100,
+          128
+        ],
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          1100,
+          128
+        ],
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "pass": true
+      }
+    ],
+    "R17_extension_module": "rsi_mqa_r23_down_dualrow_v1",
+    "actual_bf16_ptr_changed": true
+  },
+  "capacity_max_seq_132_positions_128_to131": {
+    "h": {
+      "shape": [
+        1024
+      ],
+      "max_abs": 0.03125,
+      "mismatches": 526,
+      "pass": true
+    },
+    "K": [
+      {
+        "shape": [
+          8,
+          132,
+          128
+        ],
+        "max_abs": 0.01953125,
+        "mismatches": 66780,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          132,
+          128
+        ],
+        "max_abs": 0.021484375,
+        "mismatches": 66215,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          132,
+          128
+        ],
+        "max_abs": 0.01953125,
+        "mismatches": 65791,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          132,
+          128
+        ],
+        "max_abs": 0.01953125,
+        "mismatches": 67712,
+        "pass": true
+      }
+    ],
+    "V": [
+      {
+        "shape": [
+          8,
+          132,
+          128
+        ],
+        "max_abs": 0.015625,
+        "mismatches": 67123,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          132,
+          128
+        ],
+        "max_abs": 0.015625,
+        "mismatches": 66822,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          132,
+          128
+        ],
+        "max_abs": 0.015625,
+        "mismatches": 66438,
+        "pass": true
+      },
+      {
+        "shape": [
+          8,
+          132,
+          128
+        ],
+        "max_abs": 0.015625,
+        "mismatches": 66955,
+        "pass": true
+      }
+    ]
+  },
+  "explicit_thread_row_map": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      3
+    ],
+    [
+      127,
+      3,
+      1,
+      1023
+    ]
+  ],
+  "output_same_address_parent_contract_verified": true
+}
+UNIT_PROGRESS_AND_FINAL_BENCHMARK
+ninja: no work to do.
+shape=0 variant=solution ctx_len=2048 decode_steps=64 tok_s=4398.585 decode_wall_s=0.0146 prefill_wall_s=0.8206 peak_fraction=0.0880
+shape=0 variant=eager_ref tok_s=278.286 decode_wall_s=0.0575
+shape=1 variant=solution ctx_len=8192 decode_steps=64 tok_s=2303.574 decode_wall_s=0.0278 prefill_wall_s=2.6541 peak_fraction=0.0461
+shape=2 variant=solution ctx_len=32768 decode_steps=32 tok_s=1677.543 decode_wall_s=0.0191 prefill_wall_s=14.7305 peak_fraction=0.0336
+shape=3 variant=solution ctx_len=131072 decode_steps=16 tok_s=548.419 decode_wall_s=0.0292 prefill_wall_s=124.7315 peak_fraction=0.0110
+peak_fraction: 0.0349
+RESULT: OK
+CID_STATE_END
+a201c62ad57775ed7d9f57a81a3fa1fbd5dd13c23ada2228339816932b9405c6 exited 0 2026-12-11T21:18:39.306277371Z 2026-12-11T21:37:31.351504381Z
+ORIGINAL_CHECK_PASS=1
+STATE_ROW_PASS=1
+CID_PROCESS_EXIT=0
+GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, P0, 66, 2430 MHz, 161.26 W, 0 %, 0 MiB
+38f2faa1f265743cce4823cf42933ec6a5c09c10e88e7cd82d0012f7ce9010b9  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/logs/executed-solution.py
+bae8f9a5fbe0babea068fc49e80fdaf45fd91fb354d812166f0e685e75b72eca  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/logs/executed-naive_kernels.cu
+19a94896dd7bdb600bf3cece2eac1ff4ed65d5be1d5be571926308fc3f224f04  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/audit/audit_state_finalize.py
+8a3450e48fc4024795706ef497a8b45b276535c5b509857e79f5dfdaaa8007a1  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/evidence/check.log
+510334037f9ac777e2b764ee79895dcfb5fe82964c1991a90cda97fca3401fbb  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/evidence/benchmark.log
+3da01f3bdae2f794f787174aa32a7537d3c8fc6ddb39de5a51d8bea02a2530ee  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/evidence/clock-power.log
+556700f8914dab6633b60d1e7ed48d56fa68ce0c738e9c73586b9e36094a5eb4  /home/redacted1/rsi-megaqwen-kimi/runs/r17-down-dualrow-v1/evidence/combined-terminal.log

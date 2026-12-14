@@ -1,0 +1,39 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.03 (build 286725635)
+PyTorch Version 2.11.0a0+a6c236b
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+cuda_language: ok framework=cuda_raw evidence=global_kernel,cuda_header
+ninja: no work to do.
+PASS
+ninja: no work to do.
+shape=0 variant=solution ctx_len=2048 decode_steps=64 tok_s=2285.147 decode_wall_s=0.0280 prefill_wall_s=1.1420 peak_fraction=0.0457
+shape=0 variant=eager_ref tok_s=284.116 decode_wall_s=0.0563
+shape=1 variant=solution ctx_len=8192 decode_steps=64 tok_s=1963.308 decode_wall_s=0.0326 prefill_wall_s=3.9154 peak_fraction=0.0393
+shape=2 variant=solution ctx_len=32768 decode_steps=32 tok_s=1594.235 decode_wall_s=0.0201 prefill_wall_s=17.6122 peak_fraction=0.0319
+shape=3 variant=solution ctx_len=131072 decode_steps=16 tok_s=523.336 decode_wall_s=0.0306 prefill_wall_s=129.9517 peak_fraction=0.0105
+peak_fraction: 0.0278
+RESULT: OK

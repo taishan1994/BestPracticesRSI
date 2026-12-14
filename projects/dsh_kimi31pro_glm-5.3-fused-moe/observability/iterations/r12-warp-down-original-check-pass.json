@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "r12-warp-down-original-check-pass",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 8,
+  "recorded_at": "2026-12-11T16:32:00+08:00",
+  "title": "R12 完整原版 完整六shape原检查 PASS",
+  "summary": "R12 weighted-down改为独立warp专家归约，移除每role重复全block同步和hidden staging。原R7大token路径保持。原版check.py运行结束时打印 PASS，源SHA=d338e9f4c59f8edc512a53d4ceff24d9d84197db10b9d80634ee4e6ad40b36fc。",
+  "workload": "冻结GLM KernelBench原检查，六shape、seed 42/123/456与完整数值压力；在GPU6非特权容器运行原始check.py。",
+  "status": "confirmed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r7-full-native-baseline-0787",
+  "metrics": {},
+  "decision": "R12认证小kernel改动画的完整数值通过；原版原生benchmark由其后续执行才能决定完整score。不能把token1速度倍率直接当总geomean或已超榜首。",
+  "limitations": "该pass属于R12的唯一source/digest，不等同全局汁分高于7.87%，也不替代larger shape原生 performance 测量。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r12/check-pass.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r12/paired.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "只按原 evaluator 覆盖的原六shape、多种种子、数值压力条件验收结果，不把R7旧PASS借用到R12或以小batch数值独立PASS代替。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "减少每expert全block归约能带来小token效能提升并保持完整数值；需用原生全六shape量化全局总doorline。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-geomean-v2",
+    "glm52-cuda-sidecar-manifest-v1"
+  ],
+  "candidate_label": "R12",
+  "scene_label": "检查与未完成尝试"
+}

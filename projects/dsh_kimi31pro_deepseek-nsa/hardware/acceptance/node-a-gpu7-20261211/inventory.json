@@ -1,0 +1,47 @@
+{
+  "mode": "inventory",
+  "settings": {},
+  "metrics": {
+    "gpu0.vram": {
+      "value": 97887,
+      "unit": "MiB"
+    }
+  },
+  "issues": [],
+  "notes": [],
+  "gpus": [
+    {
+      "index": "0",
+      "uuid": "GPU-41827f44-8b72-f5f4-5750-84337c9fcb73",
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "memory.total": "97887",
+      "memory.free": "97344",
+      "utilization.gpu": "0",
+      "pci.bus_id": "00000000:CE:00.0",
+      "pcie.link.gen.current": "1",
+      "pcie.link.gen.max": "5",
+      "pcie.link.width.current": "16",
+      "pcie.link.width.max": "16"
+    }
+  ],
+  "topology": "\t\u001b[4mGPU0\tNIC0\tNIC1\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNODE\tNODE\t32-63,96-127\t1\t\tN/A\nNIC0\tNODE\t X \tPIX\t\t\t\t\nNIC1\tNODE\tPIX\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n\n",
+  "rdma_ports": [
+    {
+      "device": "mlx5_0",
+      "port": "1",
+      "state": "4: ACTIVE",
+      "phys_state": "5: LinkUp",
+      "link_layer": "Ethernet",
+      "rate": "10 Gb/sec (1X QDR)"
+    },
+    {
+      "device": "mlx5_1",
+      "port": "1",
+      "state": "1: DOWN",
+      "phys_state": "3: Disabled",
+      "link_layer": "Ethernet",
+      "rate": "40 Gb/sec (4X QDR)"
+    }
+  ],
+  "status": "MEASURED"
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "r33-stable-exponential-coefficient-negative-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 33,
+  "recorded_at": "2026-12-12T02:52:49.128603+00:00",
+  "title": "R33 stable-max coefficient alternative: math passes but original native slowdown",
+  "summary": "R33 changes only the old-max scale calculation in R23 from conditional initial / always exponential to skip exp(0) when old max==new max, adding the explicit first-key -INFINITY special case. Every selected physical j still computes its own complete 64/128-dimensional qK before its per-query maximum/denominator/weighted V-D per-channel is updated. Selected/local overlap counted at most once, real causal tail mean count and original top8 importance/block-index ordering remain unchanged; no other keys partial D or alternate V output channel substituted. Frozen source was public-smoke valid. Direct compiled SASS identifies real added FSETP/predicated branches/BSSY/BSYNC control operations from changed path, not simple negligible expense shortcut; performance itself is negative and must not be presented as an optimization win.",
+  "workload": "Only physical GPU7 RTX PRO 6000 SM120, original benchmark.py SHA 7d1b3d5a..., seed2026, 10 warmups,15 CUDA event trials median per original fixed six public shapes; L2 cache eviction128MiB before timed call. Three serial full original native processes R23 parent then R33 child then R23 parent repeat, exiting 0. Frozen source hash of scorer is bd674af715... exactly original r33 clone. CPU independently calculates geometric mean of all six original medians. Raw NVML clocks/power/temp retained (idle/ramp too), high-clock selection rule SM>=2200 has median 2422MHz for both parents and child, but no locking and no manipulation. Common five original public small-reference shapes S1/65/127/129(D128)/513 all zero invalid and R4_SMOKE_PASS; not canonical full-shape.",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.8057928645050818,
+    "relative_speedup": 0.7660224990237005
+  },
+  "decision": "Not promoted. Original all-six-shape child geometric mean is 1.8057928645050818 ms versus adjacent R23 parent-first 1.3850880474709866 and repeat 1.381467878103712 ms. Parent control average 1.3832779627873493; child ratio 1.3054446850771422 (30.5445% slower). Every child median exceeds both neighboring parents. Valid five-case public differential comparisons do not mean faster. Original canonical has not run because actual native regression makes new adoption invalid; it does not inherit parent R23 canonical pass. Public RESULT:OK is merely scoring return, not canonical acceptance. Retain R23 as legitimate parent; strict external target <0.072 ms unmet and this must not be a positive trajectory entry.",
+  "limitations": "Numerical compatibility is limited to five original public small-reference cases. Canonical was not run on this slower variant. It is not a canonical failure, but gives no canonical PASS; parent R23 cannot confer its earlier pass on new bytes. NVML asynchronous samples preserve idle and ramp transitions; selected high-clock observations do not prove a fixed clock on every timed trial. Actual compiled SASS exposes additional predicate and reconvergence control work, but exact per-cycle causality is not claimed. New-child local-register count D64=46, D128=52 and stack=0 do not prove a new spilling cause. Auxiliary harness, naming and syntax errors are not GPU timing evidence. No other model traces, checker modifications or GPU clock adjustments were used. External strict objective of a native geometric mean below 0.072 ms per shape remains unmet, so continue from valid R23 with exact small-reference verification and adjacent parent/native comparisons.",
+  "stages": [
+    {
+      "name": "Create R23-only alternative to stable max old coefficient computation",
+      "status": "completed"
+    },
+    {
+      "name": "Original common five small-reference differential checks zero invalid R4_SMOKE_PASS",
+      "status": "completed"
+    },
+    {
+      "name": "Full original six-shape parent/child/parent native timings preserve matching source hashes and telemetry",
+      "status": "completed"
+    },
+    {
+      "name": "Actual compiled SASS examination versus parent identifies extra FSETP/predicated conditional branch management",
+      "status": "completed"
+    },
+    {
+      "name": "CPU recalculate each median and global geometric mean; reject native regression across all shapes",
+      "status": "completed"
+    },
+    {
+      "name": "Actual repository-root identity-guard pytest returns 5 passed",
+      "status": "completed"
+    },
+    {
+      "name": "Register negative trial, canonical not_run; continue valid parent R23",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r23-iter-ptr/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r33-stable-exp/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/diagnosis-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/cpu-guard-tests.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parent1/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parent1/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parent1/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parent1/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parent1/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33child1/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33child1/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33child1/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33child1/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33child1/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parentlast/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parentlast/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parentlast/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parentlast/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r33/evidence/r33parentlast/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Computing the old softmax scaling from only an unchanged maximum rather than exp(0) seems cheap mathematically, but in raw CUDA compiled form this fix creates real control work. Every selected j still needs its complete full-D scalar dot before this state update. current q denominator remains private, selected/local bit set overlap only once, future not accepted; this is nothing like partial-D sharing across different keys or merging V channel normalization. Result: raw six-shape median geometric mean is considerably slower, hence reject at first native evidence gate and do not promote. Final external first-place 0.072 ms not achieved; continue seeking actual benefit rather than renaming negative exp micro-optimization.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R33"
+}

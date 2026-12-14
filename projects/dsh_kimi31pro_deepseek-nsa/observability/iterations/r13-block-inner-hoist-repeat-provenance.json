@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "r13-block-inner-hoist-repeat-provenance",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 13,
+  "recorded_at": "2026-12-11T16:05:00+08:00",
+  "title": "R13 inner-block mask hoisting brings repeated 2.29-2.31ms original scores",
+  "summary": "Keep fully validated R6 mean, exact top-eight blocks and FP32 online attention. Hoist selected bit test out of each physical 64-key inner loop and compute first=selected?blockStart:max(blockStart,t-63). This preserves the strict ascending original selected/local causal set, complete D-dot per physical key, identical denominator and per-channel V state, while removing two repeated mask operations per key. Basic S1,S65,S127,D128,S513 public-oracle checks all zero nominal-error entries. First official-score geomean2.30555966ms, repeat2.29335945ms; less than prior checked R6 2.75862104ms on each shape. This is a real candidate improvement, not a leaderboard claim.",
+  "workload": "Original public NSA six graded shapes, 10 warmups and fifteen CUDA-event medians, 128MiB L2 eviction, same physical GPU7 Ubuntu 2.11 container and exact source SHA993d61e9. Independent runs r13perf-first and r13repeat-2 include source copies, raw stdout plus clocks.",
+  "status": "observed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r6-selector-pair-2.758621ms",
+  "metrics": {
+    "latency_ms": 2.305559659507988,
+    "roofline_fraction_percent": 4.28
+  },
+  "decision": "Record observed candidate improvement and retain it as next parent only pending same-version full original check; do not overwrite parentR6. First and second official benchmarks are consistent and both better than R6.",
+  "limitations": "The candidate requires original complete check.py plus CUDA-language gate on this exact hash, currently separate execution r13-original-fullcheck at recording time. Small smoke cases and two full native timings do not prove every nominal tolerance/mask case. Headline target strict0.072ms is not reached. No other users jobs altered nor clocks locked.",
+  "stages": [
+    {
+      "name": "basic public-oracle differential",
+      "status": "completed"
+    },
+    {
+      "name": "repeat original benchmark",
+      "status": "completed"
+    },
+    {
+      "name": "original six-shape check.py",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r13/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r13/benchmark-repeat.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "开合与不恰当tile展开由每步实测判断；保留整行同步归约结构，只消减没有意义重复mask/inner-branch成本"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "Original warp-reduce per selected key remains expensive but large alternative layouts cost more. Inner branch invariant removal should improve throughput for already valid per-key row paths; measured repeat confirms, now pending full original correctness gate.",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R13"
+}

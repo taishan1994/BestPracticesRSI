@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "r48-blocked-exp-native-regression-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 48,
+  "recorded_at": "2026-12-12T07:29:29.743775+00:00",
+  "title": "R48 private-query block-exponent reassociation slower on entire original six shapes",
+  "summary": "Change only D64 post-full-D-selected-score normalizer path: after all 16 genuine selected physical key whole D products (each four D16 chunks accumulated) are stored, group maximum of current private q, compute one exp per selected key, sum via warp xor, then broadcast each key exp to its own independent V‑Dim weighted output. Standard online‑softmax block reassociation into denom*c + sum_e and acc_d*c + sum(e_j*V_jd). No joining different-key D partials, no cross-V-d/query denominator change or future tokens. D128 and incomplete/local tails use retained full‑D per-key behavior; selected/local precedence and whole64 cap are not fabricated. Strict public references all zero invalid but true complete‑six **slower** (1.26501204ms vs parents1.25356515 /1.22958899ms, parent control1.24157707ms). Hence **not promote**. This is independent measured-performance rejection, not hiding pressed partial‑D normalization shortcuts.",
+  "workload": "Authorized only GPU7 RTXPRO6000 SM120. Unmodified public original benchmark.py at fixed revision, seed2026 (matches original benchmark construction order), ten warmups then fifteen timed event trial medians per shape, each included128MiB L2 flush before each call. Native three batches R45 → R48 → R45 completed process_exit0, their scorer source.sha and actual copied scorer bytes checked. Whole six *median* ms -> CPU exp mean log per six, normal-shape/phase-only rolling estimated numbers not used. Independent SM/power/temp records include idle/ramp: selected high‑SM median2332/2422/2422MHz, power121.24/116.9/116.18W first child/closing parent. Clock policy unchanged, can not claim every timed trial locked higher SM. No limit-changing operations, other models traces/files or reference/tolerance rewriting. Original canonical unread and never run for negative branch, `RESULT:OK` only reports timing finished. Five source/identity package-root tests executed and passed as separate non-GPU evidence.",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r45-balanced-queryfill-fullcanon",
+  "metrics": {
+    "latency_ms": 1.265012040506449,
+    "relative_speedup": 0.981474506939915
+  },
+  "decision": "Reject R64 blocked-exp child. Full six-series evidence: first parent1.2535651463163773, candidate1.265012040506449, closing parent1.2295889911418687 ms. Arithmetic control1.241577068729123 ms versus child=>ratio0.981474506939915 (1.88751648% slower). Candidate after max/exp group reassociation has slower original D64 metrics especially long context and does not win despite selected clock2422MHz higher than first parent. **Do not canonicalize**: original whole-shape `check.py` is not_run because no meaningful measured gain, nothing inherited as positive from R45. Parent remains canonical flag full (notcanonical failed here):**R45** hash6d4e. Keep actual native events and appended negative history for later resource analysis. Global strict0.072 ms original full median geomean still unachieved; no submit or first-place claim. Only continue with distinct genuine complete-selected-key-D-before-normalization candidate before evaluating net gain.",
+  "limitations": "Small relative reference checks pass and source raw score math is valid full‑D selected-key before softmax; that establish no unauthorized D partial cross-key/mixed dim normalizers are involved but not speed proof. Exact numerical shift from blocked arithmetic order is within original tolerance on small cases yet actual full-shape canonical missing because native regression, not valid legal parent checkpoint. Raw SASS res usage D64 74 regs,shared4096B/D12851 regs0 shared, both0 stack/local not proof of benefit; extra shuffles/dim broadcast state likely regress despite no spilling. Clock observations are selected samples preserving raw idle/ramp; higher med child SM may not map uniformly trials. First parent/fastparent windows themselves vary so response use always neighbor controls no stale scale normalization. Negative branch not canonical failed and no invalid GPU claim. Main external <0.072 total native requirement remains unmet. No borrowed kernels, other models trace or changed benchmark/reference. Composable dataflow or memory change to broadcast stage requires correct output references as new code; do not simply rename original failed group exp variant.",
+  "stages": [
+    {
+      "name": "Read/extract physical actual R45 source and examine existing raw concrete WMMA full-D then private q online coefficient",
+      "status": "completed"
+    },
+    {
+      "name": "Replace only post-full-D key scalar normalization with private-q groupmax, evaluated exp_j and sum_e warps; raw D ownership all complete before each V-D normalizing scalar channel",
+      "status": "completed"
+    },
+    {
+      "name": "Compile exact new source and run original public S1,S65,S127,D128S129,S513 all zero invalid terminal R4_SMOKE_PASS",
+      "status": "completed"
+    },
+    {
+      "name": "Full-six original protocol R45→R48→R45 timings with matching source sha/raw clocks and same launch/image, never boosted-shape only geomean",
+      "status": "completed"
+    },
+    {
+      "name": "Inspect own ELF: D64=74 regs+4096B shared,D128=51 regs+0 shared,stack/local0; no invented spill-excuse",
+      "status": "completed"
+    },
+    {
+      "name": "Recompute actual all‑six median geometry and measure slower child against both neighbors",
+      "status": "completed"
+    },
+    {
+      "name": "Real source root/test guard5passed and register only negative: not promoted, canonical.not_run, keep R45 legal baseline/goal active",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r48-blocked-exp/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/rejected-source/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/negative-record.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/root-guard.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/source-identity-tests.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentfirst/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentfirst/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentfirst/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentfirst/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentfirst/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48child/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentlast/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentlast/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentlast/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentlast/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r48/evidence/r48parentlast/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "One exponent per distinct physical key after all rawDs complete might reduce redundant MUFU and m/denominator recurrence, but new coefficient warpshuffles/block normalization dependencies prove hurt overall original full-native latency (1.8875% regression). Grouped arithmetic remains correct same-private-query-softmax and only completed rawD score is used to corresponding V‑D, so can not explain pretend benefit from lower-D mixing. This negative measured iteration retires this warp-shuffle reduction strategy unless new distinct implementation alters real memory/distribution bottlenecks with same-enforced per-key completeD ownership and class-private individualVD normalized state property, then both diff and full timing should be verified.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R48"
+}

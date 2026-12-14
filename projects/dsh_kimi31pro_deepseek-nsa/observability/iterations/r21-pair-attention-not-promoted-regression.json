@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "r21-pair-attention-not-promoted-regression",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 21,
+  "recorded_at": "2026-12-11T21:37:00+08:00",
+  "title": "双query共享物理块排程虽数值正确，原生几何回退到2.611726ms",
+  "summary": "从R20派生，每warp的上下16 lane分别处理相邻query q0/q1，采用D/16段各r*16+lane映射。通过两query selected/local位图之并集安排物理block访问，行内key按升序，各自维持minmax、denom和所有V-D的独立归一化。小边界reference全通过，但联合walk、跨lane区间广播与逐keyconsume检查导致实际大规模回退。第一份完整原六档几何为2.611725632ms，因此不晋升父节点。",
+  "workload": "原始NSA六档物理形状，GPU7 RTX PRO 6000、SM120；CUDA raw inline, 10 warmups, 15 timed CUDA events的median, 128 MiB L2 flush, seed2026。源SHA=0431454f16d1d685e7b33a62e6269d65cd5b096f167d99bcd3d309ea6156efe2。小case為S1、65、127、129(D128)及513，皆0个越容差元素。没有锁GPU频率或更改原计时协议。",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r19-eight-query-tile-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 2.61172563242361,
+    "roofline_fraction_percent": 3.77
+  },
+  "decision": "拒绝把双query联合排程纳入正式父线。其每query独立完整D及V-D语义得到关键小case支持，但标准协议下大幅差于合法R19的1.5050078及1.4991705ms。共享物理K/V物料的复用机会并不能自动证明联合block访问、跨lane同步和成员判断的成本值得。",
+  "limitations": "本轮因明确性能回退而没有把完整canonical的耗时算作业已交给负例候选的合法性优先证明，不声称canonical FAIL，也不把R19的PASS套用到此R21。频率数据和raw processrcode与本次变慢分开保留。没有使用他人方案或运行trace。最终目标是严格击败榜首0.072ms，尚未实现。",
+  "stages": [
+    {
+      "name": "双query设计、静态审查与小型reference差分",
+      "status": "completed"
+    },
+    {
+      "name": "原六档计时，所有shape均明显减速",
+      "status": "completed"
+    },
+    {
+      "name": "按原始原生阈值停止晋级",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r21/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r21-pair-attention/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r19/reuse/mask-stats.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "由真实性能结果而不是设计名称作晋级判定；小shape reference和静态证明只过滤数值错误，给出协调查询分派的总开销结果后退回已验收父版。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "相邻query共享物理K/V读取可能有价值，但当前联合mask扫描、共享区间广播与各自consume终止条件的组合带来更大控制与warp调度费用。这不是频率或原候选算法bug导致的加速落后结论；否则不会回看和修改评分。后续保持单query逐key完整D/独立Vdim，避免这类联合主循环。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R21"
+}

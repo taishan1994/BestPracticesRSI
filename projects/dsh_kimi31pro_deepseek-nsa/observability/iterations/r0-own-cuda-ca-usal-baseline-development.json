@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "r0-own-cuda-ca-usal-baseline-development",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 0,
+  "recorded_at": "2026-12-11T12:10:00+08:00",
+  "title": "构建自有CUDA NSA基线并定位选择阶段越界",
+  "summary": "从公开reference自行实现全块平均分数、因果尾块top-8、64-token局部窗口以及稀疏online softmax；在小型差分中发现输出所有权/D-fragment混合错误，修正warp行表示后又由compute-sanitizer定位选择中间buffer关联式偏移，改成显式头/块位图指针。四组小形状通过，但原始完整六shape检查与计时还没有完成，因此不建立本地性能基线。",
+  "workload": "KernelBench-CUDA 02_deepseek_nsa，六类(B,H,S,D)，bf16，seed42正确性与seed2026计时；当前正在执行全矩阵正确性，尚无有效perf样本",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null,
+    "latency_ms": null,
+    "achieved_tflops": null,
+    "roofline_fraction_percent": null
+  },
+  "decision": "未完成全矩阵check之前不晋升，不写入速度或倍率。下一步读取原始check PASS/FAIL与memcheck，将修复后的源码SHA和实际生成.cu绑定后再首次评分。",
+  "limitations": "三个shape小于512的筛查不能覆盖8192首尾特殊分支；block两词表示、部分权重代数偏差和tie需长shape检查。原reference逐(B,H,t)循环，实际耗时长短需实测，不修改其正确性阈值。",
+  "stages": [
+    {
+      "name": "Read-only source contract",
+      "status": "completed"
+    },
+    {
+      "name": "Small independent reference differential",
+      "status": "completed"
+    },
+    {
+      "name": "Full unmodified scoring script",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r0/manifest.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/docs/review.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r0/diagnosis-before.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r0/official-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/hardware/acceptance/node-a-gpu7-20261211/inventory.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/hardware/acceptance/node-a-gpu7-20261211/load-8192-1.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "冻结输入输出、尾块和变长检查入口；先按契约编译和小shape差分，而非以局部算力估算替代完整正确性，再向真实评分器确认。"
+    },
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "用独立均值buffer路径和compute-sanitizer的回放核对自己的执行；以源码SHA与离线编译源证明实际错误所在，不用性能候选作数学golden。"
+    },
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "冻结public revision、per-shape毫秒几何平均与原始warmup/L2/trial；把榜单0.072ms只作为外部标杆，保存本地绝对时延与频率证据。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "五向分析中先定位并发归约/选择这一实际代码正确性质疑，再讨论调度与访存；见diagnosis-before。不达标的candidate不得通过压低精度、删除局部键或者少写输出伪装加速。",
+  "scene_label": "检查与未完成尝试",
+  "candidate_label": "R0"
+}

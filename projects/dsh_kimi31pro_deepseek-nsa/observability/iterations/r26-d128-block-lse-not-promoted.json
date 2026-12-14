@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "r26-d128-block-lse-not-promoted",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 26,
+  "recorded_at": "2026-12-11T15:52:03Z",
+  "title": "R26仅D128物理块LSE，近频父→子→父未确认收益，拒绝晋级",
+  "summary": "由R23派生且只对D128启用逐物理块LSE：每个被选/局部union真实key先独立完整D dot并共享64-entry score缓存，再求block max、denominator及每个V-D的加权累积，最终与global m/同维度accumulator合并；selected/local union和causal t+1 cap保持。D64保留R23逐key完整D的online softmax及K/V pointer advancement。公共S1/65/127 D64、S129 D128、S513 D64 zero invalid，输出class不变。PARENT→CHILD→PARENT三批独立raw原始shape执行分别几何1.4681786940830912ms、1.4763976356512052ms、1.4666058955035333ms；child相对双亲geomean几何参考1.4673920840712409ms慢0.6137113%。D128 shape3 child=3.388928ms，比双亲(3.268000+3.263008)/2=3.265504ms慢3.779631%，D64多数相近但整体六档geometry亦未改善，故不晋级。冻结child SHA=7e8ceb1b32701316bac0df2d4c5fc5a9d819c68de1d4c675edf13d1ea1dc9135，parent两批均为R23 e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31。",
+  "workload": "自有CUDA sm_120，GPU7，固定Infatoshi abdcfe590原六档：s0=(B1,H16,S2048,D64)、s1=(1,16,4127,64)、s2=(1,8,8192,64)、s3=(1,8,8191,128)、s4=(4,8,1024,64)、s5=(2,8,3000,64)。每个已存在run的原始协议seed2026、10 warmups、15 CUDA event medians/每次128MiB L2 flush，六median取几何均值；本closeout仅SFTP取回原始raw，不新启GPU、不inference。r26ab-r23a六median=[0.872032,1.842080,2.092480,3.268000,0.703168,1.296672]ms，r26ab-child=[0.873216,1.843328,2.092320,3.388928,0.702176,1.292288]ms，r26ab-r23b=[0.870336,1.846048,2.094400,3.263008,0.701472,1.292000]ms。三raw source.sha分别实际等于e1bb01b2、7e8ceb1b、e1bb01b2，与本地parent/child候选逐字节SHA256核验；三scorer benchmark.py均SHA=7d1b3d5a3ad7981b8582d7a0f4a9124b4b28040c06dcf208a1730f497c71e8f9。三个process.rc均process_exit=0、identity-start均clock_policy=no_device_changes。独立SM>=2200MHz样本中位/power中位依次2317MHz/123.730W、2325MHz/110.080W、2325MHz/112.695W，range依次2310–2325、2310–2325、2302–2325MHz，raw行576/570/566。频率只观察不锁定，不可替代逐trial匹配。",
+  "status": "not_promoted",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r23-iter-pointer-confirmed-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.4763976356512052,
+    "roofline_fraction_percent": 6.68
+  },
+  "decision": "拒绝D128-only物理块LSE作为优化父线：同样父→子→父邻近测量、相近SM采样下，D128最长shape反而慢约3.78%，child全六档geomean约慢0.614%。D64保持R23路径产生相近读数，但不能稀释D128负结果或借某个D64样本声称提速。这只是较慢分支的not_promoted性能归类，不是canonical fail；属自有本地原benchmark，不向外部榜单提交/代理发布，严格<0.072ms仍远未实现。",
+  "limitations": "child的完整原shape canonical check.py未运行，R23两父执行不自动授予child canonical PASS，且不得称为canonical FAIL。公共小shape是局部数值筛查，不替代完整验收。三批raw和exit记录是对已存在执行的事后取回验证，不是本轮创建的测量，早期本地缺失/空source文件不用于结论，已由正确tools/remote.py get结果替换。独立SM/power CSV为按SM>=2200MHz选择的异步观测，不是频率锁定证明或收益换算。",
+  "stages": [
+    {
+      "name": "从R23只将D128 attention改为物理块LSE；D64保持原路径",
+      "status": "completed"
+    },
+    {
+      "name": "五个公共small形状参考差分zero invalid并保持输出类",
+      "status": "completed"
+    },
+    {
+      "name": "R23parent→R26child→R23parent三次原六档raw测量与SM/power观察",
+      "status": "completed"
+    },
+    {
+      "name": "补齐raw/source/exit/summary证据并独立重算，整体拒绝；child canonical未运行",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-first/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-first/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-first/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-first/identity-start.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-first/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/child/identity-start.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-again/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-again/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-again/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-again/identity-start.txt",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r26/parent-again/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/tools/smoke_candidate.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r26-d128-block-lse/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r23/frozen/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "只在D128保留每真实key全D及逐V-D归一化前提下实施block LSE，由实际R23→R26→R23全部六shape与独立clock判断该子实现，不以某D64接近或代数省运算冒充增益。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "R25 D128读数提出但并未证明块LSE收益；R26利用相同父同窗观察，意在隔离D128特化和D64的R23原有online softmax。child D128最慢shape显著更慢及总geomean略差反驳了有利假设，停止扩大此缓存/同步结构。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R26"
+}

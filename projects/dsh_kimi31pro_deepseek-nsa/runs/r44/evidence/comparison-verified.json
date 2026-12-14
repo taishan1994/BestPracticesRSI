@@ -1,0 +1,59 @@
+{
+  "candidate_sha": "97e7ed92004ef411bd848627e9361225836cf147facfdfb89387000cd32fe718",
+  "parent_sha": "978de088a936758f3517c16c874ed7b9929b26debda9b0ef23c7bfee7e581146",
+  "parent_first_ms": 1.3023643852607063,
+  "child_ms": 1.3010716659399824,
+  "parent_last_ms": 1.3165879396669775,
+  "control_mean_ms": 1.309476162463842,
+  "speedup_control_over_child": 1.0064596722408736,
+  "percent_lower_total_geo": 0.6418212690520564,
+  "canonical": {
+    "language": "cuda_wmma",
+    "evidence": [
+      "global_kernel",
+      "wmma"
+    ],
+    "PASS": true,
+    "process_exit": 0,
+    "restoration_matches_public_original_backup_sha": true
+  },
+  "protocol": "Original public fixed 6-shape benchmark. Ten warmups then fifteen timed CUDA-event trials per shape, median per shape; 128MiB flush every invocation; seed 2026. Full forward geometry cannot be replaced by phase-only or peak fraction.",
+  "clock_policy": "unchanged; no arbitrary frequency locking or modification",
+  "clock_observations": {
+    "r44parentfirst": {
+      "raw_row_count": 561,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 33,
+      "sm_mhz_median": 2310.0,
+      "sm_mhz_min": 2310.0,
+      "sm_mhz_max": 2332.0,
+      "power_watts_median": 121.1,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "r44child": {
+      "raw_row_count": 556,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 33,
+      "sm_mhz_median": 2310.0,
+      "sm_mhz_min": 2302.0,
+      "sm_mhz_max": 2325.0,
+      "power_watts_median": 116.5,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    },
+    "r44parentlast": {
+      "raw_row_count": 575,
+      "high_clock_selection_rule": "sm_clock_mhz >= 2200",
+      "sample_count": 33,
+      "sm_mhz_median": 2310.0,
+      "sm_mhz_min": 2302.0,
+      "sm_mhz_max": 2325.0,
+      "power_watts_median": 120.15,
+      "policy_changed": false,
+      "interpretation": "Independent clock sampling selected by value only. It is not per-trial clock locking or proof of constant frequency."
+    }
+  },
+  "strict_original_global_native_geomean_target_ms": 0.072,
+  "global_target_achieved": false
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "r1-tile32-layout-rejected-static-review",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 1,
+  "recorded_at": "2026-12-11T12:18:00+08:00",
+  "title": "拒绝跨key点积混并的32-key tile注意力候选",
+  "summary": "独立审查初版warp32-key布局，发现不同key的D分量被相同warp reduction合并，分母状态复杂且V通道也跨lane错误混合；末tile漏因果约束及t=0漏self。未运行其performance也不作为可选候选。保留原warp-per-query每key共享softmax的正确R0父子路线。",
+  "workload": "DeepSeek NSA block top-8 + causal sliding64 attention, independent review not yet scoring R1",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "latency_ms": null,
+    "achieved_tflops": null,
+    "roofline_fraction_percent": null
+  },
+  "decision": "布局错误而非数值容差或调参能修复；不运行速度，R1不晋级。下一代新布局须对每个key独立完整D点积且各D输出通道独立归并。",
+  "limitations": "静态审查不能证明其它路径通过；原全六shape检查还在后台，尚无满足序列长度和D种类的冻结baseline。",
+  "stages": [
+    {
+      "name": "Independent layout review",
+      "status": "completed"
+    },
+    {
+      "name": "Rejected before measurement",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r1-tile32/README.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r1-tile32/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r0/official-check.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "用独立review拦截数值选择/因果/输出通道语义错误；候选先局部差分甚至拦截后都不得通过强调局部快或估算倍率晋级，再保留负例。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "试图减少事实证明的逐key归约同步是候选方向，但跨不同key warp reduction混用了点积分量；准确的通道/索引任务分解必须先证明才能测吞吐。",
+  "scene_label": "检查与未完成尝试",
+  "candidate_label": "R1"
+}

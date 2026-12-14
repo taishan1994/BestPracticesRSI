@@ -1,0 +1,182 @@
+{
+  "parent_source_sha256": "6d4e1a9f90c66dbfd3e3134ff3fcce3657ef3d5b7c83a533868a29d0440c7d13",
+  "selector_prefix_sha256": "0c5b30b7853f6be6b409409a7c32f015cd037b7e65c4a3f07ac18e8815aacca0",
+  "selector_compile_key": "r47cover1ce8b440c2309fd1",
+  "shape_rng_contract": "For each shape assign reference B/H/S/D, instantiate reference.Model(.to(cuda)) once, then torch.manual_seed(2026) before reference.get_inputs() q then k then v CPU .to(cuda), exactly original benchmark call order; no output rebuilt here.",
+  "records": [
+    {
+      "shape_index": 0,
+      "shape": {
+        "B": 1,
+        "H": 16,
+        "S": 2048,
+        "D": 64
+      },
+      "source_seed_per_shape": 2026,
+      "source_of_bits": "literal R45 mean/select CUDA prefix, raw underlyingMask2 fields unchanged",
+      "selected_query_block_pairs": 233472,
+      "parent_current_full_selected_query_block_pairs": 214189,
+      "query_groups_up_to_16": 2048,
+      "groups_with_at_least_one_eligible_common_fullblock": 523,
+      "eligible_common_fullblock_count": 1922,
+      "common_selected_query_block_pairs_weighted_by_active_q": 30752,
+      "weighted_common_coverage_fraction_of_parent_fullblocks": 0.14357413312541728,
+      "eligible_common_blocks_histogram_per_group": {
+        "1": 100,
+        "2": 89,
+        "3": 77,
+        "4": 64,
+        "5": 65,
+        "6": 64,
+        "7": 64
+      },
+      "union_tile_authorization_used": false,
+      "D128_other_family": "untouched own scalar complete-D, not part of this tentative D64 mapper",
+      "operator_math_contract": "actual selected physical j always needs full 64D q·K of every corresponding private q before its own m/den/normalized output V dimensions; common-selected independent bits and causal end only, not by union readability",
+      "diagnostic_not_time_or_canonical": true,
+      "strict_external_goal_geomean_beforeClaimMustBe_lt_ms": 0.072
+    },
+    {
+      "shape_index": 1,
+      "shape": {
+        "B": 1,
+        "H": 16,
+        "S": 4127,
+        "D": 64
+      },
+      "source_seed_per_shape": 2026,
+      "source_of_bits": "literal R45 mean/select CUDA prefix, raw underlyingMask2 fields unchanged",
+      "selected_query_block_pairs": 499584,
+      "parent_current_full_selected_query_block_pairs": 471430,
+      "query_groups_up_to_16": 4128,
+      "groups_with_at_least_one_eligible_common_fullblock": 527,
+      "eligible_common_fullblock_count": 1921,
+      "common_selected_query_block_pairs_weighted_by_active_q": 30736,
+      "weighted_common_coverage_fraction_of_parent_fullblocks": 0.06519737818976307,
+      "eligible_common_blocks_histogram_per_group": {
+        "1": 109,
+        "2": 85,
+        "3": 74,
+        "4": 67,
+        "5": 64,
+        "6": 64,
+        "7": 64
+      },
+      "union_tile_authorization_used": false,
+      "D128_other_family": "untouched own scalar complete-D, not part of this tentative D64 mapper",
+      "operator_math_contract": "actual selected physical j always needs full 64D q·K of every corresponding private q before its own m/den/normalized output V dimensions; common-selected independent bits and causal end only, not by union readability",
+      "diagnostic_not_time_or_canonical": true,
+      "strict_external_goal_geomean_beforeClaimMustBe_lt_ms": 0.072
+    },
+    {
+      "shape_index": 2,
+      "shape": {
+        "B": 1,
+        "H": 8,
+        "S": 8192,
+        "D": 64
+      },
+      "source_seed_per_shape": 2026,
+      "source_of_bits": "literal R45 mean/select CUDA prefix, raw underlyingMask2 fields unchanged",
+      "selected_query_block_pairs": 509952,
+      "parent_current_full_selected_query_block_pairs": 489805,
+      "query_groups_up_to_16": 4096,
+      "groups_with_at_least_one_eligible_common_fullblock": 263,
+      "eligible_common_fullblock_count": 954,
+      "common_selected_query_block_pairs_weighted_by_active_q": 15264,
+      "weighted_common_coverage_fraction_of_parent_fullblocks": 0.03116342217821378,
+      "eligible_common_blocks_histogram_per_group": {
+        "1": 55,
+        "2": 46,
+        "3": 33,
+        "4": 33,
+        "5": 32,
+        "6": 32,
+        "7": 32
+      },
+      "union_tile_authorization_used": false,
+      "D128_other_family": "untouched own scalar complete-D, not part of this tentative D64 mapper",
+      "operator_math_contract": "actual selected physical j always needs full 64D q·K of every corresponding private q before its own m/den/normalized output V dimensions; common-selected independent bits and causal end only, not by union readability",
+      "diagnostic_not_time_or_canonical": true,
+      "strict_external_goal_geomean_beforeClaimMustBe_lt_ms": 0.072
+    },
+    {
+      "shape_index": 4,
+      "shape": {
+        "B": 4,
+        "H": 8,
+        "S": 1024,
+        "D": 64
+      },
+      "source_seed_per_shape": 2026,
+      "source_of_bits": "literal R45 mean/select CUDA prefix, raw underlyingMask2 fields unchanged",
+      "selected_query_block_pairs": 204800,
+      "parent_current_full_selected_query_block_pairs": 178663,
+      "query_groups_up_to_16": 2048,
+      "groups_with_at_least_one_eligible_common_fullblock": 1052,
+      "eligible_common_fullblock_count": 3837,
+      "common_selected_query_block_pairs_weighted_by_active_q": 61392,
+      "weighted_common_coverage_fraction_of_parent_fullblocks": 0.34361899218080966,
+      "eligible_common_blocks_histogram_per_group": {
+        "1": 217,
+        "2": 170,
+        "3": 149,
+        "4": 131,
+        "5": 129,
+        "6": 128,
+        "7": 128
+      },
+      "union_tile_authorization_used": false,
+      "D128_other_family": "untouched own scalar complete-D, not part of this tentative D64 mapper",
+      "operator_math_contract": "actual selected physical j always needs full 64D q·K of every corresponding private q before its own m/den/normalized output V dimensions; common-selected independent bits and causal end only, not by union readability",
+      "diagnostic_not_time_or_canonical": true,
+      "strict_external_goal_geomean_beforeClaimMustBe_lt_ms": 0.072
+    },
+    {
+      "shape_index": 5,
+      "shape": {
+        "B": 2,
+        "H": 8,
+        "S": 3000,
+        "D": 64
+      },
+      "source_seed_per_shape": 2026,
+      "source_of_bits": "literal R45 mean/select CUDA prefix, raw underlyingMask2 fields unchanged",
+      "selected_query_block_pairs": 355328,
+      "parent_current_full_selected_query_block_pairs": 331636,
+      "query_groups_up_to_16": 3008,
+      "groups_with_at_least_one_eligible_common_fullblock": 522,
+      "eligible_common_fullblock_count": 1909,
+      "common_selected_query_block_pairs_weighted_by_active_q": 30544,
+      "weighted_common_coverage_fraction_of_parent_fullblocks": 0.09210097818089713,
+      "eligible_common_blocks_histogram_per_group": {
+        "1": 106,
+        "2": 86,
+        "3": 73,
+        "4": 65,
+        "5": 64,
+        "6": 64,
+        "7": 64
+      },
+      "union_tile_authorization_used": false,
+      "D128_other_family": "untouched own scalar complete-D, not part of this tentative D64 mapper",
+      "operator_math_contract": "actual selected physical j always needs full 64D q·K of every corresponding private q before its own m/den/normalized output V dimensions; common-selected independent bits and causal end only, not by union readability",
+      "diagnostic_not_time_or_canonical": true,
+      "strict_external_goal_geomean_beforeClaimMustBe_lt_ms": 0.072
+    }
+  ],
+  "not_actual_performance_or_canonical": true,
+  "no_tile_union_memory_authorization": true,
+  "hard_attention_requirement": "Selected actual physical key complete own full-D dot before private-query max/denominator and distinct V-D normalized accumulators. Do not join D chunks from different physical keys or share normalization across output channels. All active q columns need own selected bit for common full block and all64 tokens <=first activeq. Else parent full-D fallback and no union.",
+  "global_target_ms_lt": 0.072,
+  "global_completed": false,
+  "totals": {
+    "selected_query_block_pairs": 1803136,
+    "parent_current_full_selected_query_block_pairs": 1685723,
+    "query_groups_up_to_16": 15328,
+    "groups_with_at_least_one_eligible_common_fullblock": 2887,
+    "eligible_common_fullblock_count": 10543,
+    "common_selected_query_block_pairs_weighted_by_active_q": 168688,
+    "weighted_common_fraction_of_parent_full_selected": 0.10006863523841106
+  }
+}

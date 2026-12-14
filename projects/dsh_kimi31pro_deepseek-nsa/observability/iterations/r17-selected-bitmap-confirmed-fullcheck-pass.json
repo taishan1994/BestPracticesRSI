@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "r17-selected-bitmap-confirmed-fullcheck-pass",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 17,
+  "recorded_at": "2026-12-11T19:00:00+08:00",
+  "title": "R17按selected/local位图遍历非空块，完整原验收PASS并形成新父版",
+  "summary": "在R15内核基础上把每query外层块枚举改为 selected physical blocks 与 local-64 所在block位图的并集，按物理序逐位取出，避免空块的全范围扫描。每个真实key仍先求完整D点积，按原顺序进行在线softmax，每个V输出通道独立累加，未混入跨key/跨output reductions。源hash b16b21fc完全对应两次原benchmark和原始canonical全shape check。原RUN对比R0/R6/R13/R15的取得性能：首轮geo2.1218475508ms、复测2.1859889387ms，不把两者合并或夸大为恒定全胜。",
+  "workload": "KernelBench-CUDA DeepSeek NSA六档公共形状，单GPU7 NVIDIA RTX PRO6000 SM120，cuda_nvcc原版用10warmup15medevictions同原版128MiB eviction。原问题目录的src.eval/source collector和reference不假包装伪造，canonical root被验证后测试cuda language/pass。测量和验证均不更改clock policy，读nvidia-smi记录真实负载与空闲值。",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r15-smaller-ca-usal-special-case-2.184158ms",
+  "metrics": {
+    "latency_ms": 2.121847550810785,
+    "roofline_fraction_percent": 4.65
+  },
+  "decision": "认可R17作为已验证的优化父线；保留2.121848ms为首轮、2.185989ms为第二轮的差异并继续近clock测量。未获得超过正式头名0.072ms的证据，不能由 effective inner bitmap traversal 变为公开榜第一。父R15全检查也PASS，不应再处于pending。",
+  "limitation": "两次六shape的SM高负载中位约2310、2317MHz，有频率及时间差异；目前最佳成绩不代表稳定不依赖负载的超越。完整check先使用原canonical问题目录，避免拷贝到嵌套work dir时破坏src.eval/source collection；不同于早先setup失败的多份no-evidence或ModuleNotFound logs，这些都不能代替正式PASS。此为本地原条件通过不是maintainer隔离grade/正式upload。",
+  "stages": [
+    {
+      "name": "objective physical source-collector CU gate",
+      "status": "completed"
+    },
+    {
+      "name": "native all six performance / repeated timing",
+      "status": "completed"
+    },
+    {
+      "name": "original canonical all-shape correctness PASS",
+      "status": "completed"
+    },
+    {
+      "name": "Stable dominant latency under0.072ms",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r17/original-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r17/original-process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r17/benchmark-first.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r17/benchmark-repeat.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "在既验证的per-key fullD/独立V输出语义的父线上，优先删除不可选择的空块而不是增加未测的复杂table和并行层次。把源文件identity、CPU evaluator root以及clk记录一并核对后才登记confirmed，最后所有优化由原始原计时而非名字判断。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "在满足R13/R15正确选块和局部窗口去重条件下，仅消费不高秩的 selected blocks 与最后64 token所在块能降低外层循环无用开销，保持原key顺序的在线softmax，其证明来自原生六档timing和原canonical全检验。",
+  "scene_label": "主轨迹",
+  "candidate_label": "R17"
+}

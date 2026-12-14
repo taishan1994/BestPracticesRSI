@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "r4-explicit-index-multishape-correct",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 4,
+  "recorded_at": "2026-12-11T12:55:00+08:00",
+  "title": "以显式 source_flat 统一 packing 和加权 scatter",
+  "summary": "R4 以 owner_first_tile 和 tile_local 生成 source_flat，使用同一映射执行 x.index_select、weighted down 和 FP32 index_add_，保留 BF16 grouped GEMM 与 authored CUDA SwiGLU。这个版本舍弃全 FP32 权重路径，解决 R2/R3 的路由单元不一致，且没有把 padding 行当作有效 token。",
+  "workload": "开发差分：T=1/7/129/512/1000/4096，同一份 reference state，seed=42 的 x/expert_ids/expert_weights。原 check.py 覆盖官方六 shape 和三 seed/数值压力例，尚待其打印最终 PASS。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": null,
+  "metrics": {},
+  "decision": "把 R4 用作下一项 CUDA pack/scatter 子步骤优化的正确性基线。不得将开发差分当做最终官方六形状数值通过。",
+  "limitations": "这是开发缓存的简化 numerical stress 覆盖，不是最终原 check PASS；无正式计分、无锁频配对、无领先声明。GPU6 实验期间仍存在外部非特权执行器，但原始差分用当前唯一 GPU worker 记录。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r4/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r4-explicit-index-plan.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/cached_diff.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "用显式 source_flat 实现可差分的取值布局，将 packing 和加 权 scatter 对齐；暴露小形状问题后再扩展多 token 数量，保留逐步 CUDA 替换边界。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "如果 custom pack 逐元素复制同一次 source_flat，并用相同 source_flat 计算 scatter，那么 CUDA 化不会再引入错误 token 或错误专家的加权输出。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-metrics-v1"
+  ],
+  "candidate_label": "R4",
+  "scene_label": "检查与未完成尝试"
+}

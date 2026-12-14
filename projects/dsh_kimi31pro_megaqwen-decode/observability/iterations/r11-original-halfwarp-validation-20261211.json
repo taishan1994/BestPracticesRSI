@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "r11-original-halfwarp-validation-20261211",
+  "project": "projects/dsh_kimi31pro_megaqwen-decode",
+  "round": 11,
+  "recorded_at": "2026-12-11T23:50:00+08:00",
+  "title": "R11现行双Q半warp独立K/V映射：真实编译原check PASS，完成原四shape",
+  "summary": "不改本地R11候选，只核对当前双Q half-warp mapper：Q1位于lanes16-31，16 lane xor归约后xor16交换两score；K为p*128+(lane&15)*8的uint4，V独立为p*128+lane*4的uint2。保留原split计数、Q/K RMS/RoPE、所有cache与权重语义。用精确本地源建立一次唯一孤立run，原check真实sm_120a编译完整PASS，随后同快照在原benchmark完整跑四shape；未做近似的mapper修补。",
+  "workload": "物理GPU5 RTX PRO 6000 Blackwell Server Edition，UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b。nvcr.io/nvidia/pytorch:26.03-py3，CUDA_VISIBLE_DEVICES=0，专属cache与新extension名rsi_mqa_r15_dualq_halfwarp_attention_v1。原check三seed×短形状+long context；原benchmark C2048/C8192 D64，C32768 D32，C131072 D16，5 trial median decode wall，prefill非计时。check/bench在同一standard lock路径顺序独立持有，两launch均先验GPU5零compute owners。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "output_tok_s_per_gpu": 1719.5149114933224,
+    "ttft_ms": null,
+    "tpot_ms": null,
+    "itl_ms": null,
+    "input_tok_s_per_gpu": null
+  },
+  "context_results": [
+    {
+      "ctx": 2048,
+      "decode_steps": 64,
+      "tok_s": 4265.222,
+      "decode_wall_s": 0.015
+    },
+    {
+      "ctx": 8192,
+      "decode_steps": 64,
+      "tok_s": 2254.135,
+      "decode_wall_s": 0.0284
+    },
+    {
+      "ctx": 32768,
+      "decode_steps": 32,
+      "tok_s": 1669.141,
+      "decode_wall_s": 0.0192
+    },
+    {
+      "ctx": 131072,
+      "decode_steps": 16,
+      "tok_s": 544.765,
+      "decode_wall_s": 0.0294
+    }
+  ],
+  "official_peak_fraction": 0.0344,
+  "check": {
+    "verdict": "PASS",
+    "python_rc": 0,
+    "docker_rc": 0,
+    "cid": "359379b7b0931e1fea7a7eddcc6cd7a0bd6c2b1101434bf1ac64106cec0537c0"
+  },
+  "benchmark": {
+    "verdict": "OK",
+    "python_rc": 0,
+    "docker_rc": 0,
+    "cid": "45cae6d2b98479a6c4d21ede8001d6b9984b22557b73c2248ab2789ec2ce55f0",
+    "four_full_original_shapes": true
+  },
+  "source_sha256": {
+    "solution.py": "30e9826cd2a2f1d822ddbc2e29a67be76a552fb1adc8b3bcefe4a69fe44fd865",
+    "naive_kernels.cu": "fd799950d2664abdee824af6724b56132c4a5443180304e032352c59be5943c5"
+  },
+  "binary_sha256": {
+    "cuda.cuda.o": "1e3e30bb6a4195ac6f11d2f231b8adf33176a775db6c372228fb5c7228285586",
+    "rsi_mqa_r15_dualq_halfwarp_attention_v1.so": "13db349eb84eef8fdac63be01c82eb15e42eef0f439d8bccc155e2d07c12f8d0"
+  },
+  "decision": "原始check和语言门通过，原四shape完整结束并输出RESULT OK。printed tok/s四shape geo mean为1719.514911，original peak fraction 0.0344。仅in-run，不据此声称排名、父子性能提升或final >4000。两真实.built o/so哈希在benchmark前后相同；local与remote source哈希匹配。",
+  "limitations": "只验证当前候选，没有同频父项配对或独立publish audit。完整原check耗时15:23:40Z→15:26:25Z，原benchmark15:26:46Z→15:43:58Z；未做内部profile或无意义standalone tiny timing。远端fixture没有指定literal problem.yaml_original，实际使用原active pristine problem.yaml，hash bcc469e661dff9d16d85a4470a86b431f9cbdedc9eab281530bdfa497d64692e。原始全GPU owners snapshot在benchmark结束处包含一个其他GPU process；该process未被干预，GPU5独立确认no owner、0MiB、0%，lock free。完整源/二号编译warning保留，未静默清理。",
+  "stages": [
+    {
+      "name": "读取实际local R11 source与CUDA mapper",
+      "status": "completed"
+    },
+    {
+      "name": "指定旧任务/GPU5/lock/source/fixture预检",
+      "status": "completed"
+    },
+    {
+      "name": "unique isolated original compile and full check",
+      "status": "completed"
+    },
+    {
+      "name": "同source+binary snapshot original four-shape benchmark",
+      "status": "completed"
+    },
+    {
+      "name": "source/binary/owner/local raw evidence核对",
+      "status": "completed"
+    },
+    {
+      "name": "同频父项比较与独立审计",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/evidence/complete/check.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/evidence/complete/benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/evidence/complete/benchmark-derived.json",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/evidence/complete/final-source-sha256.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/evidence/complete/binary-after-benchmark.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/evidence/validated/executed-benchmark-driver.log",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/evidence/complete/gpu5-settled.csv",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/diagnosis-before.md",
+    "projects/dsh_kimi31pro_megaqwen-decode/runs/r11-original-check/attempt-20261211-2321/diagnosis-after.md"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "当前V映射若已正确且双Q和half-warp reduction独立，则无需mapper修复，原math check应该通过；若_FAIL则须基于真实maxdiff定位。实际全原check PASS反证了V=K alias仍存在的假设，因此不对现行本地源作无依据的改动。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R11"
+}

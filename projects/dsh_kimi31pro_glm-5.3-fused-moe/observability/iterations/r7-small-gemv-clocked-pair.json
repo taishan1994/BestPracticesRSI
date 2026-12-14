@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "r7-small-gemv-clocked-pair",
+  "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
+  "round": 6,
+  "recorded_at": "2026-12-11T13:55:00+08:00",
+  "title": "小形状 GEMV 的两个 CUDA kernel",
+  "summary": "T1/7/129 的 reference 差分全部 bad=0，最大误差 0.03125。T<=16 采用 gate/up + weighted-down 的 custom CUDA，其它形状仍走 R6。三对 SM=2422/MEM=12481 MHz 配对小 T，其中 R7 为 0.599168/0.611680/0.599840ms，R6 为 1.432448/1.331904/1.381024ms。T512 基本不变。",
+  "workload": "开发差分与原 time_fn 的 R6/R7 同进程配对比对，保留起止实际 NVML 采样；不是锁定频率或官方登录。",
+  "status": "observed",
+  "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
+  "baseline_id": "r6-full-native-baseline-0686",
+  "metrics": {},
+  "decision": "small-GEMV 候选继续接受完整 benchmark 和原 check.py 验证；不把差分或部分配对写作领先全榜的成绩。",
+  "limitations": "尚未取得 R7 的全套 native geomean 与完整原检 PASS，原始原生测评进程仍在串行；仍无全榜领头判断。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/paired-small.json",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r7/diff-small.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r7/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "按相同 state 交替 A/B 并读取两端 SM/MEM，保留原始绝对延迟，不把开发倍率当作全矩阵得分。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "小GEMV减少host dispatch和padded GEMM开销可缩小 T=1 的瓶颈；之后需继续优化 T512 的权重流与中间矩阵。",
+  "archived_change_ids": [
+    "glm52-dashboard-operator-metrics-v1"
+  ],
+  "candidate_label": "R7",
+  "scene_label": "检查与未完成尝试"
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "r45-balanced-queryfill-fullcanon",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 45,
+  "recorded_at": "2026-12-12T06:46:03.691193+00:00",
+  "title": "R45 balanced 32-lane exact duplicate-private-Q D64 tensor buffer fill, full-six and canonical PASS",
+  "summary": "Start from canonical validated R44. For D64 only genuine selected full-64 causal block, keep original M16N16K16 BF16 tensor route whose A rows are real selected physical keys holding D stride, all D16 fragments finished before a single C scalar feeding private q max/denominator and per-V-D independent normalization. No incomplete key partial-D exchange, cross-V generic denominator, future key or selection manipulation allowed. D128 still complete packed scalar 128D per actual chosen key before private-q normalization. The patch solely replaces inactive-half-warp nested D64-Qdup code with lane-index direct dispatch of same duplicated-Q content, mapping old(row=part*16 +col*16+dim)=new [jc*16+dim] for jc=part+col≤D. Same true causal selected bitmask top8 and real-tail averages, local-only overlaps counted exactly once; not union-read permission of different score or short‑D. Fixed original five ref smokes pass zero bad before recording (R4). Entire original six output medians through actual benchmark.py gave 1.296199132792083ms child versus 1.300085663896379 before and1.3002470345513795 after (parent control 1.300166349223879; 1.0030606535149045x,0.30513% less). Matching 6d4e source went through actual original check.py at original problem root and **all-graded correct outputs PASS** with recognized cuda_wmma/global_kernel,wmma (process_exit=0), old public original restored full sha 182f and checked. Frozen from exact root source confirms all same bytes.",
+  "workload": "Authorized physical GPU7 RTX PRO6000 Blackwell SM120. Original fixed six complete public full shapes, original seed2026, 10 warmup calls then15 timed CUDA events per shape each followed by per-shape median; 128MiB cache flush before each timed invocation, raw CSV source hash/clocks/process-condition are saved for three surrounding batches. Log-derived six median geometric mean (exp(mean(log(ms)))) reported; no selector-only or small-input reward. Native clock values from independent NVML snapshots; selected high-clock median SM 2317/2317/2325MHz; raw idle/ramp present. Parent raw power119.76W, child124.79W, closing parent118.8W, no new device mode changes/locking. Public original canonical root is pinned by exact **6d4e1a9f90c66dbfd3e3134ff3fcce3657ef3d5b7c83a533868a29d0440c7d13** at public original `problems-rtxpro6000/02_deepseek_nsa/check.py`, not helper nested directory. Check first backed up original public after exact expected original sha (182fba...), checked both candidate / public temporary bits matched frozen, then original check emitted cuda_wmma/global_kernel,wmma PASS and process_exit0. Trap returned public source backup full digest verified separately; no simulator or external traces.",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r44-d64-mma-native-canonical-pass",
+  "metrics": {
+    "latency_ms": 1.296199132792083,
+    "relative_speedup": 1.0030606535149045
+  },
+  "decision": "R45 advances the valid native lineage because **every** selected physical key still receives its own complete embedding‑D q·K before its private-q normative event and each output V-D normalization; the C row comes only after complete accumulated D chunks. Original full-six geometry child 1.296199132792083 ms versus immediate R44 parents 1.300085663896379+1.3002470345513795 ms: arithmetic control 1.300166349223879, ratio 1.0030606535149045 and about 0.3051% less. Its literal byte hash is frozen from original canonical source. Unmodified original full six-shape check in original problem root says **cuda_wmma/global_kernel,wmma**, **PASS** with **process_exit0**, public old original restored and digest verified. This does not relax D128 into partial dimensions or encroach future-key reads, no forbidden trace used. `RESULT:OK` and small references never treated as canonical proof. The external strict whole-native median geometric mean first target <0.072 ms remains far not met: this advances legal next parent only; all future children still need their own reference/complete-six checks.",
+  "limitations": "Only about 0.305% gain at the matched immediate comparison window, with raw clock and power fluctuations kept rather than noise erased; no forced normalization of parent difference. No claim all trials or devices run same frequency, clock policy unchanged. Tiny private-Q dup fill improvement does not remove dominant selected-key per-output-V-D exponent/weight work, or justify other lanes/partial-dim/softmax shortcuts which have earlier been rejected. D128 uses unused qdup fill at D64 only and intentionally remains full packed 128D scalar, so selector/top full call unchanged. All registry/test valid only for this exact frozen R45 source; not transferable to yet‑untested prior/future bit permutes. Local CLI root tests prove package source identity plus protocol, not GPU verdict; complete canonical check log is actual and separate. No external submission or claim <0.072ms globally; task remains actively unmet.",
+  "stages": [
+    {
+      "name": "Derive from R44 (D64 true whole-D tensor + D128 full scalar) preserving each selected physical key full-D before normalization and existing top8/causal-tail union",
+      "status": "completed"
+    },
+    {
+      "name": "Compute exact identical 16-Q-copy shared addresses while balancing loop over all 32 D64 lanes, no approximation or unauthorized mixed-key dimensions",
+      "status": "completed"
+    },
+    {
+      "name": "Compile original SM120 module and pass original public five differential cases with zero invalid",
+      "status": "completed"
+    },
+    {
+      "name": "Measure real whole-six baseline R44 before, matched-source R45 balanced child, R44 after, each proper warmup and median protocol with all shapes",
+      "status": "completed"
+    },
+    {
+      "name": "CPU reparse raw log full-six median geometry: child 1.296199132792083ms, parent control 1.300166349223879ms",
+      "status": "completed"
+    },
+    {
+      "name": "Binding candidate 6d4e source and public guard, native original problem-directory full six-shape check reports actual cuda_wmma/global_kernel,wmma, PASS",
+      "status": "completed"
+    },
+    {
+      "name": "Check process exit0, original old public restored to pre‑check backup whole SHA 182fba, frozen child matches timer/evaluator; 5 identity guards pass",
+      "status": "completed"
+    },
+    {
+      "name": "Register this valid iteration only; actual external global target below 0.072ms not satisfied, continue optimize",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/kernels/deepseek_nsa/candidates/r45-balanced-d64-queryfill/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/frozen/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/before-diagnosis.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/verified-after.md",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/comparison-verified.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/canonical-check/check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/canonical-check/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/canonical-check/expected-candidate.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/canonical-check/public-before-check.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/canonical-check/public-restored.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/canonical-check/source-bindings.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/canonical-check/temporary-canonical-slot.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/canonical-check/cuda_language.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/identity-tests.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/source-identity-tests.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/make_candidate.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentfirst/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentfirst/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentfirst/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentfirst/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentfirst/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45child/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45child/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45child/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45child/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45child/solution.py",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentlast/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentlast/source.sha",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentlast/process.rc",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentlast/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r45/evidence/r45parentlast/solution.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "Only exploit a scheduling imbalance in current private-query duplicated B-fragment buffer staging. Activating the other half warp for the same exact16 columns of each embedding chunk should reduce idle lanes while preserving copied value identity. There is no relaxed reliance on shortened selected physical keyD fractions, contrived inter-query-score normalization or stale-father/cheap-window promotion. Raw all-original-six benchmark medians under actual jurisdiction and original full-shape canonical byte-matching pass establish that this is a scheduling optimization, not an unsupported incomplete‑D shortcut.",
+  "archived_change_ids": [
+    "nsa-source-identity-and-original-check-root-guard"
+  ],
+  "scene_label": "主轨迹",
+  "candidate_label": "R45"
+}

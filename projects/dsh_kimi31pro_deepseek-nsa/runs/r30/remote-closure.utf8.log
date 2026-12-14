@@ -1,0 +1,10 @@
+Public final closure actually executed via tools/remote_run.py remote-name=r30closure:
+$ bash runs/r30/one_fs_guard.sh
+615862e55df0f0e2423024cf7704ed328de7b3361d72149f01836dccbc34eb98  /workspace/kernels/deepseek_nsa/candidates/r30-q16-mma/solution.py
+e1bb01b298e1c687b8066307671c9129223527f948c4efc97c8d37c531cf0b31  /workspace/kernels/deepseek_nsa/candidates/r23-iter-ptr/solution.py
+182fba58009c9a70a1be87eeefe4e371eb32bbbb1848fbc9f8ff2354de4f5e2f  /workspace/upstream/kernelbench/benchmarks/cuda/problems-rtxpro6000/02_deepseek_nsa/solution.py
+NO_R30_NATIVE_SCORER_DIRECTORIES_CANONICAL_NOT_RUN
+
+Closure script /workspace/.launch-r30closure-<timestamp>.sh (uploaded only by tools/remote_run.py) checked exact paths and absence of runs/r30parent-first, runs/r30child-first, runs/r30parent-again. Independent subsequent host `docker ps --filter name=nsa-rsi-gpu7-r30 --format '{{.Names}}'` printed none. No own task is remaining to cancel.
+
+Accidental file /home/redacted1/solution.py (created by an earlier helper put before the further correction) is NOT in /home/redacted1/nsa-rsi, and NOT the ORIGINAL public problem directory. It contains older failed SHA 5adddda1617683693613528ee94612c165c703687723b5bee08e33e9af803b7e. I did not remove it because byte comparison with final 615862e55d... fails. That is outside the assigned workspace and not used for public scoring or canonical; final public solution hash above is independently confirmed unchanged. Local final report does not claim no outside duplicate, only no R30 in public slot/no active job. This guard limitation is retained truthfully, not hidden or called cleanup success.

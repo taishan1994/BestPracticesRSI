@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "r0-official-baseline-3.409357ms",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 0,
+  "recorded_at": "2026-12-11T12:22:00+08:00",
+  "title": "原始 benchmark 测得自有R0六shape几何延迟3.409357ms",
+  "summary": "在物理GPU7权限内执行已通过完整checker的同一sourceSHA，使用原始benchmark.py10次warmup、每trial前128MiB写flush、15次event计时取median。六shape median分别为2.034、4.272、4.762、7.010、1.809、2.993ms；几何平均3.409357ms，原peak_fraction=0.0289。",
+  "workload": "NSA六shape官方序列,seed2026；每shape fresh allocator/software baseline, physical GPU7 UUID固定，measurement avoid foreign PIDs，SM/内存clock窗口采样",
+  "status": "baseline",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": null,
+  "metrics": {
+    "latency_ms": 3.4093570118686545,
+    "achieved_tflops": null,
+    "roofline_fraction_percent": 2.89
+  },
+  "decision": "将R0作为自有正确baseline；当前离目标0.072ms约47.36倍，先阶段测选择/注意力的真实瓶颈再优化。不用外部结果作为本地性能基线。",
+  "limitations": "单次相同GPU上的首次合格performance，不代表已确认超越leader。后续同一source同GPU、A/A和同频条件多次比较。外部0.072ms作为seen public top line，不承诺正式提交。",
+  "stages": [
+    {
+      "name": "original correct check",
+      "status": "completed"
+    },
+    {
+      "name": "official benchmark first measurement",
+      "status": "completed"
+    },
+    {
+      "name": "phase diagnostics",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r0/perf-official-1/benchmark.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r0/perf-official-1/summary.json",
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r0/official-check.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "使用原公开评分文件原timing保持trialmedian和L2写flush；绝对ms和clock窗口同批记录，同指标使用新latency_ms而不是借用token吞吐。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "每query singleCyclicTop-8 and each block dot loaded remote memory uncoalesced is expected but unproven selection bottleneck；阶段计时先归因before/after，不应直接套用R1tiledsparsesoftmax错误。",
+  "scene_label": "主轨迹",
+  "candidate_label": "R0"
+}

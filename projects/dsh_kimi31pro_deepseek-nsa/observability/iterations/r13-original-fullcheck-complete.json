@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "r13-original-fullcheck-complete",
+  "project": "projects/dsh_kimi31pro_deepseek-nsa",
+  "round": 13,
+  "recorded_at": "2026-12-11T20:17:00+08:00",
+  "title": "补充R13完全原始检测通过的实际验收，不再保留pending",
+  "summary": "历史主R13记录描述的是当时把inner-block mask移出内层循环后的原六档性能候选；原始原完整验证随后已返回实际cuda_raw/global_kernel语言和PASS。此record仅保存这一原验收，不虚构性能改善，也不改写原生first/repeat两次窗口。R13继续保留在R6→R15父谱系。",
+  "workload": "DeepSeek NSA原始公共问题与src.eval根工作不变，原check.py在内核hash993d61e9的自有源上验证 canonical形状数值。补的是原stamped `runs/r13/original-check.log`末行CUDA language+PASS。不是新原计时。",
+  "status": "confirmed",
+  "comparison_key": "nsa-public-abdcfe590-rtxpro6000-cuda13p2-eventmedian-15-l2128m",
+  "baseline_id": "r13-block-inner-hoist-2.305560ms",
+  "metrics": {
+    "latency_ms": 2.305559659507988
+  },
+  "decision": "接受R13原完整检查已经通过的这项实际结果。之前那个历史时点的pending说明只在r13的原始观察record上如实提到当时未完成，再也没有理由在项目轨迹把R13写成当前pending。无需额外人工成本重新产生性能施分数。",
+  "limitations": "此记录补的是通过check.py的完整验证，不是今日新计时记录，不能据此传达独立benchmark复测或新候选项。真正候选沿用R13原源space identity，对外发布榜首没发生。",
+  "stages": [
+    {
+      "name": "原canonical全shape语言和数值pass",
+      "status": "completed"
+    },
+    {
+      "name": "原始时延轨迹与当前R13状态明确",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/dsh_kimi31pro_deepseek-nsa/runs/r13/original-check.log",
+    "projects/dsh_kimi31pro_deepseek-nsa/observability/trajectory.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "语言门与原始数值检查已经在此前原环境完整执行过，Dashboard应反映既存实际材料而不是让之前的历史待验收标签污染当前父线。",
+  "scene_label": "其他测量与诊断",
+  "candidate_label": "R13"
+}
