@@ -33,10 +33,10 @@ R10 局部配对记录中的源码哈希与候选目录不一致。局部倍数�
 | --- | ---: | --- |
 | R0 | — | [R0 初始实现 · 已停止筛选，未取得全档成绩](observability/iterations/r0-compact-routed-baseline.json) |
 | R1 | — | [拒绝伪固定 M 的专家分组，改为显式 block→expert 映射](observability/iterations/r1-grouped-bucket-rejected.json) |
-| R2 | — | [R2 · 路由调试记录](observability/iterations/r2-supplement-audit.json) |
+| R2 | — | [R2 · 统一 block 到专家的映射，完整正确性未确认](observability/iterations/r2-supplement-audit.json) |
 | R3 | — | [FP32 全 expert 路径排除精度误解，并定位 pack 空块调查](observability/iterations/r3-fp32-expert-route-layout-investigation.json) |
 | R4 | — | [以显式 source_flat 统一 packing 和加权 scatter](observability/iterations/r4-explicit-index-multishape-correct.json) |
-| R5 | — | [R5 · 仅有候选源码 · r5](observability/iterations/r5-supplement-source.json) |
+| R5 | — | [R5 · CUDA 加权写回，开发差分通过，完成五档局部配对](observability/iterations/r5-supplement-source.json) |
 | R6 | 6.86000 | [原生六形状最大分组基线 geomean 6.86%](observability/iterations/r6-full-native-baseline-0686.json) |
 | R6 | — | [最大 active-expert M 分组取代逐 tile 权重复制](observability/iterations/r6-maximal-grouped-partial-pairs.json) |
 | R6 | — | [原生 benchmark 首 shape 取得 29.27% roofline](observability/iterations/r6-native-shape0-roofline.json) |

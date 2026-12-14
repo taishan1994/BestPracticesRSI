@@ -4,12 +4,12 @@
 共 41 条记录。全档主测按候选编号列出，复测、不同实现、对照和局部测试保留在同轮证据中。
 | 候选 | 主测（六档 Roofline 几何均值 · % ↑） | 证据说明 |
 |---|---:|---|
-| R0 | — | 无全档主测 |
-| R1 | — | 无全档主测 |
-| R2 | — | 无全档主测 |
-| R3 | — | 无全档主测 |
-| R4 | — | 无全档主测 |
-| R5 | — | 无全档主测 |
+| [R0](observability/iterations/r0-compact-routed-baseline.json) | — | 初始实现，停止筛选 |
+| [R1](observability/iterations/r1-grouped-bucket-rejected.json) | — | 路由错误，计时作废 |
+| [R2](observability/iterations/r2-supplement-audit.json) | — | 重写映射，未确认 |
+| [R3](observability/iterations/r3-fp32-expert-route-layout-investigation.json) | — | 数值偏差，显存不足 |
+| [R4](observability/iterations/r4-explicit-index-multishape-correct.json) | — | 开发差分通过 |
+| [R5](observability/iterations/r5-supplement-source.json) | — | 差分通过，部分计时 |
 | [R6](observability/iterations/r6-full-native-baseline-0686.json) | 6.86000 | [日志核对](runs/r6/benchmark.log) |
 | [R7](observability/iterations/r7-full-native-baseline-0787.json) | 7.87000 | [日志核对](runs/r7/benchmark.log) |
 | R8 | — | 无全档主测 |
@@ -35,6 +35,18 @@
 | R28 | — | 无全档主测 |
 | R29 | — | 无全档主测 |
 | R30 | — | 无全档主测 |
+
+## R5 与 R6 的局部配对
+
+[原始计时](runs/r6/paired-partial.log)中 A 为 R5，B 为 R6。每档分别取有效配对的中位数。T=4127 只接受了 1 对，T=8192 缺测。R6 计划稿中的配对数与日志不同，此处按日志统计。
+
+| T | 有效配对数 | R5 中位延迟 (ms) | R6 中位延迟 (ms) |
+|---:|---:|---:|---:|
+| 1 | 3 | 1.615872 | 1.392800 |
+| 512 | 3 | 27.784576 | 9.709952 |
+| 1000 | 3 | 27.959711 | 10.043136 |
+| 4096 | 3 | 56.292225 | 12.521408 |
+| 4127 | 1 | 56.201344 | 12.601056 |
 
 ## 计时输出覆盖范围
 从备份项目的日志和文本中提取以 shape 编号和 variant=solution 标识的逐档输出，以档位和数值序列去重。共 10 种序列，10 种有相同的证据序列，0 种是已收录输出的前缀。序列含中间快照、父版和复测，不能按序列数统计独立实验。

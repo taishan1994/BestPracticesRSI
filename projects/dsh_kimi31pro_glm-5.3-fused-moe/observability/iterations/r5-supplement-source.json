@@ -4,19 +4,24 @@
   "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
   "round": 5,
   "recorded_at": "2026-12-14T15:33:21+08:00",
-  "title": "R5 · 仅有候选源码 · r5",
-  "summary": "仅有候选源码 · r5",
-  "workload": "补录 · 过程证据",
-  "status": "inconclusive",
+  "title": "R5 · CUDA 加权写回，开发差分通过，完成五档局部配对",
+  "summary": "沿用 R4 的 source_flat 和 valid，将加权写回改为 CUDA kernel。开发差分 T=1、7、129、512、1000、4096 均为 bad=0，最大绝对误差 0.03125。 与 R6 的同频配对中，R5 各档延迟中位数为 T=1 为 1.615872 ms，T=512 为 27.784576 ms，T=1000 为 27.959711 ms，T=4096 为 56.292225 ms，T=4127 为 56.201344 ms。",
+  "workload": "GLM MoE · R5 / R6 局部配对",
+  "status": "observed",
   "metrics": {},
   "evidence": [
-    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r5/solution.py"
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r5/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r6/r5-cached-diff.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r6/paired-partial.log",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r6-plan.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/paired_clock_bench.py"
   ],
-  "scene_label": "补录 · 过程证据",
-  "decision": "仅补录历史证据，保留候选不变。",
-  "limitations": "记录时间为补录时间。计时结果不单独证明通过正确性检查或晋级。",
+  "scene_label": "开发差分与局部配对",
+  "decision": "双模型驻留时显存不足，配对中断。保留局部计时，不计算六档总分。",
+  "limitations": "T=4127 仅 1 对被接受，其余四档各 3 对。T=8192 无有效测量。配对数以原始日志为准。开发差分不等同于完整原检。记录时间为补录时间。",
   "knowledge_refs": [],
   "change_refs": [],
   "knowledge_uses": [],
-  "candidate_label": "R5"
+  "candidate_label": "R5",
+  "stage_result": "差分通过，部分计时"
 }

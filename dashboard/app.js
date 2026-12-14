@@ -55,22 +55,21 @@
   }
   function renderAttempts(trajectory) {
     const panel=$("operator-attempts");
+    $("early-attempts").hidden=true;
     panel.hidden=!trajectory?.operator?.focus_ids;
     if(panel.hidden) return;
     const {stages,tracks,operator}=trajectory, {points,metric}=tracks[0];
     const records=data.iterations.filter(r=>r.project===state.project);
     const groups=Map.groupBy(records,r=>Number(r.candidate_label?.match(/\d+/)?.[0] ?? r.round));
-    const initial=records.find(r=>r.id===operator.initial_id);
-    if(initial && !Number.isFinite(initial.metrics[metric])) {
-      const first=points.findIndex(Boolean);
-      const measured=records.find(r=>r.id===points[first]?.id);
-      const button=document.createElement("button");
-      button.className="outline-button";
-      button.type="button";
-      button.dataset.round=initial.uid;
-      button.textContent=initial.title;
-      $("chart-description").append(document.createElement("br"),button);
-      if(measured) $("chart-description").append(` · 首个全档成绩 ${stages[first]} ${metricNumber(measured.metrics[metric],metric)}${data.metrics[metric].unit}`);
+    const first=points.findIndex(Boolean);
+    const measured=records.find(r=>r.id===points[first]?.id);
+    const early=stages.slice(0,Math.max(0,first)).map(stage=>
+      records.find(r=>r.candidate_label===stage && r.stage_result)).filter(Boolean);
+    const prefix=$("early-attempts");
+    if(early.length && measured) {
+      prefix.hidden=false;
+      prefix.innerHTML=`<p><b>前期实验</b> · 点击查看操作与证据。首个全档成绩为 ${esc(stages[first])} · ${metricNumber(measured.metrics[metric],metric)}${esc(data.metrics[metric].unit)}</p>
+        <div>${early.map(r=>`<button type="button" class="outline-button" data-round="${esc(r.uid)}" title="${esc(r.title)}"><b>${esc(r.candidate_label)}</b> ${esc(r.stage_result)}</button>`).join("")}</div>`;
     }
     const count=points.filter(Boolean).length;
     panel.innerHTML=`<p><b>逐轮记录</b> · ${stages.length} 轮 · ${count} 轮有全档成绩 · ${records.length} 条记录</p>
@@ -82,7 +81,7 @@
         const kept=main.id===operator.result_id;
         const value=points[i]?metricNumber(main.metrics[metric],metric):
           main.metrics.relative_speedup?metricNumber(main.metrics.relative_speedup,"relative_speedup")+"×":
-          main.id===operator.initial_id?"停止筛选":main.status==="inconclusive" && main.id.endsWith("-supplement-source")?"仅源码":labels[main.status];
+          main.stage_result?main.stage_result:main.status==="inconclusive" && main.id.endsWith("-supplement-source")?"仅源码":labels[main.status];
         const label=kept?"保留":main.summary_only?"摘要":points[i]?data.metrics[metric].unit:main.metrics.relative_speedup?"局部":"";
         return `<button type="button" data-round="${esc(main.uid)}" title="${esc(main.title)} · ${esc(labels[main.status])} · ${items.length} 条记录" class="${kept?"kept":points[i]?"measured":"auxiliary"}">
           <span>${esc(stage)}${items.length>1?" · "+items.length+"条":""} <small>${esc(label)}</small></span><b>${esc(value)}</b></button>`;

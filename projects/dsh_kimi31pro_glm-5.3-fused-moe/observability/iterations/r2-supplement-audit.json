@@ -4,20 +4,24 @@
   "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
   "round": 2,
   "recorded_at": "2026-12-14T15:33:21+08:00",
-  "title": "R2 · 路由调试记录",
-  "summary": "路由调试记录",
+  "title": "R2 · 统一 block 到专家的映射，完整正确性未确认",
+  "summary": "将路由排序后，用 owners 和 starts 显式指定每个块所属专家与起始位置。打包、两次分组矩阵乘和写回共用映射，跳过填充行。",
   "workload": "补录 · 过程证据",
   "status": "inconclusive",
   "metrics": {},
   "evidence": [
     "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r2-r3-debug-status.md",
-    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r2/solution.py"
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r2/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/diagnosis-after-r1.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/abi_r2.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/measurement/numeric_ablation_r2.py"
   ],
   "scene_label": "补录 · 过程证据",
-  "decision": "仅补录历史证据，保留候选不变。",
-  "limitations": "记录时间为补录时间。计时结果不单独证明通过正确性检查或晋级。",
+  "decision": "R2/R3 联合排查发现完整前向仍有数值偏差，继续定位打包和写回问题。",
+  "limitations": "未找到可单独归属 R2 的完整检查或六档计分输出。联合报告中的误差值未单独记为 R2 成绩。记录时间为补录时间。",
   "knowledge_refs": [],
   "change_refs": [],
   "knowledge_uses": [],
-  "candidate_label": "R2"
+  "candidate_label": "R2",
+  "stage_result": "重写映射，未确认"
 }
