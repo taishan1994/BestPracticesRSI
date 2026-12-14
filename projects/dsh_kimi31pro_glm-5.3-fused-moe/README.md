@@ -6,6 +6,8 @@ RTX PRO 6000 Blackwell Server Edition · GPU 6 · 单卡 · [任务定义](task.
 
 **保留候选 R23 · 8.53%**。原始正确性检查 PASS，benchmark 返回 RESULT: OK。实验目标 > 11.30%，尚未达到。成绩来自本地历史测量，不代表线上排名。
 
+[R0 初始实现](reports/r0-screening.md)已停止筛选，无全档成绩。首个六档测量为 R6（6.86%），当时完整正确性检查尚未确认。
+
 六档各取中位时延，按原评分器计算 Roofline 达成率几何均值，越高越好。单档延迟仅供诊断。 R6 到 R23 提升 1.67 个百分点。R27 全量通过但仅 8.47%，R29 超出共享内存上限，R30 缺少完整原检结论。
 
 ## 关键文件
@@ -25,7 +27,7 @@ RTX PRO 6000 Blackwell Server Edition · GPU 6 · 单卡 · [任务定义](task.
 
 | 候选 | 六档 Roofline 几何均值 · % ↑ | 实验记录 |
 | --- | ---: | --- |
-| R0 | — | [建立 GLM MoE 紧凑路由 CUDA 基线](observability/iterations/r0-compact-routed-baseline.json) |
+| R0 | — | [R0 初始实现 · 已停止筛选，未取得全档成绩](observability/iterations/r0-compact-routed-baseline.json) |
 | R1 | — | [拒绝伪固定 M 的专家分组，改为显式 block→expert 映射](observability/iterations/r1-grouped-bucket-rejected.json) |
 | R2 | — | [R2 · 路由调试记录](observability/iterations/r2-supplement-audit.json) |
 | R3 | — | [FP32 全 expert 路径排除精度误解，并定位 pack 空块调查](observability/iterations/r3-fp32-expert-route-layout-investigation.json) |

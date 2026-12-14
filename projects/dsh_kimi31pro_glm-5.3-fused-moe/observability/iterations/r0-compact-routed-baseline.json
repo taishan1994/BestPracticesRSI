@@ -4,10 +4,10 @@
   "project": "projects/dsh_kimi31pro_glm-5.3-fused-moe",
   "round": 0,
   "recorded_at": "2026-12-11T11:53:00+08:00",
-  "title": "建立 GLM MoE 紧凑路由 CUDA 基线",
-  "summary": "在不改 grader 的情况下建立 shared+routed 完整 forward：token×top_k compact gather，按专家 GEMM，自定义 CUDA SwiGLU 与 routing-weight 原子 scatter。weight transpose 只在 load_state_dict 后重建。R0 为可执行与定位基线，不宣称晋升或领先。",
+  "title": "R0 初始实现 · 已停止筛选，未取得全档成绩",
+  "summary": "采用 M=1 路由 BMM，按每条路由展开并收集完整专家权重。该方案已淘汰。",
   "workload": "KernelBench-CUDA GLM52 Fused MoE; E=256,K=8,shared=1,H=4096,I=2048; T=4096,4127,1,8192,512,1000; 15 median CUDA-event trials with harness L2 flush.",
-  "status": "planned",
+  "status": "not_promoted",
   "comparison_key": "kb-cuda-glm52-gpu6-natural-2422-12481-v1",
   "baseline_id": null,
   "metrics": {
@@ -18,9 +18,13 @@
     "itl_ms": null,
     "input_tok_s_per_gpu": null
   },
-  "decision": "待原版 check.py 和 benchmark.py 全量输出；按各 shape 真实延迟诊断。",
-  "limitations": "R0 尚在运行；全 shape 全数值压力例尚未 PASS，不确认任何性能。最终需 authored grouped CUDA；频率为自然状态。",
-  "evidence": [],
+  "decision": "停止首轮筛选。首次取得六档 Roofline 几何均值的是 R6（6.86%）。",
+  "limitations": "没有可核验的 R0 六档成绩，无法计算相对 R0 的性能提升。",
+  "evidence": [
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/r0-screening.md",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/candidates/r0/solution.py",
+    "projects/dsh_kimi31pro_glm-5.3-fused-moe/reports/diagnosis-before-r1.md"
+  ],
   "knowledge_refs": [
     "knowledge/methodologies/external-kernel-score-reproduction.md"
   ],
@@ -33,5 +37,5 @@
   "change_refs": [],
   "hypothesis": "紧凑路由可避免按 256 experts pad 到最大 token 的空计算；T=1 的逐 token 路由和 GEMM 仍有明显开销。",
   "candidate_label": "R0",
-  "scene_label": "检查与未完成尝试"
+  "scene_label": "初始实现与筛选"
 }

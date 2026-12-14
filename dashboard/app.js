@@ -60,6 +60,18 @@
     const {stages,tracks,operator}=trajectory, {points,metric}=tracks[0];
     const records=data.iterations.filter(r=>r.project===state.project);
     const groups=Map.groupBy(records,r=>Number(r.candidate_label?.match(/\d+/)?.[0] ?? r.round));
+    const initial=records.find(r=>r.id===operator.initial_id);
+    if(initial && !Number.isFinite(initial.metrics[metric])) {
+      const first=points.findIndex(Boolean);
+      const measured=records.find(r=>r.id===points[first]?.id);
+      const button=document.createElement("button");
+      button.className="outline-button";
+      button.type="button";
+      button.dataset.round=initial.uid;
+      button.textContent=initial.title;
+      $("chart-description").append(document.createElement("br"),button);
+      if(measured) $("chart-description").append(` · 首个全档成绩 ${stages[first]} ${metricNumber(measured.metrics[metric],metric)}${data.metrics[metric].unit}`);
+    }
     const count=points.filter(Boolean).length;
     panel.innerHTML=`<p><b>逐轮记录</b> · ${stages.length} 轮 · ${count} 轮有全档成绩 · ${records.length} 条记录</p>
       <p>点击查看操作和证据。虚线跨过无全档成绩的轮次，口径不同或未标明时断开。局部配对的倍数仅用于诊断。</p>
@@ -70,7 +82,7 @@
         const kept=main.id===operator.result_id;
         const value=points[i]?metricNumber(main.metrics[metric],metric):
           main.metrics.relative_speedup?metricNumber(main.metrics.relative_speedup,"relative_speedup")+"×":
-          main.id.endsWith("-supplement-source")?"仅源码":labels[main.status];
+          main.id===operator.initial_id?"停止筛选":main.id.endsWith("-supplement-source")?"仅源码":labels[main.status];
         const label=kept?"保留":points[i]?data.metrics[metric].unit:main.metrics.relative_speedup?"局部":"";
         return `<button type="button" data-round="${esc(main.uid)}" title="${esc(main.title)}" class="${kept?"kept":points[i]?"measured":"auxiliary"}">
           <span>${esc(stage)} <small>${esc(label)}</small></span><b>${esc(value)}</b></button>`;
