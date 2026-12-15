@@ -1,0 +1,54 @@
+test_activation_is_not_quantized_during_simulation (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_activation_is_not_quantized_during_simulation) ... ERROR
+test_main_wires_original_cases_and_tolerances_through_nine_iterations (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations) ... ERROR
+test_partial_or_permuted_seeds_are_refused_before_model_load (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_partial_or_permuted_seeds_are_refused_before_model_load) ... usage: python -m unittest [-h] --project PROJECT --problem PROBLEM --output
+                          OUTPUT [--tokens TOKENS] [--seeds SEEDS [SEEDS ...]]
+python -m unittest: error: Refusing partial or permuted seeds; require exactly (42, 123, 456)
+ok
+test_quantize_dequantize_math_and_input_preserved (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_quantize_dequantize_math_and_input_preserved) ... ERROR
+
+======================================================================
+ERROR: test_activation_is_not_quantized_during_simulation (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_activation_is_not_quantized_during_simulation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_int4_weight_only_numerics.py", line 89, in test_activation_is_not_quantized_during_simulation
+    actual = int8_int4.simulate_weight_only_int8_int4(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_weight_only_numerics.py", line 172, in simulate_weight_only_int8_int4
+    weight = dequantize_int8_int4_blocks_to_bf16(high, low, scale)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_weight_only_numerics.py", line 123, in dequantize_int8_int4_blocks_to_bf16
+    raise ValueError(f"Scale shape {tuple(scales.shape)} does not match {high.shape[:-1]}")
+ValueError: Scale shape (256, 1) does not match torch.Size([256])
+
+======================================================================
+ERROR: test_main_wires_original_cases_and_tolerances_through_nine_iterations (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_int4_weight_only_numerics.py", line 162, in test_main_wires_original_cases_and_tolerances_through_nine_iterations
+    status = int8_int4.main([
+             ^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_weight_only_numerics.py", line 283, in main
+    w1_diag_r["max_abs_bf16_dequant_error"] = bf16_dequant_max_error(
+                                              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_weight_only_numerics.py", line 138, in bf16_dequant_max_error
+    decoded = dequantize_int8_int4_blocks_to_bf16(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_weight_only_numerics.py", line 123, in dequantize_int8_int4_blocks_to_bf16
+    raise ValueError(f"Scale shape {tuple(scales.shape)} does not match {high.shape[:-1]}")
+ValueError: Scale shape (256, 1) does not match torch.Size([256])
+
+======================================================================
+ERROR: test_quantize_dequantize_math_and_input_preserved (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_quantize_dequantize_math_and_input_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_int4_weight_only_numerics.py", line 42, in test_quantize_dequantize_math_and_input_preserved
+    decoded = int8_int4.dequantize_int8_int4_blocks_to_bf16(high, low, scales)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_weight_only_numerics.py", line 123, in dequantize_int8_int4_blocks_to_bf16
+    raise ValueError(f"Scale shape {tuple(scales.shape)} does not match {high.shape[:-1]}")
+ValueError: Scale shape (3, 1) does not match torch.Size([3])
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.045s
+
+FAILED (errors=3)

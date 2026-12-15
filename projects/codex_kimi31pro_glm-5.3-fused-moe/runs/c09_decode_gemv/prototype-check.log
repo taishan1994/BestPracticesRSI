@@ -1,0 +1,33 @@
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b
+[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=glm52_decode_test_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -fPIC -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c09_decode_gemv/build/main.cpp -o main.o 
+FAILED: [code=1] main.o 
+c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=glm52_decode_test_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -fPIC -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c09_decode_gemv/build/main.cpp -o main.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c09_decode_gemv/build/main.cpp: In function ‘void pybind11_init_glm52_decode_test_v1(pybind11::module_&)’:
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c09_decode_gemv/build/main.cpp:4:45: error: ‘decode’ was not declared in this scope
+    4 | m.def("decode", torch::wrap_pybind_function(decode), "decode");
+      |                                             ^~~~~~
+[2/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_decode_test_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 --use_fast_math -gencode=arch=compute_120,code=sm_120 -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c09_decode_gemv/build/cuda.cu -o cuda.cuda.o 
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c09_decode_gemv/prototype_check.py", line 10, in <module>
+    mod=load(name='glm52_decode_test_v3',sources=[str(P/'kernels/glm52_decode_moe.cu')],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2160, in load_inline
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_decode_test_v1'

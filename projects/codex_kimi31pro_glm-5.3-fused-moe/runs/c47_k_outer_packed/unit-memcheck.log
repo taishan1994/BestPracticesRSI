@@ -1,0 +1,20 @@
+========= COMPUTE-SANITIZER
+UNIT 1 128 64 max 0.0 bad 0
+UNIT 1 128 256 max 0.0 bad 0
+tail kk=0 fptr=0 elem=0.0122681 0 frag=
+tail kk=16 fptr=2048 elem=0.0198975 0 frag=
+tail kk=32 fptr=4096 elem=0.0090332 0 frag=
+tail kk=48 fptr=6144 elem=0.00153351 0 frag=
+UNIT 1 129 256 max 3.0423614405477506e+31 bad 1
+ref tensor([[-6.3281e-01,  7.7148e-02, -2.0123e-04,  2.2461e-02,  1.4258e-01,
+          6.0547e-01,  1.2402e-01,  3.2031e-01,  9.1797e-02, -6.2988e-02,
+         -2.5000e-01,  1.2793e-01]], device='cuda:0') actual tensor([[-6.3281e-01,  7.7148e-02, -2.0123e-04,  2.2461e-02,  1.4258e-01,
+          6.0547e-01,  1.2402e-01,  3.2031e-01,  9.1797e-02, -6.2988e-02,
+         -2.5000e-01,  1.2793e-01]], device='cuda:0')
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c47_k_outer_packed/unit.py", line 21, in <module>
+    assert not bad, (rows, N, K)
+           ^^^^^^^
+AssertionError: (1, 129, 256)
+========= Target application returned an error
+========= ERROR SUMMARY: 0 errors

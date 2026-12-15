@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "c08-cutlass-grouped-baseline",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 8,
+  "recorded_at": "2026-12-13T07:56:00+00:00",
+  "title": "CUTLASS 64x64 分组 GEMM 全量基线",
+  "summary": "按专家实际路由计数建立 CUTLASS grouped GEMM，使用64x64 CTA；A采用输入行主序、B按列布局读取权重。Gather后的每个路由行独立计算，shared expert和top-8 routed experts均真实执行，最终进行FP32路由加权累加。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 19.852032 / 19.149216 / 0.707424 / 31.294209 / 9.265952 / 9.689312。几何均值 9.543634 ms。",
+  "workload": "GLM-5.3 Fused MoE，E=256，top-8加1 shared，H=4096，I=2048，BF16；物理GPU 5，官方T=[4096,4127,1,8192,512,1000]，seed=2026，每档10次预热、15次计时、L2 flush，CUDA event中位数。",
+  "status": "baseline",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "decision": "确认作为正确且可复建的CUTLASS父候选；六档原分数0.0611，仍低于榜首目标0.1440，不宣布目标达成。",
+  "limitations": "轮次和官方分数为原始日志的补登记。同一GPU实测但NVML和nvidia-smi均无锁频权限，不能宣称严格同频。六档测点是从不同模型初始化进程顺序得到，不能都当成严格的同进程逐项AB测量。",
+  "latency_by_shape_ms": {
+    "4096": 19.852032,
+    "4127": 19.149216,
+    "1": 0.707424,
+    "8192": 31.294209,
+    "512": 9.265952,
+    "1000": 9.689312
+  },
+  "official_correctness": "PASS",
+  "stages": [
+    {
+      "name": "实现CUTLASS坐标映射",
+      "status": "completed"
+    },
+    {
+      "name": "验证路由归约与完整六档",
+      "status": "completed"
+    },
+    {
+      "name": "登记性能基线",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c08_cutlass_moe/check-frozen-final.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c08_cutlass_moe/run_full_benchmark-direct2.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/common/clocks-capability.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "保留全量正确性、分shape时延、候选谱系和数值/计时分离的证据，避免以单个shape代替官方目标。"
+    },
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "将局部候选比较与原六档完整评分分开，保留真实随机权重和全部专家工作。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "用经过独立坐标验证的张量核分组GEMM替代低效的每专家路径，可以在不减少任何真实专家计算的前提下提高密集BF16吞吐量；判断信号为原checker全PASS和六档分数。",
+  "candidate_label": "C08",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.0611,
+    "relative_speedup": 1.0
+  },
+  "metrics": {
+    "roofline_geomean_percent": 6.11,
+    "latency_ms": 9.543634238849632
+  },
+  "archived_change_ids": [
+    "glm52-bf16-groups-routing-integrity",
+    "glm-moe-grouped-interface-and-score-bootstrap"
+  ],
+  "original_comparison_key": "glm52-official-full-v1",
+  "original_baseline_id": null,
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

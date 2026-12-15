@@ -1,0 +1,48 @@
+{
+    "created_at": "2026-12-14T14:50:04.735760+00:00",
+    "round": 55,
+    "scope": "Preserved host inspection/helper mistakes; not CUDA correctness or timing failure and not a performance gate change",
+    "v1_shared_mistake": "Runtime 32B declared shared and cuobjdump 1056B reserved-inclusive SHARED were compared to one erroneous 1024B gate. Difference is 1024B reserved shared.",
+    "v1_branch_mistake": "Parser omitted BRA.U !UP0 uniform W1 loop branch. At SASS0x520 it targets0x330 and encloses HMMA0x400..0x4f0.",
+    "second_helper_mistake": "Variable used resource_usage-unit-v2.txt in place of resource-usage-unit-v2.txt after gates and dump creation. Outputs were kept and exactly revalidated here.",
+    "helper_logs_retained": [
+        "inspect-build-v1.log",
+        "inspect-build-v2.log",
+        "correct-static-inspection-v1.log",
+        "correct-static-inspection-v2.log"
+    ],
+    "inspect_build_extra_hash_files_by_index": {
+        "resource-usage-unit-v2.txt": "sha256"
+    },
+    "corrected_gates": {
+        "single_real_fused_cooperative_kernel": true,
+        "actual_sm120_elf": true,
+        "device_cooperative_launch": true,
+        "cooperative_grid_576_fits_api_capacity": true,
+        "fused_registers_at_most_preregistered_56": true,
+        "theoretical_at_least_four_cta_per_sm": true,
+        "no_stack_or_local_spill": true,
+        "declared_32b_route_weights_plus_1024b_reserved_shared": true,
+        "exactly_eight_real_bf16_hmma_in_two_phase_chains": true,
+        "w1_exactly_two_real_128bit_b_loads": true,
+        "partial_hidden_down_output_stores_present": true,
+        "three_grid_synchronization_membar_div_paths_present": true
+    },
+    "v1_failed_gates": [
+        "small_route_weight_shared_storage_only",
+        "exactly_eight_real_bf16_hmma_in_two_phase_chains"
+    ],
+    "cuda_and_driver_source_unchanged": true,
+    "unit_old_frozen_never_executed": true,
+    "unit_new_frozen_sha256": "bcb9605953900c21dffc452df200cd760a3a77b65054b70bb09d1aa8351ae162",
+    "unit_resource_correction_only": "API declared shared exact32B instead of erroneous <=1024B; no input/reference/compute assertion changed",
+    "no_forward_or_formal_samples_before_correction": true,
+    "object_sha256": "1f8dc84cd1976a179819d318417e8435068af538f3b98cdb871145b21b4a794d",
+    "object_unchanged": true,
+    "prior_audit_sha256": "44050c9eaf0331e03ba8a30cf7592168896899b355ad45764364b5d9b8dde6b2",
+    "audit_sha256": "e52dada13d079446f7f1f8c401a8ce91f404e22e0da7d50e5282a3de093ac081",
+    "formal_correctness_records": 0,
+    "formal_timing_samples": 0,
+    "candidate_created": false,
+    "official_peak_fraction": null
+}

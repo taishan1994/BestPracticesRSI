@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-fp8-entry-memory-and-real-cases",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "FP8预检真实入口依赖、真实主流程fixture与有限诊断临时张量",
+  "summary": "将required_stress_cases从依赖main局部import改为按项目benchmarks根自行加载实际src/eval/numeric_stress.py，保持严格nominal/small_hidden/large_hidden与project.yaml名称匹配。main新增可选argv而默认CLI不变；真实main CPU fixture连接真实case discovery、真实tolerance和check，并替换模型/量化/模拟/CUDA properties以检查三seed、九case和原容差传递。大型权重改为w1/w2依次拼接/量化，roundtrip decoded用有限副本和原地算术，CPU测试验证调用方tensor不变且误差数学不变。",
+  "rationale": "早期helper被孤立导入的probe复用时，真实main的局部symbol不可见，测试替换全局symbol反而掩盖NameError；第二次作业还在权重量化阶段OOM，case数为零。实验系统需要把真实控制流可达性、输入不变性、工具/资源失败与数值拒绝分开，不能通过空白case和空passed=true失败开门，更不能用一次没有case的成功推断九case完成。使同一路径能复用官方stress定义并完成实际九case，不代表其FP8结果通过。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/fp8_numerics.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/tests/test_fp8_numerics.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v6.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v7.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v9.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v9.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-v3.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/run_logged.py"
+  ],
+  "validation": "入口修复后先在v6暴露main argv TypeError，v7接着暴露测试对真实bfloat16 tolerance外层的KeyError；这些原始log保留。v9真实unittest文本为Ran8 tests in0.070s及OK，launcher exit_code=0。覆盖零error与超容差helper、真实main的三seed×三case的发现和原容差传递、candidate后缀不能减少stress case、block matmul scale usage、真实小MoE routing、quantized buffer诊断不修改输入且数学等价，以及独立extension构建目录隔离。CPU fixture的模型与输出是mock，不被登记为既有官方模型验证。随后GPU6 simulation-v3在约11.8 seconds主进程内完成真实九case，输出completed但passed=false、exit_code=1；这是数值拒绝，而非新CPU测试或编译成功、性能收益、官方分数。v2 OOM被解决并未证明任意batch/内存的配置上界。此工具改动不追溯改变任何E4M3精度结果。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T15:45:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-stress-case-selection",
+    "glm-kernel-isolated-extension-verification"
+  ]
+}

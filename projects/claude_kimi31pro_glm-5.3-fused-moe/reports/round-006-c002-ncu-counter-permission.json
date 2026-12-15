@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "round-006-c002-ncu-counter-permission-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 6,
+  "recorded_at": "2026-12-13T06:18:31+00:00",
+  "title": "C002 Nsight Compute：首次selector未匹配，第二次计数器权限不足",
+  "summary": "尝试为C002 T=512两次grouped GEMM采集实际memory/occupancy counter，--clock-control none。首次使用regex:cutlass没有匹配目标，日志明确No kernels were profiled；改用实际Kernel名后出现ERR_NVGPUCTRPERM。没有取得任何硬件计数器，未提升权限或改驱动。后一独立的packed-weight候选只能被当作待验证布局假设。",
+  "workload": "物理GPU6 UUID，C002 RowMajor，T=512，seed42，10 warmup，一次profiled forward，逐调用L2 flush和同步。第一次Python/profile完成，before/after SM2280/2272MHz、memory12481MHz、persistent Reliability 0x400；不是官方计时或A/B。第二次Kernel selector在进入profile时遇到性能计数器权限错误。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": "round-001-c001-small-shape-profile-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "decision": "保存两次原始ncu.log及profile产物，不计算或推断counter、MFU或DRAM利用率。不把No kernels were profiled解释为内核无活动，不把ERR_NVGPUCTRPERM解释为候选性能失败。下一候选另用原reference和同频配对检验，无需绕过系统权限。",
+  "limitations": "没有ncu-rep、有效counter、真实DRAM字节、sector efficiency或occupancy。profile source只初始化候选自身参数，不替代完整correctness。频率前后括号不能作为官方同频验证。未完成硬件完整验收。",
+  "stages": [
+    {
+      "name": "first_ncu_kernel_selector",
+      "status": "failed"
+    },
+    {
+      "name": "actual_kernel_selector_retry",
+      "status": "failed"
+    },
+    {
+      "name": "hardware_counter_metrics",
+      "status": "cancelled"
+    },
+    {
+      "name": "official_suite",
+      "status": "cancelled"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/ncu-t512/ncu.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/ncu-t512/profile.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/ncu-t512-kernel-selector/ncu.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/diagnosis-after-ncu.md"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若能取得真实memory/occupancy counter，将决定下一候选优先权重布局还是调度；当前两种失败均未回答该问题，因此不得给权重预打包附加已有硬件证据。"
+}

@@ -1,0 +1,506 @@
+{
+  "scope": "R046 NSYS per-call diagnostic; not H18b timing, DRAM counters, or an official score",
+  "analysis_method": "Correlate CUDA runtime launches with each of ten r046-forward NVTX ranges, then join the GPU kernel records by correlationId",
+  "source_hashes": {
+    "nsys-v1.log": "2dbe6f9d15af37592926b424a35521199488fffcfb0c674d1eed079e945d9ef1",
+    "nsys-v1.log.launcher.json": "59203071a59c4998f0c3e049ff2562183899c84e33bc46f366f49023cbfcb2da",
+    "phase-nsys-v1.json": "c36f2993885b7ecfa03bdb3d8eea0c3cdd59da4c8c003069397034636a32b704",
+    "nsys-phase-v1.nsys-rep": "509677dd7f8c28f64d56d7072d251fcd91d25dbf0450ad37a88fa32bd8a940bd",
+    "nsys-phase-v1.sqlite": "b66ba22c9f5c2a0ea2c5c81315c8495789c7ee451c31ba7912d9f8c5e8d6c227"
+  },
+  "analysis_script_sha256": "21dbdb75f8dba17f5f73f104c2e0011738841c66ae4752273196a1d2a78e1064",
+  "profile_source_sha256": "28bbace3eafbabc3b5ac83d875173eb98430c5bd6718ed4f09191b62157e8311",
+  "profile_driver_sha256": "99df30d3575345c3eb71aafa26d0fe6cf8172332f6bebd0fb93cc39c647bc994",
+  "profile_analysis_driver_sha256": "4a33e971d5c58fac5e0b1cc9bff741b2362f773626c3db3c0d2d6b6f2cad91da",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "capture_call_count": 10,
+  "captured_kernel_count_by_kind": {
+    "l2_flush": 10,
+    "w1_mma": 10,
+    "w2_mma": 10,
+    "combine": 10
+  },
+  "kernel_launch_resources": {
+    "w1_mma": {
+      "grid_x": 576,
+      "block_x": 256,
+      "registers_per_thread": 38
+    },
+    "w2_mma": {
+      "grid_x": 576,
+      "block_x": 256,
+      "registers_per_thread": 40
+    },
+    "combine": {
+      "grid_x": 1,
+      "block_x": 256,
+      "registers_per_thread": 37
+    }
+  },
+  "kernel_summary": {
+    "w1_mma": {
+      "count": 10,
+      "min_ns": 254341,
+      "median_ns": 255333.0,
+      "max_ns": 255589,
+      "mean_ns": 255156.7,
+      "population_stddev_ns": 414.34696813178203,
+      "duration_samples_ns": [
+        255525,
+        255589,
+        254565,
+        254948,
+        255461,
+        254948,
+        255301,
+        255365,
+        254341,
+        255524
+      ],
+      "logical_selected_weight_bytes_per_call": 301989888,
+      "logical_bytes_per_median_second": 1182729564921.103,
+      "logical_rate_is_not_a_dram_counter": true
+    },
+    "w2_mma": {
+      "count": 10,
+      "min_ns": 99394,
+      "median_ns": 99650.0,
+      "max_ns": 100034,
+      "mean_ns": 99698,
+      "population_stddev_ns": 220.4286732709699,
+      "duration_samples_ns": [
+        99586,
+        99778,
+        100034,
+        99394,
+        99682,
+        99522,
+        99618,
+        99426,
+        99938,
+        100002
+      ],
+      "logical_selected_weight_bytes_per_call": 150994944,
+      "logical_bytes_per_median_second": 1515252824887.1047,
+      "logical_rate_is_not_a_dram_counter": true
+    },
+    "combine": {
+      "count": 10,
+      "min_ns": 4480,
+      "median_ns": 4544.0,
+      "max_ns": 4640,
+      "mean_ns": 4553.6,
+      "population_stddev_ns": 45.36783001202504,
+      "duration_samples_ns": [
+        4544,
+        4576,
+        4608,
+        4640,
+        4544,
+        4512,
+        4576,
+        4512,
+        4544,
+        4480
+      ],
+      "logical_selected_weight_bytes_per_call": 0,
+      "logical_bytes_per_median_second": 0.0,
+      "logical_rate_is_not_a_dram_counter": true
+    }
+  },
+  "per_call_target_kernel_samples": [
+    {
+      "index": 0,
+      "nvtx_start_ns": 271324606,
+      "nvtx_end_ns": 271629228,
+      "sum_target_kernel_duration_ns": 359655,
+      "target_kernel_span_ns": 360231,
+      "inter_kernel_gaps_ns": [
+        288,
+        288
+      ],
+      "kernel_durations_ns": [
+        255525,
+        99586,
+        4544
+      ],
+      "kernel_start_ns": [
+        271477443,
+        271733256,
+        271833130
+      ],
+      "kernel_end_ns": [
+        271732968,
+        271832842,
+        271837674
+      ]
+    },
+    {
+      "index": 1,
+      "nvtx_start_ns": 706308681,
+      "nvtx_end_ns": 706591325,
+      "sum_target_kernel_duration_ns": 359943,
+      "target_kernel_span_ns": 360519,
+      "inter_kernel_gaps_ns": [
+        288,
+        288
+      ],
+      "kernel_durations_ns": [
+        255589,
+        99778,
+        4576
+      ],
+      "kernel_start_ns": [
+        706461500,
+        706717377,
+        706817443
+      ],
+      "kernel_end_ns": [
+        706717089,
+        706817155,
+        706822019
+      ]
+    },
+    {
+      "index": 2,
+      "nvtx_start_ns": 1135186055,
+      "nvtx_end_ns": 1135449379,
+      "sum_target_kernel_duration_ns": 359207,
+      "target_kernel_span_ns": 359815,
+      "inter_kernel_gaps_ns": [
+        320,
+        288
+      ],
+      "kernel_durations_ns": [
+        254565,
+        100034,
+        4608
+      ],
+      "kernel_start_ns": [
+        1135323972,
+        1135578857,
+        1135679179
+      ],
+      "kernel_end_ns": [
+        1135578537,
+        1135678891,
+        1135683787
+      ]
+    },
+    {
+      "index": 3,
+      "nvtx_start_ns": 1539536070,
+      "nvtx_end_ns": 1539793854,
+      "sum_target_kernel_duration_ns": 358982,
+      "target_kernel_span_ns": 359590,
+      "inter_kernel_gaps_ns": [
+        288,
+        320
+      ],
+      "kernel_durations_ns": [
+        254948,
+        99394,
+        4640
+      ],
+      "kernel_start_ns": [
+        1539671878,
+        1539927114,
+        1540026828
+      ],
+      "kernel_end_ns": [
+        1539926826,
+        1540026508,
+        1540031468
+      ]
+    },
+    {
+      "index": 4,
+      "nvtx_start_ns": 1952788685,
+      "nvtx_end_ns": 1953019509,
+      "sum_target_kernel_duration_ns": 359687,
+      "target_kernel_span_ns": 360263,
+      "inter_kernel_gaps_ns": [
+        288,
+        288
+      ],
+      "kernel_durations_ns": [
+        255461,
+        99682,
+        4544
+      ],
+      "kernel_start_ns": [
+        1952898170,
+        1953153919,
+        1953253889
+      ],
+      "kernel_end_ns": [
+        1953153631,
+        1953253601,
+        1953258433
+      ]
+    },
+    {
+      "index": 5,
+      "nvtx_start_ns": 2369292918,
+      "nvtx_end_ns": 2369464789,
+      "sum_target_kernel_duration_ns": 358982,
+      "target_kernel_span_ns": 359558,
+      "inter_kernel_gaps_ns": [
+        288,
+        288
+      ],
+      "kernel_durations_ns": [
+        254948,
+        99522,
+        4512
+      ],
+      "kernel_start_ns": [
+        2369373638,
+        2369628874,
+        2369728684
+      ],
+      "kernel_end_ns": [
+        2369628586,
+        2369728396,
+        2369733196
+      ]
+    },
+    {
+      "index": 6,
+      "nvtx_start_ns": 2785732485,
+      "nvtx_end_ns": 2785901687,
+      "sum_target_kernel_duration_ns": 359495,
+      "target_kernel_span_ns": 360071,
+      "inter_kernel_gaps_ns": [
+        288,
+        288
+      ],
+      "kernel_durations_ns": [
+        255301,
+        99618,
+        4576
+      ],
+      "kernel_start_ns": [
+        2785812624,
+        2786068213,
+        2786168119
+      ],
+      "kernel_end_ns": [
+        2786067925,
+        2786167831,
+        2786172695
+      ]
+    },
+    {
+      "index": 7,
+      "nvtx_start_ns": 3200243419,
+      "nvtx_end_ns": 3200496426,
+      "sum_target_kernel_duration_ns": 359303,
+      "target_kernel_span_ns": 359879,
+      "inter_kernel_gaps_ns": [
+        288,
+        288
+      ],
+      "kernel_durations_ns": [
+        255365,
+        99426,
+        4512
+      ],
+      "kernel_start_ns": [
+        3200376984,
+        3200632637,
+        3200732351
+      ],
+      "kernel_end_ns": [
+        3200632349,
+        3200732063,
+        3200736863
+      ]
+    },
+    {
+      "index": 8,
+      "nvtx_start_ns": 3629327316,
+      "nvtx_end_ns": 3629595572,
+      "sum_target_kernel_duration_ns": 358823,
+      "target_kernel_span_ns": 359399,
+      "inter_kernel_gaps_ns": [
+        288,
+        288
+      ],
+      "kernel_durations_ns": [
+        254341,
+        99938,
+        4544
+      ],
+      "kernel_start_ns": [
+        3629470062,
+        3629724691,
+        3629824917
+      ],
+      "kernel_end_ns": [
+        3629724403,
+        3629824629,
+        3629829461
+      ]
+    },
+    {
+      "index": 9,
+      "nvtx_start_ns": 4068605237,
+      "nvtx_end_ns": 4068873347,
+      "sum_target_kernel_duration_ns": 360006,
+      "target_kernel_span_ns": 360582,
+      "inter_kernel_gaps_ns": [
+        288,
+        288
+      ],
+      "kernel_durations_ns": [
+        255524,
+        100002,
+        4480
+      ],
+      "kernel_start_ns": [
+        4068746324,
+        4069002136,
+        4069102426
+      ],
+      "kernel_end_ns": [
+        4069001848,
+        4069102138,
+        4069106906
+      ]
+    }
+  ],
+  "per_call_sum_target_kernel_duration_ns": {
+    "count": 10,
+    "min_ns": 358823,
+    "median_ns": 359399.0,
+    "max_ns": 360006,
+    "mean_ns": 359408.3,
+    "population_stddev_ns": 393.3001525552717
+  },
+  "per_call_target_kernel_span_ns": {
+    "count": 10,
+    "min_ns": 359399,
+    "median_ns": 359975.0,
+    "max_ns": 360582,
+    "mean_ns": 359990.7,
+    "population_stddev_ns": 388.3712270495846
+  },
+  "clock_samples": [
+    {
+      "index": 0,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 1,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 2,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 3,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 4,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 5,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 6,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 7,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 8,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 9,
+      "before": [
+        2272,
+        12481
+      ],
+      "after": [
+        2272,
+        12481
+      ]
+    }
+  ],
+  "clock_before_after_all_equal": true,
+  "formal_pair_clocks_sm_mhz": 2422,
+  "profile_clock_change_warning": "NSYS uses mostly 2280MHz with the last pair at 2272MHz. It does not match the 2422MHz formal paired gate; never substitute these durations for the formal median or calculate an official score from this file.",
+  "memory_counter_permission": "Unavailable: NCU returned ERR_NVGPUCTRPERM. Logical selected-weight byte rates are source-derived minima, not actual DRAM traffic or cache hit rates.",
+  "limits": "This capture does not prove stalls, bandwidth saturation, occupancy utilization, MFU, or the complete host-side overhead. The NVTX CPU range ends before asynchronous GPU completion, so do not equate its duration with the CUDA-event forward time."
+}

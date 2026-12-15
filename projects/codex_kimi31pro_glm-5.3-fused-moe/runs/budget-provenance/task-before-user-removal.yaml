@@ -1,0 +1,45 @@
+schema_version: 1
+project:
+  name: projects/codex_kimi31pro_GLM-5.3-Fused-MoE
+  operator: projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe
+  primary_output: solution.py
+  upstream_task_id: 01_glm52_fused_moe
+  upstream_display_name: GLM-5.3 Fused MoE
+  upstream_source: https://github.com/Infatoshi/kernelbench.com/tree/master/benchmarks/cuda/problems-rtxpro6000/01_glm52_fused_moe
+  upstream_mode: CUDA C++ and CUTLASS C++; no Triton or prebuilt MoE operator
+  forbidden_trace_use: Other model kernels, solutions and transcripts from the public leaderboard must not be read or reused.
+model:
+  repository: synthetic GLM-5.2-class MoE structure; no model checkpoint used
+  revision: synthetic-fixed-architecture-E256-top8
+  weight_variant: BF16 benchmark-initialized weights with FP32 arithmetic oracle
+  quantization: none
+  tokenizer_revision: synthetic-random-inputs-only
+hardware:
+  gpu_model: NVIDIA RTX PRO 6000 Blackwell Server Edition
+  gpu_count: 1
+  inventory_ref: hardware/reports/rtx-pro6000-full-inventory.json
+  acceptance_ref: hardware/reports/rtx-pro6000-cuda0-20261213-inventory.json
+  resource_limits: GPU5 UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, 188 SM, 97 GiB; local CUDA ordinal 0 through UUID mask
+  target_sm_mhz: 2415
+  target_memory_mhz: 12481
+  clock_lock_status: unavailable; nvidia-smi and NVML both return permission denied, see runs/common/clocks-capability.log
+workload:
+  primary_scenario: official six-shape BF16 fused MoE rollout, 10 warmup and 15 measured samples per shape, L2 evicted before each timed call, CUDA-event median
+  benchmark_profile: official benchmark.py; score is the six-shape geomean of device TFLOP/s / 500
+  matrix_ref: benchmarks/experiment-protocol.md
+  seeds: [42, 123, 456]
+  performance_seed: 2026
+  correctness_oracle: official reference.py, official check.py full-shape and numeric-stress gates, rtol=atol=0.08 unless the official case overrides it
+acceptance:
+  quality_spec_ref: kernels/glm52_fused_moe/contract.md
+  target_peak_fraction_strictly_greater_than: 0.1440
+  public_rank_reference: codex/gpt-6.3-astra [persistent], 0.1440, upstream commit 3b3a329728be0126a10d1e7a5297c0037c7f069d; used only as published target, not as implementation evidence
+  strong_margin_fraction: 0.1500
+  full_matrix_required: true
+  local_pairing_required_for_claim: true
+budget:
+  max_gpu_hours: 12
+  max_wall_clock_hours: 12
+  max_candidates: 40
+  confirmation_gpu_hours: 2
+  max_rounds_without_gain: 5

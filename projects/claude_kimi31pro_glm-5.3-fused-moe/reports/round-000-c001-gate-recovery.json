@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "round-000-c001-gate-recovery-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 0,
+  "recorded_at": "2026-12-13T05:23:16+00:00",
+  "title": "C001 全量数值门禁通过，benchmark 因硬件入口缺失中止",
+  "summary": "冻结的 C001 源码实际执行原始 check.py 与独立 audit，随后原 benchmark.py 在 import 阶段发现 src.hardware.get 缺失。补齐硬件 registry 与源哈希受控的检查点续跑，并把失败结果、通过的检查和续跑分开保存。未改官方 correctness/reference/benchmark 的工作量或计分。",
+  "workload": "物理 GPU6，GLM-5.3 Fused MoE E256/top8/shared1/H4096/I2048；六档 T=4096,4127,1,8192,512,1000。原始 checker 覆盖每档 seeds 42/123/456 × nominal/small_hidden/large_hidden = 54 组合。独立 audit 覆盖真实路由、单专家、空专家、同址换值、新址同值、输出生命周期与权重变化。",
+  "status": "failed",
+  "comparison_key": "gpu6-glm52-fusedmoe-bf16-cublas-c001-v1",
+  "baseline_id": null,
+  "metrics": {"peak_fraction": null},
+  "decision": "原始 correctness 返回 PASS，独立 audit 通过 9 项；这证明所覆盖的数值与状态用例通过，但失败发生在性能脚本导入阶段，不用于最优分数或加速声明。修复基础设施后从哈希一致的检查点续跑，保留旧失败记录。",
+  "limitations": "没有任何原始六-shape 实测 median/TFLOPs/peak_fraction；不能把 benchmark 状态失败解释为 kernel 性能差。硬件入口与续跑修复有 CPU 测试，但不给候选增加 GPU 验证或性能确认。原先同一 C001 的 running 记录保留，本记录单独记录实际失败门禁。",
+  "stages": [
+    {"name": "official_check", "status": "completed"},
+    {"name": "independent_audit", "status": "completed"},
+    {"name": "official_benchmark_import", "status": "failed"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/official-pipeline/check.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/official-pipeline/audit/audit.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/official-pipeline/audit/audit.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/official-pipeline/benchmark.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/official-pipeline/result.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/official-pipeline/frozen-sources.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped/diagnosis-before.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-score-metric", "glm-kernel-candidate-source-freezing"],
+  "hypothesis": "该阶段检验真实 C001 的全形状与状态可靠性；关键性能问题仍未由 raw profile 定位，不能从导入失败推断调度、计算或访存瓶颈。"
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "round-032-per-matrix-precision-isolation-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 32,
+  "recorded_at": "2026-12-13T17:40:00+00:00",
+  "title": "逐矩阵精度隔离：T=17四模式全过，但both-high在官方token数被否证",
+  "summary": "R031实测带宽证明1.53125 B/weight不足后，先用R030编码做逐矩阵精度隔离：新增独立driver把routed W1/W2分别取full INT8+INT4或high INT8-only，shared保持INT8+INT4，T=17九case下A/B/C/D四模式全部9/9通过。audit-v2把R029失败精确归因到shared expert：R030 high与R029 standalone INT8在四个矩阵×三seed逐位一致，routed_high_shared_high与R029的large_hidden max_abs_delta=0、bad_delta=0；routed_high_shared_full通过，routed_full_shared_high失败。追加预声明测试routed INT8-only+shared精确BF16，T=17九case全过（1.035019 B/weight）。但该both-high表示在large_hidden官方token数T=512/1000/4096/8192×三seed的12条记录全部失败，bad 2-45、max_excess最高+0.66875，finite=true。按预声明否证条件停止both-high，不进入native；不产生候选、官方分数或trajectory点。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；T=17下3 seeds×9 stress cases四模式36条，随后large_hidden在T=512/1000/4096/8192×3 seeds的12条。冻结R030脚本SHA a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4、R032 driver SHA a8d5ee1c4af2c62769426f71d8c4f62390a6ca697c3df7776b35a146644bd835、reference SHA 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。所有run拒绝覆盖，GPU UUID校验，原tolerance与输入缩放不变。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "接受audit归因：R029失败由shared INT8主导，不是routed W1/W2；routed high+shared full与routed high+shared BF16在T=17九case可行。但both-routed-high即使shared精确BF16，也在官方token数12/12失败，bad 2-45、max_excess最高+0.66875；按预声明“任一预定义case失败即停止该表示”，both-high方案停止，不做packing、不建native、不建C011。下一步改为测试W1/W2非对称精度分配，而不是继续降低shared精度。",
+  "limitations": "T=17九case通过不能外推到官方token数；本round的否证来自large_hidden单case在四个token数，C/B等其它分配尚未在官方token数测试。audit-v1因调用不存在的r029.quantize_int8_blocks失败（实际在int8_numerics），原始日志保留，audit-v2成功。所有结果只是FP32模拟BF16张量核心数学的数值诊断，不是native kernel、完整54实跑、9 audit、独立构建、频率匹配诊断或官方分数。官方最佳仍为C010 0.0967。",
+  "stages": [
+    {
+      "name": "cpu_tests_mixed_driver_7_tests",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_t17_four_modes_36_cases",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_shared_precision_reconciliation_audit",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_routed_high_shared_bf16_t17_nine_cases",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_both_high_official_token_scaling_screen",
+      "status": "completed"
+    },
+    {
+      "name": "native_fused_dequant_gemm",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/audit-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/audit-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/cpu-tests-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/diagnosis-addendum-shared-bf16.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/scaling-screen-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/shared-bf16-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/simulation-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_int4_mixed_weight_only_numerics.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_int4_shared_precision_audit.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_routed_high_shared_bf16_numeric.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_routed_shared_bf16_scaling_screen.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_int8_int4_mixed_weight_only_numerics.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/audit-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/scaling-screen-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/shared-bf16-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r032-per-matrix-precision-isolation/simulation-v1.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "R031已证明1.53125 B/weight的roofline不足；若R029的失败来自shared expert而非routed W1/W2，则routed INT8-only+shared高精度应能在T=17九case通过，并允许把routed降到约1.03 B/weight。实际接受归因与T=17假设，但同一both-routed-high表示在large_hidden官方token数12/12失败，说明T=17通过不能外推，按预声明停止该表示。",
+  "candidate_label": "R032",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-precision-scheme-official-token-gate"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-031-int8-int4-packed-stream-probe-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/cpu-tests-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/simulation-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/audit-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/audit-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/shared-bf16-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/scaling-screen-v1.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

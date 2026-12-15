@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "c40-decode-parallel-official",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 40,
+  "recorded_at": "2026-12-13T17:03:00+00:00",
+  "title": "T1增加真实输出并行度，完整六档由0.0837升至0.0890",
+  "summary": "C18保留全部T>1的cuBLAS grouped输入、真实rows及FP32归约，仅T=1切换到新CUDA decode核。核心gate/up每warp计算一条真实输出，down由原C09原型9个slot串行block改为512×9 CTAs；每CTA 8 warps覆盖4096 hidden rows的全部9个slot，权重仍为全部真实BF16表中对应项，按8个路由权重和shared系数1进行FP32 atomic归约。原始checker全部六档、三seed及stress通过；原benchmark几何均分0.0890。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 11.482528 / 11.502496 / 0.379328 / 18.287169 / 9.098848 / 9.465376。几何均值 6.549164 ms。",
+  "workload": "物理GPU5，E256 top8+1shared H4096 I2048 BF16；六档T=[4096,4127,1,8192,512,1000] x三seed x nominal/small_hidden/large_hidden checker均PASS；性能seed2026，10 warmup、15个L2 flushed CUDA-event中位数。",
+  "status": "confirmed",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "parent_score_ratio": 1.063321,
+  "latency_ms": {
+    "4096": 11.482528,
+    "4127": 11.502496,
+    "1": 0.379328,
+    "8192": 18.287169,
+    "512": 9.098848,
+    "1000": 9.465376
+  },
+  "printed_score_fraction": {
+    "4096": 0.3232,
+    "4127": 0.3251,
+    "1": 0.0024,
+    "8192": 0.4058,
+    "512": 0.051,
+    "1000": 0.0957
+  },
+  "relative_latency_speedup": {
+    "4096": 1.008327,
+    "4127": 0.998748,
+    "1": 1.468365,
+    "8192": 0.977262,
+    "512": 1.001424,
+    "1000": 0.999165
+  },
+  "official_correctness": "PASS",
+  "source_sha256": "b658cb1b5cbec46c9a6b6d8c4faa204f1406529a842b8b8779e9239925cd1256",
+  "official_correctness_evidence": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c40_decode_vector/output/check.log",
+  "decision": "C40以完整原始检查PASS与官方六档0.0890超过C18 0.0837，正式升为best约6.33%；相对于榜首目标0.1440仍远未达到。保持T1分支、其余shape原C18不可任意称为全部加速；下一步主攻真实小专家行/大shape路由权重带宽与调度，不再只重复优化decode。",
+  "limitations": "未锁频，NVML不可用；T8192该轮略慢2.27%，其余非T1原始C18同代码有不足1%波动，不能归因本候选实现而夸大。checker在源未改的情况下用外层行trace执行，含CPU RNG长时间初始化；没有改reference/evaluator和score。原候选检查编译曾因同name外目录调试identity需要隔离unique name；未完成初始化尝试与误启的重复check单列为incomplete，不计分数。C39即未通过的WMMA分支不在该path。",
+  "stages": [
+    {
+      "name": "T1普通/重复路由及独立FP32 oracle",
+      "status": "completed"
+    },
+    {
+      "name": "混合C18且仅T1走decode",
+      "status": "completed"
+    },
+    {
+      "name": "原始全矩阵PASS",
+      "status": "completed"
+    },
+    {
+      "name": "原始六档0.0890",
+      "status": "completed"
+    },
+    {
+      "name": "正式源码及旧候选回退保存，Dashboard更新",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/output/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/output/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/progress_status.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/common/clocks-capability.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/official-solution.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/official_source_snapshot.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/source.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "按本地真实实现与GPU5事件协议验证父子路径；将完整PASS/全六档score与T1局部筛选分开，并保留同代码其它shape的非均速及锁频缺失。"
+    },
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "保留前后source、父候选C18快照与实际命中分支，先修实际资源瓶颈窄改T1，不在未完成全矩阵时提前晋升。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "旧decode只用每slot一个block处理4096个row会串行权重流，二维grid能提升硬件占用并缩短T1。实测原T1缩短至0.379328ms，对score有正的约6.6%单档log贡献；全六档目标主攻大N路由仍待处理。",
+  "candidate_label": "C40",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.089,
+    "relative_speedup": 1.456686
+  },
+  "metrics": {
+    "roofline_geomean_percent": 8.9,
+    "latency_ms": 6.549164172868873
+  },
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-official-full-v1",
+  "original_baseline_id": "c18-cublas-grouped-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+  "latency_by_shape_ms": {
+    "4096": 11.482528,
+    "4127": 11.502496,
+    "1": 0.379328,
+    "8192": 18.287169,
+    "512": 9.098848,
+    "1000": 9.465376
+  }
+}

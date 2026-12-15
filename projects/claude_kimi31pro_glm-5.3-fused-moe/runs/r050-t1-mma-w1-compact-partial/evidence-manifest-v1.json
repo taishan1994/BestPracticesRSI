@@ -1,0 +1,842 @@
+{
+  "created_at": "2026-12-14T12:58:37.620718+00:00",
+  "round": 50,
+  "id": "round-050-t1-mma-w1-compact-partial-01",
+  "status": "failed_h20b_closed_probe_not_project",
+  "passed": false,
+  "decision": "H22 compact partial address removed the R049 W1 stack and passed the real unit plus 18 numeric records, but the paired T=1 runner failed both speed conditions. No C011 or official score. Do not infer cap causality from mixed R050 clock groups and the prior R048 median; isolate the launch-bound variable with same-window measurements.",
+  "parent": {
+    "run": "r049-t1-mma-w1-resource-cap",
+    "manifest_sha256": "f8468eeadaac4aab3f9f50dd1a53ddf57989181c889e3614d446492a4fbb8085",
+    "files_revalidated": 80,
+    "changed_or_missing_files": [],
+    "r049_status": "failed_static_resource_gate_no_formal_compute",
+    "source_compact_address_derived_from": "a3a9208ea8a3983d032400c99e1574eabdb41218a61b5b350ff20e13e50d8362"
+  },
+  "source": {
+    "canonical": {
+      "cuda": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_compact_partial_probe.cu",
+      "driver": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_compact_partial_probe.py",
+      "unit": "tests/test_t1_mma_w1_compact_partial_probe.py"
+    },
+    "frozen": {
+      "cuda": "cuda-source-v1.cu",
+      "driver": "driver-source-v1.py",
+      "unit": "unit-source-v1.py"
+    },
+    "hashes": {
+      "cuda_sha256": "42ea4b5094c9a174f487c016e8943494f258dbf35204577fe412b60ae4c4cfcc",
+      "driver_sha256": "6fe112f1d069cfe47cf291ce4cc8faba74aa6603ff75892f55341535b8dd84a0",
+      "unit_sha256": "1b26d60e55cc708a2c9c949d51a76ab3b3e393ffd08f1eac41ac4773bb06973b"
+    },
+    "address_equality": "blockIdx.y*9*4096+global_m+2*lane == (blockIdx.y*9+route)*4096+local_m+2*lane",
+    "w2_source_unchanged": true,
+    "launch_bound": "THREADS, First ? 6 : 1",
+    "partial_layout": [
+      2,
+      9,
+      4096
+    ],
+    "workspace_bytes": 405504,
+    "reference_or_tolerance_changed": false,
+    "timing_protocol_changed": false
+  },
+  "static_admission": {
+    "passed": true,
+    "gates": {
+      "w1_registers_at_most_measured_six_cta_budget": true,
+      "w1_theoretical_six_active_blocks_per_sm": true,
+      "no_stack_or_local_spill_any_kernel": true,
+      "api_local_and_static_shared_zero": true,
+      "w2_instruction_body_unchanged": true,
+      "w1_single_loop_carried_accumulator_chain": true,
+      "w1_partial_store_present": true,
+      "w2_store_present": true,
+      "finish_store_and_no_hmma": true
+    },
+    "api": {
+      "w1": {
+        "num_regs": 40,
+        "theoretical_max_active_blocks_per_sm": 6,
+        "local_bytes": 0,
+        "static_shared_bytes": 0,
+        "max_threads_per_block": 256
+      },
+      "w2": {
+        "num_regs": 40,
+        "theoretical_max_active_blocks_per_sm": 6,
+        "local_bytes": 0,
+        "static_shared_bytes": 0,
+        "max_threads_per_block": 256
+      }
+    },
+    "resources": {
+      "w2": {
+        "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+        "registers": 40,
+        "stack": 0,
+        "shared": 0,
+        "local": 0
+      },
+      "w1": {
+        "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+        "registers": 40,
+        "stack": 0,
+        "shared": 0,
+        "local": 0
+      },
+      "combine": {
+        "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+        "registers": 37,
+        "stack": 0,
+        "shared": 1056,
+        "local": 0
+      },
+      "finish": {
+        "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+        "registers": 38,
+        "stack": 0,
+        "shared": 0,
+        "local": 0
+      }
+    },
+    "w1_loop_chain": {
+      "mma_count_per_unrolled_body": 4,
+      "straight_line_hmma_chain": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_zero_initializer": {
+        "address": 288,
+        "destination_pair_base": "R20",
+        "instruction": "/*0120*/                   CS2R R20, SRZ ;                                                   /* 0x0000000000147805 */"
+      },
+      "loop_backedge": {
+        "address": 1312,
+        "target": 720,
+        "instruction": "/*0520*/              @!P2 BRA 0x2d0 ;                                                       /* 0xfffffffc0068a947 */"
+      },
+      "loop_carried_c_producer": 3,
+      "loop_carried_c_consumer": 0,
+      "loop_carried_register_pair_base": "R20",
+      "cross_iteration_chain": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "all_unrolled_hmma_instructions_covered": true
+    },
+    "w2_instruction_comparison": {
+      "actual_instruction_count": 104,
+      "parent_instruction_count": 104,
+      "instruction_texts_equal": true,
+      "actual_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b",
+      "parent_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b"
+    },
+    "limits_not_measured_active_occupancy": true
+  },
+  "engineering_unit": {
+    "passed": true,
+    "test_count": 1,
+    "skip": false,
+    "seconds": 1.143,
+    "log": "unit-v2.log",
+    "log_sha256": "29d118c5f279c98a4ed33b5ba09f86bc60b9e166189e5b46cf4cd5d555febe6b",
+    "uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+    "result_sha256": "7235141c95709b34db05e204aefb185237b3eb7042f9fb6fc6ac94e3bb8cbbb4",
+    "rejected_mask_attempt": {
+      "status": "invalid_launcher_not_counted_as_validated_unit_or_numeric_failure",
+      "raw_log": "unit-v1.log",
+      "raw_log_sha256": "e32f866274d9318c6f1eab3ed0de3b0af6b9a2b26b62f302904a85daa54193be",
+      "raw_launcher_sha256": "5596b278336eeafc87ba0e662b11d22a3ff456345881e62abe7eaefab724b765",
+      "recorded_mask": "GPU-d1c81c9d-b0e0-c004-0aa0-9998d4dffa36",
+      "expected_mask": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+      "raw_unittest_reported_ok": true,
+      "used_for_promotion": false,
+      "corrected_repetition": "unit-v2.log"
+    }
+  },
+  "numeric_gate": {
+    "passed": true,
+    "record_count": 18,
+    "all_finite": true,
+    "bad_elements_total": 0,
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "cases": [
+      "nominal",
+      "small_hidden",
+      "large_hidden"
+    ],
+    "not_native54": true,
+    "tolerances_unchanged": true,
+    "r050_max_abs_diff_by_case": {
+      "nominal": 0.015625,
+      "small_hidden": 1.9073486328125e-06,
+      "large_hidden": 2.0
+    }
+  },
+  "speed_gate": {
+    "valid_rounds": 4,
+    "paired_rounds": 5,
+    "c010_median_ms": 0.4136959910392761,
+    "gemv_median_ms": 0.38092800974845886,
+    "baseline_over_gemv_speedup": 1.0860214540601916,
+    "gemv_over_baseline_time_ratio": 0.920792122716736,
+    "logical_weight_bytes_per_second": 1189161259890.3477,
+    "H16_numeric_passed": true,
+    "H16_speed_passed": false,
+    "passed": false,
+    "relative_threshold": 0.9,
+    "absolute_threshold_ms": 0.35,
+    "raw_combined_valid_round_median_not_cross_clock_improvement_claim": true,
+    "clock_groups": {
+      "(2280, 12481, 2280, 12481)": {
+        "rounds": [
+          0
+        ],
+        "valid": true,
+        "c010_round_medians_ms": [
+          0.40959998965263367
+        ],
+        "gemv_round_medians_ms": [
+          0.38092800974845886
+        ],
+        "round_count": 1,
+        "c010_median_of_round_medians_ms": 0.40959998965263367,
+        "gemv_median_of_round_medians_ms": 0.38092800974845886
+      },
+      "(2287, 12481, 2287, 12481)": {
+        "rounds": [
+          1,
+          2
+        ],
+        "valid": true,
+        "c010_round_medians_ms": [
+          0.4055039882659912,
+          0.4177919924259186
+        ],
+        "gemv_round_medians_ms": [
+          0.37990400195121765,
+          0.38092800974845886
+        ],
+        "round_count": 2,
+        "c010_median_of_round_medians_ms": 0.4116479903459549,
+        "gemv_median_of_round_medians_ms": 0.38041600584983826
+      },
+      "(2287, 12481, 2272, 12481)": {
+        "rounds": [
+          3
+        ],
+        "valid": false,
+        "c010_round_medians_ms": [
+          0.4044800102710724
+        ],
+        "gemv_round_medians_ms": [
+          0.38092800974845886
+        ],
+        "round_count": 1,
+        "c010_median_of_round_medians_ms": 0.4044800102710724,
+        "gemv_median_of_round_medians_ms": 0.38092800974845886
+      },
+      "(2272, 12481, 2272, 12481)": {
+        "rounds": [
+          4
+        ],
+        "valid": true,
+        "c010_round_medians_ms": [
+          0.4280320107936859
+        ],
+        "gemv_round_medians_ms": [
+          0.38092800974845886
+        ],
+        "round_count": 1,
+        "c010_median_of_round_medians_ms": 0.4280320107936859,
+        "gemv_median_of_round_medians_ms": 0.38092800974845886
+      }
+    },
+    "raw_rounds": [
+      {
+        "round": 0,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "c010": {
+            "median_ms": 0.40959998965263367,
+            "min_ms": 0.40243199467658997,
+            "max_ms": 0.43724799156188965,
+            "samples": [
+              0.40755200386047363,
+              0.43724799156188965,
+              0.4352000057697296,
+              0.42188799381256104,
+              0.4208639860153198,
+              0.4208639860153198,
+              0.40959998965263367,
+              0.4065279960632324,
+              0.4116480052471161,
+              0.4126720130443573,
+              0.40857601165771484,
+              0.4065279960632324,
+              0.40959998965263367,
+              0.40755200386047363,
+              0.40243199467658997
+            ]
+          },
+          "gemv": {
+            "median_ms": 0.38092800974845886,
+            "min_ms": 0.37887999415397644,
+            "max_ms": 0.3819519877433777,
+            "samples": [
+              0.3819519877433777,
+              0.37887999415397644,
+              0.37990400195121765,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.3819519877433777,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.37887999415397644,
+              0.37887999415397644,
+              0.37887999415397644,
+              0.38092800974845886,
+              0.37887999415397644
+            ]
+          }
+        }
+      },
+      {
+        "round": 1,
+        "before": [
+          2287,
+          12481
+        ],
+        "after": [
+          2287,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "gemv": {
+            "median_ms": 0.37990400195121765,
+            "min_ms": 0.37887999415397644,
+            "max_ms": 0.3819519877433777,
+            "samples": [
+              0.37990400195121765,
+              0.3819519877433777,
+              0.3819519877433777,
+              0.38092800974845886,
+              0.37990400195121765,
+              0.37887999415397644,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.37990400195121765,
+              0.37990400195121765,
+              0.37990400195121765,
+              0.37990400195121765,
+              0.37990400195121765,
+              0.37990400195121765,
+              0.38092800974845886
+            ]
+          },
+          "c010": {
+            "median_ms": 0.4055039882659912,
+            "min_ms": 0.4034560024738312,
+            "max_ms": 0.42188799381256104,
+            "samples": [
+              0.4044800102710724,
+              0.4106239974498749,
+              0.42188799381256104,
+              0.4034560024738312,
+              0.4065279960632324,
+              0.4044800102710724,
+              0.4055039882659912,
+              0.4065279960632324,
+              0.4055039882659912,
+              0.4044800102710724,
+              0.4055359959602356,
+              0.4055039882659912,
+              0.4055039882659912,
+              0.4065279960632324,
+              0.4044800102710724
+            ]
+          }
+        }
+      },
+      {
+        "round": 2,
+        "before": [
+          2287,
+          12481
+        ],
+        "after": [
+          2287,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "c010": {
+            "median_ms": 0.4177919924259186,
+            "min_ms": 0.4055039882659912,
+            "max_ms": 0.43215999007225037,
+            "samples": [
+              0.4055039882659912,
+              0.4270080029964447,
+              0.4208639860153198,
+              0.4177919924259186,
+              0.41574400663375854,
+              0.4177919924259186,
+              0.4208639860153198,
+              0.43215999007225037,
+              0.4280320107936859,
+              0.42393600940704346,
+              0.41471999883651733,
+              0.41676801443099976,
+              0.4136959910392761,
+              0.4136959910392761,
+              0.4065279960632324
+            ]
+          },
+          "gemv": {
+            "median_ms": 0.38092800974845886,
+            "min_ms": 0.37887999415397644,
+            "max_ms": 0.3829759955406189,
+            "samples": [
+              0.37990400195121765,
+              0.38092800974845886,
+              0.37990400195121765,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.37987199425697327,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.3829759955406189,
+              0.38092800974845886,
+              0.3819519877433777,
+              0.37990400195121765,
+              0.37887999415397644,
+              0.38092800974845886
+            ]
+          }
+        }
+      },
+      {
+        "round": 3,
+        "before": [
+          2287,
+          12481
+        ],
+        "after": [
+          2272,
+          12481
+        ],
+        "valid": false,
+        "measurements": {
+          "gemv": {
+            "median_ms": 0.38092800974845886,
+            "min_ms": 0.38092800974845886,
+            "max_ms": 0.3829759955406189,
+            "samples": [
+              0.3819519877433777,
+              0.3819519877433777,
+              0.38095998764038086,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.3829759955406189,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886
+            ]
+          },
+          "c010": {
+            "median_ms": 0.4044800102710724,
+            "min_ms": 0.40243199467658997,
+            "max_ms": 0.4055039882659912,
+            "samples": [
+              0.4044800102710724,
+              0.4055039882659912,
+              0.4055039882659912,
+              0.4055039882659912,
+              0.40243199467658997,
+              0.4044800102710724,
+              0.4055039882659912,
+              0.4044800102710724,
+              0.4055039882659912,
+              0.4055039882659912,
+              0.4055039882659912,
+              0.4044800102710724,
+              0.4044800102710724,
+              0.4044800102710724,
+              0.4044800102710724
+            ]
+          }
+        }
+      },
+      {
+        "round": 4,
+        "before": [
+          2272,
+          12481
+        ],
+        "after": [
+          2272,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "c010": {
+            "median_ms": 0.4280320107936859,
+            "min_ms": 0.4055039882659912,
+            "max_ms": 0.4599039852619171,
+            "samples": [
+              0.4055039882659912,
+              0.4599039852619171,
+              0.45260798931121826,
+              0.45446398854255676,
+              0.447519987821579,
+              0.4485119879245758,
+              0.45158401131629944,
+              0.4280320107936859,
+              0.4331519901752472,
+              0.4126720130443573,
+              0.41471999883651733,
+              0.41471999883651733,
+              0.41676801443099976,
+              0.41574400663375854,
+              0.41574400663375854
+            ]
+          },
+          "gemv": {
+            "median_ms": 0.38092800974845886,
+            "min_ms": 0.37887999415397644,
+            "max_ms": 0.3819519877433777,
+            "samples": [
+              0.3819519877433777,
+              0.37990400195121765,
+              0.38092800974845886,
+              0.3819519877433777,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.38092800974845886,
+              0.37990400195121765,
+              0.38092800974845886,
+              0.3819519877433777,
+              0.37887999415397644,
+              0.3819519877433777
+            ]
+          }
+        }
+      }
+    ],
+    "same_frequency_diagnostics": {
+      "scope": "Only the one R050 valid round at the R048 common frequency; diagnostic, not a repeated same-clock promotion result",
+      "r050_round": 4,
+      "r048_rounds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "r050_c010_median_ms": 0.4280320107936859,
+      "r050_gemv_median_ms": 0.38092800974845886,
+      "r048_c010_median_ms": 0.4065279960632324,
+      "r048_gemv_median_ms": 0.37068799138069153,
+      "no_r050_variant_round_selected_or_discarded": true,
+      "not_used_for_gate_or_score": true
+    },
+    "invalid_rounds_retained": [
+      3
+    ],
+    "timing_sample_count": 150,
+    "no_best_samples_selected_or_invalid_rounds_deleted": true,
+    "mixed_clock_windows_not_used_to_claim_gain_over_r048": true
+  },
+  "profile": {
+    "new_nsys_or_ncu_executed": false,
+    "kernel_breakdown_claimed": false,
+    "r048_phase_times_not_reused_as_r050_measurement": true,
+    "no_dram_stall_cache_hit_occupancy_counter_claimed": true
+  },
+  "build": {
+    "unit_object_sha256": "ef3f13b7e1d032bc260b9f6ccfbd7333ac3e8f80e9138e33bdaa1fad68d32174",
+    "unit_shared_object_sha256": "a833dbb71bcd1c6f8ba7ea3a7639826d0830d2d6d46fd73bf53afd8d429bf93c",
+    "probe_object": "build-probe-v1/t1_packed_mma_w1_compact_partial_probe.cuda.o",
+    "probe_object_sha256": "87ea48cf2389fc88d83b620e1872ee2a270bfda551a3064a770d0947530aba7b",
+    "probe_object_bytes": 752848,
+    "probe_shared_object_sha256": "f932bd128ed3f94e8e417bf1fc1feef0878f13105616a79f3a7092a3805a64a5",
+    "probe_shared_object_bytes": 478992,
+    "unit_probe_full_sass_equal": true,
+    "probe_sass_sha256": "73f65652c24ddac19da056efa4a445aa1eb096a2d7e82f316ddebfdf7b42ad18",
+    "raw_probe_sha256": "229fa5cfd28ae0511205fa7a3ac3ab8385b5d50e1907091eb077a4fe2d8cc0a3",
+    "raw_probe_log_sha256": "7f882d5913220dc2adede202cb27450496a612dab2755293aca2a0ca21d94cdc",
+    "probe_launcher_sha256": "71baa963a5fe650c72511dd0ca5cfee3b7de95f2cfc6989b34c9fae060a5855b",
+    "verification_script_sha256": "4e6264a0c8a0b2e8c37fd29127f7561f79305e690ebca2371b6d5c24a91bf26f",
+    "verification_result_sha256": "859fa03ada22dd9b33e0df0db134dc2ca76bafa25ea6b06fcc17a812d9d07a8c"
+  },
+  "candidate_created": false,
+  "score_claimed": false,
+  "official_peak_fraction_for_this_round": null,
+  "native54_completed": false,
+  "memcheck_completed": false,
+  "nine_audits_completed": false,
+  "official_six_shape_completed": false,
+  "official_trajectory_points": [
+    {
+      "id": "C001",
+      "peak_fraction": 0.0908
+    },
+    {
+      "id": "C004",
+      "peak_fraction": 0.0939
+    },
+    {
+      "id": "C008",
+      "peak_fraction": 0.0953
+    },
+    {
+      "id": "C010",
+      "peak_fraction": 0.0967
+    }
+  ],
+  "new_official_trajectory_point": null,
+  "input_inventory_note": "All closed ordinary R050 files at manifest generation including helpers, sources, raw logs, objects and SASS, except this manifest, live generator sidecar/log and Python cache. This is an experiment inventory, not an assertion every terminal typo produced a separate raw log.",
+  "file_count": 52,
+  "files": {
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/.ninja_deps": {
+      "bytes": 604836,
+      "sha256": "c39c1a2ba224d2b1163142b1ca10993f278106db04426de9078faf29b5ffab3f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/.ninja_log": {
+      "bytes": 166,
+      "sha256": "3b6dd4268bcb643ce36c0e0134a7326c8ff236ace93e37a42caca351bdb39d86"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/build.ninja": {
+      "bytes": 2011,
+      "sha256": "b8962f2470b784aea3c77d05e771fa24deed2cd1240307f7769589c27d208612"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/glm52_moe_c010_device_groups_lda.so": {
+      "bytes": 1076000,
+      "sha256": "202aa124b34af6493814fc3cfc59c830bf4adab5753ae57859d32fc3a84eab0b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/moe_fused_silu.cuda.o": {
+      "bytes": 1359096,
+      "sha256": "6062e6de1ced19d8805bd438d2c282d90d33c797a4ac03ff6ee1489101e5432b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/.ninja_deps": {
+      "bytes": 557576,
+      "sha256": "5de20fbe0a102d0e5bd9dd9156172d9f2ab022ee5a7193f7d21ef4dcfe4e1bc9"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/.ninja_log": {
+      "bytes": 184,
+      "sha256": "c99b9c55e5c4eec069331024877a5c527ca4f8a8850e47985a43768742583ba3"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/build.ninja": {
+      "bytes": 1990,
+      "sha256": "4c8d12eee0f592a85802ee986a733a3693ac0d3cef5d7f05d7bfee4c6b17802d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/t1_bf16_mma_w1_compact_v1.so": {
+      "bytes": 478992,
+      "sha256": "f932bd128ed3f94e8e417bf1fc1feef0878f13105616a79f3a7092a3805a64a5"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/t1_packed_mma_w1_compact_partial_probe.cuda.o": {
+      "bytes": 752848,
+      "sha256": "87ea48cf2389fc88d83b620e1872ee2a270bfda551a3064a770d0947530aba7b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/.ninja_deps": {
+      "bytes": 557576,
+      "sha256": "cc9dceb76336b390f274cb0a7f1ec7337e2e7cff94eba4ca97d71acbacdaac78"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/.ninja_log": {
+      "bytes": 184,
+      "sha256": "a7fbff246b89ef49acda88ac76ce77886adcfe786451a6b802566075fee0755d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/build.ninja": {
+      "bytes": 1990,
+      "sha256": "4c8d12eee0f592a85802ee986a733a3693ac0d3cef5d7f05d7bfee4c6b17802d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/t1_bf16_mma_w1_compact_v1.so": {
+      "bytes": 478992,
+      "sha256": "a833dbb71bcd1c6f8ba7ea3a7639826d0830d2d6d46fd73bf53afd8d429bf93c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/t1_packed_mma_w1_compact_partial_probe.cuda.o": {
+      "bytes": 752848,
+      "sha256": "ef3f13b7e1d032bc260b9f6ccfbd7333ac3e8f80e9138e33bdaa1fad68d32174"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/compile-resource-v1.json": {
+      "bytes": 6925,
+      "sha256": "6c006b43a908d09cc7d623542c5f77edbed621bf1b81f9c5006799b4fda62ae7"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/compile-resource-v1.log": {
+      "bytes": 3978,
+      "sha256": "1ff4f9cda60916cb323f745bf42e6f37de40a9a5a98e06b36e07c779bd1ea11f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/compile-resource-v1.log.launcher.json": {
+      "bytes": 602,
+      "sha256": "3fad2d90576077d6f707caae1104f28e3c383bcc48c5da776ccc4e9c1e38ca9f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/cuda-source-v1.cu": {
+      "bytes": 12661,
+      "sha256": "42ea4b5094c9a174f487c016e8943494f258dbf35204577fe412b60ae4c4cfcc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/diagnosis-after.md": {
+      "bytes": 4007,
+      "sha256": "aa1902691979c3a054813f3da5c3256f99d0f042ffb3e2af757060e0f766b10f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/diagnosis-before.md": {
+      "bytes": 3807,
+      "sha256": "e35a74995b25ee804f875a27a65fb69f13b59657d8181c4a9dfeb3860522e762"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/driver-source-v1.py": {
+      "bytes": 14386,
+      "sha256": "6fe112f1d069cfe47cf291ce4cc8faba74aa6603ff75892f55341535b8dd84a0"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/evidence-generator-v1.log": {
+      "bytes": 363,
+      "sha256": "dd368367dd47730044249a40e0c88c8306500444373252d3e609ab094e6a8e87"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/evidence-generator-v1.log.launcher.json": {
+      "bytes": 497,
+      "sha256": "119e4ef407037b4e611177bcd550d71aa4e94ba0717a5cf241c4cd243d378c19"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/freeze-unit-v2.py": {
+      "bytes": 5032,
+      "sha256": "780ae4e05cdeb819cdc8a64d7f2b9998e9c64ddcbcc934c442eb94199ced2b6e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/generate-evidence-v1.py": {
+      "bytes": 8693,
+      "sha256": "ff72058876defb686a95dba2e1709ef55d195cae029730ae4d4b4eb30df0d665"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/generate-evidence-v2.py": {
+      "bytes": 8763,
+      "sha256": "4dc3d03ec23e37d49044840549b8c3b9de8414768fa017f12cb13cfd916e5589"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/inspect-build-v1.py": {
+      "bytes": 10887,
+      "sha256": "49943312fc50213ee1c56feb4d5f11c609aefeb807bb44a9e0c89fa9eb33794f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/launch-probe-v1.py": {
+      "bytes": 2325,
+      "sha256": "872f1a93bfe90f5c59d7230077b2292e51f9e0844b5bc5714309d3724390815c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/prepare-compact-partial-attempt-v1.py": {
+      "bytes": 8870,
+      "sha256": "bcd766eecb46f3610def76004dbda93bd30e1adc8892335c5d2c764c1607a60e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/prepare-compact-partial-v1.py": {
+      "bytes": 9051,
+      "sha256": "daa51a38fb2de14b5ed39c90ef83ca40dfcdcb50f07ee5b1e68a151e2591f718"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/probe-build-result-v1.json": {
+      "bytes": 12380,
+      "sha256": "859fa03ada22dd9b33e0df0db134dc2ca76bafa25ea6b06fcc17a812d9d07a8c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/probe-v1.json": {
+      "bytes": 17816,
+      "sha256": "229fa5cfd28ae0511205fa7a3ac3ab8385b5d50e1907091eb077a4fe2d8cc0a3"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/probe-v1.log": {
+      "bytes": 6126,
+      "sha256": "7f882d5913220dc2adede202cb27450496a612dab2755293aca2a0ca21d94cdc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/probe-v1.log.launcher.json": {
+      "bytes": 1425,
+      "sha256": "71baa963a5fe650c72511dd0ca5cfee3b7de95f2cfc6989b34c9fae060a5855b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/resource-usage-probe-v1.txt": {
+      "bytes": 1339,
+      "sha256": "995f84a5380c2c8a52e6b6e4f60969c33ce3888f0da31abacbb93d81840a76f8"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/resource-usage-unit-v1.txt": {
+      "bytes": 1339,
+      "sha256": "995f84a5380c2c8a52e6b6e4f60969c33ce3888f0da31abacbb93d81840a76f8"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/sass-probe-v1.txt": {
+      "bytes": 196880,
+      "sha256": "73f65652c24ddac19da056efa4a445aa1eb096a2d7e82f316ddebfdf7b42ad18"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/sass-unit-v1.txt": {
+      "bytes": 196880,
+      "sha256": "73f65652c24ddac19da056efa4a445aa1eb096a2d7e82f316ddebfdf7b42ad18"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/source-audit-v1.json": {
+      "bytes": 2175,
+      "sha256": "9289942dbe88c78e6e4d91ec63ea2e46d94466a567ecfcbb6bf2cc206685070b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-freeze-v2.log": {
+      "bytes": 556,
+      "sha256": "4392ac9804e3f7329a1385e1ab050371e43e586e0411c25ba3f95b0b24a30e3c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-freeze-v2.log.launcher.json": {
+      "bytes": 559,
+      "sha256": "d9fb7e6d892dc93c77f369df5f0023b1ef800789e772b5fe1dfa3d8b43319327"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-source-v1.py": {
+      "bytes": 9359,
+      "sha256": "1b26d60e55cc708a2c9c949d51a76ab3b3e393ffd08f1eac41ac4773bb06973b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v1.log": {
+      "bytes": 120,
+      "sha256": "e32f866274d9318c6f1eab3ed0de3b0af6b9a2b26b62f302904a85daa54193be"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v1.log.launcher.json": {
+      "bytes": 536,
+      "sha256": "5596b278336eeafc87ba0e662b11d22a3ff456345881e62abe7eaefab724b765"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v2-result.json": {
+      "bytes": 4748,
+      "sha256": "7235141c95709b34db05e204aefb185237b3eb7042f9fb6fc6ac94e3bb8cbbb4"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v2.log": {
+      "bytes": 120,
+      "sha256": "29d118c5f279c98a4ed33b5ba09f86bc60b9e166189e5b46cf4cd5d555febe6b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v2.log.launcher.json": {
+      "bytes": 699,
+      "sha256": "b7535c6ff27b36131c1a8db0622636150f58c34492bbf023db02d2f542d16ff0"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/verify-probe-v1.log": {
+      "bytes": 731,
+      "sha256": "75a0a73e8047338e45ecf63471a45d2e35f767a1a00e0c34ce2f22f4815695e2"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/verify-probe-v1.log.launcher.json": {
+      "bytes": 561,
+      "sha256": "f47dc239a61847a811e7b0d081808f5a67dcf8067c319d496c020515a0187044"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/verify-probe-v1.py": {
+      "bytes": 7783,
+      "sha256": "4e6264a0c8a0b2e8c37fd29127f7561f79305e690ebca2371b6d5c24a91bf26f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/w1-loop-carried-chain-sass-unit-v1.txt": {
+      "bytes": 2358,
+      "sha256": "2887d94c076b3d909a38b30104ed120683536f7d033eda3b704d00c404a0edef"
+    }
+  },
+  "knowledge_cards_used": [],
+  "other_models_or_website_optimization_traces_used": false
+}

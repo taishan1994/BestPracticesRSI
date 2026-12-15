@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "round-067-n192-hidden-channel-localization-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 67,
+  "recorded_at": "2026-12-14T18:31:10.039133+00:00",
+  "title": "密封N192隐藏层bits的CPU定位：广泛数值差异，未获单一fragment根因",
+  "summary": "仅CPU读取R066已封存真实workspace，不新增CUDA。非有限/极端值覆盖所有mod-8/16与M128半区；16310个不超过C010最大幅值的N192有限元素中16300与C010 bits不同，FP64误差中位数1.041015625。这些不支持仅低位舍入的解释，但也不证明某个fragment、编译器或predicate根因。",
+  "workload": "读取R066真实N192 T=1/seed42 W1 raw bits和R063同输入/权重C010控制；按通道residue/M128分块统计，零GPU forward、零timing。C010不是逐元素bit-exact W1 oracle。",
+  "status": "inconclusive",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "没有足够证据选择性地重写某个N192 fragment或predicate；冻结N192仍淘汰。下一次只在独立新源码/对象中探索尚未实现过的N64 token tile并做数值准入，不复活N192计时。",
+  "limitations": "控制器之间W1数值差并不独立证明GEMM真值错误，Root cause未确定，没有N192 memory-safety或硬件counter。无正式correctness/timing/score/C011。结果打印小helper误用了外层modulo_8 key，发生于完整JSON已保存之后；不伪作CUDA错误。没有实际交互式Dashboard检查。",
+  "stages": [
+    {
+      "name": "r066_manifest_and_saved_bits_verified",
+      "status": "completed"
+    },
+    {
+      "name": "cpu_only_residue_and_difference_analysis",
+      "status": "completed"
+    },
+    {
+      "name": "result_display_nested_key_correction",
+      "status": "completed"
+    },
+    {
+      "name": "n192_root_cause_identification",
+      "status": "inconclusive"
+    },
+    {
+      "name": "candidate_timing_and_official_score",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r067-n192-hidden-bit-localization/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r067-n192-hidden-bit-localization/cpu-localization-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r067-n192-hidden-bit-localization/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r067-n192-hidden-bit-localization/channel-localization-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r067-n192-hidden-bit-localization/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r067-n192-hidden-bit-localization/localize_failure_cpu_v1.py"
+  ],
+  "hypothesis": "若N192异常有固定fragment residue可用bits定位；实际未出现紧凑residue，且普通幅值元素也大多显著不同。不能把残差异常硬归为单一地址映射。",
+  "additional_gpu_forward_count": 0,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "3611dd37b39922d00a06f4d5dc817fd7807c5cd77a6af9a6378a28e21b80a46c",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "candidate_label": "R067",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-066-n192-direct-workspace-stage-bits-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r066-n192-direct-so-stage-capture/w1_hidden-bf16-bits-v1.bin"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

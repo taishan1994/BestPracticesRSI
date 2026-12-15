@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 388, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 270, in main
+    report["bit_exact_boundary"] = boundary_case(device)
+                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 161, in boundary_case
+    "mismatches": int((out.cpu().t() != expected).sum().item()),
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (128) must match the size of tensor b (256) at non-singleton dimension 1

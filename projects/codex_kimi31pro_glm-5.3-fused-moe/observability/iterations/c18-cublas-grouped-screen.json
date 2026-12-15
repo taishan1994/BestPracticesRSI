@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "c18-cublas-grouped-screen",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 18,
+  "recorded_at": "2026-12-13T11:40:00+00:00",
+  "title": "修复行列计数后的cuBLAS分组GEMM筛选",
+  "summary": "在同C17的gather、BF16 silu、真实权重、shared+top8的真实计算与FP32归约下，用cublasGemmGroupedBatchedEx替换CUTLASS。修复n[i]漏赋值和调试期重复rows之后，一般随机/集中专家路由的数值与父版一致；大shape筛选明显更快，小shape未改善。",
+  "workload": "GLM-5.3 Fused MoE，BF16，H4096/I2048/E256，物理GPU5；T=[1,512,1024,2048,4096,8192]，每组相同真实复制权重、相同seed，native forward每档15次L2 flushed CUDA event；正常路由与集中同专家的边界筛选。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "native_latency_ms_c17": {
+    "1": 0.395296,
+    "512": 8.950752,
+    "1024": 9.37472,
+    "2048": 11.628544,
+    "4096": 13.836256,
+    "8192": 24.526815
+  },
+  "native_latency_ms_c18": {
+    "1": 0.413696,
+    "512": 8.95792,
+    "1024": 9.291744,
+    "2048": 10.060768,
+    "4096": 11.32336,
+    "8192": 17.315807
+  },
+  "numerics": "T=[1,512,1024,2048,4096,8192]及T1/T512集中同专家场景均与C17 max_abs=0.0。另有单matrix N=[1,3,32,64,128]对照虽然有效，未replace官方gate。",
+  "decision": "值得晋级到完整原checker/benchmark，主要看中大shape收益；未宣称综合分数已达到或超过榜首0.1440。",
+  "limitations": "T1反而增加约4.7%，T512近似不变，意味着忠实保留父版host-plan的后续工作的重要性。此相比C17不是严格ABBA或锁频实验；不同时段频率动态变化。以前错误测试不涉及本entry的最终screen快照，早期调试没有计入均线或分数。",
+  "stages": [
+    {
+      "name": "发现API坐标并修同问题N",
+      "status": "completed"
+    },
+    {
+      "name": "多shape及集中路由对照",
+      "status": "completed"
+    },
+    {
+      "name": "正式完整门禁",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/probe_n_fixed.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/api-contract.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/compare.py"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "same-input和runtime source identity保持局部筛选，不改动原评分标准；将早期API使用和oracle错误与实际可靠screen明确区分。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "cuBLAS在COTRANS分组的长K权重矩阵能按更高吞吐处理大N，同时小N仍更依赖launch/host计划；愿范条件为原文M/K/N语义且所有输出一致。",
+  "candidate_label": "C18",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-c18-native-screen-v1",
+  "original_baseline_id": "c17-host-plan-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

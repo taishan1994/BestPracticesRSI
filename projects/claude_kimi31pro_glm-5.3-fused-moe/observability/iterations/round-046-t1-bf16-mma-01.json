@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "round-046-t1-bf16-mma-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 46,
+  "recorded_at": "2026-12-14T10:51:43.582795+00:00",
+  "title": "T=1真实BF16 m16n8k16与fragment权重布局：数值全过但绝对0.350ms门限失败，拒绝晋级",
+  "summary": "R046从R044/R045标量K-loop改为真实BF16 m16n8k16 tensor-core MMA，A仅首行为真实输入、15行零padding，使用weight-only [E/1,M/8,K/16,32,4] BF16 fragment permutation，动态八路routed加shared的W1/W2与真实输出combine全部执行。H18a共18条C010/MMA对Torch reference记录全部通过且finite。H18b在相同输入、同一C010 packed数值来源下做五轮AB/BA，全部5组同频有效；MMA 0.3686400055885315ms，C010 0.42905598878860474ms，时间比0.8591885796288463。相对门限0.90通过，绝对0.350ms门限失败，故联合gate仍为失败，不晋级C011。另用同一对象做10次限定NVTX范围NSYS，定位W1 255333ns、W2 99650ns、combine 4544ns；这是另一个较低SM时钟诊断窗口，不替代正式median。",
+  "workload": "实体GPU UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，SM120/188SM/128MiB L2。shape-isolated T=1、H4096/I2048，真实8 routed top-k及shared expert，所有选中BF16权重、interleaved gate/up、FP32 SiLU与down/九路combine均执行。无weight/activation量化或输出缓存。正确性为seed42/123/456×nominal/small_hidden/large_hidden、C010/reference与MMA/reference，共18条，全passed/finite；沿用原官方case tolerance。正式探针为seed2026、相同inputs/原C010 packed来源，每实现每轮10 warmup+15 samples，每sample 128MiB L2 flush、CUDA event median，AB/BA五轮，150个原始样本；5/5有效，所有before/after均为[2422,12481]MHz。NSYS为seed2026、10预热加10次标记calls，非官方计时。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H18a通过，H18b联合失败。0.859188580比C010快的时间比是真实T=1门禁窗口内的相对测量，但0.368640006ms比预注册绝对门限高0.018640006ms，不能接受为C011或新官方点。NCU实际ERR_NVGPUCTRPERM，不报告伪造DRAM/cache/stall/MFU。下一轮仅尝试W1交错的两条FP32 accumulator链，保持权重、路由、B fragment layout、W2及combine关于数学工作的配置不变，需重新unit、18条数值和五轮同频配对，仍同时要求≤0.90与≤0.350ms。",
+  "limitations": "仅为T=1独立探针，不是生产候选；没有native54、memcheck、9 audit、独立完整候选或官方六shape评测。逻辑452984832B/event-time约1.229TB/s不是DRAM带宽counter。NCU权限受限，不能实测cache/sector/stall/SM active或硬件MFU。NSYS分别记录10次W1/W2/combine和10次flush，profile主要2280MHz、最后一次2272MHz，与正式2422MHz不同，不能跨窗口校准分数；NVTX CPU range在异步GPU完成前结束。W1 target kernel span不等于完整host/CUDA event成本。早期草稿v1/v2坐标与地址错误均在case之前停止；v2 pack shape断言失败也未执行forward或timing，均保留0 timing/未完成状态。manifest首次校验遇到错误候选路径和v2 .so后缀，未生成manifest；随后仅对实际存在且hash匹配的文件登记，未覆盖原始数值或timing。官方最佳仍C010 0.0967，严格公开/强目标均未达到。",
+  "stages": [
+    {
+      "name": "fragment_coordinate_and_expert_local_tile_prelaunch_corrections",
+      "status": "completed"
+    },
+    {
+      "name": "unit_v1_prelaunch_stop_and_v2_shape_contract_failure",
+      "status": "failed"
+    },
+    {
+      "name": "unit_v3_full_fragment_dynamic_routes_fresh_outputs",
+      "status": "completed"
+    },
+    {
+      "name": "h18a_18_numeric_records",
+      "status": "completed"
+    },
+    {
+      "name": "h18b_five_pair_relative_and_absolute_gate",
+      "status": "failed"
+    },
+    {
+      "name": "scoped_nsys_kernel_trace_and_counter_permission_failure",
+      "status": "completed"
+    },
+    {
+      "name": "c011_native54_memcheck_audit_and_official_six_shape",
+      "status": "skipped"
+    },
+    {
+      "name": "next_w1_interleaved_fp32_accumulator_hypothesis",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/fragment-coordinate-correction-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/ncu-query-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/revision-note-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/shape-contract-revision-v2.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/source-snapshot-path-audit-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/phase-nsys-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/probe-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/profile-analysis-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/sass-main-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/unit-v1-stop.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/unit-v2-result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/unit-v3-result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/vendor-abi-evidence-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r046-t1-bf16-mma/w1-k-loop-sass-v1.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "同协议证据支持真实BF16 tensor-core比R044/R045标量dot更接近0.350ms，但单accumulator MMA满足绝对门限仍未完成。主SASS四条展开W1 HMMA通过C寄存器形成串行回边，NSYS显示W1占主要GPU时间；因此下一轮交错K tile进入两组独立FP32 accumulator再FP32相加，尝试提高W1流水。两轮的NSYS时钟不等于正式配对且NCU counter不可用，所以这只是可反驳假设，不宣称已证明stall或带宽原因。",
+  "previous_probe": {
+    "round_id": "round-045-t1-four-warp-gemv-01",
+    "gemv_median_ms": 0.7628800272941589,
+    "time_ratio": 1.8170732655225903,
+    "official_score": null,
+    "new_improvement_claim": false
+  },
+  "candidate_label": "R046",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-shell-safe-logged-launcher"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-027-c010-device-groups-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r046-t1-bf16-mma/probe-v1.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

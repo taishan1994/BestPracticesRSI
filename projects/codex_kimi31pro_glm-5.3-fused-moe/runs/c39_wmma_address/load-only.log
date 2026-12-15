@@ -1,0 +1,8 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF load_only.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c39_load_only -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c39_wmma_address/load_only.cu -o load_only.cuda.o 
+[2/2] c++ load_only.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_c39_load_only.so
+CASE 3 1 128 128 max 2.84970760345459 mean 0.7329860925674438
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c39_wmma_address/load_only.py", line 11, in <module>
+    assert torch.allclose(y,e,atol=.02,rtol=.02)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

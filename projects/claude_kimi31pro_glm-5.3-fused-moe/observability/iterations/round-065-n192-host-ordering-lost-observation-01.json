@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "round-065-n192-host-ordering-lost-observation-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 65,
+  "recorded_at": "2026-12-14T18:15:41.854275+00:00",
+  "title": "N192显式workspace前向完成，但主机顺序错误使观察丢失",
+  "summary": "冻结N192扩展收到了显式workspace并同步完成，但新增metadata块错误地先于xg_bytes定义而NameError。错误发生在任何stage保存、reference checker或结果序列化前，故本轮回没有数值结论。零计时、零提分。",
+  "workload": "保留N192 SO、T=1/seed42、GPU权重seed2026、BF16、完整九份专家计算，无插桩，一次direct forward。保留原始主机错误。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H38因观察器顺序错误不能判断真实workspace；只允许另开简化直接SO诊断，不能把无效轮次算作候选通过或计时复测。",
+  "limitations": "前向确实同步完成，但输出和真实阶段bits未保存；native54、cache wrapper、numeric stress、memcheck、timing、official score、C011均未执行/未获准入。",
+  "stages": [
+    {
+      "name": "frozen_object_and_direct_workspace_forward",
+      "status": "completed"
+    },
+    {
+      "name": "metadata_and_stage_capture",
+      "status": "cancelled"
+    },
+    {
+      "name": "unchanged_numeric_checker",
+      "status": "skipped"
+    },
+    {
+      "name": "timing_and_official_score",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r065-n192-bound-workspace-staging/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r065-n192-bound-workspace-staging/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r065-n192-bound-workspace-staging/direct-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r065-n192-bound-workspace-staging/direct_workspace_driver_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r065-n192-bound-workspace-staging/evidence-manifest-v1.json"
+  ],
+  "hypothesis": "H38未形成数值观察；主机错误不用于推断N192 kernel数值或内存结论。",
+  "actual_direct_n192_forward_count": 1,
+  "saved_stage_files": 0,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "36e598b08ba2a6161ef35bba53cf9daa6fa1d257e909937f223182051b7dd245",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "candidate_label": "R065",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-064-n192-native-unbound-workspace-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r065-n192-bound-workspace-staging/direct-v1.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

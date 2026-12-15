@@ -1,0 +1,13 @@
+RUN_REF 1
+CONTROL 1
+FAST 1
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/test_forward.py", line 32, in <module>
+    d=(expected.float()-actual.float()).abs();tol=.08+.08*expected.float().abs();dc=(expected_control.float()-actual.float()).abs()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

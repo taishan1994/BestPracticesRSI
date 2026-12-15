@@ -1,0 +1,14 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF gemm_check.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_correct_api_v2 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/gemm_check.cu -o gemm_check.cuda.o 
+[2/2] c++ gemm_check.cuda.o -shared -lcublas -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_correct_api_v2.so
+grouped False m 4096 k 4096 n 1 diff 0.00024381279945373535 rms 4.320373773225583e-05 outmean 0.0205317884683609 refmean 0.02053227089345455
+grouped True m 4096 k 4096 n 1 diff 0.00024381279945373535 rms 4.32038250437472e-05 outmean 0.02053172141313553 refmean 0.02053227089345455
+grouped False m 2048 k 4096 n 64 diff 0.0002440810203552246 rms 4.236249515088275e-05 outmean 0.02044134959578514 refmean 0.020441493019461632
+grouped True m 2048 k 4096 n 64 diff 0.00024443864822387695 rms 4.236268068780191e-05 outmean 0.020441267639398575 refmean 0.020441493019461632
+grouped False m 4096 k 2048 n 128 diff 0.00024418532848358154 rms 3.0144468837534077e-05 outmean 0.01442793384194374 refmean 0.014427978545427322
+grouped True m 4096 k 2048 n 128 diff 0.00024418532848358154 rms 3.0144468837534077e-05 outmean 0.01442793384194374 refmean 0.014427978545427322
+grouped False m 4096 k 2048 n 1 diff 0.00022143125534057617 rms 3.1013827538117766e-05 outmean 0.014795483089983463 refmean 0.014795211143791676
+grouped True m 4096 k 2048 n 1 diff 0.00022143125534057617 rms 3.1013842090032995e-05 outmean 0.014795446768403053 refmean 0.014795211143791676
+grouped False m 4096 k 2048 n 2 diff 0.00022370368242263794 rms 2.9707673093071207e-05 outmean 0.01424260251224041 refmean 0.014242375269532204
+grouped True m 4096 k 2048 n 2 diff 0.00022370368242263794 rms 2.9707673093071207e-05 outmean 0.014242604374885559 refmean 0.014242375269532204
+grouped False m 4096 k 2048 n 8 diff 0.00023605674505233765 rms 3.0313483875943348e-05 outmean 0.014483341947197914 refmean 0.014483481645584106
+grouped True m 4096 k 2048 n 8 diff 0.00023605674505233765 rms 3.0313492970890366e-05 outmean 0.01448332704603672 refmean 0.014483481645584106

@@ -1,0 +1,105 @@
+{
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "init_args": [
+    512,
+    256,
+    8,
+    1,
+    4096,
+    2048
+  ],
+  "comparison_tool_sha256": "15d383b5bf28e9e043e9aaad1c410e5ac8c078f3bcf59b7567a1d05c232a4d35",
+  "source_hashes": {
+    "benchmark.py": "b25886a58ec30324fd792f8ec2029e4d55e5246cfa09ed50c7b35362dad5609d",
+    "check.py": "eceb80649132c1c4d118593c66877e9809a7a76d92dd3486241b1a1900e98bc2",
+    "moe_fused_silu.cu": "741d2bd737a855741c5edf072c58032020b5432becfc6df8343de8924d6a36ae",
+    "problem.yaml": "72e8b4986a7a5e2a94605d6410876e31fa2fd1b82e44100617f51bedd7fe8516",
+    "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+    "shapes.py": "62984536e02bf78490bcbafad9f1a6543844fc4ac579d3a58ca24b147bed4fa9",
+    "solution.py": "245c02e128a70929003584698d1fd34066e3964723d27cdd90d3d9e2e06d2aa9"
+  },
+  "protocol": "T=1 correctness only, diagnostic GPU reference, no performance timings or official score. Checks initial packing, in-place changes, successful/failed state loading and _apply.",
+  "cases": [
+    {
+      "name": "initial_pack",
+      "passed": true,
+      "message": "ok (atol=0.08, rtol=0.08)",
+      "max_abs": 0.015625
+    },
+    {
+      "name": "in_place_weight_change",
+      "passed": true,
+      "message": "ok (atol=0.08, rtol=0.08)",
+      "max_abs": 0.015625
+    },
+    {
+      "name": "successful_load_repack",
+      "passed": true,
+      "message": "ok (atol=0.08, rtol=0.08)",
+      "max_abs": 0.015625
+    },
+    {
+      "name": "failed_load_repack",
+      "passed": true,
+      "message": "ok (atol=0.08, rtol=0.08)",
+      "max_abs": 0.015625
+    },
+    {
+      "name": "apply_repack",
+      "passed": true,
+      "message": "ok (atol=0.08, rtol=0.08)",
+      "max_abs": 0.015625
+    }
+  ],
+  "interleaved_w1_layout": {
+    "routed": {
+      "passed": true,
+      "cases": 100,
+      "experts": [
+        0,
+        255
+      ],
+      "hidden_indices": [
+        0,
+        1,
+        1023,
+        1024,
+        2047
+      ],
+      "reduction_indices": [
+        0,
+        1,
+        31,
+        32,
+        4095
+      ]
+    },
+    "shared": {
+      "passed": true,
+      "cases": 50,
+      "experts": [
+        0
+      ],
+      "hidden_indices": [
+        0,
+        1,
+        1023,
+        1024,
+        2047
+      ],
+      "reduction_indices": [
+        0,
+        1,
+        31,
+        32,
+        4095
+      ]
+    }
+  },
+  "in_place_key_invalidated": true,
+  "successful_load_clears_cache": true,
+  "failed_load_exception": "Error(s) in loading state_dict for Model:\n\tMissing key(s) in state_dict: \"w2_routed\", \"w1_shared\", \"w2_shared\". \n\tsize mismatch for w1_routed: copying a param with shape torch.Size([1, 4096, 4096]) from checkpoint, the shape in current model is torch.Size([256, 4096, 4096]).",
+  "failed_load_clears_cache": true,
+  "apply_clears_cache": true,
+  "status": "passed"
+}

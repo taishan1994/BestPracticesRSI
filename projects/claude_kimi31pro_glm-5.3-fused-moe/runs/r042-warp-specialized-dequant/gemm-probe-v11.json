@@ -1,0 +1,63 @@
+{
+  "kind": "int8_rb3_ws_fused_dequant_gemm_probe",
+  "variant": "warp-specialized producer/consumer, 4-stage smem, 4 producer + 4 consumer warps, G experts stacked along M",
+  "orientation": "A = [G*4096, K] stacked packed rb3 weights; B = x [tokens, K] ColumnMajor(K); C/D [G*4096, tokens]. Per-expert work equals C010's first grouped GEMM at route_count <= 128, with G experts concurrent.",
+  "predecessor": "r041/int8_rb3_fused_a_gemm_probe.cu@771f04f82c532238161d2ba8ce3adceef1927f20fe62891318b0e5a6f56e10b6 r041/int8_rb3_fused_a_stack_probe.py@efb34e1f29bd34359a80ec0180ca6c4cbfe3632b8e84936158aefe03dd33cf3f",
+  "scope": "Aggregate single-layer W1 prototype only. No routing, W2, SiLU, grouped schedule, memcheck, correctness gate, candidate, official score or speedup claim.",
+  "candidate": false,
+  "native_status": "probe_only",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "physical_index": 6,
+  "experts": 32,
+  "tokens": 128,
+  "shape": {
+    "M_total": 131072,
+    "N_tokens": 128,
+    "K": 4096
+  },
+  "script_sha256": "ab1b2db2e0f63ed2744e0d5d15fc9d41c8e9f981f6c19392e84c9b6052ff3745",
+  "cuda_source_sha256": "ed4c3208039db0802e8c6ee44ad27987800293e4eb3832aee29786077bde94bb",
+  "r037_source_sha256": "d865778d131203d7c34db5438cac158cf6a6f0f302871515cd5321074bc9a271",
+  "r030_script_sha256": "a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4",
+  "reference_sha256": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+  "packed_reference_equal_r030": true,
+  "max_abs_roundtrip_error": 7.64140859246254e-05,
+  "hypotheses": {
+    "H11_fused_equal_plain_bitwise": true,
+    "H12_fused_over_plain_time_ratio": 0.8
+  },
+  "correctness": [
+    {
+      "m_total": 131072,
+      "tokens": 128,
+      "exact_fused_plain": false,
+      "fused_vs_plain": {
+        "max_abs_diff": NaN,
+        "max_diff_over_max_ref": NaN,
+        "finite": false
+      },
+      "fused_vs_torch_bf16": {
+        "max_abs_diff": NaN,
+        "max_diff_over_max_ref": NaN,
+        "finite": false
+      },
+      "fused_vs_fp32": {
+        "max_abs_diff": NaN,
+        "max_diff_over_max_ref": NaN,
+        "finite": false
+      },
+      "plain_vs_torch_bf16": {
+        "max_abs_diff": NaN,
+        "max_diff_over_max_ref": NaN,
+        "finite": false
+      },
+      "reference_abs_max": 0.1494140625
+    }
+  ],
+  "timing": [],
+  "shared_storage_bytes": 65536,
+  "threads_per_block": 256,
+  "stages": 4,
+  "status": "failed_correctness",
+  "passed": false
+}

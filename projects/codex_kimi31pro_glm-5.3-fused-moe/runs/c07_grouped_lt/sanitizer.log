@@ -1,0 +1,396 @@
+========= COMPUTE-SANITIZER
+RUN_REF 1
+CONTROL 1
+FAST 1
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (1,0,0) in block (0,0,0)
+=========     Access to 0x10 is out of bounds
+=========     and is 1099581554672 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (2,0,0) in block (0,0,0)
+=========     Access to 0x20 is out of bounds
+=========     and is 1099581554656 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (3,0,0) in block (0,0,0)
+=========     Access to 0x30 is out of bounds
+=========     and is 1099581554640 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (4,0,0) in block (0,0,0)
+=========     Access to 0x40 is out of bounds
+=========     and is 1099581554624 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (5,0,0) in block (0,0,0)
+=========     Access to 0x50 is out of bounds
+=========     and is 1099581554608 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (6,0,0) in block (0,0,0)
+=========     Access to 0x60 is out of bounds
+=========     and is 1099581554592 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (7,0,0) in block (0,0,0)
+=========     Access to 0x70 is out of bounds
+=========     and is 1099581554576 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (1,0,0) in block (1,0,0)
+=========     Access to 0x10 is out of bounds
+=========     and is 1099581554672 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (2,0,0) in block (1,0,0)
+=========     Access to 0x20 is out of bounds
+=========     and is 1099581554656 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (3,0,0) in block (1,0,0)
+=========     Access to 0x30 is out of bounds
+=========     and is 1099581554640 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (4,0,0) in block (1,0,0)
+=========     Access to 0x40 is out of bounds
+=========     and is 1099581554624 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_grouped_128x64_64x3_align8>(T1::Params)+0xc4a0
+=========     by thread (5,0,0) in block (1,0,0)
+=========     Access to 0x50 is out of bounds
+=========     and is 1099581554608 bytes before the nearest allocation at 0x100042b0000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame:  [0x5876f3] in libcublas.so.13
+=========         Host Frame:  [0x5e9b47] in libcublas.so.13
+=========         Host Frame:  [0x57c7d5] in libcublas.so.13
+=========         Host Frame:  [0x57c847] in libcublas.so.13
+=========         Host Frame:  [0x1982d9] in libcublas.so.13
+=========         Host Frame:  [0x198ea3] in libcublas.so.13
+=========         Host Frame: cublasGemmGroupedBatchedEx [0xe22b8] in libcublas.so.13
+=========         Host Frame: grouped_forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor) [0x137b1] in glm52_grouped_work.so
+=========         Host Frame: at::Tensor pybind11::detail::argument_loader<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul, 4ul, 5ul, 6ul, 7ul, 8ul>, pybind11::detail::void_type&&) && [clone .isra.0] [0x345d9] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const [0x34a8a] in glm52_grouped_work.so
+=========         Host Frame: pybind11::cpp_function::dispatcher(_object*, _object*, _object*) [0x32013] in glm52_grouped_work.so
+=========         Host Frame:  [0x181e9e] in python3
+=========         Host Frame: _PyObject_MakeTpCall [0x148f74] in python3
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d6f08] in python3
+=========         Host Frame: PyEval_EvalCode [0x1d543a] in python3
+=========         Host Frame:  [0x2085d1] in python3
+=========         Host Frame:  [0x2b4d02] in python3
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4a69] in python3
+=========         Host Frame: _PyRun_AnyFileObject [0x2b489e] in python3
+=========         Host Frame: Py_RunMain [0x2bc904] in python3
+=========         Host Frame: Py_BytesMain [0x2bc3ec] in python3
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x2576c4] in python3
+=========         Host Frame: <module> in test_forward.py:31
+========= 
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/test_forward.py", line 31, in <module>
+    with torch.no_grad():actual=native.grouped_forward(x,ordered.int(),seids,weights.reshape(-1).contiguous(),counts,ref.w1_routed,ref.w2_routed,ref.w1_shared,ref.w2_shared)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: group BF16: 14
+========= Target application returned an error
+========= ERROR SUMMARY: 1319 errors
+========= ERROR SUMMARY: 1307 errors were not printed. Use --print-limit option to adjust the number of printed errors

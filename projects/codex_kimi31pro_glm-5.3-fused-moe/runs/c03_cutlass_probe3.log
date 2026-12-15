@@ -1,0 +1,31 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF c03_cutlass.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_cutlass_c03 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c03_cutlass.cu -o c03_cutlass.cuda.o 
+FAILED: [code=1] c03_cutlass.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF c03_cutlass.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_cutlass_c03 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c03_cutlass.cu -o c03_cutlass.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c03_cutlass.cu: In function ‘at::Tensor grouped(at::Tensor, at::Tensor, bool)’:
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c03_cutlass.cu:34:27: error: operands to ‘?:’ have different types ‘c10::cuda::CUDAStream’ and ‘int’
+   34 |  auto stream=x.is_cuda() ? at::cuda::getCurrentCUDAStream() : 0;
+      |               ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '2']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c03_test.py", line 6, in <module>
+    ext=load('glm52_cutlass_c03',sources=[str(source)],build_directory=str(build),extra_include_paths=[str(root.parent.parent/'third_party/cutlass-4.3.5/include')],extra_cuda_cflags=['-O3','-std=c++17','--expt-relaxed-constexpr'],extra_ldflags=['-lcudart'],verbose=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_cutlass_c03'

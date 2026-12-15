@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-experiment-history",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "title": "只读实验历史提取区分终态、未完成与旧日志无元数据",
+  "summary": "新增experiment_history.py，读取已有log与<log>.launcher.json并输出结构化命令、时区时间、子进程退出码、launcher wall time及源metadata SHA-256。双null标为unfinished_or_cancelled，不标running；finished_at与exit_code单独缺失、无时区时间、以及路径不匹配时明确报错。它不执行child、不操作GPU、不替换原证据，并以x模式可选创建history JSON。",
+  "rationale": "一次CPU地址测试因提前communicate而死锁，停止后保留双null的launcher记录。旧日志可能在无完成记录时持续存在，需要机器可读地避免将未完成等同于存活进程，也避免把launcher耗时用于CUDA性能结论。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/experiment_history.py",
+    "tests/test_experiment_history.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/experiment-history-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/experiment-history-validation.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/experiment-history-cancelled-and-test.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/device-group-test-cancellation.md"
+  ],
+  "validation": "6项history测试与先前5项packing/device group地址测试、4项launcher测试合计15项全部通过。对真实取消记录返回unfinished_or_cancelled和liveness:not_inferred，对最终9项CPU测试记录返回completed、exit_code:0及2.213694秒launcher wall time。未进行GPU性能测量，不替代dashboard逐轮人工核对。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T11:33:13+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-running-experiment-metadata"
+  ]
+}

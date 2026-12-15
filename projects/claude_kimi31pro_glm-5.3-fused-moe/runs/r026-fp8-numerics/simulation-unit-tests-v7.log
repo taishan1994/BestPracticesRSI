@@ -1,0 +1,23 @@
+..{"seed": 42, "case": "nominal", "input_scale": 1.0, "passed": true, "message": "ok (atol=0.08, rtol=0.08)", "tolerance": {"atol": 0.08, "rtol": 0.08}, "max_abs": 0.0, "max_excess": -0.07999999821186066, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+{"seed": 42, "case": "small_hidden", "input_scale": 0.01, "passed": true, "message": "ok (atol=0.0005, rtol=0.05)", "tolerance": {"atol": 0.0005, "rtol": 0.05}, "max_abs": 0.0, "max_excess": -0.0005000000237487257, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+{"seed": 42, "case": "large_hidden", "input_scale": 8.0, "passed": true, "message": "ok (atol=1.5, rtol=0.05)", "tolerance": {"atol": 1.5, "rtol": 0.05}, "max_abs": 0.0, "max_excess": -1.5, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+{"seed": 123, "case": "nominal", "input_scale": 1.0, "passed": true, "message": "ok (atol=0.08, rtol=0.08)", "tolerance": {"atol": 0.08, "rtol": 0.08}, "max_abs": 0.0, "max_excess": -0.07999999821186066, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+{"seed": 123, "case": "small_hidden", "input_scale": 0.01, "passed": true, "message": "ok (atol=0.0005, rtol=0.05)", "tolerance": {"atol": 0.0005, "rtol": 0.05}, "max_abs": 0.0, "max_excess": -0.0005000000237487257, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+{"seed": 123, "case": "large_hidden", "input_scale": 8.0, "passed": true, "message": "ok (atol=1.5, rtol=0.05)", "tolerance": {"atol": 1.5, "rtol": 0.05}, "max_abs": 0.0, "max_excess": -1.5, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+{"seed": 456, "case": "nominal", "input_scale": 1.0, "passed": true, "message": "ok (atol=0.08, rtol=0.08)", "tolerance": {"atol": 0.08, "rtol": 0.08}, "max_abs": 0.0, "max_excess": -0.07999999821186066, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+{"seed": 456, "case": "small_hidden", "input_scale": 0.01, "passed": true, "message": "ok (atol=0.0005, rtol=0.05)", "tolerance": {"atol": 0.0005, "rtol": 0.05}, "max_abs": 0.0, "max_excess": -0.0005000000237487257, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+{"seed": 456, "case": "large_hidden", "input_scale": 8.0, "passed": true, "message": "ok (atol=1.5, rtol=0.05)", "tolerance": {"atol": 1.5, "rtol": 0.05}, "max_abs": 0.0, "max_excess": -1.5, "bad_elements": 0, "finite": true, "weight_quantization": "saved_in_json"}
+E....
+======================================================================
+ERROR: test_main_wires_real_official_cases_through_all_nine_iterations (__main__.Fp8NumericsTest.test_main_wires_real_official_cases_through_all_nine_iterations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_fp8_numerics.py", line 151, in test_main_wires_real_official_cases_through_all_nine_iterations
+    self.assertEqual(compare.call_args_list[1].kwargs["override"]["atol"], 5e-4)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'atol'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.069s
+
+FAILED (errors=1)

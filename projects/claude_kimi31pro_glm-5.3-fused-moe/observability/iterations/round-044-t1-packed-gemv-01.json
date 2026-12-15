@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "round-044-t1-packed-gemv-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 44,
+  "recorded_at": "2026-12-14T09:55:16+00:00",
+  "title": "T=1单warp packed-BF16 GEMV数值全过但配对1.962倍更慢，拒绝晋级",
+  "summary": "保留C010真实BF16权重、activation和全部8条动态routed IDs加shared，单独实现真实T=1 N=1 [K,M] GEMV。每256原始矩阵输出一个block、每block仅一个32-thread warp，每lane做8个FP32累加；W1有BF16 gate/up round-trip、FP32 SiLU*up、BF16 hidden，W2写BF16 down，再按shared优先/八路routed权重顺序FP32 combine。H16a真实18条（3 seeds×3 stress×C010/GEMV）全过且finite。H16b同一packed tensors与seed2026输入、10 warmup、15 samples、128MiB flush、CUDA event、AB/BA五轮，4个有效同频配对下GEMV median 0.8217599987983704ms、C010 0.4188160002231598ms，时间比1.9621026855719645，未达≤0.90及≤0.350ms，故拒绝候选晋级。",
+  "workload": "GLM-5.3 Fused MoE，T=1/H4096/I2048/E256/top_k8/shared1，真实BF16输入和权重，实际8条int64 expert IDs，所有9条W1/W2矩阵乘均执行。正确性为seed42/123/456×nominal/small_hidden/large_hidden，每case记录C010/reference和GEMV/reference；18条全过，有效容差从原metadata/numeric_stress经tolerance_for_dtype展开，不改判据。性能为seed2026同输入与相同C010 packed BF16 tensors，GPU UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，launcher --env在import CUDA前mask一个实体设备；每实现每轮10 warmup+15 samples、每sample前128MiB L2 flush、CUDA events、AB/BA五轮，SM/MEM前后完全相等才令配对有效。round0为2272/12481→2265/12481排除，其余4轮有效，SM/MEM分别2265或2280/12481，未锁频。所有150个逐sample事件时间如落盘，不从旧官方0.415424ms推导A/B。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H16a通过：18/18 correct且finite，九条GEMV bad_elements=0。H16b失败：4/5有效配对下0.821760ms对C010 0.418816ms，比值1.962103，且不满足GEMV≤0.350ms。只关闭这个单warp/lane8标量FP32 [K,M] GEMV具体实现，不晋级C011，不跑官方六shape或写trajectory点。任何后续四warp/N=1设计须另轮预登记并重跑全门禁。九条真实数值和four-valid-round速度证据分开报告，不用数值正确抵消速度失败，也不用旧分数推导新分数。",
+  "limitations": "单shape原型而非完整候选；没有原生54、memcheck、9audit、独立完整官方构建、六shape成绩或DRAM/stall counter。0.551TB/s仅由选中权重逻辑字节/事件时间计算，是算术比值，不是实测DRAM带宽。forward计时含W1/W2/combine三次launch和输出分配，尚未分解单个kernel时间，不能把所有慢因归为DRAM。144个单warp block占用及固定K标量流水是待验证的调度问题，不宣称所有N=1 GEMV都无效。v1/v2/v4/v5 driver/构建错误没有正式数值或timing证据；最终有效结果仅probe-v6。unit-tests-v4/v5分别记录测试helper名称和FP32容差测试错误，v6两项回归通过不替代真实case。修改输入重算和动态ID的小测试含人为重复ID，不是对官方router分布的假设。未做频率锁定，排除前后频率不等的round0。",
+  "stages": [
+    {
+      "name": "cuda_build_small_dynamic_route_regression_and_resource_audit",
+      "status": "completed"
+    },
+    {
+      "name": "h16a_real_t1_nine_combination_numeric_gate",
+      "status": "completed"
+    },
+    {
+      "name": "h16b_five_ab_ba_valid_clock_pairs_speed_gate",
+      "status": "failed"
+    },
+    {
+      "name": "c011_dispatch_full54_audit_memcheck_and_official_shapes",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_gemv_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/probe-v4.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/probe-v5.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/probe-v6.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/unit-tests-v4.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/unit-tests-v5.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/unit-tests-v6.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_t1_packed_gemv_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/evidence-manifest.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/launch-probe-v4.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/probe-v4.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/probe-v5.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/probe-v6.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/resource-usage-v2.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r044-t1-packed-gemv/t1_packed_gemv_probe-v6.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若绕开M=1通用grouped GEMM的tile开销，直接读取实际选中9条expert/shared的[K,M] BF16权重，并保留原始BF16 round-trip和combine，则N=1专用GEMV可能在足够流式带宽下达到≤0.350ms。实际18条数值证明了这条计算语义可行，但每144个block仅一个32-thread warp的标量FP32 GEMV以0.821760ms运行、比配对C010慢1.962103倍；性能假设失败，不进入候选。",
+  "candidate_label": "R044",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-shell-safe-logged-launcher"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-027-c010-device-groups-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r044-t1-packed-gemv/probe-v4.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r044-t1-packed-gemv/probe-v5.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r044-t1-packed-gemv/probe-v6.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r044-t1-packed-gemv/unit-tests-v6.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

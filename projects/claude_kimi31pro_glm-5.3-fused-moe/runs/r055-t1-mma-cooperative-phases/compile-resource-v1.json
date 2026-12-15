@@ -1,0 +1,392 @@
+{
+  "scope": "R055 real SM120 fused compile/resource/SASS/static gate; no forward",
+  "round": 55,
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "device_sm": "SM120",
+  "cuda_arch": "sm_120",
+  "source_audit": "source-audit-v1.json",
+  "sources": {
+    "cuda": "benchmarks/tools/t1_packed_mma_cooperative_phases_probe.cu",
+    "driver": "benchmarks/tools/t1_packed_mma_cooperative_phases_probe.py",
+    "unit": "tests/test_t1_mma_cooperative_phases_probe.py"
+  },
+  "source_sha256": {
+    "cuda_sha256": "44e040e26e2bafb4745c654b21680e9f876b5f4f5e469f4d5f69bf3112ef1e29",
+    "driver_sha256": "ffeb956f73d30e46bca69c7b73c193b5689698073a47b96e086ce818670f59ef",
+    "unit_sha256": "97cee5230c287657f31028dae3a1473862e29688955afe73a8806a29210e59d0"
+  },
+  "parent_r054_cuda_sha256": "fe05a87609626aaafacc4353378e45dddd429a9b780be277dfacf2a8e0b5ff1f",
+  "resources_api": {
+    "num_regs": 44,
+    "theoretical_max_active_blocks_per_sm": 5,
+    "local_bytes": 0,
+    "static_shared_bytes": 32,
+    "max_threads_per_block": 256,
+    "cooperative_device": 1,
+    "multiprocessor_count": 188,
+    "cooperative_grid_blocks": 576,
+    "cooperative_grid_fits": 1
+  },
+  "cuobjdump_resource_usage": {
+    "fused": {
+      "symbol": "_ZN74_GLOBAL__N__d87497a2_41_t1_packed_mma_cooperative_phases_probe_cu_1fb2ee8618cooperative_phasesEPK13__nv_bfloat16PKlS2_S2_S2_S2_S2_PfPS0_S6_S6_",
+      "registers": 44,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    }
+  },
+  "fused_hmma_records": [
+    {
+      "sequence": 0,
+      "address": 1024,
+      "destination": "R8",
+      "a": "R12",
+      "b": "R4",
+      "c": "R8",
+      "instruction": "/*0400*/                   HMMA.16816.F32.BF16 R8, R12, R4, R8 ;                         /* 0x000000040c08723c */"
+    },
+    {
+      "sequence": 1,
+      "address": 1104,
+      "destination": "R8",
+      "a": "R16",
+      "b": "R6",
+      "c": "R8",
+      "instruction": "/*0450*/                   HMMA.16816.F32.BF16 R8, R16, R6, R8 ;                         /* 0x000000061008723c */"
+    },
+    {
+      "sequence": 2,
+      "address": 1216,
+      "destination": "R8",
+      "a": "R20",
+      "b": "R12",
+      "c": "R8",
+      "instruction": "/*04c0*/                   HMMA.16816.F32.BF16 R8, R20, R12, R8 ;                        /* 0x0000000c1408723c */"
+    },
+    {
+      "sequence": 3,
+      "address": 1264,
+      "destination": "R8",
+      "a": "R4",
+      "b": "R14",
+      "c": "R8",
+      "instruction": "/*04f0*/                   HMMA.16816.F32.BF16 R8, R4, R14, R8 ;                         /* 0x0000000e0408723c */"
+    },
+    {
+      "sequence": 4,
+      "address": 4784,
+      "destination": "R16",
+      "a": "R16",
+      "b": "R32",
+      "c": "R20",
+      "instruction": "/*12b0*/                   HMMA.16816.F32.BF16 R16, R16, R32, R20 ;                      /* 0x000000201010723c */"
+    },
+    {
+      "sequence": 5,
+      "address": 4832,
+      "destination": "R12",
+      "a": "R12",
+      "b": "R28",
+      "c": "R16",
+      "instruction": "/*12e0*/                   HMMA.16816.F32.BF16 R12, R12, R28, R16 ;                      /* 0x0000001c0c0c723c */"
+    },
+    {
+      "sequence": 6,
+      "address": 4880,
+      "destination": "R8",
+      "a": "R8",
+      "b": "R26",
+      "c": "R12",
+      "instruction": "/*1310*/                   HMMA.16816.F32.BF16 R8, R8, R26, R12 ;                        /* 0x0000001a0808723c */"
+    },
+    {
+      "sequence": 7,
+      "address": 4928,
+      "destination": "R20",
+      "a": "R4",
+      "b": "R24",
+      "c": "R8",
+      "instruction": "/*1340*/                   HMMA.16816.F32.BF16 R20, R4, R24, R8 ;                        /* 0x000000180414723c */"
+    }
+  ],
+  "phase_chains": {
+    "w1": {
+      "hmma_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "single_loop_carried_fp32_chain": true,
+      "loop_carried_register_pair_base": "R8",
+      "candidate_backedges": [],
+      "closed_loop_backedge_covering_all_four_hmmas": false
+    },
+    "w2": {
+      "hmma_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "single_loop_carried_fp32_chain": true,
+      "loop_carried_register_pair_base": "R20",
+      "candidate_backedges": [
+        {
+          "address": 4976,
+          "target": 4368,
+          "instruction": "/*1370*/              @!P2 BRA 0x1110 ;                                                  /* 0xfffffffc0064a947 */"
+        },
+        {
+          "address": 6848,
+          "target": 2320,
+          "instruction": "/*1ac0*/                   BRA 0x910 ;                                                   /* 0xffffffec00907947 */"
+        },
+        {
+          "address": 7040,
+          "target": 3344,
+          "instruction": "/*1b80*/                   BRA 0xd10 ;                                                   /* 0xfffffff000607947 */"
+        },
+        {
+          "address": 7232,
+          "target": 4064,
+          "instruction": "/*1c40*/                   BRA 0xfe0 ;                                                   /* 0xfffffff000e47947 */"
+        }
+      ],
+      "closed_loop_backedge_covering_all_four_hmmas": true
+    }
+  },
+  "w1_128bit_load_instructions": [
+    "/*0350*/                   LDG.E.128.CONSTANT R4, desc[UR8][R36.64] ;                    /* 0x0000000824047981 */",
+    "/*0410*/                   LDG.E.128.CONSTANT R12, desc[UR8][R36.64+0x40000] ;           /* 0x04000008240c7981 */"
+  ],
+  "branch_records": [
+    {
+      "address": 1632,
+      "target": 2256,
+      "instruction": "/*0660*/               @P0 BRA 0x8d0 ;                                                   /* 0x0000000000980947 */"
+    },
+    {
+      "address": 2240,
+      "target": 2144,
+      "instruction": "/*08c0*/               @P0 BRA 0x860 ;                                                   /* 0xfffffffc00e40947 */"
+    },
+    {
+      "address": 2336,
+      "target": 3232,
+      "instruction": "/*0920*/               @P0 BRA 0xca0 ;                                                   /* 0x0000000000dc0947 */"
+    },
+    {
+      "address": 2992,
+      "target": 3056,
+      "instruction": "/*0bb0*/              @!P0 BRA 0xbf0 ;                                                   /* 0x00000000000c8947 */"
+    },
+    {
+      "address": 3200,
+      "target": 2544,
+      "instruction": "/*0c80*/              @!P0 BRA 0x9f0 ;                                                   /* 0xfffffffc00588947 */"
+    },
+    {
+      "address": 3376,
+      "target": 4000,
+      "instruction": "/*0d30*/               @P1 BRA 0xfa0 ;                                                   /* 0x0000000000981947 */"
+    },
+    {
+      "address": 3984,
+      "target": 3888,
+      "instruction": "/*0f90*/               @P1 BRA 0xf30 ;                                                   /* 0xfffffffc00e41947 */"
+    },
+    {
+      "address": 4976,
+      "target": 4368,
+      "instruction": "/*1370*/              @!P2 BRA 0x1110 ;                                                  /* 0xfffffffc0064a947 */"
+    },
+    {
+      "address": 5168,
+      "target": 5792,
+      "instruction": "/*1430*/               @P1 BRA 0x16a0 ;                                                  /* 0x0000000000981947 */"
+    },
+    {
+      "address": 5776,
+      "target": 5680,
+      "instruction": "/*1690*/               @P1 BRA 0x1630 ;                                                  /* 0xfffffffc00e41947 */"
+    },
+    {
+      "address": 6640,
+      "target": 6128,
+      "instruction": "/*19f0*/              @!P0 BRA 0x17f0 ;                                                  /* 0xfffffffc007c8947 */"
+    },
+    {
+      "address": 6848,
+      "target": 2320,
+      "instruction": "/*1ac0*/                   BRA 0x910 ;                                                   /* 0xffffffec00907947 */"
+    },
+    {
+      "address": 7040,
+      "target": 3344,
+      "instruction": "/*1b80*/                   BRA 0xd10 ;                                                   /* 0xfffffff000607947 */"
+    },
+    {
+      "address": 7232,
+      "target": 4064,
+      "instruction": "/*1c40*/                   BRA 0xfe0 ;                                                   /* 0xfffffff000e47947 */"
+    },
+    {
+      "address": 7440,
+      "target": 7824,
+      "instruction": "/*1d10*/              @!P0 BRA 0x1e90 ;                                                  /* 0x00000000005c8947 */"
+    },
+    {
+      "address": 7504,
+      "target": 8848,
+      "instruction": "/*1d50*/               @P0 BRA 0x2290 ;                                                  /* 0x00000004004c0947 */"
+    },
+    {
+      "address": 7536,
+      "target": 8816,
+      "instruction": "/*1d70*/              @!P0 BRA 0x2270 ;                                                  /* 0x00000004003c8947 */"
+    },
+    {
+      "address": 7648,
+      "target": 8784,
+      "instruction": "/*1de0*/               @P1 BRA 0x2250 ;                                                  /* 0x0000000400181947 */"
+    },
+    {
+      "address": 7696,
+      "target": 8736,
+      "instruction": "/*1e10*/               @P0 BRA 0x2220 ;                                                  /* 0x0000000400000947 */"
+    },
+    {
+      "address": 8160,
+      "target": 8688,
+      "instruction": "/*1fe0*/              @!P0 BRA 0x21f0 ;                                                  /* 0x0000000000808947 */"
+    },
+    {
+      "address": 8192,
+      "target": 8640,
+      "instruction": "/*2000*/               @P0 BRA 0x21c0 ;                                                  /* 0x00000000006c0947 */"
+    },
+    {
+      "address": 8224,
+      "target": 8704,
+      "instruction": "/*2020*/               @P0 BRA 0x2200 ;                                                  /* 0x0000000000740947 */"
+    },
+    {
+      "address": 8272,
+      "target": 8704,
+      "instruction": "/*2050*/              @!P0 BRA 0x2200 ;                                                  /* 0x0000000000688947 */"
+    },
+    {
+      "address": 8624,
+      "target": 8704,
+      "instruction": "/*21b0*/                   BRA 0x2200 ;                                                  /* 0x0000000000107947 */"
+    },
+    {
+      "address": 8672,
+      "target": 8704,
+      "instruction": "/*21e0*/                   BRA 0x2200 ;                                                  /* 0x0000000000047947 */"
+    },
+    {
+      "address": 8720,
+      "target": 8864,
+      "instruction": "/*2210*/                   BRA 0x22a0 ;                                                  /* 0x0000000000207947 */"
+    },
+    {
+      "address": 8768,
+      "target": 8864,
+      "instruction": "/*2240*/                   BRA 0x22a0 ;                                                  /* 0x0000000000147947 */"
+    },
+    {
+      "address": 8800,
+      "target": 8864,
+      "instruction": "/*2260*/                   BRA 0x22a0 ;                                                  /* 0x00000000000c7947 */"
+    },
+    {
+      "address": 8832,
+      "target": 8864,
+      "instruction": "/*2280*/                   BRA 0x22a0 ;                                                  /* 0x0000000000047947 */"
+    },
+    {
+      "address": 8912,
+      "target": 8912,
+      "instruction": "/*22d0*/                   BRA 0x22d0;                                                   /* 0xfffffffc00fc7947 */"
+    }
+  ],
+  "barrier_and_atomic_instructions": [
+    "/*0630*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                 /* 0x0000000000007b1d */",
+    "/*07d0*/               @P0 MEMBAR.ALL.GPU ;                                              /* 0x0000000000000992 */",
+    "/*0800*/               @P0 ATOM.E.ADD.STRONG.GPU PT, R5, desc[UR8][R4.64+0x4], R7 ;      /* 0x800004070405098a */",
+    "/*0900*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                 /* 0x0000000000007b1d */",
+    "/*0d00*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                 /* 0x0000000000007b1d */",
+    "/*0ea0*/               @P1 MEMBAR.ALL.GPU ;                                              /* 0x0000000000001992 */",
+    "/*0ed0*/               @P1 ATOM.E.ADD.STRONG.GPU PT, R5, desc[UR8][R4.64+0x4], R7 ;      /* 0x800004070405198a */",
+    "/*0fd0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                 /* 0x0000000000007b1d */",
+    "/*1400*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                 /* 0x0000000000007b1d */",
+    "/*15a0*/               @P1 MEMBAR.ALL.GPU ;                                              /* 0x0000000000001992 */",
+    "/*15d0*/               @P1 ATOM.E.ADD.STRONG.GPU PT, R3, desc[UR8][R2.64+0x4], R5 ;      /* 0x800004050203198a */",
+    "/*16b0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                 /* 0x0000000000007b1d */",
+    "/*17c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                 /* 0x0000000000007b1d */",
+    "/*1a80*/                   BAR.SYNC.DEFER_BLOCKING R6, R6 ;                              /* 0x000000060000731d */",
+    "/*1b40*/                   BAR.SYNC.DEFER_BLOCKING R6, R6 ;                              /* 0x000000060000731d */",
+    "/*1c00*/                   BAR.SYNC.DEFER_BLOCKING R6, R6 ;                              /* 0x000000060000731d */"
+  ],
+  "independent_w1_k_accumulator_groups_per_virtual_tile": 1,
+  "physical_cooperative_grid": [
+    576,
+    1,
+    1
+  ],
+  "virtual_w1_grid": [
+    576,
+    2,
+    1
+  ],
+  "gates": {
+    "single_real_fused_cooperative_kernel": true,
+    "actual_sm120_elf": true,
+    "device_cooperative_launch": true,
+    "cooperative_grid_576_fits_api_capacity": true,
+    "fused_registers_at_most_preregistered_56": true,
+    "theoretical_at_least_four_cta_per_sm": true,
+    "no_stack_or_local_spill": true,
+    "small_route_weight_shared_storage_only": false,
+    "exactly_eight_real_bf16_hmma_in_two_phase_chains": false,
+    "w1_exactly_two_real_128bit_b_loads": true,
+    "partial_hidden_down_output_stores_present": true,
+    "compiled_grid_barrier_or_atomic_synchronization_present": true
+  },
+  "passed": false,
+  "resource_limit_is_theoretical_not_measured_occupancy": true,
+  "no_hardware_counter_measured": true,
+  "build": {
+    "object": "build-unit-v1/t1_packed_mma_cooperative_phases_probe.cuda.o",
+    "shared_object": "build-unit-v1/t1_bf16_mma_cooperative_phases_v1.so",
+    "object_bytes": 731576,
+    "object_sha256": "1f8dc84cd1976a179819d318417e8435068af538f3b98cdb871145b21b4a794d",
+    "shared_object_bytes": 456504,
+    "shared_object_sha256": "0e5c8cef61509a3973992f09981d558864f09c4e7696cc0a2b3a315f31862a80",
+    "sass-unit-v1.txt": {
+      "bytes": 143177,
+      "sha256": "b32a70cc0636c67087882ec0dea1c654380f8f9d3fecfa805da3f0b298600c2f"
+    },
+    "resource-usage-unit-v1.txt": {
+      "bytes": 698,
+      "sha256": "00ea63c5bd62ebedca600ff9e40f9338034dd837153e6c9b697391178b416805"
+    },
+    "elf-unit-v1.txt": {
+      "bytes": 67,
+      "sha256": "ea8acc64bceb3d1b7e7ce00deac8a4f26841836b09794458e0982ba54cee320d"
+    },
+    "phase-sass-v1.txt": {
+      "bytes": 10832,
+      "sha256": "674612cb2b6ea616cf761c9d9db80845bc08c3c382cf7989e715b69b923740e0"
+    }
+  },
+  "forward_calls": 0,
+  "unit_executed": false,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "round-038-fused-dequant-gemm-probe-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 38,
+  "recorded_at": "2026-12-13T18:42:00+00:00",
+  "title": "单expert fused rb3 dequant+BF16 MMA原型：H5逐位通过、H6 4×慢，路线停止",
+  "summary": "在 CUTLASS MmaPipelined（128×128×32，warp 64×64×32，2 stages）的 global→register→shared 路径插入自定义 PackedRb3Iterator，把真实 w1_routed[0] 的 INT8 high+3-bit bit-plane 残差现场反量化并喂 BF16 tensor core；同 tile 纯 BF16 PredicatedTileIterator 为对照。H5 通过且逐位：M∈{128,200,256,512,4096} 上 fused 与 plain 全部 torch.equal（max_abs_diff=0），packed 参考与 R030 逐位一致。H6 失败：有效轮4/5，fused/plain 时间比3.35–3.99×（门限≤1.25×），M=256 fused仅17.81 TF/s（门限300），fused/plain吞吐比约0.26；M=4096 fused 98.6 TF/s vs plain 330.2。原因是在register填充路径上逐元素反量化约需7–10倍于BF16 load的指令，且每个M-tile的CTA重复解码同一B列，M/128倍放大；1.284 B/weight的字节收益无法抵消。按预先登记门禁停止该fused路线，不进入W2/grouped/SiLU，不建C011，不产生候选或官方分数。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；单可见设备；K=N=4096，M∈{128,200,256,512,4096}；真实reference w1_routed[0]，R030 quantize residual_bits=3；5 warmup+15 samples、128 MiB L2 flush、CUDA events、median、AB/BA五轮；每轮前后 (SM clock, mem clock) 完全一致才计入，第3轮2392→2422不一致保留原始数据但排除。构建 TORCH_CUDA_ARCH_LIST=12.0、-O3 -lineinfo --fmad=false -std=c++17、CUTLASS 4.3.5。冻结 R030 a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4、R037 driver d865778d131203d7c34db5438cac158cf6a6f0f302871515cd5321074bc9a271、reference 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": "round-037-rb3-native-dequant-probe-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H5通过（bit-plane顺序、符号扩展、per-128 scale、mask/坐标与SmemIteratorB fragment约定全部正确，fused与plain逐位一致），但H6未通过：时间比3.99×、M=256 17.81 TF/s，远低于预登记的1.25×与300 TF/s。停止1.284047 B/weight fused dequant路线，不再进入W2/grouped/SiLU，不建C011，不产生候选、官方分数或trajectory点。",
+  "limitations": "仅单expert W1、单一tile配置、2-stage MmaPipelined原型；不含路由、W2、SiLU、grouped调度、native memcheck、完整54实跑、9项audit、独立构建、频率匹配诊断或官方六档。结论限于register填充路径上的fused反量化；不排除把B先反量化到全局再走纯BF16 GEMM等其他架构，但那不是本run验证的对象。官方最佳仍为C010 0.0967，严格大于0.1440与0.1500均未达到。",
+  "stages": [
+    {
+      "name": "fused_dequant_gemm_prototype",
+      "status": "completed"
+    },
+    {
+      "name": "w2_grouped_silu_candidate",
+      "status": "skipped"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/gemm-probe-v6.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/gemm-probe-v6.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/gemm-probe-v6.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若3-bit反量化能在global→register→shared路径内被BF16 tensor core吞吐隐藏，则同tile下fused相对纯BF16的耗时比应不超过1.25×，且在每expert平均M≈256时达到300 TF/s。实测4×慢与17.81 TF/s反驳该假设：逐元素拼码/符号扩展/INT→FP32/两次乘加/BF16舍入的固定指令开销以及M-tile重复解码远大于1.284 B/weight的字节收益。"
+}

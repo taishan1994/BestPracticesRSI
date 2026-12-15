@@ -1,0 +1,87 @@
+{
+  "created_at": "2026-12-14T16:28:12.578960+00:00",
+  "round": 59,
+  "id": "t1_mma_parallel_epilogue",
+  "hypothesis": "Parallelize the independent finish/combine output elements over 72/16 CTAs while keeping both GEMMs and all arithmetic order unchanged.",
+  "canonical": {
+    "cuda": "benchmarks/tools/t1_packed_mma_parallel_epilogue_probe.cu",
+    "driver": "benchmarks/tools/t1_packed_mma_parallel_epilogue_probe.py",
+    "unit": "tests/test_t1_mma_parallel_epilogue_probe.py"
+  },
+  "frozen": {
+    "cuda": "cuda-source-v1.cu",
+    "driver": "driver-source-v1.py",
+    "unit": "unit-source-v2.py"
+  },
+  "source_sha256": {
+    "cuda_sha256": "d2f8b5d76067a187705f524bd3bd6ca8befa83046298b2a449fe0f4ae49b62f1",
+    "driver_sha256": "60938e3217325d71051705a283553e97780be1acd48746c4d203f323e7df2146",
+    "unit_sha256": "2b49cac0304e3b7c2f3501a353d899dcae8257f53286f65808af1eec4b371431"
+  },
+  "parent_r058_cuda_sha256": "2d97bd1a117e416b3d961a4e1552249f51709b2b0c86d681c80ce0a864a1961e",
+  "parent_r058_driver_sha256": "caf72b27e4ccd47e9ac97d16c1fcaf579e924e95c60d9422e2e5b9126b26fe80",
+  "parent_r058_unit_sha256": "8a06822cfd958238ff484446e96de32b4d66bbd058280d0fde1d12d42e339a67",
+  "parent_r058_manifest_sha256": "55c6b13cad97709e7ab27d3c9a6ea81dce37a483d7a5b4656df185d4775f9386",
+  "mma_and_packing_forward_regions_unchanged": true,
+  "official_correctness_and_timing_regions_unchanged": true,
+  "real_grid_sync_count": 3,
+  "temporary_grid_handle_per_sync": true,
+  "cooperative_physical_grid": [
+    1128,
+    1,
+    1
+  ],
+  "threads": 256,
+  "w1_virtual_grid": [
+    576,
+    2,
+    1
+  ],
+  "w2_virtual_grid": [
+    576,
+    2,
+    1
+  ],
+  "workspace_bytes": 626688,
+  "one_cuda_launch_cooperative_kernel": true,
+  "finish_mapping": {
+    "ctas": 72,
+    "threads": 256,
+    "unique_elements": 18432,
+    "routes": 9,
+    "columns_per_route": 2048,
+    "bijection": true
+  },
+  "combine_mapping": {
+    "ctas": 16,
+    "threads": 256,
+    "unique_outputs": 4096,
+    "bijection": true
+  },
+  "finish_combine_rounding_and_fixed_route_order_unchanged": true,
+  "ordinary_launch_or_early_sync_bypass": false,
+  "preregistered_registers_maximum": 40,
+  "preregistered_stack_local": 0,
+  "preregistered_theoretical_minimum_ctas_per_sm": 6,
+  "scope": "Host-only derivation, frozen source and full mapping/protocol audit; zero candidate forward calls",
+  "forward_calls": 0,
+  "unit_executed": false,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "knowledge_uses": [],
+  "other_models_or_website_optimization_traces_used": false,
+  "supersedes": "source-audit-v1.json",
+  "host_only_unit_repair": {
+    "from": "unit-source-v1.py",
+    "to": "unit-source-v2.py",
+    "old_extension_variant": "mma8coopgridtime",
+    "new_extension_variant": "mma8parallelepilogue",
+    "reason": "v1 derived the new unit but retained the old default extension variant argument",
+    "cuda_unchanged": true,
+    "driver_unchanged": true,
+    "reference_tolerance_timing_unchanged": true,
+    "object_or_forward_before_repair": false
+  }
+}

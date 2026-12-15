@@ -1,0 +1,35 @@
+{
+  "round": 55,
+  "hypothesis": "H27: four original GEMM/epilogue phases in one cooperative kernel with three real grid-wide boundaries",
+  "canonical": {
+    "cuda": "benchmarks/tools/t1_packed_mma_cooperative_phases_probe.cu",
+    "driver": "benchmarks/tools/t1_packed_mma_cooperative_phases_probe.py",
+    "unit": "tests/test_t1_mma_cooperative_phases_probe.py"
+  },
+  "frozen": {
+    "cuda": "cuda-source-v1.cu",
+    "driver": "driver-source-v1.py",
+    "unit": "unit-source-v1.py"
+  },
+  "source_sha256": {
+    "cuda_sha256": "44e040e26e2bafb4745c654b21680e9f876b5f4f5e469f4d5f69bf3112ef1e29",
+    "driver_sha256": "ffeb956f73d30e46bca69c7b73c193b5689698073a47b96e086ce818670f59ef",
+    "unit_sha256": "97cee5230c287657f31028dae3a1473862e29688955afe73a8806a29210e59d0"
+  },
+  "parent_r054_cuda_sha256": "fe05a87609626aaafacc4353378e45dddd429a9b780be277dfacf2a8e0b5ff1f",
+  "parent_r054_manifest_sha256": "443eda2aa37c8d6d7c18edfeab97bff3d33307098349ae7ea368c4de1ea965be",
+  "mma_bodies_code_identical_after_virtual_grid_parameterization": true,
+  "finish_and_combine_math_identical_after_constant_block_size": true,
+  "weight_pack_host_validation_and_workspace_unchanged": true,
+  "timed_function_ast_identical_to_r054": true,
+  "only_one_cooperative_launch": true,
+  "grid_sync_count": 3,
+  "no_counter_or_hidden_workspace_initialization": true,
+  "uuid_and_arch_set_by_run_logged_before_cuda_import": true,
+  "scope": "host-only source audit; no CUDA execution",
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "knowledge_uses": []
+}

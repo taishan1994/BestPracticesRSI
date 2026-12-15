@@ -1,0 +1,15 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF gemm_diagnose.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_gemm_diagnose_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/gemm_diagnose.cu -o gemm_diagnose.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/gemm_diagnose.cu(7): warning #177-D: function "cuda_ok" was declared but never referenced
+  static void cuda_ok(cudaError_t e,const char*where) { 
+              ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[2/2] c++ gemm_diagnose.cuda.o -shared -lcublas -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_gemm_diagnose_v1.so
+REF 51.05421447753906
+DIRECT_CNN torch.Size([16, 4096]) nan nan
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/test_diagnose.py", line 13, in <module>
+    print('TRANSPOSE',b.float().abs().mean().item(),(b-ref).float().abs().max().item(),flush=True)
+                                                     ~^~~~
+RuntimeError: The size of tensor a (4096) must match the size of tensor b (2048) at non-singleton dimension 1

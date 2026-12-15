@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-eval-startup-recovery",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "补齐硬件 registry 并用源哈希门禁恢复昂贵检查点",
+  "summary": "由实际官方 benchmark 的 import 失败补齐 src.hardware.get 入口；新增 --resume-gates，只有当前候选/官方源码 SHA-256 与已通过的原 pipeline 完全一致，且所需 audit 真实通过时，才跳过重复 check/audit。续跑使用新目录和原始 benchmark.py，不修改工作量、计时或计分。",
+  "rationale": "C001 visit full 54 correctness 组合耗时 1086.46 秒，接着独立 audit 通过，却因缺失硬件导入入口在 1.95 秒内失败。重新执行整套正确性既昂贵又不必要；基础设施恢复本身也必须避免把旧成功凭据用于后来修改过的源文件。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/src/hardware/__init__.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/run_eval_pipeline.py",
+    "tests/test_moe_eval_pipeline.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/official-pipeline/benchmark.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/official-pipeline/result.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/benchmark-resume/frozen-sources.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/framework-tests-resume.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/framework-tests-workdir-error.log"
+  ],
+  "validation": "从仓库根目录运行 29 项 unittest 通过；新增硬件入口测试与既有官方 import 形式一致。续跑恢复原 benchmark.py 并进入模型初始化，源哈希与已通过检查点相符。错误工作目录导致的测试 import 失败及原始 benchmark import 失败日志均保留；不把这些基础设施测试写成模型性能或完整正确性证据。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T05:24:29+00:00"
+}

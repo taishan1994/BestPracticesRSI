@@ -1,0 +1,33 @@
+{
+  "round": 49,
+  "hypothesis": "H21b W1-only compile resource target",
+  "parent": "r048-t1-mma-w1-cross-cta-k-split",
+  "parent_audit": "source-audit-v5.json",
+  "parent_audit_sha256": "6696e3f22c4e91712536e8cf22090007c7c9f474558f83258f7fb28046466244",
+  "parent_cuda_sha256": "823d117555f7d0b041426ffdfa957f8bb029538f66d86a3564322061eef2a67e",
+  "cuda_sha256": "a3a9208ea8a3983d032400c99e1574eabdb41218a61b5b350ff20e13e50d8362",
+  "driver_sha256": "191ecd2a6761eec7ebb91c6b05d7d115233444986bb0d83b27b9e0b63b5b3f7d",
+  "unit_sha256": "200b4a53980cfa1c38d816e65fffdf56a409f190530e76c2710b1abcbd216f6c",
+  "canonical": {
+    "cuda": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_register_cap_probe.cu",
+    "driver": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_register_cap_probe.py",
+    "unit": "tests/test_t1_mma_w1_register_cap_probe.py"
+  },
+  "cuda_frozen": "cuda-source-v1.cu",
+  "driver_frozen": "driver-source-v1.py",
+  "unit_frozen": "unit-source-v1.py",
+  "unchanged_computational_source_without_launch_bound_hash_matches_parent": true,
+  "parent_pre_binding_prefix_sha256": "effea6976c08aad5be0816d82ba98e215df67318e249241d0b8dd7b38677a24a",
+  "launch_bounds": "THREADS=256, First ? 6 : 1",
+  "host_resource_binding_only_addition": true,
+  "w1_register_upper_budget_from_measured_capacity": 42,
+  "w1_required_theoretical_blocks_per_sm": 6,
+  "required_stack_and_local_bytes": 0,
+  "k_routes_gemm_shared_expert_reduced": false,
+  "workspace_bytes": 405504,
+  "reference_or_tolerance_changed": false,
+  "timing_protocol_changed": false,
+  "unit_or_formal_probe_executed": false,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

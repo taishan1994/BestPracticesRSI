@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "round-066-n192-direct-workspace-stage-bits-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 66,
+  "recorded_at": "2026-12-14T18:25:53.967426+00:00",
+  "title": "N192真实工作区完整落盘：gather正确但首段GEMM后已出现非有限值",
+  "summary": "直接加载哈希核验的冻结N192 SO，显式传入poison workspace并同步后先保存真实stage bits，彻底排除R062/R064独立workspace未绑定的观察混淆。T=1真实九行XG逐位正确，W1有58 NaN/60 Inf，W2和output全NaN，官方nominal checker失败；CPU FP64比较另见247个>|1e30|的有限W1值，但不把C010当作bit-exact一级oracle。",
+  "workload": "固定GPU UUID/SM120；GPU权重seed2026，T=1/seed42真实输入；八不同routed experts和shared，完整BF16 K/top-k/FP32 accum。一次hash核验的直接SO forward，保存caller-owned workspace XG/W1/W2、output/reference及metadata。后续两轮CPU-only分析零CUDA forward。禁止timing。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H39证实在真正绑定工作区下gather/route正确，异常已在W1阶段出现，W2与输出受其污染；不能推断具体tile、predicate、fragment或compiler根因。N192仍拒绝，不因launcher exit0或stage命中而提分；任何修复须新源码/对象并重新数值准入，禁止复活旧H34计时。",
+  "limitations": "只有一个新GPU权重的T=1观察，不能代表R061原CPU RNG样本，未执行native54、全numeric stress、Python cache wrapper、九审计、修复 candidate memcheck或timing。具体N192 W1大范围稀疏异常机理未证明；无invalid-access或硬件counter结论。CPU比较v1部分FP32均值溢出，由独立v2 FP64纠正，原始v1保留。没有official score、C011、其他模型trace、commit/push。",
+  "stages": [
+    {
+      "name": "frozen_object_and_source_identity",
+      "status": "completed"
+    },
+    {
+      "name": "one_true_direct_forward_with_bound_workspace",
+      "status": "completed"
+    },
+    {
+      "name": "stage_bits_saved_before_optional_host_processing",
+      "status": "completed"
+    },
+    {
+      "name": "routing_gather_and_nonfinite_observation",
+      "status": "completed"
+    },
+    {
+      "name": "unchanged_nominal_checker",
+      "status": "failed"
+    },
+    {
+      "name": "cpu_only_stage_comparison_fp64_refinement",
+      "status": "completed"
+    },
+    {
+      "name": "candidate_admission_timing_and_official_score",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/cpu-refinement-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/direct-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/analyze_stages_cpu_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/diagnostic-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/direct_so_stage_capture_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/refine_stage_comparison_cpu_v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/route-metadata-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/stage-comparison-cpu-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r066-n192-direct-so-stage-capture/stage-comparison-cpu-v2.json"
+  ],
+  "hypothesis": "H39实际结果：caller-owned N192工作区首段hidden已含NaN/Inf及少量极端有限值，而非此前错误观察的九行全poison gather。根因仍开放，未用CUTLASS静态阅读替代动态证明。",
+  "actual_n192_forward_count": 1,
+  "cpu_analysis_forward_count": 0,
+  "stage_workspace_passed_to_forward": true,
+  "saved_stage_files": 5,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "7e26af0c1de3e262567b272e352e9ef0d66e9a0fb6f76a422762ff31c66f604d",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "candidate_label": "R066",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-063-c010-memcheck-stage-control-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r066-n192-direct-so-stage-capture/direct-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r066-n192-direct-so-stage-capture/gathered_x-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r066-n192-direct-so-stage-capture/w1_hidden-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r066-n192-direct-so-stage-capture/w2_down-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r066-n192-direct-so-stage-capture/output-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r066-n192-direct-so-stage-capture/reference-output-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/build-n192-sm120-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/build-n192-sm120-v1/glm52_moe_n192_prototype.so"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

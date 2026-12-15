@@ -1,0 +1,7 @@
+BEFORE_REAL_FORWARD: one new-weight diagnostic, not R061 exact CPU-RNG reproduction
+AFTER_REAL_FORWARD: uninstrumented CUDA completion; no timing recorded
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r064-n192-native-staging/native_stage_driver_v1.py", line 135, in <module>
+    'xg_row_matches': (xg.view(torch.uint16) == inputs[0].view(torch.uint16)).all(dim=1).cpu().tolist(),
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (36864) must match the size of tensor b (4096) at non-singleton dimension 1

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "round-064-n192-native-unbound-workspace-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 64,
+  "recorded_at": "2026-12-14T18:11:54.453025+00:00",
+  "title": "N192无插桩输出仍失败，并发现此前staging workspace未真正传入",
+  "summary": "冻结N192无插桩单次前向完成同步后即遇到主机reshape序列化错误；未重复前向，CPU读取已保存输出后官方checker为solution contains NaN（2752/4096）。进一步发现R062/R064的独立poison workspace未传给Model内部实际前向，其全FF三阶段不能诊断真实kernel；这些字节与R062相同。下一轮必须直接传入真实workspace，禁止计时。",
+  "workload": "同一冻结N192 SO，指定GPU UUID，T=1/seed42八真实路由和shared、BF16/FP32 accum，GPU权重seed2026；一次无插桩forward和完整reference，零计时。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "stages": [
+    {
+      "name": "preregistered_native_control",
+      "status": "completed"
+    },
+    {
+      "name": "one_real_uninstrumented_forward_and_sync",
+      "status": "completed"
+    },
+    {
+      "name": "original_driver_post_forward_serialization",
+      "status": "cancelled"
+    },
+    {
+      "name": "cpu_recovery_and_workspace_ownership_correction",
+      "status": "completed"
+    },
+    {
+      "name": "unchanged_nominal_checker_on_saved_outputs",
+      "status": "completed"
+    },
+    {
+      "name": "n192_candidate_admission_timing_and_official_score",
+      "status": "skipped"
+    }
+  ],
+  "decision": "H37不能将全poison归因为instrumentation或某个N192 kernel：那些stage buffer未传入真实forward。当前输出无插桩仍NaN，R061原始失败未复现/未排除，N192保持淘汰。只开一个直接workspace binding的独立诊断，不运行旧H34。",
+  "limitations": "只有新GPU权重T=1一次真实输出，不是R061原权重或native54/官评。原驱动exit1为forward后序列化错误；CPU恢复零CUDA、拾取保存bits，不是更干净重跑。没有实际N192中间stage、memory-safety、timing、制造C011、promotion证据；不使用其他模型trace。",
+  "hypothesis": "H37真实结果：N192无插桩输出NaN；但所有以未绑定poison workspace为依据的GEMM/gather解释均撤销，只对实际caller-owned workspace进行下一次有界检查。",
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/cpu-recovery-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/interruption-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/native-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/diagnostic-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/diagnostic-result-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/native_stage_driver_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r064-n192-native-staging/recover_result_cpu_only_v1.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "actual_n192_forward_count": 1,
+  "additional_recovery_forward_count": 0,
+  "stage_workspace_passed_to_forward": false,
+  "post_forward_host_fault": true,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "8332d10981785f61d8734b9daa3f072988e69f3a59f256e71d82e0dcdaec6194",
+  "candidate_label": "R064",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-062-n192-memcheck-warning-poisoned-stages-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r064-n192-native-staging/native-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r064-n192-native-staging/gathered_x-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r064-n192-native-staging/w1_hidden-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r064-n192-native-staging/w2_down-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r064-n192-native-staging/output-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r064-n192-native-staging/reference-output-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/build-n192-sm120-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/build-n192-sm120-v1/glm52_moe_n192_prototype.so"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

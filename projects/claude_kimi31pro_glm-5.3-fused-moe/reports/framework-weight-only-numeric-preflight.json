@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-weight-only-numeric-preflight",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "仅权重量化的数值预检：激活保持BF16、独立父脚本冻结与失败即停",
+  "summary": "新增独立driver，加载冻结的FP8与双operand INT8 helper，只把W1/W2的routed/shared权重编码为signed torch.int8及每128 K元素FP32 scale，再反量化到torch.bfloat16；激活不量化，模拟BF16可精确表示operand的FP32累加。routed/shared分别量化与诊断，记录FP32 round-trip和BF16反量化误差。main拒绝部分/错序seed、要求三个真实stress case和九条记录，并复用官方tolerance/check连接。CPU fixture显式断言模拟期间不调用激活量化，并检查真实case/tolerance九次连线。",
+  "rationale": "R028证明双operand INT8在真实九case中失败后，需要判断误差是否来自激活量化。实验系统必须能表达“只量化权重、激活保持BF16”这一不同语义，并证明激活路径确实未量化，而不是把双operand结果或有限输出误当成通过。该工具把父脚本SHA冻结、真实入口、原容差和失败即停放在同一路径上，避免为追求权重字节收益而静默改变数值语义。工具可执行不等于方案通过。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_weight_only_numerics.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/tests/test_int8_weight_only_numerics.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r029-int8-weight-only-numerics/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r029-int8-weight-only-numerics/cpu-tests-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r029-int8-weight-only-numerics/cpu-tests-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r029-int8-weight-only-numerics/cpu-tests-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r029-int8-weight-only-numerics/simulation-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r029-int8-weight-only-numerics/simulation-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r029-int8-weight-only-numerics/simulation-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r029-int8-weight-only-numerics/diagnosis-after.md"
+  ],
+  "validation": "cpu-tests-v1的3个ERROR是反量化shape校验工具错误，原始日志保留；修复后cpu-tests-v2为Ran 4 tests in 0.081s及OK，launcher exit_code=0。测试覆盖INT8/FP32类型、BF16反量化数学与输入不变性、模拟期间不调用激活量化、真实main三seed×三case与原容差九次连线、部分/错序seed拒绝；模型输出为mock，不是官方模型验证。随后物理GPU6真实执行T=17九case：status=completed、passed=false、exit_code=1，六个通过、三个large_hidden失败，证明门禁拒绝该方案而非工具未运行。九case模拟不是完整54组合、9项audit、native反量化kernel、memcheck或官方性能；不宣称权重字节降低转化为速度。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T16:27:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-int8-numeric-preflight",
+    "glm-kernel-fp8-entry-memory-and-real-cases"
+  ]
+}

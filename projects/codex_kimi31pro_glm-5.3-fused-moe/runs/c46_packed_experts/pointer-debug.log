@@ -1,0 +1,61 @@
+gpu warp=6 kk=0 offset=1536 ld=16
+gpu warp=4 kk=0 offset=1024 ld=16
+gpu warp=5 kk=0 offset=1280 ld=16
+gpu warp=7 kk=0 offset=1792 ld=16
+gpu warp=0 kk=0 offset=0 ld=16
+gpu warp=2 kk=0 offset=512 ld=16
+gpu warp=1 kk=0 offset=256 ld=16
+gpu warp=3 kk=0 offset=768 ld=16
+gpu warp=6 kk=16 offset=1792 ld=16
+gpu warp=7 kk=16 offset=2048 ld=16
+gpu warp=4 kk=16 offset=1280 ld=16
+gpu warp=5 kk=16 offset=1536 ld=16
+gpu warp=1 kk=16 offset=512 ld=16
+gpu warp=0 kk=16 offset=256 ld=16
+gpu warp=2 kk=16 offset=768 ld=16
+gpu warp=3 kk=16 offset=1024 ld=16
+gpu warp=6 kk=32 offset=2048 ld=16
+gpu warp=7 kk=32 offset=2304 ld=16
+gpu warp=4 kk=32 offset=1536 ld=16
+gpu warp=5 kk=32 offset=1792 ld=16
+gpu warp=1 kk=32 offset=768 ld=16
+gpu warp=0 kk=32 offset=512 ld=16
+gpu warp=2 kk=32 offset=1024 ld=16
+gpu warp=3 kk=32 offset=1280 ld=16
+gpu warp=6 kk=48 offset=2304 ld=16
+gpu warp=7 kk=48 offset=2560 ld=16
+gpu warp=4 kk=48 offset=1792 ld=16
+gpu warp=5 kk=48 offset=2048 ld=16
+gpu warp=1 kk=48 offset=1024 ld=16
+gpu warp=0 kk=48 offset=768 ld=16
+gpu warp=2 kk=48 offset=1280 ld=16
+gpu warp=3 kk=48 offset=1536 ld=16
+ONES_ONLY raw_BF16_K64 sums G=1 rows=16 N=128 K=64
+mismatches=464 max_abs_error=22.5
+path_mismatches= 464 path_max_abs_delta= 22.5
+natural_value_mismatches= 0
+feature 0 expected_bf16_sum 0.0 natural_read 0.0 packed_read 0.0 natural_exact True packed_exact True direct_row0 True
+feature 1 expected_bf16_sum 0.20562744140625 natural_read 0.20562744140625 packed_read 0.20562744140625 natural_exact True packed_exact True direct_row0 True
+feature 6 expected_bf16_sum 30.0 natural_read 30.0 packed_read 30.0 natural_exact True packed_exact True direct_row0 True
+feature 7 expected_bf16_sum 30.0 natural_read 30.0 packed_read 30.0 natural_exact True packed_exact True direct_row0 True
+feature 8 expected_bf16_sum 30.0 natural_read 30.0 packed_read 30.0 natural_exact True packed_exact True direct_row0 True
+feature 9 expected_bf16_sum 30.0 natural_read 30.0 packed_read 30.0 natural_exact True packed_exact True direct_row0 True
+feature 10 expected_bf16_sum 0.0 natural_read 0.0 packed_read 0.0 natural_exact True packed_exact True direct_row0 True
+feature 126 expected_bf16_sum 15.87493896484375 natural_read 15.87493896484375 packed_read 0.0 natural_exact True packed_exact False direct_row0 True
+feature 127 expected_bf16_sum 15.87493896484375 natural_read 15.87493896484375 packed_read 0.0 natural_exact True packed_exact False direct_row0 True
+MISMATCH [0, 0, 17] expected_bf16_sum 0.0 packed_read 1.81158447265625
+MISMATCH [0, 0, 18] expected_bf16_sum 0.0 packed_read -0.2947998046875
+MISMATCH [0, 0, 19] expected_bf16_sum 0.0 packed_read 0.42645263671875
+MISMATCH [0, 0, 20] expected_bf16_sum 0.0 packed_read 1.63458251953125
+MISMATCH [0, 0, 21] expected_bf16_sum 0.0 packed_read 1.295166015625
+MISMATCH [0, 0, 22] expected_bf16_sum 0.0 packed_read 22.5
+MISMATCH [0, 0, 23] expected_bf16_sum 0.0 packed_read 22.5
+MISMATCH [0, 0, 24] expected_bf16_sum 0.0 packed_read 22.5
+MISMATCH [0, 0, 25] expected_bf16_sum 0.0 packed_read 22.5
+MISMATCH [0, 0, 33] expected_bf16_sum 0.0 packed_read 1.94439697265625
+MISMATCH [0, 0, 34] expected_bf16_sum 0.0 packed_read 0.1474609375
+MISMATCH [0, 0, 35] expected_bf16_sum 0.0 packed_read 0.02923583984375
+MISMATCH [0, 0, 36] expected_bf16_sum 0.0 packed_read 1.53216552734375
+MISMATCH [0, 0, 37] expected_bf16_sum 0.0 packed_read 1.7059326171875
+MISMATCH [0, 0, 38] expected_bf16_sum 0.0 packed_read 15.0
+MISMATCH [0, 0, 39] expected_bf16_sum 0.0 packed_read 15.0

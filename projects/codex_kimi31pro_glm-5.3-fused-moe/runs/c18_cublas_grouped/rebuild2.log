@@ -1,0 +1,10 @@
+ninja: Entering directory `runs/c18_cublas_grouped/build'
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF variant.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c17_host_plan -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c18_cublas_grouped/variant.cu -o variant.cuda.o 
+FAILED: [code=2] variant.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF variant.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c17_host_plan -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c18_cublas_grouped/variant.cu -o variant.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c18_cublas_grouped/variant.cu(204): error: identifier "grouped_gemm_blas" is undefined
+   grouped_gemm_blas(stream,rows.size(),2*I,H,rows,a,b,c);
+   ^
+
+1 error detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c18_cublas_grouped/variant.cu".
+ninja: build stopped: subcommand failed.

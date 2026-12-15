@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "round-002-c002-column-major-failed-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 2,
+  "recorded_at": "2026-12-13T05:55:48+00:00",
+  "title": "C002全ColumnMajor版本T=1数值失败，不进入性能验证",
+  "summary": "首个CUTLASS C++ grouped版本以A/B/C全ColumnMajor执行，128×128×32 tile、4 stages、kDeviceOnly。生产-O3扩展构建成功，T=1 seed2026局部真实GPU输出3786/4096超容差，max_abs=5.375；共享reference和严格state_dict的C001通过max_abs=0.015625。因候选先通过数值检查才开启配对计时，本轮没有任何配对性能测量，随后另开RowMajor权重布局修复尝试。",
+  "workload": "物理GPU6，局部GLM-5.3 FusedMoE T=1 nominal、seed2026，E256/top8/shared1/H4096/I2048。reference为原数学实现，在CPU初始化后载入GPU；C001与C002严格加载同一state_dict；模型初始化T=512；相等10 warmup。使用官方check_correctness nominal BF16 atol=0.08/rtol=0.08。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "淘汰当前源哈希对应的ColumnMajor权重版本，不执行full stress、audit或官方六-shape性能。保存构建与真实数值失败证据。下一尝试只将原始row-major权重的A布局改为CUTLASS RowMajor，保持B/C布局和其他数据结构不变；修复版必须另外GPU验证。",
+  "limitations": "仅T=1 nominal局部门禁，不是全部54组合，也不是同一时钟下的A/B。没有性能数字，不能声称CUTLASS整体无收益；只能拒绝当前实现。早期-O0 SASS编译成功不证明数值正确， repaired版本源哈希与旧失败文件不同。局部脚本当时为CPU reference初始化；后续GPU初始化版本需单独记录，不能回填为本轮环境。",
+  "stages": [
+    {
+      "name": "production_extension_build",
+      "status": "completed"
+    },
+    {
+      "name": "baseline_nominal_check",
+      "status": "completed"
+    },
+    {
+      "name": "candidate_nominal_check",
+      "status": "failed"
+    },
+    {
+      "name": "paired_performance",
+      "status": "cancelled"
+    },
+    {
+      "name": "official_suite",
+      "status": "cancelled"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r001-cutlass-grouped/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r001-cutlass-grouped/local-t1/compare.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r001-cutlass-grouped/compile-check/compile-result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r001-cutlass-grouped/local-t1/compare.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "原始权重是row-major [M,K]，而首个版本把A声明为ColumnMajor，数学上使用了错误的权重方向。B采用K×N column-major对应raw [N,K] activations，C采用M×N column-major对应raw [N,M] output。A改RowMajor应使kernel内部的transposed路径匹配W×Xᵀ；这是当前修复假设，不是未经GPU验证的通过结论。",
+  "candidate_label": "R002",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-candidate-source-freezing"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-000-c001-official-baseline-01",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

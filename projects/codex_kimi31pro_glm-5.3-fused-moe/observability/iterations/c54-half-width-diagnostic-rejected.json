@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "id": "c54-half-width-diagnostic-rejected",
+  "round": 54,
+  "recorded_at": "2026-12-14T10:04:00+00:00",
+  "title": "C54 双组半幅 W1 仍失败，保留为非候选",
+  "summary": "基于C54原始全MoE错误，追加隔离两专家、各4行W1，比较完整N4096与两个N2048 gate/up同一路径；同时用单GEMM与原生日志不把偏差直接解释成普通BF16归约顺序。无性能候选和官方文件改动。",
+  "workload": "GPU5 UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b；BF16，K4096，双组各4行，N4096对照及gate/up各N2048。微探针并非正式checker；nsys含输入初始化不视为routing性能。未锁频。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "两专家半幅调用在独立探针中仍可能产生多值或非有限结果，强制子GEMM同步未消除所有错误，正式C54禁止计时及晋级。不把自写指针/生命周期直接归罪cuBLAS，也不宣告硬件BF16不可用；关闭此分支，下一步保持真实routed小行GEMM数据流。",
+  "limitations": "这是C54缺陷诊断，不是原54-case和六档新分。普通single GEMM可含BF16级重排差异，不能把每处草稿误差都叫巨大故障。早期draft脚本及oracle nonfinite不单独证明kernel具体bug。C50正式0.0897不变。",
+  "stages": [
+    {
+      "name": "原始W1与全MoE错误保留",
+      "status": "completed"
+    },
+    {
+      "name": "双组小例及同步交叉检查",
+      "status": "completed"
+    },
+    {
+      "name": "无合法计时并拒绝C54",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c54_split_gate_up_native/compare-before-copy-failure.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c54_split_gate_up_native/diagnosis/README.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c54_split_gate_up_native/normal-moe-row-screen.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c54_split_gate_up_native/w1-two-group.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c54_split_gate_up_native/diagnosis/minimal_w1_probe.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c54_split_gate_up_native/n-width-kernels.csv"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md",
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "把runtime cutlass launch视作code/schedule identity，不从SM80符号推断硬件缺少SM120 BF16，也不忽略自身指针合同。"
+    },
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "隔离实际W1两组微组、同步调试；未运行正确则停止timing、推广和正式score，不用输入准备GPU时间代替六档评测。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "拆半幅N可能改善原模板利用率，但当前自写两次N2048分组结果不可靠；修正前没有性能议題，防止伪正确候选晋级。",
+  "candidate_label": "C54",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-c54-w1-two-group-diagnostic-v1",
+  "original_baseline_id": "c54-half-width-broken-pre-fix",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

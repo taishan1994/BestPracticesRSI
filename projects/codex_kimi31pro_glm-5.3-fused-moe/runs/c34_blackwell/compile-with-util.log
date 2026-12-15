@@ -1,0 +1,43 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF probe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c34_blackwell -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/tools/util/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/probe.cu -o probe.cuda.o 
+FAILED: [code=2] probe.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF probe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c34_blackwell -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/tools/util/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/probe.cu -o probe.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/probe.cu(75): error: class "cutlass::epilogue::collective::CollectiveEpilogue<cutlass::epilogue::Sm100PtrArrayTmaWarpSpecialized<4, 2, 32, true, false>, <unnamed>::Tile, cute::tuple<cute::Layout<cute::_128, cute::C<1>>, cute::Layout<cute::_32, cute::C<1>>>, <unnamed>::ElementAB, cute::tuple<int64_t, cute::C<1>, cute::C<0>> *, <unnamed>::ElementAB, cute::tuple<int64_t, cute::C<1>, cute::C<0>> *, cutlass::epilogue::fusion::FusionCallbacks<cutlass::epilogue::Sm100PtrArrayTmaWarpSpecialized<4, 2, 32, true, false>, cutlass::epilogue::fusion::LinearCombination<<unnamed>::ElementAB, float, <unnamed>::ElementAB, float, cutlass::FloatRoundStyle::round_to_nearest>, <unnamed>::Tile, cute::tuple<cute::Layout<cute::_128, cute::C<1>>, cute::Layout<cute::_32, cute::C<1>>>>, cute::SM100::TMEM::LOAD::SM100_TMEM_LOAD_32dp32b32x, cute::SM90_TMA_LOAD, cute::ComposedLayout<cute::Swizzle<2, 4, 3>, cute::smem_ptr_flag_bits<16>, cute::Layout<cute::tuple<cute::C<8>, cute::C<32>>, cute::tuple<cute::_32, cute::_1>>>, cute::AutoVectorizingCopyWithAssumedAlignment<128>, cute::SM90_TMA_STORE, cute::ComposedLayout<cute::Swizzle<2, 4, 3>, cute::smem_ptr_flag_bits<16>, cute::Layout<cute::tuple<cute::C<8>, cute::C<32>>, cute::tuple<cute::_32, cute::_1>>>, cute::AutoVectorizingCopyWithAssumedAlignment<128>, cute::AutoVectorizingCopyWithAssumedAlignment<128>>" has no member "FusionArguments"
+   typename decltype(Epilogue::FusionArguments) fusion{};
+                               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/probe.cu(75): error: expected an identifier
+   typename decltype(Epilogue::FusionArguments) fusion{};
+            ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/probe.cu(75): error: type name is not allowed
+   typename decltype(Epilogue::FusionArguments) fusion{};
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/probe.cu(76): error: identifier "fusion" is undefined
+   fusion.alpha=1.0f;fusion.beta=0.0f;
+   ^
+
+4 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/probe.cu".
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/build.py", line 6, in <module>
+    load(name='glm52_c34_blackwell',sources=[str(here/'probe.cu')],build_directory=str(here/'build'),verbose=True,
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_c34_blackwell'

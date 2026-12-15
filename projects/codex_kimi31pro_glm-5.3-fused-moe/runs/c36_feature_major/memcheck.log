@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+CHECK 1 16 64 torch.Size([16, 1]) True 4.1917724609375
+CHECK 1 4096 4096 torch.Size([4096, 1]) True inf
+ ** On entry to GEMM_EX  parameter number 12 had an illegal value
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+RuntimeError: feature-major GEMM: 7
+========= Target application returned an error
+========= ERROR SUMMARY: 0 errors

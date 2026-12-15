@@ -1,0 +1,19 @@
+--- /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c004_packed/solution.py	2026-12-13 06:10:50.926280413 +0000
++++ /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c008_fused_silu/solution.py	2026-12-13 10:24:23.646373664 +0000
+@@ -1,4 +1,4 @@
+-"""C004: CUTLASS grouped BF16 MoE with versioned packed weights."""
++"""C008: interleaved gate/up weights with a pair-reducing SiLU epilogue."""
+ from pathlib import Path
+ import os
+ 
+@@ -9,8 +9,8 @@
+ os.environ.setdefault("TORCH_CUDA_ARCH_LIST", "12.0")
+ _REPO = Path(__file__).resolve().parents[5]
+ _ext = load(
+-    name="glm52_moe_c004_packed",
+-    sources=[str(Path(__file__).resolve().with_name("moe_packed.cu"))],
++    name="glm52_moe_c008_fused_silu",
++    sources=[str(Path(__file__).resolve().with_name("moe_fused_silu.cu"))],
+     build_directory=os.environ.get("KERNELBENCH_BUILD_DIR"),
+     extra_cflags=["-O3", f"-I{_REPO / 'third_party/cutlass-4.3.5/include'}"],
+     extra_cuda_cflags=[

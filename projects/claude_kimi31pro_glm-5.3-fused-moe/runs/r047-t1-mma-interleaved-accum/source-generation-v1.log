@@ -1,0 +1,19 @@
+{
+  "status": "source_only_no_gathered_numeric_or_timing_results",
+  "cuda_sha256": "c1ccfa8bbc61d7e4cad1605ced7611d15cccdd47b4980f776072ce6518164575",
+  "driver_sha256": "b5419779584f641c697d7e60046a7acfeb457df2b02b5df011a303ef06292f53",
+  "unit_sha256": "93104fcbc5404fa1ed4e81b75e5de387d09561b56b3aeb29df5c775446e176b7",
+  "parent_driver_sha256_verified_unchanged": true,
+  "parent_cuda_sha256_verified_unchanged": true,
+  "contract": {
+    "bf16_weight_and_activation": true,
+    "fp32_accumulator": true,
+    "w1_even_odd_k16_chains": 2,
+    "w2_source_schedule_unchanged": true,
+    "all_eight_routed_plus_shared": true,
+    "timing_started": false,
+    "official_score_claimed": false
+  },
+  "method": "The exact old K-loop appears in unchanged W2. Only W1 has the interleaved even/odd dual FP32 accumulator block and final FP32 chain addition. New driver and unit preserve the original numerical and timing adapters.",
+  "shell_error_before_this_generator": "A prior Bash python -c generation command failed shell parsing because of an apostrophe. It did not run, create these source files, compile, call CUDA or time an implementation."
+}

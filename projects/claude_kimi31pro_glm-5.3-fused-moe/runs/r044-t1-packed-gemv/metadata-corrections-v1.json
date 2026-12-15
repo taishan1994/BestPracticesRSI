@@ -1,0 +1,14 @@
+{
+  "kind": "non_destructive_metadata_correction",
+  "applies_to": "probe-v6.json",
+  "recorded_before_R045_launch": true,
+  "corrections": [
+    {
+      "field": "tile.warps_per_group_matrix",
+      "raw_value": 16,
+      "corrected_meaning": "The R044 CUDA launches 144 blocks of 32 threads; each block has exactly one warp, and one warp covers 256 raw matrix outputs.",
+      "evidence": "benchmarks/tools/t1_packed_gemv_probe.cu: THREADS=32, OUTPUTS_PER_BLOCK=256, each lane has eight accumulators; resource-usage-v2.txt; probe-v6.log.launcher.json records the executable.",
+      "impact": "Only a descriptive tile metadata field is wrong. No per-sample time, clock, tolerance, numeric record, speed ratio, pass decision, source hash or compiled object is changed. The immutable raw probe-v6.json is not rewritten. diagnosis-after.md already describes one 32-thread warp covering 256 raw outputs per block."
+    }
+  ]
+}

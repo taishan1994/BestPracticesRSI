@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "round-003-c002-rowmajor-local-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 3,
+  "recorded_at": "2026-12-13T06:04:00+00:00",
+  "title": "C002仅将A改为RowMajor，T=1 nominal通过；单轮两点观察不晋级",
+  "summary": "从失败的C002全ColumnMajor版本只修改CUTLASS A权重布局为RowMajor，B/C布局和真实[gather/GEMM/SiLU/down/combine]数学保持。新CUDA哈希37571d09ae300d6b4d452b28d27d219eaefb515863f682f607b514560d94dec5。生产-O3扩展构建后，T=1 C001/C002均通过nominal，max_abs均0.015625。1轮2样本AB/BA观察，C001中位0.5877119899ms，C002为0.6578080058ms，speedup 0.893440。",
+  "workload": "物理GPU6 UUID固定，GLM-5.3 FusedMoE T=1、seed2026、nominal，E256/top8/shared1/H4096/I2048，BF16。C001/C002严格加载同一GPU初始化diagnostic reference的state_dict。官方nominal atol/rtol为0.08；相等10 warmup，2 samples，AB/BA，128MiB L2 flush，CUDA events。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "接受A布局修复作为局部正确性修复，并进入T=1/512/1000三轮配对筛选。两点样本不足以确认或淘汰C002性能。必须另外执行完整正确性和官方六shape评测，不能用本轮替代。",
+  "limitations": "仅T=1 nominal，不是54组合stress或独立route/state audit。单轮每档只有两个计时样本、分布较宽；SM 2422MHz/memory 12481MHz、reason 0x0是调用前后观测，不是锁频或连续频率证明。diagnostic reference在GPU构造，不替代官方原CPU reference。无官方peak_fraction测点。",
+  "stages": [
+    {
+      "name": "source_layout_fix",
+      "status": "completed"
+    },
+    {
+      "name": "production_extension_build",
+      "status": "completed"
+    },
+    {
+      "name": "t1_nominal",
+      "status": "completed"
+    },
+    {
+      "name": "one_round_observation",
+      "status": "completed"
+    },
+    {
+      "name": "official_suite",
+      "status": "cancelled"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r001-cutlass-grouped/diagnosis-after-rowmajor.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r001-cutlass-grouped/local-t1-rowmajor/compare.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r001-cutlass-grouped/local-t1-rowmajor/compare.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "raw contiguous [M,K]权重必须使用RowMajor A，输入[N,K]对应KxN ColumnMajor B，输出[N,M]对应MxN ColumnMajor C。此项修复假设已被当前T=1 nominal GPU输出支持；tile是否适合真实小token组是独立问题，不能由正确性推出性能。",
+  "candidate_label": "R003",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-gpu-diagnostic-fences"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-000-c001-official-baseline-01",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

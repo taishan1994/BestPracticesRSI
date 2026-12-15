@@ -1,0 +1,119 @@
+{
+  "analysis_version": 2,
+  "kind": "r048_v3_compiled_w1_loop_carried_c_use_graph",
+  "scope": "Static instruction and loop-carried use evidence only, not latency, bandwidth-occupancy-counter, runtime grid or a K-coalesced score.",
+  "source": "analyze-unit-v4-sass-v2.py",
+  "source_sha256": "5b949171670aff47d109866fe37d25b98f23aae2891bdcc5321f56c55683684d",
+  "supersedes_failed_guard": "sass-analysis-guard-v1.json",
+  "object": "build-unit-v4/t1_packed_mma_w1_split_probe.cuda.o",
+  "object_sha256": "32b5bd8797601a2492c3041b42dc963bbb4ff0bc042d3f53119f374df976b86c",
+  "sass": "sass-unit-v4.txt",
+  "sass_sha256": "003c7959aef268a5f6413b7262ec500c4ec55f055e000a5e129578845ed847ae",
+  "resource_usage": {
+    "w2": {
+      "symbol": "_ZN64_GLOBAL__N__cf66c729_31_t1_packed_mma_w1_split_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "w1": {
+      "symbol": "_ZN64_GLOBAL__N__cf66c729_31_t1_packed_mma_w1_split_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 44,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "combine": {
+      "symbol": "_ZN64_GLOBAL__N__cf66c729_31_t1_packed_mma_w1_split_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+      "registers": 37,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    },
+    "finish": {
+      "symbol": "_ZN64_GLOBAL__N__cf66c729_31_t1_packed_mma_w1_split_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+      "registers": 38,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    }
+  },
+  "mma_opcode": "HMMA.16816.F32.BF16",
+  "records": [
+    {
+      "sequence": 0,
+      "address": 1120,
+      "destination": "R16",
+      "a": "R16",
+      "b": "R32",
+      "c": "R20",
+      "straight_line_c_producer": null,
+      "instruction": "/*0460*/                   HMMA.16816.F32.BF16 R16, R16, R32, R20 ;                          /* 0x000000201010723c */"
+    },
+    {
+      "sequence": 1,
+      "address": 1168,
+      "destination": "R12",
+      "a": "R12",
+      "b": "R28",
+      "c": "R16",
+      "straight_line_c_producer": 0,
+      "instruction": "/*0490*/                   HMMA.16816.F32.BF16 R12, R12, R28, R16 ;                          /* 0x0000001c0c0c723c */"
+    },
+    {
+      "sequence": 2,
+      "address": 1216,
+      "destination": "R8",
+      "a": "R8",
+      "b": "R26",
+      "c": "R12",
+      "straight_line_c_producer": 1,
+      "instruction": "/*04c0*/                   HMMA.16816.F32.BF16 R8, R8, R26, R12 ;                            /* 0x0000001a0808723c */"
+    },
+    {
+      "sequence": 3,
+      "address": 1264,
+      "destination": "R20",
+      "a": "R4",
+      "b": "R24",
+      "c": "R8",
+      "straight_line_c_producer": 2,
+      "instruction": "/*04f0*/                   HMMA.16816.F32.BF16 R20, R4, R24, R8 ;                            /* 0x000000180414723c */"
+    }
+  ],
+  "loop_chain": {
+    "straight_line_hmma_chain": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "entry_zero_initializer": {
+      "address": 288,
+      "destination_pair_base": "R20",
+      "instruction": "/*0120*/                   CS2R R20, SRZ ;                                                   /* 0x0000000000147805 */"
+    },
+    "loop_backedge": {
+      "address": 1312,
+      "target": 720,
+      "instruction": "/*0520*/              @!P2 BRA 0x2d0 ;                                                       /* 0xfffffffc0068a947 */"
+    },
+    "loop_carried_c_producer": 3,
+    "loop_carried_c_consumer": 0,
+    "loop_carried_register_pair_base": "R20",
+    "cross_iteration_chain": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "all_four_unrolled_hmma_instructions_covered": true
+  },
+  "independent_chain_count": 1,
+  "w1_partial_store_present": true,
+  "finish_has_no_mma": true,
+  "runtime_grid_or_dram_proved_by_static_sass": false,
+  "h20a_passed": null,
+  "h20b_passed": null
+}

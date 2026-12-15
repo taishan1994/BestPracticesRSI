@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "c59-n-col-screen-r59",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 59,
+  "recorded_at": "2026-12-14T10:28:00+00:00",
+  "title": "N-onlychunks full-route observed selective high row benefit",
+  "summary": "C59 conservesBF16 T/N GEMM actual full row count andK. Slice only N into descriptors withB offset col*K and output offset col,common full width C leading dimension(64/128/256). Afterfirst+repeatbitwiseparent verification real complete paths aretriedwithout C50/T1 or memory changes;subsequentactualC50alternating three cycleruns T8192/T4096 without storing stalegrowth. ",
+  "workload": "Physical cuda GPU5 UUID device. Real routing E256 top8 BF16 all K with C50 independent shared expert stream and C40 T1 unchanged. Local native screen at real T values, warmup /event timing /L2 flush saves recorded differences only and does not replace original full six-scorecheck. Source recognizes clock is not locked.",
+  "status": "observed",
+  "baseline_id": null,
+  "comparison_key": null,
+  "decision": "R8192 parent vsN25616.963/17.040/16.991ms vs16.579/16.609/16.625. Three cycles all faster ~2.2%, but T4096N25611.208/11.214/11.217 vs parent 11.149/11.151/11.153 is consistentlyWorse. Need row-gated adaptiveN C61 with original whole suite, no tiny scenario extrapolation.",
+  "limitations": "This separately local screen with original full worker but not full 54 checker or official 6-shape formula; cannot infer a new score. Targetgoal remains C61 notcompletion. Matrixbitwise expectation appropriate herebefore timing but a generic reordered accumulationalternative couldnot demand global identical tolerance violation; no comparison incompatible kernels. Cached or parent cold context separation explicit local values.",
+  "stages": [
+    {
+      "name": "every true pointer input/output disjoint with first and repeats",
+      "status": "completed"
+    },
+    {
+      "name": "full C50 parent compare result accepted as observation not formal best",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c59_n_slice_native/VERDICT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c59_n_slice_native/rerun/run.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "Use the actual invariant T/Npointer domain before GPU performance tests and teach fail stop: repeatedfirst proof does not allow micro⇒six-score projection. Register decision only afterfull routed parent comparison rather than depth of proposed optimization."
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "Local geometry may select a better grouped kernelprovidedreal rowcount qualifies; suite must decide whole net andnot reuse fixed higher scheduling cost as working improvement.More calls do not necessarily improve CTA or weight reading.",
+  "candidate_label": "C59",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

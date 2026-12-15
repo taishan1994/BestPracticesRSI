@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "round-013-c006-cublas-packed-rejected-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 13,
+  "recorded_at": "2026-12-13T10:15:40+00:00",
+  "title": "C006 packed cuBLAS四档nominal通过，但长序列退化约15%",
+  "summary": "从C004隔离出C006，保持packed [E,K,M] cache和原路由/SiLU/combine不变，将两段CUTLASS grouped GEMM替换为cublasGemmGroupedBatchedEx。前两次尝试分别是NVCC接口签名错误和cuBLAS B转置/leading dimension错误，均没有paired timing；修正后A=N/B=N，packed A对应[M,K] ColumnMajor，行式激活对应[K,tokens] ColumnMajor。最终C006四档nominal均通过，但T=8192两个合格同频轮speedup为0.8507742326/0.8494590317，T=1000三轮为0.9803485818/0.9791001757/0.9854005915，T=512三轮为0.9957289209/0.9934068446/0.9972358153，T=1三轮也慢。淘汰，不晋级完整官评。",
+  "workload": "物理GPU6 UUID，GLM-5.3 Fused MoE BF16，C004/C006同进程严格加载同一GPU reference state_dict；T=1/8192/1000/512，seed2026，双方10 warmup、15 samples×3 rounds，AB/BA交错，每样本128MiB L2 flush。每call前后采样SM/memory/event reasons，整轮全部相同才给speedup。合格轮均SM2422/memory12481/event0x0；T=8192 round0因2317/2392/2422MHz及0x0/0x4被排除。长序列合格median C004/C006=13.7412157059/16.1514244080、13.7458238602/16.1818561554ms。小/中shape方向同样无正收益。",
+  "status": "not_promoted",
+  "comparison_key": "gpu6-glm52-fusedmoe-c004-c006-paired-v1",
+  "baseline_id": "round-010-c004-official-measured-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "decision": "淘汰C006，保留R013编译失败、R014库参数失败和R015真实测量三类不同证据，不以旧C001的跨运行分数代替新A/B。不修改C004或其他候选，不执行这个负候选的54组/audit/官方六档。官方轨迹仍只有C001 0.0908与C004 0.0939。下一步单独测试CUTLASS warp shape 32×64×32，仍保留TB tile、packing、stages和其他路径。",
+  "limitations": "完成四档seed2026 nominal而非完整54组合；T=1 max_abs为0.015625，其余为0.03125，双方相同。T=8192只有两个合格轮，虽然方向明显为负足以淘汰，但不把它写成大样本confirmed机制。没有获得实际DRAM/sector/occupancy counter，不能从库路径差异断言cache原因。时钟为观测括号，没有锁频或连续频率证明。本轮未比较新的官方总分，不能与R006不同时间profile直接相减。",
+  "stages": [
+    {"name": "first_cuda_build", "status": "failed"},
+    {"name": "cublas_matrix_argument_repair", "status": "failed"},
+    {"name": "valid_cublas_build_and_nominal", "status": "completed"},
+    {"name": "four_shape_clock_compatible_pairing", "status": "completed"},
+    {"name": "full_official_gate", "status": "not_promoted"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r013-c006-cublas-packed/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r013-c006-cublas-packed/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r013-c006-cublas-packed/paired-c004-c006/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r013-c006-cublas-packed/source-sha256.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r014-c006-cublas-packed-build-fix/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r014-c006-cublas-packed-build-fix/paired-c004-c006/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r014-c006-cublas-packed-build-fix/source-sha256.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r015-c006-cublas-nontransposed-b/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r015-c006-cublas-nontransposed-b/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r015-c006-cublas-nontransposed-b/paired-c004-c006/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r015-c006-cublas-nontransposed-b/paired-c004-c006/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r015-c006-cublas-nontransposed-b/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-comparison-output-preflight"
+  ],
+  "hypothesis": "同一packed布局下，库原生grouped GEMM调度可能改善主要GEMM所占时间；同协议结果反驳了用cuBLAS替换即可获益。执行快慢仍依赖具体实例、布局与shape，不能从API名称推断，也不能把两次启动错误解释为库性能结论。"
+}

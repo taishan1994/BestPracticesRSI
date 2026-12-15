@@ -1,0 +1,46 @@
+{
+  "kind": "int8_rb3_packed_native_stream_probe",
+  "scope": "Native packed W1 INT8+3bit / W2 INT8-only read-dequant probe only. No GEMM, routing, memcheck, correctness gate, candidate, official score, or speedup claim.",
+  "candidate": false,
+  "native_status": "probe_only",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "physical_index": 6,
+  "w1_bytes_per_weight": 1.40625,
+  "w2_bytes_per_weight": 1.03125,
+  "packed_layout": {
+    "high": "[experts, K, M] int8, M contiguous",
+    "residual": "[experts, K/128, M, 48] uint8; per (block, m) three 16-byte bit planes; plane p bit j is code bit p of k=8*byte+j",
+    "scale": "[experts, K/128, M] fp32"
+  },
+  "script_sha256": "a53de2e2c271ccbe28291a3131fe31d89a179262ca136a7997c532bb72e2a139",
+  "cuda_source_sha256": "04f7512a6437e0aff151098e05762e7bd58ed5ee00d2065064142ce70693fe7e",
+  "r030_script_sha256": "a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4",
+  "r036_script_sha256": "6d1777cd3f168bd487fcb2a7958855322e1ca28aa3be950a9abe1e854088aa38",
+  "reference_sha256": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+  "hypotheses": {
+    "H1_min_w1_packed_read_gb_s": 1350.0,
+    "H2_max_w1_dequant_overhead_ratio": 1.3,
+    "H3_min_mixed_dequant_gb_s": 1350.0,
+    "H4_bitwise_dequant_equal_r030": true
+  },
+  "bit_exact_boundary": {
+    "equal": true,
+    "mismatches": 0,
+    "covers_negative_code": true,
+    "covers_positive_code": true,
+    "zero_blocks": 16,
+    "codes_exercised": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "bit_exact_real_expert": null,
+  "stream": null,
+  "status": "failed",
+  "passed": false
+}

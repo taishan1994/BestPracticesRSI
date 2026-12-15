@@ -1,0 +1,97 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py", line 244, in <module>
+    main()
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py", line 123, in main
+    candidate_module = load_module("compare_candidate", args.candidate / "solution.py")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py", line 22, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/solution.py", line 11, in <module>
+    _ext = load(
+           ^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_moe_c006_cublas_packed': [1/2] /usr/local/cuda/bin/nvcc -MD -MF moe_cublas_packed.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_moe_c006_cublas_packed -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu -o moe_cublas_packed.cuda.o 
+FAILED: [code=2] moe_cublas_packed.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF moe_cublas_packed.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_moe_c006_cublas_packed -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu -o moe_cublas_packed.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(205): error: a pointer to a bound function may only be used to call the function
+     problems[i].m == problems[0].m && problems[i].k == problems[0].k
+                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(205): error: a pointer to a bound function may only be used to call the function
+     problems[i].m == problems[0].m && problems[i].k == problems[0].k
+                                  ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(205): error: a pointer to a bound function may only be used to call the function
+     problems[i].m == problems[0].m && problems[i].k == problems[0].k
+                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(205): error: a pointer to a bound function may only be used to call the function
+     problems[i].m == problems[0].m && problems[i].k == problems[0].k
+                                                                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(207): error: a pointer to a bound function may only be used to call the function
+      n[i] = problems[i].n;
+                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(211): error: a pointer to a bound function may only be used to call the function
+    m.fill(problems[0].m);
+                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(212): error: a pointer to a bound function may only be used to call the function
+    k.fill(problems[0].k);
+                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(213): error: a pointer to a bound function may only be used to call the function
+    lda.fill(problems[0].m);
+                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(214): error: a pointer to a bound function may only be used to call the function
+    ldb.fill(problems[0].k);
+                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(215): error: a pointer to a bound function may only be used to call the function
+    ldc.fill(problems[0].m);
+                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(231): error: argument of type "const void *const *" is incompatible with parameter of type "void *const *"
+            reinterpret_cast<const void* const*>(workspace.d), CUDA_R_16BF, ldc.data(),
+            ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(232): error: argument of type "void *const *" is incompatible with parameter of type "int"
+            reinterpret_cast<void* const*>(workspace.d), CUDA_R_16BF, ldc.data(),
+            ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(232): error: argument of type "cudaDataType_t" is incompatible with parameter of type "const int *"
+            reinterpret_cast<void* const*>(workspace.d), CUDA_R_16BF, ldc.data(),
+                                                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(232): error: argument of type "std::array<int, 257UL>::pointer" (aka "int *") is incompatible with parameter of type "cublasComputeType_t"
+            reinterpret_cast<void* const*>(workspace.d), CUDA_R_16BF, ldc.data(),
+                                                                      ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu(233): error: too many arguments in function call
+            count, group_size.data(), CUBLAS_COMPUTE_32F),
+            ^
+
+15 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c006_cublas_packed/moe_cublas_packed.cu".
+ninja: build stopped: subcommand failed.
+

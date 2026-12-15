@@ -1,0 +1,219 @@
+{
+  "scope": "R054 real SM120 compile/resource/SASS/static gate, no forward",
+  "round": 54,
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "device_sm": "SM120",
+  "cuda_arch": "sm_120",
+  "source_audit": "source-audit-v1.json",
+  "sources": {
+    "cuda": "benchmarks/tools/t1_packed_mma_w1_pair128_u2_probe.cu",
+    "driver": "benchmarks/tools/t1_packed_mma_w1_pair128_u2_probe.py",
+    "unit": "tests/test_t1_mma_w1_pair128_u2_probe.py"
+  },
+  "source_sha256": {
+    "cuda_sha256": "fe05a87609626aaafacc4353378e45dddd429a9b780be277dfacf2a8e0b5ff1f",
+    "driver_sha256": "9fbff47191ce0df30e707c8a671944ec1b0c9ec448573d20793c24f546e06cc3",
+    "unit_sha256": "76d49ae107eed32f80de373176b83078dacfcadab5e9d8892135432e6a63d9b1"
+  },
+  "pair128_unchanged_except_w1_unroll_2": true,
+  "w1_layout": "[E,K/32,N/8,32,2,4]",
+  "parent_r053_cuda_sha256": "d2604a8db4d90b2d6f2ab2904eb231af7f5219e50cb28ad09f41bfd2084ed6dc",
+  "resources_api": {
+    "w1": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    },
+    "w2": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    }
+  },
+  "cuobjdump_resource_usage": {
+    "w2": {
+      "symbol": "_ZN69_GLOBAL__N__b693d576_36_t1_packed_mma_w1_pair128_u2_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "w1": {
+      "symbol": "_ZN69_GLOBAL__N__b693d576_36_t1_packed_mma_w1_pair128_u2_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "combine": {
+      "symbol": "_ZN69_GLOBAL__N__b693d576_36_t1_packed_mma_w1_pair128_u2_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+      "registers": 37,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    },
+    "finish": {
+      "symbol": "_ZN69_GLOBAL__N__b693d576_36_t1_packed_mma_w1_pair128_u2_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+      "registers": 38,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    }
+  },
+  "instruction_comparison": {
+    "w1": {
+      "actual_instruction_count": 104,
+      "parent_instruction_count": 128,
+      "instruction_texts_equal": false,
+      "actual_instruction_sha256": "37c43a6d38c51142fcf5365a6295791334fe8397f710573508727944e05f1500",
+      "parent_instruction_sha256": "ad709b74551d12bbd2ee0dcb82a866aaed9d292b80723f703055f67d47ae7df4"
+    },
+    "w2": {
+      "actual_instruction_count": 104,
+      "parent_instruction_count": 104,
+      "instruction_texts_equal": true,
+      "actual_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b",
+      "parent_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b"
+    }
+  },
+  "w1_records": [
+    {
+      "sequence": 0,
+      "address": 1136,
+      "destination": "R16",
+      "a": "R16",
+      "b": "R8",
+      "c": "R4",
+      "straight_line_c_producer": null,
+      "instruction": "/*0470*/                   HMMA.16816.F32.BF16 R16, R16, R8, R4 ;                            /* 0x000000081010723c */"
+    },
+    {
+      "sequence": 1,
+      "address": 1184,
+      "destination": "R16",
+      "a": "R20",
+      "b": "R10",
+      "c": "R16",
+      "straight_line_c_producer": 0,
+      "instruction": "/*04a0*/                   HMMA.16816.F32.BF16 R16, R20, R10, R16 ;                          /* 0x0000000a1410723c */"
+    },
+    {
+      "sequence": 2,
+      "address": 1232,
+      "destination": "R16",
+      "a": "R24",
+      "b": "R12",
+      "c": "R16",
+      "straight_line_c_producer": 1,
+      "instruction": "/*04d0*/                   HMMA.16816.F32.BF16 R16, R24, R12, R16 ;                          /* 0x0000000c1810723c */"
+    },
+    {
+      "sequence": 3,
+      "address": 1280,
+      "destination": "R4",
+      "a": "R28",
+      "b": "R14",
+      "c": "R16",
+      "straight_line_c_producer": 2,
+      "instruction": "/*0500*/                   HMMA.16816.F32.BF16 R4, R28, R14, R16 ;                           /* 0x0000000e1c04723c */"
+    }
+  ],
+  "w1_loop_chain": {
+    "mma_count_per_unrolled_body": 4,
+    "straight_line_hmma_chain": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "entry_zero_initializer": {
+      "address": 720,
+      "destination_pair_base": "R4",
+      "instruction": "/*02d0*/                   CS2R R4, SRZ ;                                                    /* 0x0000000000047805 */"
+    },
+    "loop_backedge": {
+      "address": 1328,
+      "target": 752,
+      "instruction": "/*0530*/              @!P2 BRA 0x2f0 ;                                                       /* 0xfffffffc006ca947 */"
+    },
+    "loop_carried_c_producer": 3,
+    "loop_carried_c_consumer": 0,
+    "loop_carried_register_pair_base": "R4",
+    "cross_iteration_chain": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "all_unrolled_hmma_instructions_covered": true,
+    "branches": [
+      {
+        "address": 1328,
+        "target": 752,
+        "instruction": "/*0530*/              @!P2 BRA 0x2f0 ;                                                       /* 0xfffffffc006ca947 */"
+      },
+      {
+        "address": 1456,
+        "target": 1456,
+        "instruction": "/*05b0*/                   BRA 0x5b0;                                                        /* 0xfffffffc00fc7947 */"
+      }
+    ],
+    "entry_candidates": [
+      {
+        "address": 560,
+        "destination_pair_base": "R6",
+        "instruction": "/*0230*/                   CS2R R6, SRZ ;                                                    /* 0x0000000000067805 */"
+      },
+      {
+        "address": 720,
+        "destination_pair_base": "R4",
+        "instruction": "/*02d0*/                   CS2R R4, SRZ ;                                                    /* 0x0000000000047805 */"
+      }
+    ]
+  },
+  "w1_128bit_load_instructions": [
+    "/*0310*/                   LDG.E.128.CONSTANT R8, desc[UR4][R36.64] ;                        /* 0x0000000424087981 */",
+    "/*0380*/                   LDG.E.128.CONSTANT R12, desc[UR4][R36.64+0x40000] ;               /* 0x04000004240c7981 */"
+  ],
+  "independent_accumulator_chain_count": 1,
+  "gates": {
+    "w1_exactly_two_real_128bit_loads": true,
+    "w1_exactly_four_hmmas_one_loop_carried_accumulator_chain": true,
+    "w1_actual_address_and_load_instruction_body_changed": true,
+    "w1_registers_at_most_measured_six_cta_budget": true,
+    "w1_theoretical_six_active_blocks_per_sm": true,
+    "no_stack_or_local_spill_any_kernel": true,
+    "api_local_and_static_shared_zero": true,
+    "w2_instruction_body_unchanged": true,
+    "w1_partial_store_present": true,
+    "w2_store_present": true,
+    "finish_store_and_no_hmma": true
+  },
+  "passed": true,
+  "resource_limit_is_theoretical_not_measured_occupancy": true,
+  "no_hardware_counter_measured": true,
+  "build": {
+    "object": "build-unit-v1/t1_packed_mma_w1_pair128_u2_probe.cuda.o",
+    "shared_object": "build-unit-v1/t1_bf16_mma_w1_pair128_u2_v1.so",
+    "object_bytes": 754224,
+    "object_sha256": "37d561d04a4053864eedc43b6661bc8036a1ff0dd487ef804ddccfcfddecf13e",
+    "shared_object_bytes": 479040,
+    "shared_object_sha256": "6af5b5cbc4b2a7da504b5aa574262be915a3524f60c88c72b711a5f3b21a4c78",
+    "sass": "sass-unit-v1.txt",
+    "sass_sha256": "c24c80ed842f32dcf36b574bc69286fc88d164473d545024879e463a64d38dc2",
+    "resource": "resource-usage-unit-v1.txt",
+    "resource_sha256": "7074e8f708aaf1e9567336cc82f0b893d4c8a3bad390ca6aa647309c77d16a69",
+    "w1_chain_extract": "w1-chain-v1.txt",
+    "w1_chain_extract_sha256": "cb986e8b7eda13ce2749777c1decaabb637f3dac041c8436fe15f8514e8f6828"
+  },
+  "forward_calls": 0,
+  "unit_executed": false,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

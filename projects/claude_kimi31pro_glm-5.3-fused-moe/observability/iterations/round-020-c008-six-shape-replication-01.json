@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "round-020-c008-six-shape-replication-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 20,
+  "recorded_at": "2026-12-13T11:12:00+00:00",
+  "title": "C008六档nominal全通过，4127保留零合格频率轮",
+  "summary": "冻结R022同一C004/C008源码，以官方shape顺序重跑5轮，补齐4096与4127。六档nominal全部通过并与基线max_abs相同。4096有4个合格轮、收益1.032222至1.034972倍；8192有4轮、1.039019至1.043001倍；T=1000五轮1.008342至1.013023倍；T=512五轮0.997978至1.004526倍；T=1五轮0.950201至1.014814倍。T=4127没有任何完整同频轮，不使用原始敏感比值。现在运行冻结C008的完整官方门禁。",
+  "workload": "物理GPU6 UUID，diagnostic GPU reference，seed2026；官方顺序T=4096/4127/1/8192/512/1000，10 warmup、15 samples、128 MiB L2 flush、AB/BA、每shape 5轮。每个有效轮要求所有调用pre/post的SM/memory/event reasons相同。执行后单独运行官方54组合check、独立9项route/state audit和原始benchmark；这些仍有各自证据与耗时。",
+  "status": "observed",
+  "baseline_id": null,
+  "comparison_key": null,
+  "decision": "根据完整六shape的nominal与大部分shape的稳定局部收益，进入完整官方门禁，不能据此声称超过C004官方0.0939。T=4127的0个合格轮与T=1的波动限制必须保留。完整官方原始分数若实际产生，再按未达标、晋级或退化判断，重定位瓶颈。",
+  "limitations": "T=4127的5轮混合2272至2422MHz与0x0/0x400，个别0x4，完整时钟空格不收数据。T=1在五轮的baseline 0.604至0.649ms间波动，candidate 0.626至0.656ms，speedup区间跨1，不能给出稳定小shape收益。R023与R022之间频率也不相同，不能跨run拼接baseline和candidate。观测性bracket不是锁频或连续时钟认证，无NCU counter或完整稳态验收。",
+  "stages": [
+    {
+      "name": "launcher_preflight_unsupported_metadata",
+      "status": "failed"
+    },
+    {
+      "name": "six_shape_nominal_and_five_round_pairing",
+      "status": "completed"
+    },
+    {
+      "name": "r023_clock_bracket_audit",
+      "status": "completed"
+    },
+    {
+      "name": "r024_frozen_full_official_gate",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r023-c008-six-shape-replication/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r023-c008-six-shape-replication/compare.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r023-c008-six-shape-replication/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r023-c008-six-shape-replication/launcher-preflight-error.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r024-c008-official/pipeline.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r023-c008-six-shape-replication/compare.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "补齐官方六shape顺序并以相同2026种子、10 warmup和15 samples交错复测；逐轮淘汰混频与event变化数据，尤其不把4127的0合格轮替换成自由比值。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "C008长序列的融合收益已由多轮观测支持，但官方几何平均受T=1与中小形状影响，且4127缺乏同频诊断；只有完整原始门禁可决定下一步。",
+  "candidate_label": "R020",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-logged-experiment-launcher",
+    "glm-kernel-pair-layout-and-cache-validation"
+  ],
+  "original_comparison_key": "gpu6-glm52-fusedmoe-strict-clock-pair-v1",
+  "original_baseline_id": "round-010-c004-official-measured-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r023-c008-six-shape-replication/compare.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

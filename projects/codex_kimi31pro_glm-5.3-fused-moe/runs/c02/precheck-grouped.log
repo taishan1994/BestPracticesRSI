@@ -1,0 +1,28 @@
+kernels/glm52_fused_moe_grouped.cu(48): error: no suitable conversion function from "std::vector<int32_t, std::allocator<int32_t>>" (aka "std::vector<signed int, std::allocator<signed int>>") to "const int *" exists
+   void call(cublasHandle_t handle,const void*const*a,const void*const*b,void*const*c){bok(cublasGemmGroupedBatchedEx(handle,a_op.data(),b_op.data(),m.data(),n.data(),k.data(),alpha.data(),a,CUDA_R_16BF,lda,b?b:nullptr, b?a_op.data():nullptr,b?b_op.data():nullptr));}
+                                                                                                                                                                                                           ^
+
+kernels/glm52_fused_moe_grouped.cu(48): error: argument of type "cublasOperation_t *" is incompatible with parameter of type "cudaDataType_t"
+   void call(cublasHandle_t handle,const void*const*a,const void*const*b,void*const*c){bok(cublasGemmGroupedBatchedEx(handle,a_op.data(),b_op.data(),m.data(),n.data(),k.data(),alpha.data(),a,CUDA_R_16BF,lda,b?b:nullptr, b?a_op.data():nullptr,b?b_op.data():nullptr));}
+                                                                                                                                                                                                                            ^
+
+kernels/glm52_fused_moe_grouped.cu(48): error: argument of type "cublasOperation_t *" is incompatible with parameter of type "const int *"
+   void call(cublasHandle_t handle,const void*const*a,const void*const*b,void*const*c){bok(cublasGemmGroupedBatchedEx(handle,a_op.data(),b_op.data(),m.data(),n.data(),k.data(),alpha.data(),a,CUDA_R_16BF,lda,b?b:nullptr, b?a_op.data():nullptr,b?b_op.data():nullptr));}
+                                                                                                                                                                                                                                                  ^
+
+kernels/glm52_fused_moe_grouped.cu(48): error: too few arguments in function call
+   void call(cublasHandle_t handle,const void*const*a,const void*const*b,void*const*c){bok(cublasGemmGroupedBatchedEx(handle,a_op.data(),b_op.data(),m.data(),n.data(),k.data(),alpha.data(),a,CUDA_R_16BF,lda,b?b:nullptr, b?a_op.data():nullptr,b?b_op.data():nullptr));}
+                                                                                                                                                                                                                                                                       ^
+
+kernels/glm52_fused_moe_grouped.cu(56): error: no instance of overloaded function "cudaMemcpyAsync" matches the argument list
+            argument types are: (const int64_t *, const int32_t *, unsigned long, cudaMemcpyKind, c10::cuda::CUDAStream)
+  void write_gemm(const HostArgs&p,const int64_t*ptrs,int base){cok(cudaMemcpyAsync(ptrs+base,p.m.data(),p.n.size()*sizeof(int),cudaMemcpyHostToDevice,at::cuda::getCurrentCUDAStream()));}
+                                                                    ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_runtime.h(1003): note #3326-D: function template "cudaMemcpyAsync(T, U, size_t, cudaMemcpyAttributes *, cudaStream_t)" does not match because argument #4 does not match parameter
+  static __inline__ __attribute__((host)) cudaError_t cudaMemcpyAsync(
+                                                      ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/cuda_runtime_api.h(6437): note #3326-D: function "cudaMemcpyAsync(void *, const void *, size_t, cudaMemcpyKind, cudaStream_t)" does not match because argument #1 does not match parameter
+  extern __attribute__((host)) __attribute__((cudart_builtin)) cudaError_t cudaMemcpyAsync(void *dst, const void *src, size_t count, enum cudaMemcpyKind kind, cudaStream_t stream = 0);
+                                                                           ^
+
+5 errors detected in the compilation of "kernels/glm52_fused_moe_grouped.cu".

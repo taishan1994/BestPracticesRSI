@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "round-034-half-residual-official-scale-screen-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 34,
+  "recorded_at": "2026-12-13T17:42:00+00:00",
+  "title": "1.201 B/weight的W1半残差分配：gate/up均失败，固定半残差停止",
+  "summary": "R033在1.201038 B/weight下只有W1 high+W2 full（C），失败7/12。R034用同一字节预算比较另一种分配：W1只给gate或up一半保留INT4残差（W1平均1.28125 B/weight），W2降为high（1.03125），shared精确BF16，总计仍为7,767,851,008 B。在large_hidden T=512/1000/4096/8192×三seed共36条中，control C精确复现R033（7失败、14 bad、max_excess=+0.14219）；gate8/up12与gate12/up8分别失败9条和8条，总bad 18/22，max_excess最高+0.38184/+0.23438，均比C更差。说明W2精度对large_hidden尾部更关键，固定gate/up半残差在1.201不能替代W2 full；按预声明停止该分配。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；large_hidden，T=512/1000/4096/8192×seeds 42/123/456，3 modes共36条，输入缩放8.0、atol 1.5/rtol 0.05不变。冻结R030 SHA a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4、R032 SHA a8d5ee1c4af2c62769426f71d8c4f62390a6ca697c3df7776b35a146644bd835、reference SHA 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H1/H2均否证：固定gate/up半残差+W2 high在1.201038 B/weight失败8-9/12，且比C更差。停止固定半残差分配；下一轮改为整矩阵均匀残余位数扫描（W1 2/3/4-bit、W2 2-bit或high），不再假设gate/up结构能代表误差主导项。不产生候选、官方分数或trajectory点。",
+  "limitations": "control C在本run精确复现R033（7失败、14 bad、+0.14219），环境一致。只测large_hidden单case；半残差字节按“只存需要残差那一半的低4bit”计算为1.28125 B/weight，若实际packing不省略另一半会回到更高字节。只是FP32模拟，不是native。官方最佳仍为C010 0.0967。",
+  "stages": [
+    {
+      "name": "gpu6_half_residual_official_token_scaling_screen",
+      "status": "completed"
+    },
+    {
+      "name": "native_fused_dequant_gemm",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r034-half-residual-official-scale-screen/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r034-half-residual-official-scale-screen/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r034-half-residual-official-scale-screen/scaling-screen-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_int4_half_residual_scaling_screen.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r034-half-residual-official-scale-screen/scaling-screen-v1.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若large_hidden的误差主要来自W2 8-bit，则把W2降为high、把W1一半升为12-bit（等字节）应至少接近C。实际两种半残差都比C更差，说明W2 full的4-bit残差对尾部比W1 gate/up任一半的残差更重要；固定结构半分配被否证。",
+  "candidate_label": "R034",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-precision-scheme-official-token-gate"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-033-precision-assignment-official-scale-screen-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r034-half-residual-official-scale-screen/scaling-screen-v1.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

@@ -1,0 +1,32 @@
+test_block_scales_apply_per_output_row_and_input_row (test_fp8_numerics.Fp8NumericsTest.test_block_scales_apply_per_output_row_and_input_row) ... ok
+test_invalid_shapes_fail_before_matrix_multiplication (test_fp8_numerics.Fp8NumericsTest.test_invalid_shapes_fail_before_matrix_multiplication) ... ok
+test_main_wires_real_official_cases_through_all_nine_iterations (test_fp8_numerics.Fp8NumericsTest.test_main_wires_real_official_cases_through_all_nine_iterations) ... ok
+test_roundtrip_diagnostic_preserves_input_and_quantized_math (test_fp8_numerics.Fp8NumericsTest.test_roundtrip_diagnostic_preserves_input_and_quantized_math) ... ok
+test_small_moe_routing_shared_gate_up_and_roundtrip (test_fp8_numerics.Fp8NumericsTest.test_small_moe_routing_shared_gate_up_and_roundtrip) ... ok
+test_stress_selection_uses_metadata_name_and_rejects_nominal_only (test_fp8_numerics.Fp8NumericsTest.test_stress_selection_uses_metadata_name_and_rejects_nominal_only) ... ok
+test_zero_block_has_unit_scale_and_quantizes_both_operands (test_fp8_numerics.Fp8NumericsTest.test_zero_block_has_unit_scale_and_quantizes_both_operands) ... ok
+test_each_extension_has_its_own_directory_and_environment_is_restored (test_fp8_numerics.IsolatedExtensionBuildTest.test_each_extension_has_its_own_directory_and_environment_is_restored) ... ok
+test_both_operands_are_int8_and_scales_apply_per_row (test_int8_numerics.Int8NumericsTest.test_both_operands_are_int8_and_scales_apply_per_row) ... ok
+test_exact_integer_codes_and_scale_placement (test_int8_numerics.Int8NumericsTest.test_exact_integer_codes_and_scale_placement) ... ok
+test_main_wires_original_cases_and_tolerances_through_nine_iterations (test_int8_numerics.Int8NumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations) ... ERROR
+test_small_real_reference_routing_gate_up_and_roundtrip (test_int8_numerics.Int8NumericsTest.test_small_real_reference_routing_gate_up_and_roundtrip) ... ok
+test_zero_blocks_input_preservation_and_int8_roundtrip (test_int8_numerics.Int8NumericsTest.test_zero_blocks_input_preservation_and_int8_roundtrip) ... ok
+
+======================================================================
+ERROR: test_main_wires_original_cases_and_tolerances_through_nine_iterations (test_int8_numerics.Int8NumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_numerics.py", line 133, in test_main_wires_original_cases_and_tolerances_through_nine_iterations
+    status = int8.main([
+             ^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_numerics.py", line 189, in main
+    w2q, w2s, w2_diagnostics = quantize_int8_blocks(w2)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_numerics.py", line 34, in quantize_int8_blocks
+    raise ValueError(f"Last dimension {tensor.shape[-1]} is not divisible by {block}")
+ValueError: Last dimension 2 is not divisible by 128
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.108s
+
+FAILED (errors=1)

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "round-025-c009-device-groups-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 25,
+  "recorded_at": "2026-12-13T14:45:00+00:00",
+  "title": "C009设备group metadata首次前向失败，memcheck定位权重lda错误",
+  "summary": "从已通过完整官方门禁的C008分叉C009，将group problems、pointers及strides移至设备生成，删除每forward 256项counts D2H、stream同步和两段共18次数组H2D，并用sufficient()计算grid上界。原六档配对以CUDA misaligned address退出，未生成compare.json。独立C009第一次前向即返回CUTLASS status 7；调试副本逐kernel同步和memcheck将真实故障定位到第一段grouped_gemm<false>的16-byte misaligned global read。C009错误把route_count作为权重lda；packed权重的实际leading dimension应固定为4096，route_count是problem N。C009不晋级，未取得任何速度结论。",
+  "workload": "物理GPU6 UUID d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，GLM-5.3 Fused MoE。冻结C008 CUDA sha256=741d2bd737a855741c5edf072c58032020b5432becfc6df8343de8924d6a36ae；冻结C009 CUDA sha256=759675949dee6e892d6a2c36aed740d51b70a8651d54450a96acf835157c4274。原配对在T=4096、launch blocking未开启时报告异步misaligned address；新调试副本以T=1、seed2026、单forward检查，compute-sanitizer memcheck真实exit 99，报告invalid global read size16及地址...22/...32/...42，位于8 GiB权重allocation内。另一独立进程C008同T=4096 seed2026同步nominal smoke通过。",
+  "status": "failed",
+  "comparison_key": "gpu6-glm52-fusedmoe-official-v1",
+  "baseline_id": "round-024-c008-official-measured-01",
+  "metrics": {},
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15
+  },
+  "decision": "冻结C008和C009，不回写冻结源码。C009因正确性故障停止，不以C008的官方0.0953代替C009证书，不执行完整官评，不报告C009加速。保留全部失败日志、异步错误限制及sanitizer原始输出。后续仅以新的C010验证权重lda=4096的单变量修复，不因R025报错定位自动宣称修复成功；隔离构建和单模型同步诊断工具作为框架改进单独登记。",
+  "limitations": "首次独立smoke因build父目录不存在而没有执行CUDA，不能算作kernel结果。原compare.log的baseline栈受CUDA异步上报限制，不能据此判定故障在baseline。原同进程共享中间对象名使来源追溯复杂，但没有证据证明已加载二进制被覆盖，因此不把共享构建宣称为根因。调试副本使用独立扩展名，不是计时候选，memcheck不计性能。R025没有54组合、9项audit、合格配对、NCU或频率连续性数据；T=1的验证不构成全shape证明。C010必须另行通过本地正确性、memcheck、严格同频配对及随后的完整官方门禁。",
+  "stages": [
+    {"name": "hypothesis_write_and_frozen_source", "status": "completed"},
+    {"name": "original_six_shape_paired_measurement", "status": "failed"},
+    {"name": "single_model_first_forward", "status": "failed"},
+    {"name": "per_kernel_debug_and_memcheck", "status": "completed"},
+    {"name": "official_correctness_and_speed", "status": "skipped"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/compare.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/source-verification.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/build/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/candidate-isolated-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/baseline-isolated.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/debug-t1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/debug-t1-memcheck.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/debug-t1-memcheck.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/debug-t1-memcheck.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/isolated-build-unit-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/diagnosis-after.md"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-running-experiment-metadata",
+    "glm-kernel-experiment-history",
+    "glm-kernel-isolated-extension-builds"
+  ],
+  "hypothesis": "设备生成metadata可能减少host同步和小shape launch间间隙，但nontrivial schedule与weight stride接口可能在去除host路径时暴露错误。结果显示C009不能进入速度验证，必须用真实同步点、memcheck和leading dimension语义定位，而非将status 7或异步traceback误读为所谓不支持零M或baseline故障。"
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "round-037-rb3-native-dequant-probe-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 37,
+  "recorded_at": "2026-12-13T18:40:00+00:00",
+  "title": "W1 3-bit bit-plane native 逐位+流式探针：H1–H4 全部通过",
+  "summary": "用 CUDA 逐位复现 R030 residual_bits=3 的反量化，并按 R037 布局（hi [K,M] INT8、[K/128,M,48] 三 plane 残差、[K/128,M] FP32 scale）测量整卡规模流式读取与反量化。H4 逐位一致：边界码覆盖 -3..3 与 16 个零 block，真实 w1_routed[0] equal=True、mismatches=0，packed 参考路径与 R030 直接路径亦逐位一致。5/5 轮 clock [2422,12481] 一致；W1 packed read 1487.95 GB/s、dequant 1487.20 GB/s、overhead 1.00052，W2 INT8-only read/dequant 1405.9/1404.4 GB/s，mixed dequant 1498.89 GB/s，均超过1350门限。该结果只证明 1.284047 B/weight 的字节与反量化 ALU 前提，不含 GEMM、路由、SiLU 或官方测量。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；单可见设备；128 experts 规模 W1/W2 packed 读取与反量化；5 warmup+15 samples、128 MiB L2 flush、CUDA events、median、AB/BA 交错五轮，每轮前后 (SM clock, mem clock) 完全一致才计入。反量化显式 __fdiv_rn/__fmul_rn/__fadd_rn 且 --fmad=false。冻结 R030 a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4、R036 6d1777cd3f168bd487fcb2a7958855322e1ca28aa3be950a9abe1e854088aa38、reference 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H1–H4 全部通过：bit-plane 坐标/符号扩展/scale 与 R030 逐位一致，且3-bit反量化没有引入额外 ALU 瓶颈（1.00052）。因此允许进入单 expert fused dequant+BF16 MMA 原型（R038），由 H5/H6 预先登记的门禁决定是否继续；不产生候选或官方分数。",
+  "limitations": "只是读取与反量化流式探针，不含 GEMM、SMEM 中转、路由、W2 计算、SiLU、grouped 调度、workspace/lifetime、native memcheck、完整54实跑、9项audit、独立构建或官方六档；带宽数值只作诊断。官方最佳仍为 C010 0.0967，严格大于0.1440与0.1500均未达到。",
+  "stages": [
+    {
+      "name": "native_bitwise_dequant",
+      "status": "completed"
+    },
+    {
+      "name": "packed_stream_bandwidth",
+      "status": "completed"
+    },
+    {
+      "name": "fused_dequant_gemm_prototype",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r037-rb3-native-dequant-probe/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_packed_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r037-rb3-native-dequant-probe/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_packed_stream_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r037-rb3-native-dequant-probe/stream-probe-v3.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若3-bit bit-plane 布局本身不损失流式效率且 unpack 的 ALU 可被带宽重叠，则整卡规模的读取/反量化应接近 R031 在4-bit packed 上的约1493 GB/s，且 overhead 不超过1.30。实测1487.95/1487.20 GB/s、overhead 1.00052，支持该字节表示进入 GEMM 原型；但 GEMM 的 SMEM/MMA 代价仍需独立验证。",
+  "candidate_label": "R037",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-036-residual-bits-official-54-suite-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r037-rb3-native-dequant-probe/stream-probe-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r037-rb3-native-dequant-probe/stream-probe-v3.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

@@ -1,0 +1,15 @@
+# R008 C005首次启动的原始失败事实
+
+物理GPU6 UUID mask、C004/C005相同seed2026、10 warmup、15 samples、3 rounds的局部配对命令，原计划输出到：
+
+`runs/r008-c005-n256/paired-c004-c005/compare.log`
+
+实际shell错误为：
+
+```text
+/bin/bash: line 3: .../projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r008-c005-n256/paired-c004-c005/compare.log: No such file or directory
+```
+
+shell重定向目标父目录不存在，在Python启动以前就失败。因此这里**没有**候选编译、correctness或计时成功记录，也没有候选CUDA失败证据。`source-sha256.txt`是启动前的源指纹，不表示已经运行。
+
+随后为避免将启动失败混入候选性能记录，保留本失败目录，使用新的R009身份完成真实编译及配对。工具问题另外修复为在进入reference/扩展导入之前创建output/build目录；外层shell重定向父目录仍须由launcher创建。框架修复证据见`reports/framework-comparison-output-preflight.json`及`reports/comparison-output-preflight-tests.log`。

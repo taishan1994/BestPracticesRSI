@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-isolated-extension-builds",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "title": "CUDA候选配对使用独立扩展构建目录并支持单模型同步隔离",
+  "summary": "compare_moe.py不再让两个JIT扩展共用同一build/moe_fused_silu.cuda.o中间文件名：每个baseline/candidate在自己的子目录构建，导入期间设置KERNELBENCH_BUILD_DIR并在返回后恢复环境，将实际目录写入将来的比较JSON。新增isolate_forward.py自动创建build，初始化同一reference state_dict，逐调用记录forward、显式synchronize、finite、误差与源码哈希；不计时。已有日志/输出仍拒绝覆盖。",
+  "rationale": "R025原C008/C009同进程配对报告misaligned address，但两个扩展虽模块名不同却覆盖同一个中间对象文件，且异步CUDA栈不足以定位故障。独立构建及单模型同步检查使代码来源、参数差异和触发的kernel阶段可追溯，而不是把共享构建或异步错误误读为候选退化。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/isolate_forward.py",
+    "tests/test_fp8_numerics.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/isolated-build-unit-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/compare.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/build/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/baseline-isolated.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/candidate-isolated-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/diagnosis-after.md"
+  ],
+  "validation": "5项CPU测试通过，结构mock验证两个导入看到不同已创建目录，返回后原环境字符串恢复，不实际编译或加载GPU kernel。真实C008单模型GPU smoke在独立目录下通过；C009单模型首forward返回status 7，独立debug副本的memcheck定位到第一段grouped GEMM的16-byte misaligned read。新C010在同一工具修正json.dumps日志调用后，以seed2026完成6 shapes×3 calls的18次nominal检查、finite均为true；独立memcheck六shape报告0 errors。复用同一compiled C010 so但没有把helper exit 1当作kernel失败。这些是局部预检，不替代54组合、9项audit或严格配对，不计速度。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T14:34:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-running-experiment-metadata",
+    "glm-kernel-experiment-history"
+  ]
+}

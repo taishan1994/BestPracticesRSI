@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "round-004-c002-no-compatible-clock-rounds-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 4,
+  "recorded_at": "2026-12-13T06:04:30+00:00",
+  "title": "C001/C002三shape各三轮：nominal通过，但旧频率门禁全部拒绝晋级",
+  "summary": "对同哈希C001和C002 RowMajor版本执行T=1/512/1000，每shape相等10 warmup、15 samples×3 rounds，逐调用AB/BA和128MiB L2 flush。三个形状均先通过nominal；9轮eligible_rounds均为0，工具没有给出speedup。T=1三轮均为SM 2272MHz、memory 12481MHz且持续Reliability 0x400，T=512/1000还出现SM档位变化和事件集合变化。保留所有原始ms，不将其升级为性能结论。",
+  "workload": "物理GPU6 UUID，GLM-5.3 FusedMoE T=1/512/1000，seed2026，nominal。原始工具SHA-256 346db3b3579f204915f8ca64f7c9c4cd320ee81a9444e1f5e969ae4397c048d3。每shape 10 warmup、15 samples、3 rounds、AB/BA、每调用128MiB L2 flush、CUDA event；只有逐shape nominal通过后才计时。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": "round-000-c001-official-baseline-01",
+  "metrics": {"peak_fraction": null},
+  "decision": "不将本批结果用于C002晋级。旧工具将任何0x400持续活动事件都判为no_throttling=false，比协议中的新降频事件条件更严格。另开工具版本和6项CPU边界测试：仅当所有逐调用前后SM/memory和事件reason状态完全相同时，该轮才有效；持久同一事件可观测，但任何新事件或频率变化仍拒绝。不得在这份结果内回填新判定。",
+  "limitations": "这是旧工具版本的不可晋级诊断，不是已证实所有点在统计上相等，也不是对旧结果的淘汰结论。没有锁定频率或取得NVML时钟管理权限。事件括号不是内核内部连续遥测。三个shape只过nominal，未过完整54组合、独立audit和官方benchmark。官方六档最佳仍为C001 0.0908。",
+  "stages": [
+    {"name": "t1_512_1000_nominal", "status": "completed"},
+    {"name": "three_round_measurement", "status": "completed"},
+    {"name": "clock_compatible_round", "status": "failed"},
+    {"name": "official_suite", "status": "cancelled"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/paired-t1-t512-t1000/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/paired-t1-t512-t1000/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/clock-fence-tests.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-persistent-clock-event-fences"],
+  "hypothesis": "C002在内核token维仍有TB_M=128 padding，急需可比较的小shape测量；但实验环境出现持续Reliability事件。先区分持久event与新event，才能在不放宽同频率要求的前提下取得筛选证据。"
+}

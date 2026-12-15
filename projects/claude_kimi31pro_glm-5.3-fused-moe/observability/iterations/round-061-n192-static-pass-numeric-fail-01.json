@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "round-061-n192-static-pass-numeric-fail-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 61,
+  "recorded_at": "2026-12-14T17:33:56.430956+00:00",
+  "title": "N192静态资源通过但首个真实数值case失败，淘汰该版本",
+  "summary": "独立SM120编译一次，W1/W2两枚grouped GEMM均244寄存器、stack/local零、无LDL/STL，各64条HMMA.16816.F32.BF16。N192 ordinary/pair SharedStorage均为81936 B，低于指定UUID设备的101376 B opt-in上限。随后真实T=1、seed42、nominal前向返回的输出未通过全finite断言，按预登记停止和淘汰，没有把host覆盖、静态资源或编译当数值/性能通过。",
+  "workload": "固定GPU UUID和SM120、E256/top-k8/shared1/H4096/I2048、BF16输入权重输出、FP32 accumulation及完整K、C010 pair归约的BF16中间舍入及FP32 SiLU乘up未改。真实N192解决方案forward=1，reference-matched pass=0；初始finite断言在官方check_correctness前失败，故不把case冒充54 correctness。后续边界、三stress、路由/缓存失效检查均未执行；没有计时、official score、native54、memcheck或9 audits。条件H34计时脚本仅做准备，未启动。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "N192静态配置可行，但真实输出非全finite，拒绝该冻结版本晋升且不再对其计时。原因未证实，不把失败归因于某个epilogue predicate或调度假设。后续任何研究必须新登记并保留独立对象/日志，不能以较小寄存器值、共享类型尺寸或host枚举推断性能。官方轨迹仍只有C001/C004/C008/C010，最佳C010=0.0967，没有C011。",
+  "limitations": "真实失败只表明首个测试中至少N192输出未满足全finite，不表示每个元素都NaN/Inf，也不能证明W1/W2具体哪个阶段出错。没有重新跑失败样本来挑选窗口，没有检查所有后续case，没有memcheck结论，没有计时样本或A/B ratio。0.84065秒只记录driver部分host elapsed，不是kernel latency。R060的H32 DRAM假设仍未测定，无DRAM/stall/active occupancy实测。四次host探针失败均保留；v5仅测类型与设备属性，不是GPU输出验证。条件H34门槛未执行。无其他模型/网站trace，不commit/push。",
+  "stages": [
+    {
+      "name": "independent_frozen_n192_sm120_build",
+      "status": "completed"
+    },
+    {
+      "name": "exact_shared_type_and_uuid_device_attribute_probe",
+      "status": "completed"
+    },
+    {
+      "name": "sass_register_spill_and_hmma_static_audit",
+      "status": "completed"
+    },
+    {
+      "name": "real_first_T1_nominal_numeric_case",
+      "status": "failed"
+    },
+    {
+      "name": "remaining_reference_boundaries_stress_and_cache_gates",
+      "status": "skipped"
+    },
+    {
+      "name": "conditional_H34_six_shape_paired_timing",
+      "status": "skipped"
+    },
+    {
+      "name": "production_native54_memcheck_audits_and_official_score",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n192_prototype/moe_fused_silu.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/build-n192-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/n192-resource-sm120-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/resource-audit-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/timing-gate-preregistration-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/type-layout-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/type-layout-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/type-layout-v3.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/type-layout-v4.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/type-layout-v5.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/unit-n192-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n192_prototype/solution.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/build-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/build_n192_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/paired_timing_n192_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/resource-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/unit-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r061-n192-static-resource-audit/unit_n192_v1.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "H33静态门槛是否允许N192进入真实数值检查，与R060不可测的H32 DRAM假设分开。实际答案是静态通过、首个真实输出失败，不能晋升。",
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "actual_n192_forward_count": 1,
+  "reference_matched_pass_count": 0,
+  "failed_case": {
+    "T": 1,
+    "seed": 42,
+    "stress": "nominal",
+    "output_all_finite": false
+  },
+  "compiled_n192_object_count": 1,
+  "n192_pair_shared_bytes": 81936,
+  "max_shared_bytes_optin_under_required_uuid": 101376,
+  "profiled_gpu_counter_launches": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "80fa91ce8b40321d5cbf3626ceff76da5ad96a7ea23df9715fdbf6fd551ac97b",
+  "candidate_label": "R061",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-060-c010-dram-counter-permission-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/n192-sass-sm120-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type-layout-v5.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/unit-n192-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/build-n192-sm120-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/build-n192-sm120-v1/glm52_moe_n192_prototype.so"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

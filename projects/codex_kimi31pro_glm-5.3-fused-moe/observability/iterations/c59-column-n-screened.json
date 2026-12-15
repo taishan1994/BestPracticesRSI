@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "baseline_id": null,
+  "stages": [
+    {
+      "name": "actual work measured with full route",
+      "status": "completed"
+    },
+    {
+      "name": "separate valid truth fromperformance and formal admission",
+      "status": "completed"
+    }
+  ],
+  "change_refs": [],
+  "id": "c59-column-n-screened",
+  "round": 59,
+  "recorded_at": "2026-12-14T10:28:00+00:00",
+  "title": "N-only partition improves T8192 repeatedly, T4096 gets worse",
+  "summary": "C59 changes only the original T/N output column range of actual routed grouped BF16 GEMMs. Each expert keeps every row and full K. A width C remains full output, B offset colK, C offset col. Input activation and weights preserve BF16, and FP32reduce unchanged. Full originalscope C50 overlap basis wont need swapping N/Tor packinggrid. New values first repeated bitwise.",
+  "workload": "Physical GPU5 exact UUID, E256top8 BF16 and C50 shared expert/C40T1 intact. Local full MoE compare modes at T512,T4096,T8192, same protocol warmup10 and15median CUDAevent128MiB flush. Not official54/newscore, not locked clock.",
+  "status": "observed",
+  "comparison_key": null,
+  "decision": "R8192 parent/N256 cohortsC50/N256 alternating 16.963/17.040/16.991 vs16.579/16.609/16.625ms. N256 improves approximately2.2% each cohort;T4096N256is11.208/11.214/11.217ms vs parent11.149/11.151/11.153 andworse each cycle. Only adopt as rowcount adaptive with original whole evaluation, original knob C50controlprofile real source owner.",
+  "limitations": "Observation not full original score/hardware guarantee. Parent and C59 wereinitiated from two program layout and results recorded,but formal transfer benchmark another script; allcurrent64 was worse for lowrow. Nolocked clock, never assignlocal>origpercent without eval.",
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c59_n_slice_native/VERDICT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c59_n_slice_native/n-chunk.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c59_n_slice_native/rerun/run.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "Run exactmatrix/allMoE first and repeat output before timing such that new chunk hand up cannot hide error. Use alternating parent +C59 to learn valid shape split versus localoptimism and keep original half pipeline aliveant endoutputs."
+    }
+  ],
+  "hypothesis": "Column narrowing may change kernel shape only forhigh row distributions,but extra costdoes not universal helpsmallrow. Rule byactual rowandall original timingsmeasure scoped bounds.",
+  "candidate_label": "C59",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

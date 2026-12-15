@@ -1,0 +1,20 @@
+cuda_language: ok framework=cutlass
+T=4096: reference ready
+T=4096: solution ready
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/smoke_moe.py", line 88, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/smoke_moe.py", line 61, in main
+    actual = sol(*inputs)
+             ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c009_device_groups/solution.py", line 78, in forward
+    return _ext.forward(
+           ^^^^^^^^^^^^^
+RuntimeError: CUTLASS grouped GEMM failed with status 7

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-int8-numeric-preflight",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "INT8数值预检真实入口、整数域检查与失败即停门禁",
+  "summary": "新增独立driver，将两个operand都实际量化为signed torch.int8[-127,127]，每行/每token的最后K维每128元素一个FP32 scale，并在FP32中组合精确整数码乘积。driver要求冻结父脚本SHA仍为0fb241dc1c535d3b6a1175a742450b03185e20ecea70815ab351cc9675ea8914，复用R026 helper的block matmul、真实stress case解析、官方tolerance/check连接；main拒绝部分或错序seed，要求恰好三个真实case名并在落盘前要求九条case记录。CPU fixture连接真实官方case与三档原容差，检查两operand类型、精确整数码与scale位置、zero block、输入不变性及小MoE路由。",
+  "rationale": "R026已证明真实控制流可达、输入不变和有限输出都必须与数值通过分开。换用signed INT8不是重跑E4M3，需要新的显式数值假设和独立门禁；同时必须防止一次没有case的成功、缩减seed、后缀减少stress case或空passed=true被当成九case完成。该工具让完整九case、原容差和失败即停在同一路径上可验证，避免把native、编译或CPU mock当成精度或性能结果。工具通过只说明门禁可执行，不说明INT8方案通过。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_numerics.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/tests/test_int8_numerics.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/cpu-tests-v5.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/cpu-tests-v5.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/simulation-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/simulation-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/simulation-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/diagnosis-after.md"
+  ],
+  "validation": "cpu-tests-v5.log真实unittest文本为Ran 13 tests in 0.119s及OK，launcher exit_code=0；其中五项INT8测试覆盖两operand为int8、逐行scale、精确整数码与scale位置、zero block与输入不变性、真实main九次连线及原容差，另八项复用FP8入口/内存测试。日志中的partial/permuted seed拒绝文本是测试刻意触发的argparse路径，随后仍记ok。随后物理GPU6真实执行T=17、seed42/123/456、三case共九次模拟：status=completed、passed=false、exit_code=1，无CUDA traceback；按原check六个通过、三个large_hidden失败，说明门禁确实拒绝该具体方案，而不是工具未运行。九case的T=17模拟不是完整54组合、9项audit、native INT8、memcheck或官方性能；CPU fixture的模型输出是mock，不被登记为官方模型验证。工具改动不追溯改变任何数值结果。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T16:21:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-fp8-entry-memory-and-real-cases",
+    "glm-kernel-stress-case-selection"
+  ]
+}

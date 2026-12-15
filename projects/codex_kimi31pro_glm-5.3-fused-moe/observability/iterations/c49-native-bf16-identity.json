@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "c49-native-bf16-identity",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 49,
+  "recorded_at": "2026-12-14T07:57:00+00:00",
+  "title": "真实 runtime 证实 native BF16 SM120，实验 grouped API 不能当不可用结论",
+  "summary": "C49使用原cublas CUDA调用观察真正runtime kernel，单组M16/386/8192三模式实际均为nvjet_sm120_tst_mma。此前SM80-symbol的grouped fallback profile与源码builder只放开低精度并不等于无原生BF16。shape-variable grouped cuBLASLt heuristic仍是NOT_SUPPORTED，后续实验构造错误也gdb定位在Descriptor setter，均未形成合格分组native BF16结论。通过这轮native identity验证，为下一条已确认C50共享global dense旁流选择正确依据。",
+  "workload": "GPU5 UUID, CUDA13.2 nvcc,cuBLAS13.3.0.5。M,N,K=(16,4096,4096),(386,4096,4096),(8192,4096,4096) contiguous BF16 FP32 accumulation与输出；nsys CUDA API trace。相邻CuBLASLt微能力及gdb descriptor追踪，不算Moe benchmark。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "runtime_kernels": [
+    {
+      "shape": "16,4096,4096",
+      "name": "nvjet_sm120_tst_mma_128x16x128_2_32x16x128_tmaAB_splitK_TNNN",
+      "duration_us": 9.12
+    },
+    {
+      "shape": "386,4096,4096",
+      "name": "nvjet_sm120_tst_mma_128x96x64_3_32x48x64_tmaAB_bz_TNNN",
+      "duration_us": 48.097
+    },
+    {
+      "shape": "8192,4096,4096",
+      "name": "nvjet_sm120_tst_mma_128x256x64_2_64x64x64_tmaAB_bz_TNNN",
+      "duration_us": 704.845
+    }
+  ],
+  "decision": "确认cuBLAS整体存在native BF16 SM120选择，不把source static assert/SM80符号fallback错当GPU能力缺少。未让实验型grouped descriptor进入正式C50；用已验证bus route与shared/reute pollsgo的发展。外部任务占用大量GPU5明显ｓ的该轮不用时长作为表干净pair。",
+  "limitations": "该轮nsys过程中GPU5外部占用内存多次升至85GiB且利用100%，不影响实际kernel identity但不是干净配对CUDA event时长。C49并没有full checker score或任何全模型性能新分数；分组设装置构造错误unresolved,不要让C41/C49 APIcapability incomplete无限外推硬件原生BF16不存在。",
+  "stages": [
+    {
+      "name": "先纠正当前归还cuBLASLT grouped不是直接支持",
+      "status": "completed"
+    },
+    {
+      "name": "直接单组Nsight demonstrates native nvjet BF16",
+      "status": "completed"
+    },
+    {
+      "name": "以真实分组inject错误与possible option分开结论",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c49_native_library/DIAGNOSIS.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c49_native_library/lt_group/FINAL_INTERFACE_STATUS.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c49_native_library/lt_group/device-array.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c49_native_library/lt_group/explicit-gdb.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c49_native_library/actual-kernels.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c49_native_library/trace_cuda_gpu_trace.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "以目标GPU真正runtime的kernel名称/启动配置观察native nvjet SM120，不把编译对sm_120等同于已选择新指令，也不从源码builder dtype限制推出所有runtime能力都不是BF16。"
+    },
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "非支持组API和driver资源争用分别保留，继续小gating证明native BF16库选择而非仅报符号存在；结果不支持把它简单泛化成完整MoE蛋白质时候性能。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "CUTLASS源码SM120 builder选择有限或一个grouped API不工作不代表通用runtime无原生BF16；以真实nsys内核可证否则改下阶段路径，但仍需真实row分布做候选。",
+  "candidate_label": "C49",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-c49-native-runtime-shape-v1",
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

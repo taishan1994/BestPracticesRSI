@@ -1,0 +1,17 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7fffcc7ff000 (LWP 39976)]
+[New Thread 0x7ffdb53ff000 (LWP 39977)]
+[New Thread 0x7ffdaa5de000 (LWP 39978)]
+
+Thread 1 "grouped-probe" received signal SIGSEGV, Segmentation fault.
+0x00007fffd4d6ef50 in cublasLtMatrixLayoutSetAttribute () from /usr/local/cuda/targets/x86_64-linux/lib/libcublasLt.so.13
+#0  0x00007fffd4d6ef50 in cublasLtMatrixLayoutSetAttribute () from /usr/local/cuda/targets/x86_64-linux/lib/libcublasLt.so.13
+#1  0x000055555555697e in set(cublasLtMatrixLayoutOpaque_t*, cublasLtMatrixLayoutAttribute_t, void const*, unsigned long, char const*) ()
+#2  0x0000555555555f46 in main ()

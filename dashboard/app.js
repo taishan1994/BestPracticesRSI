@@ -55,7 +55,27 @@
   }
   function renderOperators() {
     const panel = $("operator-results");
+    const start = $("operator-start");
+    const op = data.projects.find(p=>p.id===state.project)?.trajectory?.operator;
+    start.hidden = !op?.initial_candidate;
+    start.innerHTML = "";
+    if (!start.hidden) {
+      const link = (id,label) => {
+        const row=data.iterations.find(r=>r.project===state.project && r.id===id);
+        return row ? `<button type="button" data-round="${esc(row.uid)}">${esc(label)}</button>` : esc(label);
+      };
+      const ref = op.reference;
+      const comparison = ref ? `<strong>优化前 · PyTorch Eager（GPU ${esc(op.gpu)}）</strong>　${ref.ms.toFixed(3)} ms → ${link(op.result_id,op.candidate)} ${ref.final_ms.toFixed(3)} ms · <strong>约 ${ref.speedup.toFixed(3)}×</strong>
+        <p>原题 reference.py 逐专家筛选，使用 FP32 矩阵乘法与累加。${esc(ref.date)} 补测，六档延迟取几何均值。保留版本使用历史成绩，未同场配对。</p>
+        <details><summary>六档对照与源码</summary><div class="table-wrap"><table><thead><tr><th>T</th><th>PyTorch (ms)</th><th>${esc(op.candidate)} (ms)</th><th>加速比</th></tr></thead>
+        <tbody>${ref.shapes.map(([n,a,b])=>`<tr><td>${esc(n)}</td><td>${a.toFixed(6)}</td><td>${b.toFixed(6)}</td><td>${(a/b).toFixed(3)}×</td></tr>`).join("")}</tbody></table></div>
+        ${ref.files.map((path,i)=>`<button data-document="${esc(path)}" ${data.documents[path]?"":"disabled"}>${["原始实现","补测日志","计时脚本","保留版本日志"][i]}</button>`).join("　")}</details>` : "";
+      start.innerHTML = comparison + `<p>Agent 首版 ${link(op.initial_id,op.initial_candidate)} · ${esc(op.initial_summary)} ${esc(op.initial_status)}
+        从首次六档计时 ${link(op.baseline_record_id,op.baseline_candidate)} 到 ${link(op.result_id,op.candidate)} 加速 ${op.latency_speedup.toFixed(3)}×。</p>`;
+    }
     const operators = data.projects.filter(p => p.trajectory?.operator);
+    const counts = Map.groupBy(operators, p => p.trajectory.operator.name);
+    operators.sort((a,b) => counts.get(b.trajectory.operator.name).length - counts.get(a.trajectory.operator.name).length);
     panel.hidden = !operators.length || Boolean(state.project && !operators.some(p => p.id === state.project));
     if (panel.hidden) return;
     panel.innerHTML = operators.map(project => {
@@ -69,6 +89,7 @@
         <small>${esc(experimentName(operator))}</small>
         <strong>${metricNumber(row.metrics[metric],metric)} <small>${esc(meta.unit)} ${meta.direction==="higher"?"↑":"↓"}</small></strong>
         <small>保留 ${esc(operator.candidate)} · 目标 ${esc(operator.target)}</small>
+        ${operator.reference ? `<small>优化前 PyTorch · ${operator.reference.score.toFixed(3)}%<br>相对原始实现约 ${operator.reference.speedup.toFixed(3)}×</small>` : ""}
       </a>`;
     }).join("");
   }
@@ -142,12 +163,17 @@
         const byId=new Map(owned.map(row=>[row.id,row]));
         let {stages, tracks:projectTracks} = project.trajectory;
         const operator = project.trajectory.operator;
-        if (operator?.focus_ids && state.project) {
-          const filter=$("chart-track-filter");
-          filter.hidden=false;
-          chartTrack=options(filter,[["all","完整轨迹"],["focus","原主线"]],chartTrack);
-          if (chartTrack==="focus") {
-            const selected=projectTracks[0].points.map((p,i)=>p && operator.focus_ids.includes(p.id)?i:-1).filter(i=>i>=0);
+        const measuredOnly = Boolean(operator?.measured_only);
+        if (operator?.focus_ids) {
+          if (state.project) {
+            const filter=$("chart-track-filter");
+            filter.hidden=measuredOnly && !projectTracks[0].points.some(p=>p && !operator.focus_ids.includes(p.id));
+            const choices=measuredOnly ? [["all","全部实测"],["focus","保留主线"]] : [["all","完整轨迹"],["focus","原主线"]];
+            chartTrack=options(filter,choices,chartTrack);
+          }
+          const focus=state.project && chartTrack==="focus";
+          if (focus || measuredOnly) {
+            const selected=projectTracks[0].points.map((p,i)=>p && (!focus || operator.focus_ids.includes(p.id))?i:-1).filter(i=>i>=0);
             stages=selected.map(i=>stages[i]);
             projectTracks=projectTracks.map(track=>({...track,points:selected.map(i=>track.points[i])}));
           }
@@ -161,11 +187,20 @@
           chartTrack = options(filter, sorted.map(([key,group])=>[key,group[0].group_label||group[0].description]), chartTrack);
           projectTracks = groups.get(chartTrack);
         }
-        projectTracks.forEach(track=>tracks.push({
-          metric:track.metric, description:state.project?track.description:`${project.title} · ${track.description}`,
-          stages, showStages:true, fullHistory:Boolean(operator?.focus_ids && (!state.project || chartTrack!=="focus")),
-          series:track.points.map(point=>point ? {...byId.get(point.id),chartLabel:point.label,chartOperation:point.operation||""}:null),
-        }));
+        projectTracks.forEach(track=>{
+          const series=track.points.map(point=>point ? {...byId.get(point.id),chartLabel:point.label,chartOperation:point.operation||""}:null);
+          const ref=operator?.reference;
+          const hasRef=track.metric==="roofline_geomean_percent" && Number.isFinite(ref?.score);
+          if (hasRef) {
+            series.unshift({referenceProject:project.id, status:"baseline", metrics:{[track.metric]:ref.score},
+              chartLabel:"PyTorch Eager", chartStep:`优化前 · PyTorch Eager · ${ref.date} 补测`});
+          }
+          tracks.push({
+            metric:track.metric, description:state.project?track.description:`${project.title} · ${track.description}`,
+            stages:hasRef ? ["原始实现",...stages] : stages, showStages:true,
+            fullHistory:Boolean(!measuredOnly && operator?.focus_ids && (!state.project || chartTrack!=="focus")), series,
+          });
+        });
         continue;
       }
       const groups=new Map();
@@ -213,7 +248,7 @@
     const scope = JSON.stringify([state.project, state.chartGroup, state.chartMetric, chartTrack]);
     const previousOffset = chart.scrollLeft;
     const previousOverflow = chart.scrollWidth - chart.clientWidth;
-    const showLatest = scope !== chartScope ? Boolean(state.project) : previousOverflow - previousOffset < 4;
+    const showLatest = scope !== chartScope ? Boolean(state.project && !tracks[0].series[0]?.referenceProject) : previousOverflow - previousOffset < 4;
     chartScope = scope;
     const longest = Math.max(...tracks.map(track=>track.series.length));
     const W = Math.max(360, Math.ceil(chartWidth * (chartZoom ? 1.4 : 1)), 145 + (longest-1) * (chartZoom ? 78 : tracks[0].fullHistory ? 15 : 32));
@@ -224,7 +259,8 @@
     hint.hidden = W <= chartWidth;
     chart.scrollLeft = showLatest ? chart.scrollWidth-chart.clientWidth : previousOffset;
     pinChartAxes();
-    $("chart-note").textContent=note;
+    const ref=trajectory?.operator?.reference;
+    $("chart-note").textContent=(ref ? `原始实现为 ${ref.date} 补测的 PyTorch Eager，虚线表示跨时间对照。 ` : "") + note;
   }
   function spaceChartLabels(track,height) {
     const occupied=Array.from(track.querySelectorAll(".chart-point"),point=>point.getBBox());
@@ -264,7 +300,7 @@
       if(previous>=0) {
         const before=series[previous], gap=i>previous+1;
         const connect=fullHistory ? row.comparison_key && row.comparison_key===before.comparison_key : !gap;
-        if(connect) svg+=`<polyline points="${x(previous)},${y(before.metrics[metric])} ${x(i)},${y(row.metrics[metric])}" fill="none" class="chart-line" stroke-width="2" ${gap?'stroke-dasharray="5 5"':""}/>`;
+        if(connect || before.referenceProject) svg+=`<polyline points="${x(previous)},${y(before.metrics[metric])} ${x(i)},${y(row.metrics[metric])}" fill="none" class="chart-line" stroke-width="2" ${gap || before.referenceProject?'stroke-dasharray="5 5"':""}/>`;
       }
       previous=i;
     });
@@ -278,12 +314,13 @@
       const showLabel=i===0||i===last||(last-i>=labelEvery&&i%labelEvery===0);
       if(showStages&&showLabel) svg+=`<text class="chart-stage" data-label-priority="${i===last?3:i===0?2:1}" x="${xx}" y="${H-24}" text-anchor="${anchor}">${esc(stages[i])}</text>`;
       if(!Number.isFinite(value)) return;
-      const display=metricNumber(value,metric);
-      const withUnit=metric==="relative_speedup"?display+"×":display;
+      const display=row.referenceProject ? value.toFixed(3) : metricNumber(value,metric);
+      const withUnit=row.referenceProject ? display+"%" : metric==="relative_speedup"?display+"×":display;
       const status=["confirmed","baseline","not_promoted"].includes(row.status)?row.status:"observed";
       const step=row.chartStep||stages[i], meta=data.metrics[metric];
       const description=`${step} · ${meta.label} ${display} ${meta.unit}`;
-      svg+=`<circle class="chart-point point-${status}" tabindex="0" role="button" data-round="${esc(row.uid)}" data-chart-step="${esc(step)}" data-chart-operation="${esc(row.chartOperation||"")}" data-chart-label="${esc(row.chartLabel||"")}" cx="${xx}" cy="${y(value)}" r="${row.status==="confirmed"?7:6}" aria-label="${esc(description)}，查看详情"><title>${esc(description)}</title></circle>`;
+      const action=row.referenceProject ? `data-reference="${esc(row.referenceProject)}"` : `data-round="${esc(row.uid)}"`;
+      svg+=`<circle class="chart-point point-${status}" tabindex="0" role="button" ${action} data-chart-step="${esc(step)}" data-chart-operation="${esc(row.chartOperation||"")}" data-chart-label="${esc(row.chartLabel||"")}" cx="${xx}" cy="${y(value)}" r="${row.status==="confirmed"?7:6}" aria-label="${esc(description)}，查看详情"><title>${esc(description)}</title></circle>`;
       if((row.chartLabel&&showLabel)||i===firstPoint||i===lastPoint) {
         svg+=`<text class="chart-value" aria-hidden="true" data-label-priority="${i===lastPoint?3:i===firstPoint?2:1}" x="${xx}" y="${y(value)-14}" text-anchor="${anchor}">${esc(withUnit)}</text>`;
       }
@@ -495,9 +532,20 @@
     const sourceUrl = `https://github.com/taishan1994/BestPracticesRSI/blob/main/${repoPath}`;
     return metadata + `<div class="document-content markdown-content">${markdown.render(doc.text, {sourceUrl})}</div>`;
   }
+  function openReference(projectId) {
+    const op=data.projects.find(p=>p.id===projectId)?.trajectory?.operator;
+    const ref=op?.reference;
+    if (!ref) return;
+    const rows=ref.shapes.map(([n,a,b])=>`<tr><td>${esc(n)}</td><td>${a.toFixed(6)}</td><td>${b.toFixed(6)}</td><td>${(a/b).toFixed(3)}×</td></tr>`).join("");
+    dialog("PyTorch Eager · GPU "+op.gpu,"原始实现 · "+ref.score.toFixed(3)+"%",
+      `<p>${esc(ref.date)} 补测 · 六档延迟几何均值 ${ref.ms.toFixed(3)} ms。与历史保留版本 ${esc(op.candidate)} 对照，约加速 ${ref.speedup.toFixed(3)}×。</p>
+      <div class="table-wrap"><table><thead><tr><th>T</th><th>原始 (ms)</th><th>${esc(op.candidate)} (ms)</th><th>加速比</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      +section("源码与计时日志",sourceButtons(ref.files.map(path=>({path,available:Boolean(data.documents[path])})))));
+  }
   document.addEventListener("click",event=>{
-    const node=event.target.closest("[data-round],[data-knowledge],[data-knowledge-usage],[data-change],[data-document],[data-view]");if(!node)return;
+    const node=event.target.closest("[data-reference],[data-round],[data-knowledge],[data-knowledge-usage],[data-change],[data-document],[data-view]");if(!node)return;
     if(node.dataset.view){state.view=node.dataset.view;render();}
+    else if(node.dataset.reference)openReference(node.dataset.reference);
     else if(node.dataset.round)openRound(node.dataset.round,node.dataset.chartStep||null,node.dataset.chartOperation||"",node.dataset.chartLabel||"");
     else if(node.dataset.knowledge)openKnowledge(node.dataset.knowledge);
     else if(node.dataset.knowledgeUsage)openKnowledgeUsage(node.dataset.knowledgeUsage);
@@ -508,6 +556,7 @@
     const point=event.target.closest(".chart-point");
     if(!point||(event.key!=="Enter"&&event.key!==" ")) return;
     event.preventDefault();
+    if(point.dataset.reference) return openReference(point.dataset.reference);
     const {round,chartStep,chartOperation,chartLabel}=point.dataset;
     openRound(round,chartStep,chartOperation,chartLabel);
   });

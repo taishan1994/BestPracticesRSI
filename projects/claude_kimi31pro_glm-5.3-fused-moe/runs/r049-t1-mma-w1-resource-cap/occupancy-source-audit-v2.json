@@ -1,0 +1,29 @@
+{
+  "round": 49,
+  "scope": "Host-side CUDA resource API diagnostic added after complete R048 kernel/forward prefix; no forward or timing",
+  "parent_source": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-source-v3.cu",
+  "parent_sha256": "823d117555f7d0b041426ffdfa957f8bb029538f66d86a3564322061eef2a67e",
+  "unchanged_pre_binding_prefix_sha256": "effea6976c08aad5be0816d82ba98e215df67318e249241d0b8dd7b38677a24a",
+  "unchanged_pre_binding_prefix_bytes": 11160,
+  "canonical": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_schedule_probe.cu",
+  "frozen": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r049-t1-mma-w1-resource-cap/occupancy-source-v2.cu",
+  "generated_sha256": "449e6787cfd013773939de2e034c2e73c9c395d1b70dee64768f8f15328130cb",
+  "host_query_calls": [
+    "cudaFuncGetAttributes",
+    "cudaOccupancyMaxActiveBlocksPerMultiprocessor"
+  ],
+  "max_active_blocks_is_theoretical_not_counter": true,
+  "no_math_mapping_weight_route_or_pack_change": true,
+  "no_formal_numeric_or_timing_result_yet": true,
+  "version": 2,
+  "supersedes": "occupancy-source-audit-v1.json",
+  "supersedes_sha256": "704f5c3099392c47cd73ec2e67d5c144a9c5e242a0ee0d280ffe03c3272796f3",
+  "failed_source_snapshot": "occupancy-attempt-v1.cu",
+  "failed_source_sha256": "43056c44a99818f4274fda411fa5e7a1ac4ef492eba4ca8fbc241875314ce968",
+  "failed_source_after_overwrite_preserved": "43056c44a99818f4274fda411fa5e7a1ac4ef492eba4ca8fbc241875314ce968",
+  "change": "Only host vector return casts size_t local/shared bytes to int64_t; pre-binding parent prefix unchanged",
+  "first_build_exit_code": 1,
+  "first_build_failed_before_probe_or_forward": true,
+  "new_driver": "query-occupancy-v2.py",
+  "new_build": "build-occupancy-v2"
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_a_stack_probe.py", line 329, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_a_stack_probe.py", line 229, in main
+    "fused_vs_torch_bf16": tensor_error(fused, torch_ref_t),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_a_stack_probe.py", line 78, in tensor_error
+    difference = (out.float() - ref.float()).abs()
+                  ~~~~~~~~~~~~^~~~~~~~~~~~~
+RuntimeError: The size of tensor a (4096) must match the size of tensor b (131072) at non-singleton dimension 0

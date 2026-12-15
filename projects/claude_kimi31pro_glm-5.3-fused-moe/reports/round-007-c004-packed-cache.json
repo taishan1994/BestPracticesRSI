@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "round-007-c004-packed-cache-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 7,
+  "recorded_at": "2026-12-13T06:25:44+00:00",
+  "title": "C004 packed weights：局部有限正信号及五种缓存正确性检查",
+  "summary": "修复启动路径和expert_ids断言后，C004冻结CUDA hash ce526950d55fb54a16212c5b19dfbd8ea0d21b7b86f93a449159e1b05551c826。C002/C004局部T=1退化、T=512一致约1.4%改善；直接C001/C004的T=1方向不稳定，T=512改善约0.4%–1.0%，T=1000一致约2.1%–2.6%。原reference nominal双方检查通过；packed cache 的首次、原地修改、成功/失败state_dict加载和_apply五种场景都通过。没有完整官评，暂不升格。",
+  "workload": "物理GPU6 UUID mask，C004 packed raw [E,K,M] 和 ColumnMajor A，保持C002 tile/schedule/math。C001↔C004测T=1/512/1000，10 warmup，15 samples，3 rounds，交错AB/BA、L2 flush、CUDA events；九轮均eligible，SM2422、memory12481、event 0x0。独立cache检查用T=1 diagnostic reference，覆盖in-place/state_dict/_apply，无计时。",
+  "status": "observed",
+  "comparison_key": "gpu6-glm52-fusedmoe-local-c001-c004-packed-v1",
+  "baseline_id": "round-000-c001-official-baseline-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "decision": "保留C004及其cache诊断，不把它替代生产C001。T=1不测得稳定改进，不能将C002→C004与C001→C004 speedup相乘，也不能外推完整分数。另开R004评估large token tiles，再选择值得完整54组合、audit和原始六档官评的隔离候选。",
+  "limitations": "只有局部nominal和cache状态检查，没有未修改的完整54组合、独立audit或新六档官方分数。局部observed不是生产晋级。_apply测试仅同设备CUDA，不覆盖任意dtype/device转换或绕过参数version的外部裸指针修改。频率括号非连续认证，未完成硬件完整验收。",
+  "stages": [
+    {
+      "name": "initial_launch",
+      "status": "failed"
+    },
+    {
+      "name": "initial_candidate_compile",
+      "status": "failed"
+    },
+    {
+      "name": "fixed_compile",
+      "status": "completed"
+    },
+    {
+      "name": "local_nominal_and_paired_shapes",
+      "status": "completed"
+    },
+    {
+      "name": "packed_cache_invalidation",
+      "status": "completed"
+    },
+    {
+      "name": "full_official_evaluation",
+      "status": "cancelled"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/paired-c002-c004/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/paired-c002-c004-corrected/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/paired-c002-c004-corrected/compile-fixed.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/paired-c002-c004-corrected/compare-fixed.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/paired-c001-c004/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/cache-contract/check.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/check_packed_cache.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/comparison-preflight-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/diagnosis-after.md"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-comparison-preflight"
+  ],
+  "hypothesis": "若物理packed weight布局在不改变tile/math的前提下改善局部时间，则需验证持久缓存不会持有旧权重，再评估是否作为可组合优化。局部结果只支持有限形状收益，尚不支持生产替换或外推总score。"
+}

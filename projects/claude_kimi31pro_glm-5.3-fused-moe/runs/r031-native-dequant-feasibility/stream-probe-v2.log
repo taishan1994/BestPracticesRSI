@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 388, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 272, in main
+    report["bit_exact_real_expert"] = real_expert_case(reference, device)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 178, in real_expert_case
+    "equal": bool(torch.equal(out.cpu().t(), expected)),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected all tensors to be on the same device, but got other is on cuda:0, different from other tensors on cpu (when checking argument in method wrapper_CUDA__equal)

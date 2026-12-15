@@ -1,0 +1,24 @@
+kernels/glm52_fused_moe_grouped.cu(88): warning #1143-D: arithmetic on pointer to void or function type
+     pv1[e]=(int64_t)w1[e].data_ptr();pv1[E+e]=(int64_t)(packed.data_ptr()+(int64_t)offs[e]*H*sizeof(BF16));pv1[2*E+e]=(int64_t)((BF16*)gu.data_ptr()+offs[e]*2*I);
+                                                                          ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+kernels/glm52_fused_moe_grouped.cu(88): warning #1143-D: arithmetic on pointer to void or function type
+     pv1[e]=(int64_t)w1[e].data_ptr();pv1[E+e]=(int64_t)(packed.data_ptr()+(int64_t)offs[e]*H*sizeof(BF16));pv1[2*E+e]=(int64_t)((BF16*)gu.data_ptr()+offs[e]*2*I);
+                                                                          ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+kernels/glm52_fused_moe_grouped.cu(81): warning #177-D: variable "last" was declared but never referenced
+   int last=-1;
+       ^
+
+kernels/glm52_fused_moe_grouped.cu(35): warning #177-D: function "<unnamed>::reduce" was declared but never referenced
+  __attribute__((global)) __attribute__((launch_bounds(256))) void reduce(const BF16*shared,const BF16*down,const BF16*weights,const int*routes,BF16*out,int64_t n){
+                                                                   ^
+
+kernels/glm52_fused_moe_grouped.cu: In function ‘std::vector<at::Tensor> routed(at::Tensor, at::Tensor, at::Tensor, at::Tensor)’:
+kernels/glm52_fused_moe_grouped.cu:88:83: warning: pointer of type ‘void *’ used in arithmetic [-Wpointer-arith]
+   88 |    pv1[e]=(int64_t)w1[e].data_ptr();pv1[E+e]=(int64_t)(packed.data_ptr()+(int64_t)offs[e]*H*sizeof(BF16));pv1[2*E+e]=(int64_t)((BF16*)gu.data_ptr()+offs[e]*2*I);
+      |                                                                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

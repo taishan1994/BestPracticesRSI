@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "round-019-c008-pair-column-store-nominal-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 19,
+  "recorded_at": "2026-12-13T11:05:00+00:00",
+  "title": "修正pair列步长后四档nominal与cache通过，长序列暂获益",
+  "summary": "C008保持gate/up交织与FP32 accumulator的BF16 round-trip、FP32 SiLU乘up链不变，以每次8行的一列store加公开add_pointer_offset(4)修复R021未写洞。R022真实T=1/8192/1000/512 nominal全部通过并与C004的误差完全相同。每档3轮仅2轮clock-compatible，T=8192为1.036528和1.037155倍，T=1000约1.011倍，T=512约1.001至1.004倍，T=1为0.9863和0.9497倍。独立interleaved W1地址与cache/state检查通过。尚无官方分数。",
+  "workload": "物理GPU6 UUID、同一diagnostic GPU reference state_dict、seed2026，T=1/8192/1000/512；10 warmup、15 samples、128 MiB L2 flush、AB/BA、每shape 3轮。仅整轮所有pre/post SM clock、memory clock、event reasons相同者用于speedup；每档2轮可用。观测性频率括号，不是锁频或连续频率证明。随后T=1、5项cache/state、routed/shared共150项物理地址正确性检查均无计时。",
+  "status": "observed",
+  "baseline_id": "round-010-c004-official-measured-01",
+  "comparison_key": "gpu6-glm52-fusedmoe-strict-clock-pair-v1",
+  "metrics": {"peak_fraction": null},
+  "decision": "接受R022作为C008首次四档正确的局部证据，不因两轮或局部提速就给官方晋级。R023以同一冻结源码按官方六shape顺序复测5轮并补齐4096/4127；完整54组合、9项audit和原始官方benchmark另行执行。若整体收益不足，继续修改，不把RESULT:OK等同于超过0.1440。",
+  "limitations": "只有四档、每档两轮合格，T=1分布较宽且可能退化；未测T=4096/4127，没有官方分数或实测DRAM字节/occupancy。数值与地址检查只验证指定seed、抽样地址及cache契约，不替代完整route audit。融合减少逻辑中间张量读写不等于实际DRAM节省。",
+  "stages": [
+    {"name": "r022_pair_column_build_and_nominal", "status": "completed"},
+    {"name": "r022_strict_clock_four_shape_pairing", "status": "completed"},
+    {"name": "r022_pack_layout_cache_and_cpu_counterexamples", "status": "completed"},
+    {"name": "six_shape_replication_and_full_official_gate", "status": "running"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/paired-c004-c008/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/paired-c004-c008/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/packed-cache/check.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/source-and-tool-sha256.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/pair-address-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r023-c008-six-shape-replication/diagnosis-before.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {"ref": "knowledge/methodologies/weight-layout-binary-contract.md", "usage": "用原始参数的独立物理地址与输出tile一次覆盖定位正确性，检查旧步长反例，不把CPU地址模型当GPU correctness替代。"},
+    {"ref": "knowledge/methodologies/external-kernel-score-reproduction.md", "usage": "按同输入、等预热、L2 flush、交错和严格时钟括号筛选有效轮，保留原始samples并从局部诊断继续进入完整官方门禁。"}
+  ],
+  "change_refs": [
+    "glm-kernel-logged-experiment-launcher",
+    "glm-kernel-pair-layout-and-cache-validation"
+  ],
+  "hypothesis": "半宽输出已修复且长shape有局部融合收益，但小shape与全局几何平均是否改善仍需六档复测和原始官方门禁。"
+}

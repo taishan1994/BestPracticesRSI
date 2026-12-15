@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 388, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 272, in main
+    report["bit_exact_real_expert"] = real_expert_case(reference, device)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py", line 181, in real_expert_case
+    (out.cpu().t().float() - expert.float()).abs().max().item()),
+     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!

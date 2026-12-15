@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "c43-shared-tile-moe-rejected",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 43,
+  "recorded_at": "2026-12-13T17:42:00+00:00",
+  "title": "shared-tile WMMA集成后显著变慢，未晋级",
+  "summary": "C43 inherits from the frozen C40 snapshot at runs/c40_decode_vector/official_source_snapshot.cu. Added a raw CUDA nvcuda::wmma 16x16x16 BF16 FP32-accumulated tile with eight warps / 128 feature channels per expert-block and row tails. Metadata transfers real pointer arrays of active experts, not synthetic group_count padding. Synchronously-copied weight tile [128,64] to shared memory and activations [16,64], read B fragment from shared 64 element stride. Stores true valid rows as BF16 for downstream silu and weighted reduction. It does not reduce, cache or combine experts, and keeps C40 decode untouched. Intended to assess a shared-memory BF16 weight staging rather than another API substitution. All shapes were screen-only; no overall promotion.",
+  "workload": "CUDA/C++ sm_120 native module glm52_c43_moe (compiled correctly). Same-process C18-grouped control vs C43 toggled backward/forward route workloads on GPU5, seed 20261213+T, H4096 I2048 E256 and true BF16 routing topk8 plus shared. Each timed point after 10 warmups, 15 CUDA event samples and 128MiB zero flushing. Output tolerance .08+.08*expected. T512/1000/2048/4096/8192 both directions repeated. Absolute latencies are all real routed computation not simplified model.",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "numerics": {
+    "all_compared_shapes_max_absolute_delta": 0.0,
+    "delta_vs_c18_grouped_only": true
+  },
+  "latency_ms": {
+    "T512_C18_control": 8.973792,
+    "T512_WMMA": 12.994912,
+    "T1000_C18_control": 9.268288,
+    "T1000_WMMA": 21.59392,
+    "T2048_C18_control": 10.0208,
+    "T2048_WMMA": 39.913312,
+    "T4096_C18_control": 11.311488,
+    "T4096_WMMA": 75.770882,
+    "T8192_C18_control": 17.712352,
+    "T8192_WMMA": 147.981476
+  },
+  "decision": "Reject C43 integration without formal checker or benchmark. Full output is correct for these inputs but latency strongly regresses everywhere. Retain C40_0.0890 as protocol-only official best. Micro-GEMM weights-shared 2.7x improvement did not directly generalize to route scale; other structural costs dominate. Do not add WMMATileWMMA to official C40 wrapper.",
+  "limitations": "Screen only. Output checks on fixed five shapes (not six) cover C43 true dispatch yet not original all 54 checks. Not fully paired frequency experiment and preseed synthetic route differs from seed 2026 for local comparisons, so it is rejected for lack of anything worth promoting, not certified negative on all inputs. As fullMoE no output drops. Many initial proto/compiler failures left logs but do not count as numeric failure/promotion. Task has capacity exhausted C43, no more new candidate attempts authorized; this closeout is observability/reporting not optimization.",
+  "stages": [
+    {
+      "name": "Measured legacy raw-W fragment micro case as comparison point 510GB/s",
+      "status": "completed"
+    },
+    {
+      "name": "Coalesced shared-weight tile micro screening showed promise",
+      "status": "completed"
+    },
+    {
+      "name": "Actual active expert pointer allocation and row tails compiled",
+      "status": "completed"
+    },
+    {
+      "name": "Same-return full MoE outputs correct yet slow for every tested T",
+      "status": "completed"
+    },
+    {
+      "name": "Reject route integration and retain C40 mainline",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/CANDIDATE_RECORD_ACCOUNTING.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c43_async_wmma/baseline.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c43_async_wmma/moe/compile.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c43_async_wmma/shared.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c43_async_wmma/moe/compare2.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c43_async_wmma/moe/variant.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "Treat shared tensor-core micro improvement as hypothesis to recheck with exact realized shapes, full active-expert pointer mappings, first call and type-defined BF16 output evidence. Retain no-prize measured regression and do not assume API/tile nomenclature equals speed. Add end-to-end distributor step to guard further attempts."
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "A software staging tile could improve weight throughput. Small matrix screen increases ~510 GB/s to ~1390GB/s but routed integration is slower nearly 8-40 factor depending T. Full workload controls prevent using micro-benchmark headline.",
+  "candidate_label": "C43",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-moe-c41-c43-closeout-and-rsi-scope"
+  ],
+  "original_comparison_key": "glm52-c43-native-screen-v1",
+  "original_baseline_id": "c18-cublas-grouped-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

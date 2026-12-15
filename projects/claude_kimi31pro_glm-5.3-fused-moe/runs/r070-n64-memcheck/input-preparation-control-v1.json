@@ -1,0 +1,231 @@
+{
+  "kind": "official_get_inputs_cpu_preparation_validation",
+  "cuda_executed": false,
+  "n64_candidate_executed": false,
+  "protocol": "unmodified CPU reference.get_inputs(); N64 driver transfers unchanged tensors to CUDA",
+  "reference_sha256": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+  "no_routes_filtered_no_seeds_changed_no_input_deduplication": true,
+  "rejected_assumption": "8*T all-distinct integer IDs is not guaranteed by get_inputs and is not required by checker.",
+  "cases": [
+    {
+      "T": 1,
+      "generation_device": "cpu",
+      "seed": 42,
+      "input_shapes": [
+        [
+          1,
+          4096
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "routed_slots": 8,
+      "unique_expert_id_values_across_all_slots": 8,
+      "asserted_eight_distinct_experts_per_token": false
+    },
+    {
+      "T": 63,
+      "generation_device": "cpu",
+      "seed": 42,
+      "input_shapes": [
+        [
+          63,
+          4096
+        ],
+        [
+          63,
+          8
+        ],
+        [
+          63,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "routed_slots": 504,
+      "unique_expert_id_values_across_all_slots": 213,
+      "asserted_eight_distinct_experts_per_token": false
+    },
+    {
+      "T": 64,
+      "generation_device": "cpu",
+      "seed": 42,
+      "input_shapes": [
+        [
+          64,
+          4096
+        ],
+        [
+          64,
+          8
+        ],
+        [
+          64,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "routed_slots": 512,
+      "unique_expert_id_values_across_all_slots": 219,
+      "asserted_eight_distinct_experts_per_token": false
+    },
+    {
+      "T": 65,
+      "generation_device": "cpu",
+      "seed": 42,
+      "input_shapes": [
+        [
+          65,
+          4096
+        ],
+        [
+          65,
+          8
+        ],
+        [
+          65,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "routed_slots": 520,
+      "unique_expert_id_values_across_all_slots": 215,
+      "asserted_eight_distinct_experts_per_token": false
+    },
+    {
+      "T": 127,
+      "generation_device": "cpu",
+      "seed": 42,
+      "input_shapes": [
+        [
+          127,
+          4096
+        ],
+        [
+          127,
+          8
+        ],
+        [
+          127,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "routed_slots": 1016,
+      "unique_expert_id_values_across_all_slots": 247,
+      "asserted_eight_distinct_experts_per_token": false
+    },
+    {
+      "T": 128,
+      "generation_device": "cpu",
+      "seed": 42,
+      "input_shapes": [
+        [
+          128,
+          4096
+        ],
+        [
+          128,
+          8
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "routed_slots": 1024,
+      "unique_expert_id_values_across_all_slots": 248,
+      "asserted_eight_distinct_experts_per_token": false
+    },
+    {
+      "T": 129,
+      "generation_device": "cpu",
+      "seed": 42,
+      "input_shapes": [
+        [
+          129,
+          4096
+        ],
+        [
+          129,
+          8
+        ],
+        [
+          129,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "routed_slots": 1032,
+      "unique_expert_id_values_across_all_slots": 248,
+      "asserted_eight_distinct_experts_per_token": false
+    },
+    {
+      "T": 8192,
+      "generation_device": "cpu",
+      "seed": 42,
+      "input_shapes": [
+        [
+          8192,
+          4096
+        ],
+        [
+          8192,
+          8
+        ],
+        [
+          8192,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "routed_slots": 65536,
+      "unique_expert_id_values_across_all_slots": 256,
+      "asserted_eight_distinct_experts_per_token": false
+    }
+  ],
+  "prior_host_attempts": [
+    "First control attempted generator-default CPU and stopped on all-input-device assertion at T=1.",
+    "Second explicit-CPU control printed T=1 cpu/unique 8 then T=63 cpu/unique 213 and stopped on uniqueness assertion."
+  ]
+}

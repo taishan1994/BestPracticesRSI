@@ -1,0 +1,73 @@
+{
+  "round": 51,
+  "status": "failed_preregistered_static_gate_no_formal_compute",
+  "passed": false,
+  "failed_gate": {
+    "w1_theoretical_at_most_five_without_six_cta_target": false
+  },
+  "w1_no_cap_api": {
+    "num_regs": 40,
+    "theoretical_max_active_blocks_per_sm": 6,
+    "local_bytes": 0,
+    "static_shared_bytes": 0,
+    "max_threads_per_block": 256
+  },
+  "w1_cap6_api": [
+    40,
+    6,
+    0,
+    0,
+    256
+  ],
+  "all_stack_and_local_zero": true,
+  "all_instruction_body_comparison": {
+    "w1": {
+      "count": 104,
+      "all_instruction_texts_equal": true,
+      "instruction_text_sha256": "e33d47d4a0224724a74f70bb8b0ebb4aa73b6d1faeb34c5e193b028f21a9ed9b"
+    },
+    "w2": {
+      "count": 104,
+      "all_instruction_texts_equal": true,
+      "instruction_text_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b"
+    },
+    "finish": {
+      "count": 384,
+      "all_instruction_texts_equal": true,
+      "instruction_text_sha256": "15d462b29b689c65be2899670cc34ed2f6700c568061516e476d663b8689c5af"
+    },
+    "combine": {
+      "count": 168,
+      "all_instruction_texts_equal": true,
+      "instruction_text_sha256": "fffa6f4b094e03fe52b0e2dcf67551543f4e59749c93bc3fc0d87e61bc796db2"
+    }
+  },
+  "only_instruction_bodies_not_whole_binary_or_sass_equal": true,
+  "object": "build-unit-v1/t1_packed_mma_w1_ablation_probe.cuda.o",
+  "object_bytes": 750568,
+  "object_sha256": "ad15d4869340e886ab52a64878fd816ee24e75dcf432f1ed33e8dd7d24c250ac",
+  "shared_object_sha256": "40fddc14eefbe527f9ce898b215b14a90c3a029c83efda7e0bcf1bab169ff804",
+  "complete_sass_equal": false,
+  "meaning": "The no-cap source compiled to exactly the same W1/W2/finish/combine instruction bodies and register/block limits as frozen R050 cap6. This blocks the planned launch-bound performance ablation; it does not establish a faster no-cap implementation.",
+  "actual_unit_executions": 0,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "forward_calls": 0,
+  "no_probe_or_c010_rebuild_created": true,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "native54_completed": false,
+  "memcheck_completed": false,
+  "nine_audits_completed": false,
+  "official_six_shape_completed": false,
+  "parent_r050_files_revalidated": 52,
+  "parent_r050_changed_files": [],
+  "helper_attempts_and_compiler_boundary": {
+    "v1-v4": "host template/path/namespace checks stopped before compilation; preserve raw logs and source",
+    "v5": "generated actual SM120 object, no forward; cuobjdump pointed to old shared-object name",
+    "v6": "dumped actual sass/resource, no forward; report namespace NameError",
+    "v7": "all closed artifact bytes matched; final static API theoretical blocks=6 admission failed"
+  },
+  "knowledge_uses": [],
+  "other_models_or_website_optimization_traces_used": false
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "round-030-int8-int4-weight-only-numerics-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 30,
+  "recorded_at": "2026-12-13T16:41:00+00:00",
+  "title": "权重INT8+INT4残差九case全部通过，仍只是数值预检",
+  "summary": "为验证R029的失败主要来自8-bit权重精度不足，提出独立新假设：在每个128 K元素block内用signed INT8高位加signed INT4残差、共享一个FP32 scale（约12-bit有效精度），反量化到BF16，激活保持原始BF16。物理GPU6完成T=17、seed42/123/456、三档stress共九case，全部通过，max_excess均为负值。按预声明门禁只确认该编码在九case数值可行；未native、未memcheck、未建C011、未官评、未进入trajectory。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；T=17固定数值预检，不是六官方shape官评。routed/shared权重分别按128 K元素量化为FP32 scale=s=amax/127、signed INT8高位q_hi、signed INT4残差q_lo（步长s/14），反量化w'=q_hi*s+q_lo*(s/14)后再round到BF16；激活不量化。reference路由、top-k权重、shared expert、gate/up切分、门控/up分别BF16 round-trip、FP32 SiLU*up与最终BF16输出保持。逻辑存储12 bit/weight加每128元素4字节scale，即1.53125 B/weight；INT4 packing未执行。脚本SHA a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4，weight-only父脚本SHA 9368b206653bcc2ddaa170182ed39239f4badc6a0a0df49a54a0ebfc9003be20，INT8父脚本SHA 019d35e788869021feaa413fcee49623be9a8beba362623817976305865323b4，FP8父脚本SHA 0fb241dc1c535d3b6a1175a742450b03185e20ecea70815ab351cc9675ea8914，reference SHA 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": "round-029-int8-weight-only-numerics-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "9/9 case完成且全部通过：large_hidden的max_abs为2.0/1.0/2.0（seed42/123/456），虽大于atol=1.5，但对应元素由rtol=0.05覆盖，max_excess为-0.785547/-0.814453/-0.597656，bad_elements均为0；nominal与small_hidden同样0 bad_elements。按预声明门禁接受“R029失败主要来自8-bit权重精度不足”这一具体假设，并把该12-bit级编码从数值不可行提升为九case数值可行。该结果不授权官方分数或性能主张：不native、不memcheck、不建C011、不官评、不进入trajectory；不调整容差、不删seed、不筛选case。",
+  "limitations": "kind=int8_int4_weight_only_numeric_simulation_only，不是官方correctness/54组合/九audit，也没有native反量化kernel、nibble解包、memcheck、性能或频率配对。INT4残差仍用torch.int8容器模拟，logical_bytes_per_weight=1.53125只是算术值，不是实测流量。模型输出全finite与九case通过不代表完整54组合或官方六shape必然通过。权重W1 routed的FP32 round-trip最大误差为3.50145e-05/3.70741e-05/3.77595e-05，BF16反量化后最大误差均为6.10352e-05，是设计步长scale/28的量级；不能由局部权重误差推出整个MoE余量来源。模拟用FP32精确乘积代表BF16 tensor-core输入/累加语义，reduction顺序未在硬件执行。T17只作为固定预检，不映射到官方peak_fraction；没有W1/W2或gate/up分项隔离。理论权重字节下降没有转化为任何实测带宽或速度。当前完整官方最佳仍为C010的0.0967，严格大于0.1440和强目标大于0.1500均未达到。",
+  "stages": [
+    {
+      "name": "cpu_int8_int4_fixture_and_4_unit_tests",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_three_seed_three_case_int8_int4_simulation",
+      "status": "completed"
+    },
+    {
+      "name": "numeric_acceptance_gate",
+      "status": "completed"
+    },
+    {
+      "name": "native_dequant_and_memcheck",
+      "status": "skipped"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v4.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v4.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v2.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_weight_only_numerics.py",
+    "tests/test_int8_int4_weight_only_numerics.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-int8-int4-weight-only-numeric-preflight"
+  ],
+  "hypothesis": "R029三个large_hidden的失败可能主要来自权重每128元素独立scale的8-bit步长上限（s/2），而不是gate/up或路由结构；若把同一scale下的有效精度提高到约12 bit（INT8高位加s/14步长的INT4残差），则T=17、seed42/123/456与三档stress九case应在原atol/rtol下全部通过。实际观测接受该假设：九case全部通过且max_excess为负。此接受只针对本固定九case预检与这一具体编码，不能外推为完整54组合、官方六shape或native性能结论；native原型必须重新给出显式假设、独立构建、memcheck、完整54组合与9项audit。"
+}

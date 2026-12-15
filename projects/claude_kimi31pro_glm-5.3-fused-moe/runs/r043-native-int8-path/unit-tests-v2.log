@@ -1,0 +1,35 @@
+test_blocks_have_independent_scales_and_symmetric_range (test_int8_rb3_w8a8_numeric_screen.W8A8ActivationQuantizationTest.test_blocks_have_independent_scales_and_symmetric_range) ... ok
+test_frozen_r035_hash_guard_matches_original (test_int8_rb3_w8a8_numeric_screen.W8A8ActivationQuantizationTest.test_frozen_r035_hash_guard_matches_original) ... ok
+test_quantizer_rejects_unsupported_dtype_and_partial_block (test_int8_rb3_w8a8_numeric_screen.W8A8ActivationQuantizationTest.test_quantizer_rejects_unsupported_dtype_and_partial_block) ... ok
+test_r035_frozen_control_is_unchanged_for_zero_weights (test_int8_rb3_w8a8_numeric_screen.W8A8ActivationQuantizationTest.test_r035_frozen_control_is_unchanged_for_zero_weights) ... ERROR
+test_shared_zero_expert_control_all_three_modes (test_int8_rb3_w8a8_numeric_screen.W8A8ActivationQuantizationTest.test_shared_zero_expert_control_all_three_modes) ... ERROR
+test_zero_block_uses_unit_scale_and_zero_codes (test_int8_rb3_w8a8_numeric_screen.W8A8ActivationQuantizationTest.test_zero_block_uses_unit_scale_and_zero_codes) ... ok
+
+======================================================================
+ERROR: test_r035_frozen_control_is_unchanged_for_zero_weights (test_int8_rb3_w8a8_numeric_screen.W8A8ActivationQuantizationTest.test_r035_frozen_control_is_unchanged_for_zero_weights)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_rb3_w8a8_numeric_screen.py", line 86, in test_r035_frozen_control_is_unchanged_for_zero_weights
+    output = r035.simulate_modes(ref, weights_q, 3, 0, x, ids, route_weights)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_residual_bits_scaling_screen.py", line 135, in simulate_modes
+    (t * (top_k + 1), ref.H), dtype=torch.float32, device=x.device)
+                      ^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'H'
+
+======================================================================
+ERROR: test_shared_zero_expert_control_all_three_modes (test_int8_rb3_w8a8_numeric_screen.W8A8ActivationQuantizationTest.test_shared_zero_expert_control_all_three_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_rb3_w8a8_numeric_screen.py", line 70, in test_shared_zero_expert_control_all_three_modes
+    output = probe.simulate_w8a8(ref, weights_q, mode, x, ids, route_weights)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_w8a8_numeric_screen.py", line 86, in simulate_w8a8
+    (t * (top_k + 1), ref.H), dtype=torch.float32, device=x.device)
+                      ^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'H'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.027s
+
+FAILED (errors=2)

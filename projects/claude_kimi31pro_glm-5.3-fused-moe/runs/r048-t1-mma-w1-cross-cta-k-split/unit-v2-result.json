@@ -1,0 +1,36 @@
+{
+  "status": "unit_partial_reference_disagreement_before_output_checks",
+  "exit_code": 1,
+  "test_count": 1,
+  "failures": 1,
+  "observed_max_abs_diff": 0.08972601592540741,
+  "failing_partial": {
+    "route": 0,
+    "split": 0
+  },
+  "unittest_seconds_including_compilation": 52.745,
+  "is_official_timing_sample": false,
+  "unit_log_sha256": "88c46c022293c791b6136a0bc39e49faf34d72bf0e0ec926482e8ba6f0a5d178",
+  "source": "unit-attempt-v2.py",
+  "source_sha256": "6661f9198fb8b640af4e64e8376c021cf6682caf6f31722aac83f26c48b0e79e",
+  "object": {
+    "path": "build-unit-v2/t1_packed_mma_w1_split_probe.cuda.o",
+    "bytes": 741328,
+    "sha256": "247d3967b3ce8f48b2c6df3ab8299188efaaf4028556006987cab2b4260cf3d3"
+  },
+  "shared_object": {
+    "path": "build-unit-v2/t1_bf16_mma_w1_split_v1.so",
+    "bytes": 469200,
+    "sha256": "37959cd2a968921fd33bdb6cd53adbc7676ef8fc7bcdd3ad2f00f125dbdf941d"
+  },
+  "reference_review": "The added diagnostic used grouped gate/up rows as if they were original interleaved partial N columns. Replace only that new reference with raw source[K,N]; the pre-existing full reference and all kernel computations are unchanged.",
+  "kernel_numerical_pass_or_fail_established": false,
+  "h20a": "not_evaluated",
+  "h20b": "not_evaluated",
+  "official_correctness_cases_run": 0,
+  "paired_timing_samples": 0,
+  "tolerance_changed": false,
+  "kernel_or_driver_changed_in_next_attempt": false,
+  "official_score": null,
+  "candidate_created": false
+}

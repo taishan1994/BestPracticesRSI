@@ -1,0 +1,26 @@
+test_dynamic_routes_intermediate_roundtrip_and_fresh_computation (tests.test_t1_packed_gemv_probe.T1PackedGemvTest.test_dynamic_routes_intermediate_roundtrip_and_fresh_computation) ... ninja: no work to do.
+ok
+test_official_nested_tolerance_adapter (tests.test_t1_packed_gemv_probe.T1PackedGemvTest.test_official_nested_tolerance_adapter) ... 
+  test_official_nested_tolerance_adapter (tests.test_t1_packed_gemv_probe.T1PackedGemvTest.test_official_nested_tolerance_adapter) (case='nominal') ... FAIL
+  test_official_nested_tolerance_adapter (tests.test_t1_packed_gemv_probe.T1PackedGemvTest.test_official_nested_tolerance_adapter) (case='small_hidden') ... FAIL
+
+======================================================================
+FAIL: test_official_nested_tolerance_adapter (tests.test_t1_packed_gemv_probe.T1PackedGemvTest.test_official_nested_tolerance_adapter) (case='nominal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_t1_packed_gemv_probe.py", line 45, in test_official_nested_tolerance_adapter
+    self.assertAlmostEqual(rejected["max_excess"], expected_excess)
+AssertionError: 3.8400001525878906 != 3.84 within 7 places (1.5258789076710855e-07 difference)
+
+======================================================================
+FAIL: test_official_nested_tolerance_adapter (tests.test_t1_packed_gemv_probe.T1PackedGemvTest.test_official_nested_tolerance_adapter) (case='small_hidden')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_t1_packed_gemv_probe.py", line 45, in test_official_nested_tolerance_adapter
+    self.assertAlmostEqual(rejected["max_excess"], expected_excess)
+AssertionError: 3.94950008392334 != 3.9495 within 7 places (8.392333983309186e-08 difference)
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.472s
+
+FAILED (failures=2)

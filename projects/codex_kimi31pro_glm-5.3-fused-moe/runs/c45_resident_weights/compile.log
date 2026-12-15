@@ -1,0 +1,349 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF variant.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c45_resident_weights -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -DUSE_CUBLAS_GROUPED -lineinfo -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu -o variant.cuda.o 
+FAILED: [code=2] variant.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF variant.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c45_resident_weights -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -DUSE_CUBLAS_GROUPED -lineinfo -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu -o variant.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(300): error: expected a declaration
+  }
+  ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(308): warning #12-D: parsing restarts here after previous syntax error
+                                                      ;
+                                                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(310): error: identifier "nroutes" is undefined
+   auto packed=torch::empty({nroutes,H},x.options());
+                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(310): error: identifier "x" is undefined
+   auto packed=torch::empty({nroutes,H},x.options());
+                                        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(311): error: this declaration has no storage class or type specifier
+   gather_order<<<nroutes,256,0,stream>>>((const BF16*)x.data_ptr(),routes.data_ptr<int>(),(BF16*)packed.data_ptr(),nroutes);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(311): error: expected a ";"
+   gather_order<<<nroutes,256,0,stream>>>((const BF16*)x.data_ptr(),routes.data_ptr<int>(),(BF16*)packed.data_ptr(),nroutes);
+               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(315): error: expected a declaration
+  if (!(
+  ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(315): warning #12-D: parsing restarts here after previous syntax error
+                                                                                            ;
+                                                                                            ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: this declaration has no storage class or type specifier
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: variable "rows" has already been defined (previous definition at line 316)
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: expected a ";"
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: this declaration has no storage class or type specifier
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: variable "offsets" has already been defined (previous definition at line 316)
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: expected a ";"
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: this declaration has no storage class or type specifier
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                                      ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: variable "a" has already been defined (previous definition at line 317)
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                                      ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: expected a ";"
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: this declaration has no storage class or type specifier
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: variable "b" has already been defined (previous definition at line 317)
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(318): error: expected a ";"
+   rows.reserve(E);offsets.reserve(E);a.reserve(E);b.reserve(E);
+                                                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(319): error: identifier "count_cpu" is undefined
+   const auto*count32=count_cpu.scalar_type()==torch::kInt?count_cpu.data_ptr<int>():nullptr;
+                      ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(319): error: type name is not allowed
+   const auto*count32=count_cpu.scalar_type()==torch::kInt?count_cpu.data_ptr<int>():nullptr;
+                                                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(319): error: expected an expression
+   const auto*count32=count_cpu.scalar_type()==torch::kInt?count_cpu.data_ptr<int>():nullptr;
+                                                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(319): error: cannot deduce "auto" type
+   const auto*count32=count_cpu.scalar_type()==torch::kInt?count_cpu.data_ptr<int>():nullptr;
+         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(320): error: type name is not allowed
+   const auto*count64=count_cpu.scalar_type()==torch::kLong?count_cpu.data_ptr<int64_t>():nullptr;
+                                                                               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(320): error: expected an expression
+   const auto*count64=count_cpu.scalar_type()==torch::kLong?count_cpu.data_ptr<int64_t>():nullptr;
+                                                                                        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(320): error: cannot deduce "auto" type
+   const auto*count64=count_cpu.scalar_type()==torch::kLong?count_cpu.data_ptr<int64_t>():nullptr;
+         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(322): error: expected a declaration
+   for(int e=0;e<E;e++){
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(327): warning #12-D: parsing restarts here after previous syntax error
+                                                    ;
+                                                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(339): error: this declaration has no storage class or type specifier
+   make(packed,w1,2*I);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(339): error: variable "make" has already been defined (previous definition at line 328)
+   make(packed,w1,2*I);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(339): error: identifier "w1" is undefined
+   make(packed,w1,2*I);
+               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(339): error: too many initializer values
+   make(packed,w1,2*I);
+               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(340): error: this declaration has no storage class or type specifier
+   grouped_gemm(stream,rows.size(),2*I,H,rows,a,b,make_outputs(gu),expert_ids);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(340): error: declaration is incompatible with "void grouped_gemm(cudaStream_t, int, int, int, const std::vector<int32_t, std::allocator<int32_t>> &, const std::vector<const void *, std::allocator<const void *>> &, const std::vector<const void *, std::allocator<const void *>> &, const std::vector<void *, std::allocator<void *>> &, const std::vector<int32_t, std::allocator<int32_t>> &)" (declared at line 254)
+   grouped_gemm(stream,rows.size(),2*I,H,rows,a,b,make_outputs(gu),expert_ids);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(340): error: too many initializer values
+   grouped_gemm(stream,rows.size(),2*I,H,rows,a,b,make_outputs(gu),expert_ids);
+                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(340): error: no suitable conversion function from "c10::cuda::CUDAStream" to "int" exists
+   grouped_gemm(stream,rows.size(),2*I,H,rows,a,b,make_outputs(gu),expert_ids);
+                ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(341): error: this declaration has no storage class or type specifier
+   silu_mul<<<(nroutes*I+255)/256,256,0,stream>>>((const BF16*)gu.data_ptr(),(BF16*)hidden.data_ptr(),nroutes*I);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(341): error: expected a ";"
+   silu_mul<<<(nroutes*I+255)/256,256,0,stream>>>((const BF16*)gu.data_ptr(),(BF16*)hidden.data_ptr(),nroutes*I);
+           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(342): error: this declaration has no storage class or type specifier
+   make(hidden,w2,H);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(342): error: variable "make" has already been defined (previous definition at line 328)
+   make(hidden,w2,H);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(342): error: identifier "w2" is undefined
+   make(hidden,w2,H);
+               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(342): error: too many initializer values
+   make(hidden,w2,H);
+               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(343): error: this declaration has no storage class or type specifier
+   grouped_gemm(stream,rows.size(),H,I,rows,a,b,make_outputs(down),expert_ids);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(343): error: variable "grouped_gemm" has already been defined (previous definition at line 340)
+   grouped_gemm(stream,rows.size(),H,I,rows,a,b,make_outputs(down),expert_ids);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(343): error: too many initializer values
+   grouped_gemm(stream,rows.size(),H,I,rows,a,b,make_outputs(down),expert_ids);
+                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(343): error: no suitable conversion function from "c10::cuda::CUDAStream" to "int" exists
+   grouped_gemm(stream,rows.size(),H,I,rows,a,b,make_outputs(down),expert_ids);
+                ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(344): error: identifier "tokens" is undefined
+   auto shared_gu=torch::empty({tokens,2*I},x.options()),shared_hidden=torch::empty({tokens,I},x.options()),shared_y=torch::empty({tokens,H},x.options());
+                                ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(346): error: this declaration has no storage class or type specifier
+   grouped_gemm(stream,1,2*I,H,one,{x.data_ptr()},{w1s.data_ptr()},{shared_gu.data_ptr()},{0});
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(346): error: variable "grouped_gemm" has already been defined (previous definition at line 340)
+   grouped_gemm(stream,1,2*I,H,one,{x.data_ptr()},{w1s.data_ptr()},{shared_gu.data_ptr()},{0});
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(346): error: identifier "w1s" is undefined
+   grouped_gemm(stream,1,2*I,H,one,{x.data_ptr()},{w1s.data_ptr()},{shared_gu.data_ptr()},{0});
+                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(346): error: too many initializer values
+   grouped_gemm(stream,1,2*I,H,one,{x.data_ptr()},{w1s.data_ptr()},{shared_gu.data_ptr()},{0});
+                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(346): error: no suitable conversion function from "c10::cuda::CUDAStream" to "int" exists
+   grouped_gemm(stream,1,2*I,H,one,{x.data_ptr()},{w1s.data_ptr()},{shared_gu.data_ptr()},{0});
+                ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(347): error: this declaration has no storage class or type specifier
+   silu_mul<<<(tokens*I+255)/256,256,0,stream>>>((const BF16*)shared_gu.data_ptr(),(BF16*)shared_hidden.data_ptr(),tokens*I);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(347): error: variable "silu_mul" has already been defined (previous definition at line 341)
+   silu_mul<<<(tokens*I+255)/256,256,0,stream>>>((const BF16*)shared_gu.data_ptr(),(BF16*)shared_hidden.data_ptr(),tokens*I);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(347): error: expected a ";"
+   silu_mul<<<(tokens*I+255)/256,256,0,stream>>>((const BF16*)shared_gu.data_ptr(),(BF16*)shared_hidden.data_ptr(),tokens*I);
+           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(348): error: this declaration has no storage class or type specifier
+   grouped_gemm(stream,1,H,I,one,{shared_hidden.data_ptr()},{w2s.data_ptr()},{shared_y.data_ptr()},{0});
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(348): error: variable "grouped_gemm" has already been defined (previous definition at line 340)
+   grouped_gemm(stream,1,H,I,one,{shared_hidden.data_ptr()},{w2s.data_ptr()},{shared_y.data_ptr()},{0});
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(348): error: identifier "w2s" is undefined
+   grouped_gemm(stream,1,H,I,one,{shared_hidden.data_ptr()},{w2s.data_ptr()},{shared_y.data_ptr()},{0});
+                                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(348): error: too many initializer values
+   grouped_gemm(stream,1,H,I,one,{shared_hidden.data_ptr()},{w2s.data_ptr()},{shared_y.data_ptr()},{0});
+                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(348): error: no suitable conversion function from "c10::cuda::CUDAStream" to "int" exists
+   grouped_gemm(stream,1,H,I,one,{shared_hidden.data_ptr()},{w2s.data_ptr()},{shared_y.data_ptr()},{0});
+                ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(350): error: this declaration has no storage class or type specifier
+   fp32_accumulate<<<(tokens*H+255)/256,256,0,stream>>>((const BF16*)shared_y.data_ptr(),acc.data_ptr<float>(),tokens*H);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(350): error: expected a ";"
+   fp32_accumulate<<<(tokens*H+255)/256,256,0,stream>>>((const BF16*)shared_y.data_ptr(),acc.data_ptr<float>(),tokens*H);
+                  ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(351): error: this declaration has no storage class or type specifier
+   routed_accumulate<<<(nroutes*H+255)/256,256,0,stream>>>((const BF16*)down.data_ptr(),routes.data_ptr<int>(),(const BF16*)weights.data_ptr(),acc.data_ptr<float>(),nroutes*H);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(351): error: expected a ";"
+   routed_accumulate<<<(nroutes*H+255)/256,256,0,stream>>>((const BF16*)down.data_ptr(),routes.data_ptr<int>(),(const BF16*)weights.data_ptr(),acc.data_ptr<float>(),nroutes*H);
+                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(353): error: this declaration has no storage class or type specifier
+   cast_to_bf16<<<(tokens*H+255)/256,256,0,stream>>>(acc.data_ptr<float>(),(BF16*)output.data_ptr(),tokens*H);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(353): error: expected a ";"
+   cast_to_bf16<<<(tokens*H+255)/256,256,0,stream>>>(acc.data_ptr<float>(),(BF16*)output.data_ptr(),tokens*H);
+               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(354): error: this declaration has no storage class or type specifier
+   cuda_ok(cudaPeekAtLastError(),"last launch");
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(354): error: too many initializer values
+   cuda_ok(cudaPeekAtLastError(),"last launch");
+                                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(355): error: expected a declaration
+   return output;
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(356): error: expected a declaration
+  }
+  ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(392): error: expected a declaration
+  ))); }
+       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(392): error: expected a declaration
+                                                ;return out;
+                                                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(393): error: expected a declaration
+  }
+  ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(403): error: identifier "pybind11_exec_glm52_c45_resident_weights" is undefined
+  ; const char *runtime_ver = Py_GetVersion(); size_t len = std::strlen(compiled_ver); if (std::strncmp(runtime_ver, compiled_ver, len) != 0 || (runtime_ver[len] >= '0' && runtime_ver[len] <= '9')) { PyErr_Format(PyExc_ImportError, "Python version mismatch: module was compiled for Python %s, " "but the interpreter version is incompatible: %s.", compiled_ver, runtime_ver); return nullptr; } } (pybind11::detail::get_num_interpreters_seen() += 1); { pybind11::detail::get_internals_pp_manager().unref(); pybind11::detail::get_internals(); } static ::pybind11::detail::slots_array mod_def_slots = ::pybind11::detail::init_slots( &pybind11_exec_glm52_c45_resident_weights); static PyModuleDef def{ { { { 1 }, (nullptr) }, nullptr, 0, nullptr, }, 
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(403): error: identifier "c43_toggle" is undefined
+                                        {m.def("c43_enable",&c43_toggle);m.def("forward",&forward_blas);m.def("decode",&decode_c40::decode);m.def("forward_blas",&forward_blas);m.def("decode",&decode_c40::decode);m.def("gemm_blas",&gemm_blas);m.def("gemm_blas_strided",&gemm_blas_strided);m.def("blas_params",&blas_params);}
+                                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(403): error: identifier "forward_blas" is undefined
+                                        {m.def("c43_enable",&c43_toggle);m.def("forward",&forward_blas);m.def("decode",&decode_c40::decode);m.def("forward_blas",&forward_blas);m.def("decode",&decode_c40::decode);m.def("gemm_blas",&gemm_blas);m.def("gemm_blas_strided",&gemm_blas_strided);m.def("blas_params",&blas_params);}
+                                                                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(403): error: identifier "gemm_blas" is undefined
+                                        {m.def("c43_enable",&c43_toggle);m.def("forward",&forward_blas);m.def("decode",&decode_c40::decode);m.def("forward_blas",&forward_blas);m.def("decode",&decode_c40::decode);m.def("gemm_blas",&gemm_blas);m.def("gemm_blas_strided",&gemm_blas_strided);m.def("blas_params",&blas_params);}
+                                                                                                                                                                                                                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(403): error: identifier "gemm_blas_strided" is undefined
+                                        {m.def("c43_enable",&c43_toggle);m.def("forward",&forward_blas);m.def("decode",&decode_c40::decode);m.def("forward_blas",&forward_blas);m.def("decode",&decode_c40::decode);m.def("gemm_blas",&gemm_blas);m.def("gemm_blas_strided",&gemm_blas_strided);m.def("blas_params",&blas_params);}
+                                                                                                                                                                                                                                                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu(403): error: identifier "blas_params" is undefined
+                                        {m.def("c43_enable",&c43_toggle);m.def("forward",&forward_blas);m.def("decode",&decode_c40::decode);m.def("forward_blas",&forward_blas);m.def("decode",&decode_c40::decode);m.def("gemm_blas",&gemm_blas);m.def("gemm_blas_strided",&gemm_blas_strided);m.def("blas_params",&blas_params);}
+                                                                                                                                                                                                                                                                                                                     ^
+
+77 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/variant.cu".
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/build.py", line 4, in <module>
+    load(name='glm52_c45_resident_weights',sources=[str(p/'variant.cu')],build_directory=str(b),extra_include_paths=['/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include'],extra_cflags=['-O3','-std=c++17'],extra_cuda_cflags=['-O3','-std=c++17','--expt-relaxed-constexpr','-DUSE_CUBLAS_GROUPED','-lineinfo','-gencode','arch=compute_120,code=sm_120'],extra_ldflags=['-lcublas'],verbose=True)
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_c45_resident_weights'

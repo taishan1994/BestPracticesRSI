@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "round-011-c004-gpu-timeline-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 11,
+  "recorded_at": "2026-12-13T09:54:00+00:00",
+  "title": "C004 GPU时间线：小M GEMM未显著变化，建立长序列tile对照",
+  "summary": "在C004隔离源上执行T=1/512/1000/8192各3次Nsight Systems CUDA时间线采集。T=1两段GEMM约0.3699ms，与旧C001近0.3709ms接近，但首个至最后GPU活动之外仍有约75us空隙。T=512/1000两段GEMM接近8.73/8.83ms；T=8192两段合计约11.97ms，另有约1.70ms的非GEMM活动及gap。普通SM120 dense builder的本地源码限定F8/F6/F4，BF16不可以直接照搬；实际下一候选仅将C004 threadblock token维由128改为256。",
+  "workload": "物理GPU6 UUID，隔离C004 seed42，10 warmup，T=1/512/1000/8192各3次，L2 flush、每次forward同步与nsys capture。实际CSV有4档×3个forward，boundary来自L2 flush，18个H2D metadata操作合并。仅GPU kernel/activity开始结束的分析，不是官方计时、A/B或新分数；没有硬件counter。",
+  "status": "inconclusive",
+  "comparison_key": "gpu6-glm52-fusedmoe-c004-profile-v1",
+  "baseline_id": "round-010-c004-official-measured-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "decision": "作为诊断证据保留，不增加官方轨迹点。建立独立C005，固定warp/stage/packing/路由/归并，只测试128×256×32 threadblock tile，并用T=8192/512做C004直接同频配对。小shape的全体权重访问与长序列GEMM/中间流量分别归因，不把旧C001结论直接等同为C004机制证明。",
+  "limitations": "后台profile任务exit 143，profile.json未落盘，缺少可用于判频的前后括号；nsys.log确认capture/rep完成，随后CPU离线导出CSV成功，不能声称完整profile工具无错误退出。本profile与官方seed不同，且不与R006同频，时间不能相减为收益。nsys timeline不提供DRAM counter/occupancy等。native SM120结论仅为本地builder源码检查，没有BF16 native grouped实现或编译成功。正确性沿用R006完整gate，profile未新增完整54组。",
+  "stages": [
+    {"name": "gpu_timeline_capture", "status": "completed"},
+    {"name": "offline_trace_export", "status": "completed"},
+    {"name": "profile_metadata_and_clock_brackets", "status": "failed"},
+    {"name": "five_direction_diagnosis", "status": "completed"},
+    {"name": "c005_paired_comparison", "status": "planned"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r007-c004-small-shape-profile/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r007-c004-small-shape-profile/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r007-c004-small-shape-profile/nsys.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r007-c004-small-shape-profile/timeline.nsys-rep",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r007-c004-small-shape-profile/timeline_cuda_gpu_trace.csv",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r007-c004-small-shape-profile/export.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r007-c004-small-shape-profile/breakdown.json",
+    "third_party/cutlass-4.3.5/include/cutlass/gemm/collective/builders/sm120_mma_builder.inl"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "按任务档案从已完整门禁的C004隔离下一候选，记录实际GPU执行路径、逐shape profile及源边界；原生路线不满足BF16约束时不替换任务精度，仍使用相同输入/预热/重复协议的C004直接A/B，不把profile或源码筛查当收益。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "长序列每expert约256 token时，更大token输出tile可能改善权重复用和调度，但小expert尾部也可能退化。必须由C004/C005在T=8192/512的合格同频配对验证，而不是取决于本地模板理论或跨profile差值。"
+}

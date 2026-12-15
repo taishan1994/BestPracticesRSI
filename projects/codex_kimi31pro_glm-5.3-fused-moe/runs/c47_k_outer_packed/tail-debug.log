@@ -1,0 +1,30 @@
+UNIT 1 128 64 max 0.0 bad 0
+UNIT 1 128 256 max 0.0 bad 0
+qstage base=0 ik=0 if=0 f=128 k=0 addr=32768 v=0.0122681 raw=0.0122681
+qstage base=0 ik=16 if=0 f=128 k=16 addr=32784 v=0.0198975 raw=0.0198975
+qstage base=0 ik=32 if=0 f=128 k=32 addr=32800 v=0.0090332 raw=0.0090332
+qstage base=0 ik=48 if=0 f=128 k=48 addr=32816 v=0.00153351 raw=0.00153351
+qstage base=64 ik=0 if=0 f=128 k=64 addr=32832 v=-0.00952148 raw=-0.00952148
+qstage base=64 ik=16 if=0 f=128 k=80 addr=32848 v=0.0424805 raw=0.0424805
+qstage base=64 ik=32 if=0 f=128 k=96 addr=32864 v=-0.00190735 raw=-0.00190735
+qstage base=64 ik=48 if=0 f=128 k=112 addr=32880 v=0.00817871 raw=0.00817871
+qstage base=128 ik=0 if=0 f=128 k=128 addr=32896 v=0.0296631 raw=0.0296631
+qstage base=128 ik=16 if=0 f=128 k=144 addr=32912 v=0.000713348 raw=0.000713348
+qstage base=128 ik=32 if=0 f=128 k=160 addr=32928 v=0.00799561 raw=0.00799561
+qstage base=128 ik=48 if=0 f=128 k=176 addr=32944 v=0.0159912 raw=0.0159912
+qstage base=192 ik=0 if=0 f=128 k=192 addr=32960 v=-0.0206299 raw=-0.0206299
+qstage base=192 ik=16 if=0 f=128 k=208 addr=32976 v=-0.0274658 raw=-0.0274658
+qstage base=192 ik=32 if=0 f=128 k=224 addr=32992 v=0.00576782 raw=0.00576782
+qstage base=192 ik=48 if=0 f=128 k=240 addr=33008 v=-0.0488281 raw=-0.0488281
+TAIL row0=0 actual=1 feature0=128 width=129 reduction=256 out=0x750e9ba00000 start_weights=-0.0206299 -0.0274658 0.00576782 result=3.03827e+31
+UNIT 1 129 256 max 3.0423614405477506e+31 bad 1
+ref tensor([[-6.3281e-01,  7.7148e-02, -2.0123e-04,  2.2461e-02,  1.4258e-01,
+          6.0547e-01,  1.2402e-01,  3.2031e-01,  9.1797e-02, -6.2988e-02,
+         -2.5000e-01,  1.2793e-01]], device='cuda:0') actual tensor([[-6.3281e-01,  7.7148e-02, -2.0123e-04,  2.2461e-02,  1.4258e-01,
+          6.0547e-01,  1.2402e-01,  3.2031e-01,  9.1797e-02, -6.2988e-02,
+         -2.5000e-01,  1.2793e-01]], device='cuda:0')
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c47_k_outer_packed/unit.py", line 21, in <module>
+    assert not bad, (rows, N, K)
+           ^^^^^^^
+AssertionError: (1, 129, 256)

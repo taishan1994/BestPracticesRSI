@@ -1,0 +1,95 @@
+using BF16=__nv_bfloat16;
+__device__ inline float decode_warp_sum(float a){
+#pragma unroll
+ for(int d=16;d>0;d>>=1)a+=__shfl_down_sync(0xffffffffu,a,d);
+ return a;
+}
+__global__ __launch_bounds__(256)
+void gate_up_kernel(const BF16* x, const BF16* wr, const BF16* ws,
+                    const int64_t* ids, BF16* output) {
+    const int output_index = blockIdx.x * 8 + (threadIdx.x >> 5);
+    const int lane = threadIdx.x & 31;
+    if (output_index >= SLOTS * 2 * I) return;
+    const int slot = output_index / (2 * I);
+    const int column = output_index % (2 * I);
+    const int expert = slot < 8 ? static_cast<int>(ids[slot]) : 0;
+    const BF16* w = (slot < 8 ? wr + static_cast<int64_t>(expert) * 2 * I * H : ws)
+                    + static_cast<int64_t>(column) * H;
+    float sum = 0.0f;
+    // Coalesced pairs: one warp reads one [K=4096] row of the selected weight.
+    #pragma unroll 8
+    for (int k = lane * 8; k < H; k += 256) {
+        const uint4 packed = *reinterpret_cast<const uint4*>(w + k);
+        const BF16* v = reinterpret_cast<const BF16*>(&packed);
+        #pragma unroll
+        for (int q = 0; q < 8; ++q) {
+            sum = __fmaf_rn(__bfloat162float(v[q]), __bfloat162float(x[k + q]), sum);
+        }
+    }
+    sum = decode_warp_sum(sum);
+    if (lane == 0) output[slot * 2 * I + column] = __float2bfloat16(sum);
+}
+
+__global__ __launch_bounds__(256)
+void swiglu_kernel(const BF16* gu, BF16* out) {
+    const int n = blockIdx.x * blockDim.x + threadIdx.x;
+    if (n >= SLOTS * I) return;
+    const int slot = n / I;
+    const int j = n % I;
+    const float g = __bfloat162float(gu[slot * 2 * I + j]);
+    const float u = __bfloat162float(gu[slot * 2 * I + I + j]);
+    out[n] = __float2bfloat16(g / (1.0f + expf(-g)) * u);
+}
+
+// Each block is one selected expert (eight routed slots plus the shared slot).
+// Each warp computes a hidden output row and adds it with FP32 arithmetic.
+__global__ __launch_bounds__(256)
+void down_and_reduce_kernel(const BF16* hidden, const BF16* wr, const BF16* ws,
+                            const int64_t* ids, const BF16* rw, float* acc) {
+    const int slot = blockIdx.y;
+    const int expert = slot < 8 ? static_cast<int>(ids[slot]) : 0;
+    const BF16* w0 = slot < 8 ? wr + static_cast<int64_t>(expert) * H * I : ws;
+    const int lane = threadIdx.x & 31;
+    const int warp = threadIdx.x >> 5;
+    const float factor = slot < 8 ? __bfloat162float(rw[slot]) : 1.0f;
+    const int row = blockIdx.x * 8 + warp;
+    float sum = 0.0f;
+    const BF16* w = w0 + static_cast<int64_t>(row) * I;
+    const BF16* h = hidden + slot * I;
+    #pragma unroll 8
+    for (int k = lane * 8; k < I; k += 256) {
+            const uint4 packed = *reinterpret_cast<const uint4*>(w + k);
+            const BF16* v = reinterpret_cast<const BF16*>(&packed);
+            #pragma unroll
+            for (int q = 0; q < 8; ++q) {
+                sum = __fmaf_rn(__bfloat162float(v[q]), __bfloat162float(h[k + q]), sum);
+            }
+        }
+        sum = decode_warp_sum(sum);
+        if (lane == 0) atomicAdd(acc + row, sum * factor);
+}
+
+__global__ void decode_finish(const float* acc,BF16* out){
+ int i=blockIdx.x*blockDim.x+threadIdx.x;
+ if(i<H)out[i]=__float2bfloat16(acc[i]);
+}
+torch::Tensor decode(torch::Tensor x,torch::Tensor ids,torch::Tensor weights,
+ torch::Tensor w1r,torch::Tensor w2r,torch::Tensor w1s,torch::Tensor w2s){
+ TORCH_CHECK(x.is_cuda()&&x.is_contiguous()&&x.dtype()==torch::kBFloat16&&x.dim()==2&&x.size(0)==1&&x.size(1)==H,"decode shape");
+ TORCH_CHECK(ids.is_cuda()&&ids.is_contiguous()&&ids.scalar_type()==torch::kLong&&ids.numel()==K,"route shape");
+ TORCH_CHECK(weights.is_cuda()&&weights.is_contiguous()&&weights.dtype()==torch::kBFloat16&&weights.numel()==K,"weight shape");
+ auto stream=at::cuda::getCurrentCUDAStream();auto opts=x.options();
+ auto gu=torch::empty({DECODE_SLOTS*2*I},opts),hidden=torch::empty({DECODE_SLOTS*I},opts);
+ auto acc=torch::empty({H},opts.dtype(torch::kFloat)),out=torch::empty({1,H},opts);
+ auto route=ids.data_ptr<int64_t>();
+ const BF16*xp=(const BF16*)x.data_ptr(),*w1=(const BF16*)w1r.data_ptr(),*w2=(const BF16*)w2r.data_ptr();
+ const BF16*ws1=(const BF16*)w1s.data_ptr(),*ws2=(const BF16*)w2s.data_ptr();const BF16*factor=(const BF16*)weights.data_ptr();
+ gate_up_kernel<<<DECODE_SLOTS*2*I/8,256,0,stream>>>(xp,w1,ws1,route,(BF16*)gu.data_ptr());
+ swiglu_kernel<<<DECODE_SLOTS*I/256,256,0,stream>>>((const BF16*)gu.data_ptr(),(BF16*)hidden.data_ptr());
+ cuda_ok(cudaMemsetAsync(acc.data_ptr(),0,H*sizeof(float),stream),"decode clear");
+ dim3 grid(H/8,DECODE_SLOTS);
+ down_and_reduce_kernel<<<grid,256,0,stream>>>((const BF16*)hidden.data_ptr(),w2,ws2,route,factor,acc.data_ptr<float>());
+ decode_finish<<<H/256,256,0,stream>>>(acc.data_ptr<float>(),(BF16*)out.data_ptr());
+ cuda_ok(cudaPeekAtLastError(),"decode launch");return out;
+}
+} // namespace decode_c40

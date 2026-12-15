@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r056-t1-mma-cooperative-full-w1/verify-synchronization-paths-v1.py", line 76, in <module>
+    assert [operation(row) for row in rows] == expected_ops, (hex(source), [operation(row) for row in rows])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('0x940', ['BSSY', 'MOV', 'MOV', 'MOV', 'WARPSYNC.COLLECTIVE.ALL', 'SHF.L.U32', 'LOP3.LUT', 'BAR.SYNC.DEFER_BLOCKING', 'SHF.R.U32', 'ENDCOLLECTIVE', 'BSYNC', 'BRA'])

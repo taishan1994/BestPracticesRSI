@@ -1,0 +1,12 @@
+export CUDA_VISIBLE_DEVICES=GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36
+export TORCH_CUDA_ARCH_LIST=12.0
+P=/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE
+python "$P/benchmarks/tools/run_logged.py" \
+  --log "$P/runs/r019-c008-fused-silu-paired/paired-c004-c008/compare.log" -- \
+  python "$P/benchmarks/tools/compare_moe.py" \
+  --project "$P" \
+  --baseline "$P/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c004_packed" \
+  --candidate "$P/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c008_fused_silu" \
+  --build "$P/runs/r019-c008-fused-silu-paired/paired-c004-c008/build" \
+  --output "$P/runs/r019-c008-fused-silu-paired/paired-c004-c008/compare.json" \
+  --shapes 1 8192 1000 512 --samples 15 --warmup 10 --rounds 3 --seed 2026

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "round-026-fp8-numerics-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 26,
+  "recorded_at": "2026-12-13T15:10:00+00:00",
+  "title": "E4M3探针完成SM120构建，九组合数值预检待执行",
+  "summary": "独立R026开展两个operand均真实量化的128块E4M3 MoE数值模拟，另建立不计时的SM120 native grouped接口探针。探针固定M=256、K=256、5组，N=1/3/0/129/128，A为RowMajor、B为ColumnMajor，按每行每128 reduction元素设置独立FP32 scale，并分别核对host problem sizes存在和nullptr分支。原生探针仍是宿主构造并上传小型metadata的接口实验，不是完整device-metadata MoE，不是C011，也不借用任何其他模型或项目的trace。",
+  "workload": "GPU6数值模拟计划使用冻结E=256/top_k=8/shared1/H=4096/I=2048，T=17，seeds 42/123/456，nominal/small_hidden/large_hidden共9个原容差组合。五个辅助CPU fixture已通过。第五次包括device code在内的探针编译exit 0，但native原型尚未运行CUDA；CPU构建不能产生数值或速度证书。",
+  "status": "planned",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {"peak_fraction": null},
+  "decision": "九组合模拟是串行官方C010任务成功后的下一项GPU工作；仍须等待真实结果。native探针只能在不与GPU6其他实验重叠时执行小规模输出真值和显式同步，随后memcheck。任一模拟case失败即停止这一具体128块E4M3方案；探针编译通过也只允许数值验证，不取得MoE入职或性能资格。",
+  "limitations": "本记录是启动状态，九组合simulation.json尚不存在。探针固定M/K，仅覆盖异构N，不把原型名称外推为原生MoE正确性、zero-group合法性或CUTLASS全局支持性。尚无FP8 TFLOP/s、官方六档、频率配对、C011或官方轨迹点。include路径和参数声明错误保留于独立版本日志，均未运行CUDA。",
+  "stages": [
+    {"name": "auxiliary_cpu_numerics_and_reference_fixture", "status": "completed"},
+    {"name": "standalone_sm120_probe_authoring_and_include_fixes", "status": "completed"},
+    {"name": "native_template_compilation", "status": "completed"},
+    {"name": "gpu_nine_case_numerical_simulation", "status": "planned"},
+    {"name": "native_probe_execution_and_memcheck", "status": "planned"},
+    {"name": "moe_candidate_or_official_speed", "status": "skipped"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/prototypes/sm120-fp8-grouped-probe/probe.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/prototypes/sm120-fp8-grouped-probe/probe.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/probe-compile.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/probe-compile-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/probe-compile-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/probe-compile-v4.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/probe-compile-v5.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/probe-syntax-v5.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/pipeline.log.launcher.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-running-experiment-metadata"],
+  "hypothesis": "每行每128 reduction元素独立FP32 scale可能保留官方三种数值stress下的输出精度，而FP8可减半两段grouped GEMM的weight读流量。反证条件为任一eseed/case超容差、native scale布局或异构N/zero-N真值失败。即使数值通过，C008已观测到的带宽解释仍需真实native时间检验，不能用模拟的FP32 block matmul或其他架构峰值继承速度结论。"
+}

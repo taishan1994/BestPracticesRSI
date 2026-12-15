@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-pair-layout-and-cache-validation",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "增加pair交织权重的物理地址反例、半宽tile覆盖与GPU cache契约验证",
+  "summary": "在benchmarks/tools/check_packed_cache.py增加默认关闭的--interleaved-w1，只检查packed [E,K,M]中gate/up相邻位置是否对应原始[M,K]参数地址，并保留原有initial pack、in-place weight change、successful/failed load_state_dict和_apply检查。CPU单测用独立小张量证明正确pair布局并拒绝旧整块gate/up转置；另按真实tensor-op fragment/threadmap坐标枚举128×128 pair输出到128×64 hidden的一次覆盖，拒绝旧8元素跨列步长。检查是数值与布局契约，不推断GPU性能。",
+  "rationale": "C008将gate/up持久交织，并要求epilogue把FP32 accumulator pair降为halfwidth输出。C020/C021暴露公开iterator字段及半宽step问题，单纯逻辑shape或成功pack不能发现未写洞。需要独立于kernel实现的地址反例和cache行为检查，才能区分权重、输出坐标、缓存与性能问题。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/check_packed_cache.py",
+    "tests/test_moe_packed_cache.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/pair-address-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r021-c008-scalar-iterator/failed-source/moe_fused_silu.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/packed-cache/check.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/packed-cache/check.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/source-and-tool-sha256.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/diagnosis-after.md"
+  ],
+  "validation": "7项真实CPU测试通过（4项pair/packing/output address，3项logged launcher），含旧packing和旧输出步长反例。GPU6上相同R022 CUDA源码的150项interleaved W1地址抽样、5项cache/state correctness全部passed，in-place key invalidation以及成功/失败load和_apply清缓存标记均true。R022的T=1/8192/1000/512四档diagnostic nominal也通过，但不等同于54组合、9项route audit或完整官方成绩。默认--interleaved-w1为false，不向C004或其他候选强加C008布局。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T11:01:00+00:00",
+  "knowledge_refs": ["knowledge/methodologies/weight-layout-binary-contract.md"],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "以原始参数地址建立独立pair packing正反例，并按实际fragment/threadmap物理坐标检查halfwidth输出覆盖；不把CPU模型当作GPU performance或official correctness替代。"
+    }
+  ],
+  "change_refs": ["glm-kernel-logged-experiment-launcher"]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "round-035-residual-bits-official-scale-screen-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 35,
+  "recorded_at": "2026-12-13T17:43:00+00:00",
+  "title": "均匀残余位数扫描：W1 3-bit+W2 high在1.284 B/weight通过官方token数",
+  "summary": "在1.20-1.45 B/weight区间按整矩阵均匀残余位数扫描五种分配，shared精确BF16，large_hidden T=512/1000/4096/8192×三seed共60条。w1_rb3_w2_high（W1 3-bit残差、W2 INT8-only，8,304,721,920 B=1.284047 B/weight）12/12通过，最差max_excess=-0.04141；w1_rb3_w2_rb2（1.367056）与w1_rb4_w2_rb2（1.450065）也12/12通过，最差余量-0.38408/-0.41406；w1_rb2_w2_high（1.201038）失败2/12（bad 5，max_excess +0.10719）；w1_rb4_w2_high（B对照）按官方allclose边界失败1/12。rb3/high是新的最低可行字节点，但12-case余量薄，且与rb4/high的通过/失败翻转说明官方判据非对称性会放大单元素效应，必须先跑完整官方54组合。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；large_hidden，T=512/1000/4096/8192×seeds 42/123/456，5 modes共60条，输入缩放8.0、atol 1.5/rtol 0.05不变。残余位数编码与R030同一per-128 FP32 scale，step=s/(2^bits-1)；每seed只量化rb=2/3/4模板一次。冻结R030 SHA a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4、R032 SHA a8d5ee1c4af2c62769426f71d8c4f62390a6ca697c3df7776b35a146644bd835、reference SHA 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": "round-034-half-residual-official-scale-screen-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "按预声明，w1_rb3_w2_high（1.284047 B/weight）通过12/12，是新的最低点；其纯roofline上限（T8192 0.826）约0.16754，按各shape理想上限90%估算约0.151，首次出现现实可操作窗口。但余量薄，w1_rb3_w2_rb2（1.367056，余量-0.38408）作为更稳备选。进入native前先跑完整官方54组合（R036）；不产生候选、官方分数或trajectory点。",
+  "limitations": "只测large_hidden单case；12-case余量约0.04，不足以证明nominal/small_hidden与T=1/4127；rb3/high与rb4/high的边界翻转是官方torch.allclose以solution幅值计算允许误差所致，不能解释为单调精度提升。roofline只是上限估算。官方最佳仍为C010 0.0967。",
+  "stages": [
+    {
+      "name": "gpu6_residual_bits_official_token_scaling_screen",
+      "status": "completed"
+    },
+    {
+      "name": "full_official_54_numeric_suite",
+      "status": "planned"
+    },
+    {
+      "name": "native_fused_dequant_gemm",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r035-residual-bits-official-scale-screen/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r035-residual-bits-official-scale-screen/scaling-screen-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r035-residual-bits-official-scale-screen/scaling-screen-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r035-residual-bits-official-scale-screen/scaling-screen-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r035-residual-bits-official-scale-screen/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_residual_bits_scaling_screen.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-precision-scheme-official-token-gate"
+  ],
+  "hypothesis": "若large_hidden的尾部误差由W1的8-bit量化主导，则给W1增加2-3bit残差、W2保持high，应能在接近1.2-1.3 B/weight通过官方token数。实际W1 3-bit+W2 high在1.284047通过12/12，而W1 2-bit仍失败2/12，定位到W1 3-bit是当前最低可行残差宽度；W1 4-bit+W2 high的边界失败说明单元素效应，需完整54复核。"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-official-preflight",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI", "Dashboard"],
+  "title": "官方评测预先创建JIT父目录并记录流水线工具哈希",
+  "summary": "run_eval_pipeline.py在冻结源和官方扩展import前创建run与build的父目录，避免build/lock出现FileNotFoundError。同时把evaluation_pipeline_sha256写入新评测result，检查数学、官方计时和候选源hash不变。",
+  "rationale": "首次C004完整评测使用新的r005 run/build，run由shell为log重定向创建，但build不存在。官方check.py在2.446秒后报import error: build/lock不存在；这不是candidate output错误或54组测试失败。原比较工具已有父目录创建，官方流水线需要一致修复。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/run_eval_pipeline.py",
+    "tests/test_moe_eval_pipeline.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r005-c004-official/check.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r005-c004-official/result.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/official-preflight-tests.log"
+  ],
+  "validation": "新增嵌套临时目录CPU测试，验证run/build均可创建且重复创建安全。修复后完整仓库unittest discover 40项全部通过。最终流水线hash为afcbcf220e821a140e2242f4dc598875587c950c47dd3f730176f57f58c5c1de。第一次失败保留原目录；重试使用独立r006目录，不覆盖旧log。本轮没有可宣布的C004官方数值结果。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T06:30:51+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-comparison-preflight"]
+}

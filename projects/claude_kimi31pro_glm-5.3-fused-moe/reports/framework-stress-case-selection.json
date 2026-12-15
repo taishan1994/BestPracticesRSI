@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-stress-case-selection",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "数值预检使用官方metadata名称并拒绝nominal-only降级",
+  "summary": "FP8数值模拟此前将带candidate后缀的目录名传给numeric_stress_cases，无法匹配官方01_glm52_fused_moe键，静默只剩nominal。现先读problem.yaml的name，并新增required_stress_cases硬断言，必须准确包含nominal、small_hidden、large_hidden；报告记录effective problem name和case names。新增CPU fixture覆盖三种scale、state不缩放以及错误目录名的拒绝行为。",
+  "rationale": "候选通过复制目录产生新名称是常见实验操作。如果precision预检与官方check.py使用不同的stress key，预检可能在根本没有运行hard cases时显示passed，导致后续native kernel选择失真。失败必须可见，不能由工具将缺省nominal误当作完整数值证书。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/fp8_numerics.py",
+    "tests/test_fp8_numerics.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/problem.yaml",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/src/eval/numeric_stress.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v4.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v5.log"
+  ],
+  "validation": "v5真实运行6个CPU fixture，原文Ran 6 tests in 0.052s、OK。覆盖官方metadata key下三种case和正确input scale，以及candidate目录名只返回nominal时的硬失败。曾出现的测试import路径错误保存在v4；它不是FP8 kernel结果。此项验证仅及辅助函数、case选择和fail-closed行为，不替代GPU九组合simulation、native probe、memcheck或候选官方门禁；这些GPU预检尚未运行。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T15:17:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-running-experiment-metadata"]
+}

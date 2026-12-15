@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-int8-int4-packed-native-probe",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "title": "packed INT8+INT4 native 读取/反量化探针：1.5 B/weight 流式带宽与逐位门禁",
+  "summary": "新增独立CUDA/C++扩展与Python driver，把R030的weight-only编码物化为hi [E,K,M] int8、residual [E,K/2,M] uint8（低nibble为k=2j、高nibble为k=2j+1）与scale [E,K/128,M] fp32，验证native反量化与R030 dequantize_int8_int4_blocks_to_bf16逐位一致，并在物理GPU6上以128 MiB L2 flush、5 warmup+15 samples、5轮AB/BA与每轮前后clock严格匹配测量packed只读、packed反量化、BF16只读的有效带宽。main拒绝覆盖输出，校验GPU UUID与冻结父脚本SHA，任何bit不一致即失败退出。探针只回答带宽与ALU开销，不是候选kernel、GEMM、memcheck或官方性能。",
+  "rationale": "R030只证明12-bit级权重编码在九个数值case可行，尚未回答native路径能否以接近HBM流式上限读取并在反量化后不损失带宽。若packed读取达不到实测带宽或反量化引入显著ALU开销，后续fused dequant GEMM没有意义；若能达到，还必须用实测字节重新计算roofline，判断1.53125 B/weight是否足以达到0.1440/0.1500。探针必须先以小输入逐位对齐冻结编码，再用真实expert与边界nibble覆盖符号扩展、块偏移和零block约定，避免用未验证kernel测带宽。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_probe.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_packed_stream_probe.py",
+    "tests/test_int8_int4_packed_stream_probe.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/cpu-tests-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/cpu-tests-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/cpu-tests-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/cpu-tests-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v2.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v3.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v4.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v4.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v4.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v5.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v5.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v5.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/diagnosis-after.md"
+  ],
+  "validation": "cpu-tests-v1的单条failure是测试自身检查顺序：K=64样例先命中scale布局错误而不是divisible by 128；修正为先校验K%128后cpu-tests-v2为Ran 4 tests及OK，launcher exit_code=0。stream-probe-v1是边界比较方向写反，v2是CUDA与CPU张量直接比较，均为driver错误；v3暴露kernel真实bug——奇数k的高位残差nibble未右移4位，v4暴露第二个真实bug——lo tile加载未加k0/2块偏移，k>=128残差重复第0块。修复后stream-probe-v5在物理GPU6完成：boundary equal=true/mismatches=0且覆盖正负nibble与16个零block；真实w1_routed[0] [4096,4096]与R030逐位相等、mismatches=0、max_abs_bf16_dequant_error=6.103515625e-05；5/5轮clocks前后均为[2422,12481]，packed_read=1493.611 GB/s、packed_dequant=1492.917 GB/s、bf16_read=1503.874 GB/s、dequant_overhead_ratio=1.000465，H1/H2/H3全部通过，exit_code=0。原始v1-v4记录保留。该验证不是GEMM、candidate、完整54组合、9项audit、memcheck或官方性能。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T17:06:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-int8-int4-weight-only-numeric-preflight"
+  ]
+}

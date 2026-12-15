@@ -1,0 +1,79 @@
+#include <cublasLt.h>
+#include <cuda_bf16.h>
+#include <vector>
+#include <cstdio>
+#include <cmath>
+#include <algorithm>
+static void ck(cublasStatus_t status){if(status!=CUBLAS_STATUS_SUCCESS){printf("CUBLASLT %d\n",int(status));exit(1);}}
+static void ck(cudaError_t status){if(status!=cudaSuccess){printf("CUDA %s\n",cudaGetErrorString(status));exit(1);}}
+static void* alloc(size_t bytes){void*p;ck(cudaMalloc(&p,bytes));return p;}
+static void* copy(const void*src,size_t bytes,void*dst=nullptr){void*p=dst?dst:alloc(bytes);ck(cudaMemcpy(p,src,bytes,cudaMemcpyHostToDevice));return p;}
+static void layout(cublasLtHandle_t h,cublasLtMatrixLayout_t d,cublasLtMatrixLayoutAttribute_t attr,const void*p,size_t bytes){ck(cublasLtMatrixLayoutSetAttribute(h,d,attr,p,bytes));}
+int main(){
+ int E=2,K=64,M=32,n[2]={3,1};size_t al[2]={0,64*3},bl[2]={0,64*32},cl[2]={0,32*3};
+ std::vector<__nv_bfloat16> A(E*64*3),B(E*64*32),O(E*3*32),C=O;
+ for(int i=0;i<A.size();i++)A[i]=__float2bfloat16((i%37-18)*.03125f);
+ for(int i=0;i<B.size();i++)B[i]=__float2bfloat16((i%53-26)*.015625f);
+ __nv_bfloat16*ap=(__nv_bfloat16*)copy(A.data(),A.size()*2);__nv_bfloat16*bp=(__nv_bfloat16*)copy(B.data(),B.size()*2);__nv_bfloat16*op=(__nv_bfloat16*)alloc(O.size()*2);
+ std::vector<void*> av={ap,ap+64*3},bv={bp,bp+64*32},ov={op,op+32*3};
+ void* dpa=copy(av.data(),av.size()*8),*dpb=copy(bv.data(),bv.size()*8),*dpo=copy(ov.data(),ov.size()*8);
+ int64_t ar[]={K,K},ac[]={n[0],n[1]},br[]={K,K},bc[]={M,M},cr[]={n[0],n[1]},cc[]={M,M},lda[]={K,K},ldb[]={K,K},ldc[]={M,M};
+ std::vector<std::vector<int64_t>> meta={ar,ac,br,bc,cr,cc,lda,ldb,ldc};
+ void* dm[9];for(int i=0;i<9;i++)dm[i]=copy(meta[i].data(),2*8);
+ cublasLtHandle_t lt;ck(cublasLtCreate(&lt));
+ cublasLtOperation_t op=CUBLASLT_OP_T;
+ cublasLtMatrixLayout_t ad,bd,cd,dd;
+ for(int no=0;no<2;no++){
+ if(no)ck(cublasLtMatrixLayoutCreate(&lt,&ad,CUDA_R_16BF,K,n[no],K));
+ else {
+  ck(cublasLtGroupedMatrixLayoutCreate(&lt,&ad,CUDA_R_16BF,K,1,K));
+  layout(lt,ad,CUBLASLT_GROUPED_MATRIX_LAYOUT_ROWS_ARRAY,&dm[0],8);
+  layout(lt,ad,CUBLASLT_GROUPED_MATRIX_LAYOUT_COLS_ARRAY,&dm[1],8);
+  layout(lt,ad,CUBLASLT_GROUPED_MATRIX_LAYOUT_LD_ARRAY,&dm[6],8);
+ }
+ if(no)ck(cublasLtMatrixLayoutCreate(&lt,&bd,CUDA_R_16BF,K,M,K));
+ else {
+  ck(cublasLtGroupedMatrixLayoutCreate(&lt,&bd,CUDA_R_16BF,K,1,K));
+  layout(lt,bd,CUBLASLT_GROUPED_MATRIX_LAYOUT_ROWS_ARRAY,&dm[2],8);
+  layout(lt,bd,CUBLASLT_GROUPED_MATRIX_LAYOUT_COLS_ARRAY,&dm[3],8);
+  layout(lt,bd,CUBLASLT_GROUPED_MATRIX_LAYOUT_LD_ARRAY,&dm[7],8);
+ }
+ if(no)ck(cublasLtMatrixLayoutCreate(&lt,&cd,CUDA_R_16BF,n[no],M,M));
+ else {
+  ck(cublasLtGroupedMatrixLayoutCreate(&lt,&cd,CUDA_R_16BF,1,1,M));
+  layout(lt,cd,CUBLASLT_GROUPED_MATRIX_LAYOUT_ROWS_ARRAY,&dm[4],8);
+  layout(lt,cd,CUBLASLT_GROUPED_MATRIX_LAYOUT_COLS_ARRAY,&dm[5],8);
+  layout(lt,cd,CUBLASLT_GROUPED_MATRIX_LAYOUT_LD_ARRAY,&dm[8],8);
+ }
+ cublasLtIntegerWidth_t width=CUBLASLT_INTEGER_WIDTH_64;
+ if(!no)for(cublasLtMatrixLayout_t d: {ad,bd,cd}){
+  layout(lt,d,CUBLASLT_GROUPED_MATRIX_LAYOUT_ROWS_COLS_ARRAY_INTEGER_WIDTH,&width,sizeof(width));
+  layout(lt,d,CUBLASLT_GROUPED_MATRIX_LAYOUT_LD_ARRAY_INTEGER_WIDTH,&width,sizeof(width));
+  uint32_t batch=CUBLASLT_BATCH_MODE_GROUPED;layout(lt,d,CUBLASLT_MATRIX_LAYOUT_BATCH_MODE,&batch,sizeof(batch));
+  int gc=2;layout(lt,d,CUBLASLT_MATRIX_LAYOUT_BATCH_COUNT,&gc,sizeof(gc));
+ }
+ for(cublasLtMatrixLayout_t d: {ad,bd,cd}){uint32_t order=CUBLASLT_ORDER_ROW;layout(lt,d,CUBLASLT_MATRIX_LAYOUT_ORDER,&order,sizeof(order));}
+ cublasLtMatmulDesc_t desc;ck(cublasLtMatmulDescCreate(&lt,&desc,CUBLAS_COMPUTE_32F,CUDA_R_32F));
+ cublasOperation_t ta=CUBLAS_OP_N,tb=CUBLAS_OP_N;
+ ck(cublasLtMatmulDescSetAttribute(lt,desc,CUBLASLT_MATMUL_DESC_TRANSA,&ta,sizeof(ta)));
+ ck(cublasLtMatmulDescSetAttribute(lt,desc,CUBLASLT_MATMUL_DESC_TRANSB,&tb,sizeof(tb)));
+ cublasLtMatmulPreference_t pref;ck(cublasLtMatmulPreferenceCreate(&lt,&pref));size_t bytes=4<<20;
+ ck(cublasLtMatmulPreferenceSetAttribute(lt,pref,CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES,&bytes,sizeof(bytes)));
+ cublasLtMatmulHeuristicResult_t result[4];int count=0;
+ ck(cublasLtMatmulAlgoGetHeuristic(lt,desc,ad,bd,cd,cd,pref,4,result,&count));
+ printf("requested preheuristic groups %d results %d\n",no,count);
+ float alpha=1,beta=0;void*wp=alloc(bytes);
+ if(count>0)ck(cublasLtMatmul(lt,desc,&alpha,no?dpa:dpb,ad,no?dpb:dpa,bd,&beta,dpo,cd,dpo,dd,&result[0].algo,wp,bytes,nullptr));
+ ck(cudaDeviceSynchronize());
+ ck(cudaMemcpy(C.data(),op,C.size()*2,cudaMemcpyDeviceToHost));
+ double maxerr=0;
+ int offbegin=0;for(int e=0;e<E;e++){
+  for(int r=0;r<n[e];r++)for(int m=0;m<M;m++){
+   float expected=0;for(int j=0;j<K;j++)expected+=__bfloat162float(A[al[e]+r*K+j+0*K])*__bfloat162float(B[bl[e]+m*K+j]);
+   size_t pos=(e?1*32:0)+r*M+m;
+   maxerr=std::max(maxerr,(double)std::abs(expected-__bfloat162float(C[pos])));
+  }
+ }
+ printf("GROUP_PROBE loop=%d error=%g\n",no,maxerr);
+ }
+}

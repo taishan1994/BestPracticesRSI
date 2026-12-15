@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "round-036-residual-bits-official-54-suite-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 36,
+  "recorded_at": "2026-12-13T17:44:00+00:00",
+  "title": "完整官方54组合数值gate：W1 3-bit+W2 high在1.284 B/weight 54/54通过",
+  "summary": "对R035的两个低字节方案跑完整官方形状与stress组合：6 official shapes（4096,4127,1,8192,512,1000）×seeds 42/123/456×nominal/small_hidden/large_hidden，共108条。w1_rb3_w2_high（8,304,721,920 B=1.284047 B/weight，W1 3-bit残差、W2 INT8-only、shared精确BF16）与w1_rb3_w2_rb2（8,841,592,832 B=1.367056）均54/54通过，bad_official=0、bad_ref=0，所有记录finite=true。rb3/high的large_hidden最差official余量-0.082861（seed42 T4127，max_abs=2.0）；rb3/rb2为-0.335522。small_hidden最大abs仅1.9e-6，远低于5e-4；nominal最差余量约-0.060。该结果只证明数值表示在模拟中通过完整54，不是native kernel、9 audit、独立构建或官方分数。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；官方6 shapes×seeds 42/123/456×3 stress cases×2 modes=108条；原tolerance与输入缩放不变（nominal atol0.08/rtol0.08；small_hidden input[0]×1e-2, atol5e-4/rtol0.05；large_hidden input[0]×8, atol1.5/rtol0.05）。冻结R030 SHA a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4、R032 SHA a8d5ee1c4af2c62769426f71d8c4f62390a6ca697c3df7776b35a146644bd835、reference SHA 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": "round-035-residual-bits-official-scale-screen-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H1/H2均通过。1.284047 B/weight（W1 3-bit残差、W2 INT8-only、shared精确BF16）通过完整官方54组合数值模拟，是当前最低可行字节点；1.367056作为余量更大的备选。下一步进入单expert native fused dequant+BF16 MMA原型设计：先验证native反量化与R030逐位一致，再测fused GEMM效率。1.284047的roofline上限（T8192 0.826）约0.16754，需约86%才能达到0.1440；若native无法接近则停止，不产生候选、不建C011。",
+  "limitations": "只是FP32模拟BF16张量核心数学的数值诊断，不含native dequant ALU、shared-memory布局、tile效率、路由/workspace/lifetime；不是完整54实跑（真实kernel）、9项audit、独立构建、频率匹配诊断或官方六档。small_hidden的余量-0.0005是atol5e-4减去2e-9，误差本身仅1.9e-6。官方最佳仍为C010 0.0967，严格大于0.1440与0.1500均未达到。",
+  "stages": [
+    {
+      "name": "gpu6_full_official_54_numeric_suite",
+      "status": "completed"
+    },
+    {
+      "name": "native_bit_exact_dequant",
+      "status": "planned"
+    },
+    {
+      "name": "fused_dequant_gemm_prototype",
+      "status": "planned"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r036-residual-bits-official-54-suite/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r036-residual-bits-official-54-suite/suite-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r036-residual-bits-official-54-suite/suite-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r036-residual-bits-official-54-suite/suite-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r036-residual-bits-official-54-suite/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_residual_bits_official_suite.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-precision-scheme-official-token-gate"
+  ],
+  "hypothesis": "若R035的1.284 B/weight方案不是只对large_hidden的四个token数偶然成立，则它应在官方其余shape（T=1/4127）、nominal与small_hidden上也通过原容差。实际54/54通过且bad=0，支持该表示进入native原型；但仍需真实kernel与完整门禁，不能把模拟通过当作候选或官方分数。"
+}

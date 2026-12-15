@@ -1,0 +1,248 @@
+{
+  "description": "GLM-5.3 Fused MoE · RTX PRO 6000 · GPU5",
+  "operator": {
+    "name": "GLM-5.3 Fused MoE",
+    "cli": "Codex",
+    "model": "kimi-3.1-pro",
+    "gpu": 5,
+    "target": "> 14.40%",
+    "result_id": "c61-official-peak-0.0904",
+    "candidate": "C61",
+    "focus_ids": [
+      "c08-cutlass-grouped-baseline",
+      "c14-dual-tile-dispatch",
+      "c15-batched-ctas",
+      "c17-host-plan-official",
+      "c18-cublas-grouped-official",
+      "c40-decode-parallel-official",
+      "c50-shared-overlap-official",
+      "c61-official-peak-0.0904"
+    ],
+    "baseline_candidate": "C08",
+    "baseline_score": 6.11,
+    "baseline_record_id": "c08-cutlass-grouped-baseline",
+    "latency_speedup": 1.4808046321198647,
+    "initial_id": "archive-c01",
+    "initial_candidate": "C01",
+    "initial_summary": "GPU 排序并按专家打包，逐专家执行矩阵乘法，CUDA 完成激活与 FP32 加权归并。",
+    "initial_status": "仅有调试和局部筛选记录，初版无六档成绩。C08 改用 CUTLASS Grouped GEMM。",
+    "measured_only": true,
+    "reference": {
+      "date": "2026-12-15",
+      "score": 1.1728502993269325,
+      "ms": 49.69508750311111,
+      "final_ms": 6.444897612987151,
+      "speedup": 7.710764466291947,
+      "shapes": [
+        [
+          4096,
+          76.9813461303711,
+          11.382208
+        ],
+        [
+          4127,
+          73.9320297241211,
+          11.383712
+        ],
+        [
+          1,
+          7.938752174377441,
+          0.38112
+        ],
+        [
+          8192,
+          88.71507263183594,
+          16.956127
+        ],
+        [
+          512,
+          60.70134353637695,
+          9.060672
+        ],
+        [
+          1000,
+          61.90342330932617,
+          9.44576
+        ]
+      ],
+      "files": [
+        "benchmarks/kernelbench-cuda/problems-rtxpro6000/01_glm52_fused_moe/reference.py",
+        "benchmarks/measurements/glm-5.3-fused-moe/2026-12-15/gpu5.log",
+        "benchmarks/measurements/glm-5.3-fused-moe/2026-12-15/measure_reference.py",
+        "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/official/benchmark.log"
+      ]
+    }
+  },
+  "note": "首个完整计分基线为 C08。C21 实测回退；C43、C44、C46 中沿用的 C40 分数不重复计点。C62 仅有性能分析和原型。 相对 C08 的六档延迟加速比为 9.543634 / 6.444898 = 1.481×。未锁频，目标 >14.40% 尚未达到。",
+  "stages": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C49",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C54",
+    "C55",
+    "C56",
+    "C57",
+    "C58",
+    "C59",
+    "C60",
+    "C61",
+    "C62"
+  ],
+  "tracks": [
+    {
+      "metric": "roofline_geomean_percent",
+      "description": "六档 Roofline 几何均值 · % ↑",
+      "comparison_key": "glm52-gpu5-codex-six-bf16",
+      "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "c08-cutlass-grouped-baseline",
+          "label": "C08",
+          "operation": "CUTLASS 64x64 分组 GEMM 全量基线"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "c14-dual-tile-dispatch",
+          "label": "C14",
+          "operation": "按真实专家行数分派64x64与128x64 CTA"
+        },
+        {
+          "id": "c15-batched-ctas",
+          "label": "C15",
+          "operation": "按tile类别合并大N专家问题的CUTLASS调度"
+        },
+        null,
+        {
+          "id": "c17-host-plan-official",
+          "label": "C17",
+          "operation": "CPU行计划复用通过六档并提高至0.0743"
+        },
+        {
+          "id": "c18-cublas-grouped-official",
+          "label": "C18",
+          "operation": "CuBLAS分组GEMM完成六档并提高至0.0837"
+        },
+        null,
+        null,
+        {
+          "id": "c21-wide-warps-check",
+          "label": "C21",
+          "operation": "64x32 warp筛选通过但不超过C18"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "c40-decode-parallel-official",
+          "label": "C40",
+          "operation": "T1增加真实输出并行度，完整六档由0.0837升至0.0890"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "c50-shared-overlap-official",
+          "label": "C50",
+          "operation": "共享专家与真实路由旁流并行，完整六档由0.0890升至0.0897"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "c61-official-peak-0.0904",
+          "label": "C61",
+          "operation": "C61 · 按专家行数自适应拆分 N 维，六档 9.04%"
+        },
+        null
+      ]
+    }
+  ]
+}

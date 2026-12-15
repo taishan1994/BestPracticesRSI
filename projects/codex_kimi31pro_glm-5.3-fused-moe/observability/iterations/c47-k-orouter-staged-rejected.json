@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "c47-k-orouter-staged-rejected",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 47,
+  "recorded_at": "2026-12-14T06:31:00+00:00",
+  "title": "修复WMMA打包数值门禁后，完整MoE自然暂存路径仍显著退化",
+  "summary": "C47从C45/C46权重读取分支继续，将单张量min-GEMM隔离为独立扩展，验证B的[K,N]row-major读取与显式[N/16,K/16,16(k),16(n)]预打包。56行/N/K组合均通过，memcheck0错误，racecheck0风险。随后相同WMMA核心接入真实活动expert指针、N4096/K4096或2048、SiLU与FP32路由累加。五档C47输出与C18完全相等，但T8192达431.440ms而C18为17.737ms。退化随行块增加，拒绝K循环自然暂存结构，不投入预打包正式化。",
+  "workload": "物理GPU5 UUID。微核：56随机BF16 GEMM组合，FP32累积，参考cuBLAS，0.08+0.08|ref|容差，逆pack逐元素相同，memcheck/racecheck。全MoE：H4096 I2048 E256 top8+shared，T512/1000/2048/4096/8192，真实最多expert行数32/56/107/194/386，10warmup+15 CUDA事件，128MiB L2 flush。同wrapper WMMA关闭时逐位核对C18。未锁频，A控/候选/A控重复配对。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "numerics": {
+    "isolated_combinations": 56,
+    "isolated_bad_values": 0,
+    "full_moe_bitwise_equal_shapes": 5
+  },
+  "latency_ms": {
+    "T512_C18_control": 8.97888,
+    "T512_C47_staged": 38.214046,
+    "T1000_C18_control": 9.268032,
+    "T1000_C47_staged": 64.027229,
+    "T2048_C18_control": 10.075936,
+    "T2048_C47_staged": 116.295647,
+    "T4096_C18_control": 11.32848,
+    "T4096_C47_staged": 221.793442,
+    "T8192_C18_control": 17.736736,
+    "T8192_C47_staged": 431.440125
+  },
+  "decision": "拒绝C47自然权重staged k-loop集成。只保留其随机GEMM物理布局与方向凡验证规则；不允许其替换正式C40。C47不是六档score，不筛提升，不放大为packed性能或可一般推广的失败。下一步需换数据流，而不是继续修补本条已拒绝路径。",
+  "limitations": "非原始54-case和六档score。全MoE配对非锁频实验，但两个父版对照接近且大退化排除直接晋级。C47 packed只到缩小GEMM而非全MoE。最両五个形状无T4127；T1父C40decode未改变且不属于本筛选。局部旧尾部失败日志与测试接口失败保留，不计为数值通过证据。需继续优化以达到0.1440。",
+  "stages": [
+    {
+      "name": "修复旧尾部异常的隔离读取与行/K调度探针",
+      "status": "completed"
+    },
+    {
+      "name": "随机值、逆pack、尾部与sanitizer门禁",
+      "status": "completed"
+    },
+    {
+      "name": "接入真实expert分派并逐位对C18",
+      "status": "completed"
+    },
+    {
+      "name": "五个形状严重退化并拒绝主线替换",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c47_k_outer_packed/VERDICT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c47_k_outer_packed/isolated-memcheck.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c47_k_outer_packed/isolated-racecheck.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c47_k_outer_packed/full-screen.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c47_k_outer_packed/isolated-unit.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c47_k_outer_packed/compare_full.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c47_k_outer_packed/full_variant.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c47_k_outer_packed/source.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "实际按WMMA B的N/K地址验证原始[N,K]到[N/16,K/16,16(k),16(n)]的独立逆pack还原，以核值/接口范围而非字节数相同认定布局成功。"
+    },
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "只将以随机行/N/K+sanitizer通过的源核接到真实moE，用同一wrapper和真实活动expert分布A/B筛选；零误差微核仍按全模型落后拒绝。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "隔离WMMA权重暂存可代替低效率scalar重访。但低层地址验证只是可测试前提；完整所有expert行块的搬运/屏障成本将超过库核，若原型大幅退化即拒绝而不强行预包全部权重。",
+  "candidate_label": "C47",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-moe-packed-weight-random-matrix-contract"
+  ],
+  "original_comparison_key": "glm52-c47-native-full-staged-v1",
+  "original_baseline_id": "c18-cublas-grouped-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

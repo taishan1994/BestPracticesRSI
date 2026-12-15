@@ -1,0 +1,19 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                     T1_decode_sequence         0.00%       0.000us         0.00%       0.000us       0.000us     308.258us       100.42%     308.258us     308.258us             1  
+(anonymous namespace)::decode_c40::gate_up_kernel(__...         0.00%       0.000us         0.00%       0.000us       0.000us     201.249us        65.56%     201.249us     201.249us             1  
+(anonymous namespace)::decode_c40::down_and_reduce_k...         0.00%       0.000us         0.00%       0.000us       0.000us     101.313us        33.00%     101.313us     101.313us             1  
+(anonymous namespace)::decode_c40::swiglu_kernel(__n...         0.00%       0.000us         0.00%       0.000us       0.000us       1.664us         0.54%       1.664us       1.664us             1  
+(anonymous namespace)::decode_c40::decode_finish(flo...         0.00%       0.000us         0.00%       0.000us       0.000us       1.440us         0.47%       1.440us       1.440us             1  
+                                        Memset (Device)         0.00%       0.000us         0.00%       0.000us       0.000us       1.312us         0.43%       1.312us       1.312us             1  
+                                     T1_decode_sequence         5.53%     192.606us        97.33%       3.391ms       3.391ms       0.000us         0.00%       0.000us       0.000us             1  
+                                            aten::empty         1.12%      39.104us         1.12%      39.104us       9.776us       0.000us         0.00%       0.000us       0.000us             4  
+                                Activity Buffer Request        87.61%       3.053ms        87.61%       3.053ms       3.053ms       0.000us         0.00%       0.000us       0.000us             1  
+                                       cudaLaunchKernel         2.43%      84.546us         2.43%      84.546us      21.136us       0.000us         0.00%       0.000us       0.000us             4  
+                                        cudaMemsetAsync         0.63%      21.834us         0.63%      21.834us      21.834us       0.000us         0.00%       0.000us       0.000us             1  
+                                    cudaPeekAtLastError         0.01%       0.371us         0.01%       0.371us       0.371us       0.000us         0.00%       0.000us       0.000us             1  
+                                  cudaDeviceSynchronize         2.67%      93.117us         2.67%      93.117us      46.559us       0.000us         0.00%       0.000us       0.000us             2  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 3.484ms
+Self CUDA time total: 306.978us

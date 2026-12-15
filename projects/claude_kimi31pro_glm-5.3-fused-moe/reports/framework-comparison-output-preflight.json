@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-comparison-output-preflight",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "title": "配对工具提前创建证据和JIT输出目录，并明确shell重定向边界",
+  "summary": "compare_moe.py新增prepare_output_directories(output, build)，在参数解析后先创建output.parent与build，再验证输入、创建诊断reference和导入候选CUDA扩展。避免由调用程序托管stdout日志/API输出时，新嵌套目录在函数后半部才创建导致前期输出/open失败。函数doc明确shell外层重定向先于python启动，launcher仍需pre-create日志父目录，不虚假声称Python能修复已经发生的shell重定向失败。",
+  "rationale": "R008 C005首次命令新建`/paired-c004-c005/compare.log`，其父目录未存在，shell在Python执行前就退出并把错误返回任务stderr。此前R005官方pipeline的build/lock启动也暴露同类问题，已修复official pipeline，但compare工具原先要等reference和模型导入后才建目录。将初始化再次向前提取并补CPU测试，缩小评测工具的损失面。这是流程健壮性，不是GPU性能收益。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py",
+    "tests/test_moe_compare.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r009-c005-n256/tool-sha256.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/comparison-output-preflight-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r009-c005-n256/paired-c004-c005/compare.log"
+  ],
+  "validation": "新增嵌套输出/编译目录创建与重复调用幂等测试；test_moe_compare与test_moe_eval_pipeline子测试实际通过。保留并如实记录仍须由launcher准备stdout shell redirection父目录的限制；本轮不把函数局部测试当GPU配对收益，候选数值和性能由R009真实输出另行判断。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T09:54:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

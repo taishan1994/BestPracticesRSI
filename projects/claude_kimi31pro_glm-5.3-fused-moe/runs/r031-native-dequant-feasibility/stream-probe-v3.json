@@ -1,0 +1,34 @@
+{
+  "kind": "int8_int4_packed_native_stream_probe",
+  "scope": "Native packed INT8+INT4 read/dequant probe only. No GEMM, routing, memcheck, correctness gate, candidate, official score, or speedup claim.",
+  "candidate": false,
+  "native_status": "probe_only",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "physical_index": 6,
+  "packed_bytes_per_weight": 1.53125,
+  "packed_layout": {
+    "high": "[experts, K, M] int8, M contiguous",
+    "residual": "[experts, K/2, M] uint8, low nibble k=2j, high nibble k=2j+1",
+    "scale": "[experts, K/128, M] fp32"
+  },
+  "script_sha256": "fc8536fb0e9a9256ed55c423481485ef2ae833db8bd15eba41a2262c0ab38448",
+  "cuda_source_sha256": "19b5c0c1839a2ffe509a13fd36aca024d9825de17ee1c61e81ba2f587d80fd97",
+  "r030_script_sha256": "a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4",
+  "reference_sha256": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+  "hypotheses": {
+    "H1_min_packed_read_gb_s": 1400.0,
+    "H2_max_dequant_overhead_ratio": 1.25,
+    "H3_bitwise_dequant_equal_r030": true
+  },
+  "bit_exact_boundary": {
+    "equal": true,
+    "mismatches": 0,
+    "covers_negative_nibble": true,
+    "covers_positive_nibble": true,
+    "zero_blocks": 16
+  },
+  "bit_exact_real_expert": null,
+  "stream": null,
+  "status": "failed",
+  "passed": false
+}

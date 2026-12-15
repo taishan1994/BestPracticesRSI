@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "c14-dual-tile-dispatch",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 14,
+  "recorded_at": "2026-12-13T09:42:00+00:00",
+  "title": "按真实专家行数分派64x64与128x64 CTA",
+  "summary": "继承C08的完整路由与shared expert语义，对N>=128的专家问题采用128x64 CTA，其余保留64x64；当时按专家分别发射较大问题。C13的128 CTA在T4096明显快、T2048退化，因而根据真实N而非token总数分派。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 17.069088 / 17.101120 / 0.713984 / 26.350208 / 9.287264 / 9.698720。几何均值 8.893068 ms。",
+  "workload": "GLM-5.3 Fused MoE，BF16，E=256，top-8加1 shared，H=4096，I=2048；物理GPU 5；官方六档和三seed压力正确性，seed=2026、每档10次预热和15次L2 flushed CUDA event计时的中位数。",
+  "status": "confirmed",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "decision": "相对C08实测提高约7.2%，保留为C15之前最好的完整官方候选。较大专家分别发射仍有元数据与launch成本，下一轮改为按tile类合并所有相同tile问题。",
+  "limitations": "尚未超过0.1440；未具备驱动锁频权限，不能宣称严格同频。官方原始通过日志和计时日志保留，但旧进程已结束；正式solution.py随后切换到C15，旧的编译二进制及本轮比较源码作为独立对照保留。",
+  "latency_by_shape_ms": {
+    "4096": 17.069088,
+    "4127": 17.10112,
+    "1": 0.713984,
+    "8192": 26.350208,
+    "512": 9.287264,
+    "1000": 9.69872
+  },
+  "official_correctness": "PASS",
+  "stages": [
+    {
+      "name": "筛选tile128",
+      "status": "completed"
+    },
+    {
+      "name": "按真实N使用双tile",
+      "status": "completed"
+    },
+    {
+      "name": "完整官方正确性与评分",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c14_dual_tiles/output/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c14_dual_tiles/output/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c13_tile128/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/common/clocks-capability.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c14_dual_tiles/compare.py"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先筛选tile类的真实N分界，再对全部六档和三seed做晋级门禁；tile32退化候选不保留。"
+    },
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "记录父候选和局部退化，重新以官方评分确认，而不是把tile128在大shape的局部收益当成完整提升。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "大N问题用较少的大CTA改善tensor-core利用，小N问题保留小CTA避免T2048尾部浪费；若逐shape收益无法抵消调度成本则回退C08。",
+  "candidate_label": "C14",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.0655,
+    "relative_speedup": 1.0714
+  },
+  "metrics": {
+    "roofline_geomean_percent": 6.55,
+    "latency_ms": 8.893067771362889
+  },
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-official-full-v1",
+  "original_baseline_id": "c08-cutlass-grouped-baseline",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

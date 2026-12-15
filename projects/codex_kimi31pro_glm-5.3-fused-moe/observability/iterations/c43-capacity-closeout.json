@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "c43-capacity-closeout",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 43,
+  "recorded_at": "2026-12-13T17:42:00+00:00",
+  "title": "候选额度收尾，不以继续原型调试掩盖未达标",
+  "summary": "C01-C43已尝试，已超过task.yaml max_candidates=40，不启动C44。正式最高C40=0.0890，距>0.1440未达到。C41接口能力未完成，C42无可靠改进，C43输出数值正确但显著慢。此记录仅预算与证据收尾，不是新分数。",
+  "workload": "收尾只读审计：复查正式C40、验证原源码及独立库二进制身份、读回原计分日志与构建命令；不增加新GPU性能测量。目标仍为严格>0.1440，score仅引用既定C40记录。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "当前候选额度停止新增优化，保住原始PASS和官方最快0.0890实现；不以取新ID继续prototype调试，也不宣称目标完成或不可能，新的候选搜索在拆立预算之后才可进行。",
+  "limitations": "原记录沿用当时的最佳成绩，该轮没有新全档分数。观测收尾不另设六档分数。C41的NOT_SUPPORTED未获输出，C42无可靠改进，C43虽数值合格但明显退速，皆不得晋级。NVML/NVIDIA-SMI无锁频权限，严格同频verification仍不可得；不可把墙钟都当GPU忙碌度。",
+  "stages": [
+    {
+      "name": "正式C40 hash/记录复核",
+      "status": "completed"
+    },
+    {
+      "name": "不变score的候选耗尽停止",
+      "status": "completed"
+    },
+    {
+      "name": "数据导出与证据审核",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/output/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/CANDIDATE_RECORD_ACCOUNTING.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/CAPACITY_CLOSEOUT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/RESTORE_ARTIFACT.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "原冻结任务和父候选作为唯一上升标准，保留 source provenance； API能力问题不当作负性能，筛选微核不冒充全局score，预算耗尽后只保留原始验证底座。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "保留具备完整证据的最佳C40并留下真实失败域/候选耗尽限制，比宣称43次成功或不必要地强制执行更能抵抗奖励劫持。",
+  "reported_scope": "C40 formal result indexed by this retention observation; no new benchmark was measured at closeout",
+  "candidate_label": "C43",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": 0.089,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-moe-c41-c43-closeout-and-rsi-scope"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

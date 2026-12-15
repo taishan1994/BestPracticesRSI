@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "round-001-c001-small-shape-profile-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 1,
+  "recorded_at": "2026-12-13T05:51:35+00:00",
+  "title": "C001 T=1/512 profile定位两次grouped GEMM",
+  "summary": "对冻结的C001用Nsight Systems分析T=1/512，在不增加GPU相位探针的情况下标记forward，10 warmup后逐shape采3次，flush和同步保留。T=512三次中位GPU活动8.900ms，其中两次GEMM为8.802ms；T=1 GEMM中位合计0.371ms。诊断明确把优化优先级转向小M tile/调度，而不是先优化非GEMM相位。未创建新模型候选、未获得新官方分数。",
+  "workload": "物理GPU6 UUID隔离；T=1/512，E256/top8/shared1/H4096/I2048，seed42，模型初始化T=512，10 warmup/3 profiled forward/每样本128MiB L2 flush/每forward同步。nsys timeline加CPU API与forward NVTX，初始化和warmup由cudaProfilerApi capture-range排除。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "T=512两次GEMM约5.85ms/2.95ms，自定义非GEMM kernels合计约0.098ms；T=1 GEMM约0.264ms/0.106ms。下一轮先验证小M GEMM实现，再考虑device descriptor或次要同步优化。profile只支持瓶颈归因，不支持官方分数或模型正确性变化。",
+  "limitations": "这是诊断时序而非官方median，也没有相同实际频率的A/B；profile前后SM 2280MHz、memory 12481MHz，clock event 0x400。GPU span包含profiler/launch间隙，不能精确归因成原始host开销。没有DRAM sector/occupancy counter，GB/s公式值不能称为实测DRAM利用率。第一次profile因PyTorch properties没有预期的PCI字符串属性，在模型执行前失败并保留日志；此次修正UUID检查后成功。",
+  "stages": [
+    {
+      "name": "identity_preflight",
+      "status": "completed"
+    },
+    {
+      "name": "nsys_t1_t512",
+      "status": "completed"
+    },
+    {
+      "name": "phase_attribution",
+      "status": "completed"
+    },
+    {
+      "name": "candidate_gpu_validation",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/profile-t1-t512/device-property-failure.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/profile-t1-t512/nsys.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/profile-t1-t512/_cuda_gpu_trace_nvtx-name.csv",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/profile-t1-t512/breakdown.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/profile-t1-t512/profile.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/profile-t1-t512/stats.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/profile-t1-t512/summarize.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "既然T=512约98.8%的GPU activity是两次grouped GEMM，主要收益必须来自小M专家的权重访问/调度/tile；单独删除counts D2H或缩短gather/SiLU的上限不足。C002是待反驳的CUTLASS替代，不是根据静态SASS预选的优胜候选。",
+  "candidate_label": "R001",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-official-score-rounding"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-000-c001-official-baseline-01",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

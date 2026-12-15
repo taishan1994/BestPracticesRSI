@@ -1,0 +1,43 @@
+{
+  "kind": "int8_rb3_fused_dequant_gemm_probe",
+  "scope": "Single-expert W1 fused dequant+BF16 MMA prototype only. No routing, W2, SiLU, grouped schedule, memcheck, correctness gate, candidate, official score or speedup claim.",
+  "candidate": false,
+  "native_status": "probe_only",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "physical_index": 6,
+  "shape": {
+    "K": 4096,
+    "N": 4096
+  },
+  "script_sha256": "a37d29a07ca5da617a8eac5401f31103aa77ece3d70214b986cf999293e3edda",
+  "cuda_source_sha256": "12de2ea6857c2457fa889f6e8f502b63dc3831ac4cbc9438b6a793faacc55a03",
+  "r037_source_sha256": "d865778d131203d7c34db5438cac158cf6a6f0f302871515cd5321074bc9a271",
+  "r030_script_sha256": "a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4",
+  "reference_sha256": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+  "quantization": {
+    "elements": 16777216,
+    "blocks": 131072,
+    "zero_blocks": 0,
+    "max_abs_roundtrip_error": 7.401034235954285e-05,
+    "high_dtype": "torch.int8",
+    "residual_dtype": "torch.int8",
+    "scale_dtype": "torch.float32",
+    "residual_levels": 3,
+    "residual_step_ratio": 0.16666666666666666,
+    "packed_weight_bits_per_element": 11,
+    "scale_bytes_per_block": 4,
+    "logical_bytes_per_weight": 1.40625
+  },
+  "packed_reference_equal_r030": false,
+  "hypotheses": {
+    "H5_fused_equal_plain_and_close_to_torch": true,
+    "H6_max_fused_over_plain_time_ratio": 1.25,
+    "H6_min_fused_tf_s_at_m256": 300.0
+  },
+  "correctness": [],
+  "timing": [],
+  "shared_storage_bytes": null,
+  "status": "error",
+  "passed": false,
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/rb3-gemm-build/lock'"
+}

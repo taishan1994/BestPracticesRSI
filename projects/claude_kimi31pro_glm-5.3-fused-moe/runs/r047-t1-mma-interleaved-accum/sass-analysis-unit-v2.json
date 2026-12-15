@@ -1,0 +1,101 @@
+{
+  "kind": "r047_compiled_w1_accumulator_use_graph",
+  "object": "build-unit-v2/t1_packed_mma_ilp2_probe.cuda.o",
+  "sass_path": "sass-unit-v2.txt",
+  "sass_sha256": "cb9a3d50952b415436976c18892656fa24bde58bde3a8b486456bf378f382c50",
+  "mma_opcode": "HMMA.16816.F32.BF16",
+  "records": [
+    {
+      "sequence": 0,
+      "destination": "R12",
+      "a": "R24",
+      "b": "R32",
+      "c": "R12",
+      "instruction": "HMMA.16816.F32.BF16 R12, R24, R32, R12 ;",
+      "c_producer": null
+    },
+    {
+      "sequence": 1,
+      "destination": "R8",
+      "a": "R20",
+      "b": "R2",
+      "c": "R8",
+      "instruction": "HMMA.16816.F32.BF16 R8, R20, R2, R8 ;",
+      "c_producer": null
+    },
+    {
+      "sequence": 2,
+      "destination": "R28",
+      "a": "R28",
+      "b": "R4",
+      "c": "R12",
+      "instruction": "HMMA.16816.F32.BF16 R28, R28, R4, R12 ;",
+      "c_producer": 0
+    },
+    {
+      "sequence": 3,
+      "destination": "R16",
+      "a": "R16",
+      "b": "R6",
+      "c": "R8",
+      "instruction": "HMMA.16816.F32.BF16 R16, R16, R6, R8 ;",
+      "c_producer": 1
+    },
+    {
+      "sequence": 4,
+      "destination": "R24",
+      "a": "R24",
+      "b": "R2",
+      "c": "R28",
+      "instruction": "HMMA.16816.F32.BF16 R24, R24, R2, R28 ;",
+      "c_producer": 2
+    },
+    {
+      "sequence": 5,
+      "destination": "R16",
+      "a": "R20",
+      "b": "R4",
+      "c": "R16",
+      "instruction": "HMMA.16816.F32.BF16 R16, R20, R4, R16 ;",
+      "c_producer": 3
+    },
+    {
+      "sequence": 6,
+      "destination": "R12",
+      "a": "R12",
+      "b": "R32",
+      "c": "R24",
+      "instruction": "HMMA.16816.F32.BF16 R12, R12, R32, R24 ;",
+      "c_producer": 4
+    },
+    {
+      "sequence": 7,
+      "destination": "R8",
+      "a": "R8",
+      "b": "R6",
+      "c": "R16",
+      "instruction": "HMMA.16816.F32.BF16 R8, R8, R6, R16 ;",
+      "c_producer": 5
+    }
+  ],
+  "chains": [
+    [
+      6,
+      4,
+      2,
+      0
+    ],
+    [
+      7,
+      5,
+      3,
+      1
+    ]
+  ],
+  "independent_chain_count": 2,
+  "w1_registers_r047_unit": 42,
+  "w1_registers_r046_unit": 38,
+  "stack_r047_unit": 0,
+  "local_r047_unit": 0,
+  "claim_scope": "Static compiled-instruction dependency evidence for the unit build; not an official build, profiler counter, latency measurement or score."
+}

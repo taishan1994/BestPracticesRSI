@@ -1,0 +1,38 @@
+{
+  "round": 50,
+  "hypothesis": "H22 compact W1 partial indexing after rejected H21b",
+  "parent_r049_cuda_sha256": "a3a9208ea8a3983d032400c99e1574eabdb41218a61b5b350ff20e13e50d8362",
+  "parent_r049_manifest_sha256": "f8468eeadaac4aab3f9f50dd1a53ddf57989181c889e3614d446492a4fbb8085",
+  "parent_r049_h20a_or_h20b_passed": null,
+  "numeric_parent_r048_cuda_sha256": "823d117555f7d0b041426ffdfa957f8bb029538f66d86a3564322061eef2a67e",
+  "canonical": {
+    "cuda": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_compact_partial_probe.cu",
+    "driver": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_compact_partial_probe.py",
+    "unit": "tests/test_t1_mma_w1_compact_partial_probe.py"
+  },
+  "cuda_sha256": "42ea4b5094c9a174f487c016e8943494f258dbf35204577fe412b60ae4c4cfcc",
+  "driver_sha256": "6fe112f1d069cfe47cf291ce4cc8faba74aa6603ff75892f55341535b8dd84a0",
+  "unit_sha256": "1b26d60e55cc708a2c9c949d51a76ab3b3e393ffd08f1eac41ac4773bb06973b",
+  "cuda_frozen": "cuda-source-v1.cu",
+  "driver_frozen": "driver-source-v1.py",
+  "unit_frozen": "unit-source-v1.py",
+  "old_partial_address": "      const int64_t offset = (static_cast<int64_t>(blockIdx.y) * (TOP_K + 1) + route) * HIDDEN\n                             + local_m + 2 * lane;\n",
+  "new_partial_address": "      // global_m already equals route * HIDDEN + local_m in this fixed grid.\n      // The byte-identical half-K destination no longer keeps route alive here.\n      const int offset = blockIdx.y * (TOP_K + 1) * HIDDEN + global_m + 2 * lane;\n",
+  "address_equality": "blockIdx.y*9*4096+global_m+2*lane == (blockIdx.y*9+route)*4096+local_m+2*lane",
+  "resource_target_unchanged_from_rejected_r049": "First ? 6 : 1",
+  "w2_source_unchanged": true,
+  "partial_layout": [
+    2,
+    9,
+    4096
+  ],
+  "workspace_bytes": 405504,
+  "half_k_and_finish_unchanged": true,
+  "w1_accumulation_order_unchanged": true,
+  "k_routes_gemm_shared_expert_reduced": false,
+  "reference_or_tolerance_changed": false,
+  "timing_protocol_changed": false,
+  "unit_or_formal_probe_executed": false,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

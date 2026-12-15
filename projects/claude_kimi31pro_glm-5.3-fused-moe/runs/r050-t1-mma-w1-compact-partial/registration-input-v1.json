@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "round-050-t1-mma-w1-compact-partial-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 50,
+  "recorded_at": "2026-12-14T12:59:47.988240+00:00",
+  "title": "W1 compact partial：消除8B stack且数值18/18通过，联合速度门限失败",
+  "summary": "R050把R049 W1 partial地址改为等价compact形式，保持First?6:1、grid [576,2,1]、half-K真实MMA、唯一loop-carried FP32 accumulator链、[2,9,4096] partial、low+high finish、九路路由/shared expert、W2与combine。真实SM120 W1=40 registers、理论6 CTA/SM、stack/local=0，W2指令文本不变；工程unit通过，正式三个seed/三case共18条数值通过。四轮有效AB/BA中C010=0.4136959910392761ms，R050=0.38092800974845886ms，ratio=0.920792122716736：不达标且不创建C011。",
+  "workload": "固定实体GPU UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，SM120/188SM。shape-isolated T=1、BF16权重/输入/输出与FP32累加，reference/tolerance/protocol不变。数值为seed 42/123/456、nominal/small_hidden/large_hidden的C010和候选对Torch reference共18条，不是native54。计时seed2026，五轮AB/BA，每实现每轮10 warmup+15 samples，sample前flush128MiB L2，完整保留150个样本。第3轮起止(2287,12481)->(2272,12481)，无效但保留；有效轮起止频率相同，四轮分别为2280、2287、2287、2272MHz（MEM clock均12481MHz），不能混同单频归因。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": "round-027-c010-device-groups-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H22资源与正确性通过，不等于H20b通过。五轮AB/BA中4轮clock匹配，综合时间比0.920792122716736>0.90，且候选median 0.38092800974845886>0.350ms，联合速度条件两项均失败。不选样本、不删除无效轮、不重测越门限，也不与父R048跨窗口median拼成收益。候选数值通过仍未经过生产weight identity/version、_apply、load_state_dict、workspace/stream验证以及native54/memcheck/9 audit/独立官方六shape。后续在独立round做compact/no-cap、compact/6-CTA、C010同窗口消融才可评估minBlocksPerSM变量。",
+  "limitations": "本轮仅证明compact地址经实际unit/probe后的正确性和联合速度失败。资源API是理论CTA上限，不是实测occupancy/utilization；没有新NSYS或hardware counter，不声明W1/W2各阶段增益、stall、cache hit、DRAM或MFU。综合median混有不同标称频率窗口，尤其C010跨进程变化，不能把R048单独2272MHz median用于resource cap因果解释。首轮unit launcher误写GPU-d1c81c9d，尽管unittest显示OK，该错误mask未用于晋升；正确UUID下同一对象重测1 test/1.143s/无skip通过，原始记录均保存。首次源预检误纳入W2后的注释比较并在编译/forward前停止；manifest v1又误把R049实际path-list当path-keyed字典，只有helper停止，v2仅修复枚举并完成80个父文件hash校验。没有使用网站或其他模型优化trace，knowledge_uses为空，无官方得分、生产候选或新轨迹点。",
+  "stages": [
+    {
+      "name": "compact_partial_source_and_static_zero_spill",
+      "status": "completed"
+    },
+    {
+      "name": "unit_correct_uuid_one_test_no_skip",
+      "status": "completed"
+    },
+    {
+      "name": "invalid_uuid_unit_launcher_retained_not_promoted",
+      "status": "failed"
+    },
+    {
+      "name": "h20a_18_numeric_records",
+      "status": "completed"
+    },
+    {
+      "name": "h20b_150_samples_same_clock_abba",
+      "status": "failed"
+    },
+    {
+      "name": "unit_timed_object_full_sass_and_raw_sample_verification",
+      "status": "completed"
+    },
+    {
+      "name": "c011_native54_memcheck_audit_official_six_shape",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_compact_partial_probe.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_compact_partial_probe.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/.ninja_deps",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/build.ninja",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/glm52_moe_c010_device_groups_lda.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-c010-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/.ninja_deps",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/build.ninja",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/t1_bf16_mma_w1_compact_v1.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-probe-v1/t1_packed_mma_w1_compact_partial_probe.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/.ninja_deps",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/build.ninja",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/t1_bf16_mma_w1_compact_v1.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/build-unit-v1/t1_packed_mma_w1_compact_partial_probe.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/compile-resource-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/compile-resource-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/compile-resource-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/cuda-source-v1.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/driver-source-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/evidence-generator-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/evidence-generator-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/evidence-generator-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/evidence-generator-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/freeze-unit-v2.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/generate-evidence-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/generate-evidence-v2.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/inspect-build-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/launch-probe-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/prepare-compact-partial-attempt-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/prepare-compact-partial-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/probe-build-result-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/probe-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/probe-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/probe-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/resource-usage-probe-v1.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/resource-usage-unit-v1.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/sass-probe-v1.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/sass-unit-v1.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/source-audit-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-freeze-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-freeze-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-source-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v2-result.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/unit-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/verify-probe-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/verify-probe-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/verify-probe-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r050-t1-mma-w1-compact-partial/w1-loop-carried-chain-sass-unit-v1.txt",
+    "tests/test_t1_mma_w1_compact_partial_probe.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "可反驳假设：等价compact partial索引消除R049 W1 8B stack并使40 registers/理论6 CTA/SM成为可操作优化，再经真实18条数值和联合T=1速度检验。静态、unit与数值通过，ratio与absolute门槛都失败，因而拒绝H22作为候选，不能把资源上限或unit当成官方通过。",
+  "formal_correctness_records": 18,
+  "formal_timing_samples": 150,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "raw_probe_sha256": "229fa5cfd28ae0511205fa7a3ac3ab8385b5d50e1907091eb077a4fe2d8cc0a3",
+  "evidence_manifest_sha256": "c10455564924b3b915a1ed4de9590816a5a7e08175e6731b314953392825874e"
+}

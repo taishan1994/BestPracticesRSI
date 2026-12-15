@@ -1,0 +1,26 @@
+runs/c41_lt_grouped/baseline.cu(13): warning #177-D: variable "groups" was declared but never referenced
+   int groups=2,K=64,N[]={3,1},M=32;
+       ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+runs/c41_lt_grouped/baseline.cu(13): warning #177-D: variable "K" was declared but never referenced
+   int groups=2,K=64,N[]={3,1},M=32;
+                ^
+
+runs/c41_lt_grouped/baseline.cu(13): warning #177-D: variable "N" was declared but never referenced
+   int groups=2,K=64,N[]={3,1},M=32;
+                     ^
+
+runs/c41_lt_grouped/baseline.cu(13): warning #177-D: variable "M" was declared but never referenced
+   int groups=2,K=64,N[]={3,1},M=32;
+                               ^
+
+runs/c41_lt_grouped/baseline.cu(10): warning #177-D: function "dev" was declared but never referenced
+  static void*dev(const void*source,size_t bytes){void*p;cuda_ok(cudaMalloc(&p,bytes),"alloc");cuda_ok(cudaMemcpy(p,source,bytes,cudaMemcpyHostToDevice),"copy");return p;}
+              ^
+
+runs/c41_lt_grouped/baseline.cu(11): warning #177-D: function "attr" was declared but never referenced
+  static void attr(cublasLtHandle_t h,cublasLtMatrixLayout_t d,cublasLtMatrixLayoutAttribute_t a,const void*p,size_t size){blas(cublasLtMatrixLayoutSetAttribute(d,a,p,size),"set layout");}
+              ^
+

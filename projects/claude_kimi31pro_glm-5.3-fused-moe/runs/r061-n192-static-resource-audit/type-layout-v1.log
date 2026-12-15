@@ -1,0 +1,35 @@
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu(20): error: namespace "cutlass::gemm::device" has no member "GroupedGemm"
+    using Default = cutlass::gemm::device::GroupedGemm<
+                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu(20): error: expected a ";"
+    using Default = cutlass::gemm::device::GroupedGemm<
+                                                      ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu(30): warning #12-D: parsing restarts here after previous syntax error
+            cutlass::gemm::kernel::GroupScheduleMode::kDeviceOnly>::GemmKernel>;
+                                                                               ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu(33): error: a class or namespace qualified name is required
+      using WarpMmaOperator = typename Default::BaseKernel::Mma::Operator;
+                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu(33): error: expected a ";"
+      using WarpMmaOperator = typename Default::BaseKernel::Mma::Operator;
+                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu(38): error: a class or namespace qualified name is required
+        typename Default::BaseKernel::Mma, PairShapeOnly,
+                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu(38): error: too few arguments for class template "cutlass::gemm::kernel::GemmGrouped"
+        typename Default::BaseKernel::Mma, PairShapeOnly,
+                        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu(38): error: expected a ";"
+        typename Default::BaseKernel::Mma, PairShapeOnly,
+                        ^
+
+7 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/type_layout_probe_v1.cu".

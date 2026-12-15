@@ -1,0 +1,189 @@
+{
+  "scope": "R050 real candidate compilation, host resource API and static SASS gate; no forward call",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "device_sm": "SM120",
+  "cuda_arch": "sm_120",
+  "source_audit": "source-audit-v1.json",
+  "sources": {
+    "cuda": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_compact_partial_probe.cu",
+    "driver": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_compact_partial_probe.py",
+    "unit": "tests/test_t1_mma_w1_compact_partial_probe.py"
+  },
+  "source_sha256": {
+    "cuda_sha256": "42ea4b5094c9a174f487c016e8943494f258dbf35204577fe412b60ae4c4cfcc",
+    "driver_sha256": "6fe112f1d069cfe47cf291ce4cc8faba74aa6603ff75892f55341535b8dd84a0",
+    "unit_sha256": "1b26d60e55cc708a2c9c949d51a76ab3b3e393ffd08f1eac41ac4773bb06973b"
+  },
+  "only_device_code_intent": "W1 compact equivalent partial address; inherited six-CTA target; K mapping/grid/finish/W2/combine unchanged",
+  "resources_api": {
+    "w1": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    },
+    "w2": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    }
+  },
+  "cuobjdump_resource_usage": {
+    "w2": {
+      "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "w1": {
+      "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "combine": {
+      "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+      "registers": 37,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    },
+    "finish": {
+      "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+      "registers": 38,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    }
+  },
+  "instruction_comparison": {
+    "w1": {
+      "actual_instruction_count": 104,
+      "parent_instruction_count": 104,
+      "instruction_texts_equal": false,
+      "actual_instruction_sha256": "e33d47d4a0224724a74f70bb8b0ebb4aa73b6d1faeb34c5e193b028f21a9ed9b",
+      "parent_instruction_sha256": "dd569686796b13c6949f4237e33a93c36a1a73e7970231f652bb2527f2039e6f"
+    },
+    "w2": {
+      "actual_instruction_count": 104,
+      "parent_instruction_count": 104,
+      "instruction_texts_equal": true,
+      "actual_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b",
+      "parent_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b"
+    }
+  },
+  "w1_records": [
+    {
+      "sequence": 0,
+      "address": 1120,
+      "destination": "R16",
+      "a": "R16",
+      "b": "R32",
+      "c": "R20",
+      "straight_line_c_producer": null,
+      "instruction": "/*0460*/                   HMMA.16816.F32.BF16 R16, R16, R32, R20 ;                          /* 0x000000201010723c */"
+    },
+    {
+      "sequence": 1,
+      "address": 1168,
+      "destination": "R12",
+      "a": "R12",
+      "b": "R28",
+      "c": "R16",
+      "straight_line_c_producer": 0,
+      "instruction": "/*0490*/                   HMMA.16816.F32.BF16 R12, R12, R28, R16 ;                          /* 0x0000001c0c0c723c */"
+    },
+    {
+      "sequence": 2,
+      "address": 1216,
+      "destination": "R8",
+      "a": "R8",
+      "b": "R26",
+      "c": "R12",
+      "straight_line_c_producer": 1,
+      "instruction": "/*04c0*/                   HMMA.16816.F32.BF16 R8, R8, R26, R12 ;                            /* 0x0000001a0808723c */"
+    },
+    {
+      "sequence": 3,
+      "address": 1264,
+      "destination": "R20",
+      "a": "R4",
+      "b": "R24",
+      "c": "R8",
+      "straight_line_c_producer": 2,
+      "instruction": "/*04f0*/                   HMMA.16816.F32.BF16 R20, R4, R24, R8 ;                            /* 0x000000180414723c */"
+    }
+  ],
+  "w1_loop_chain": {
+    "mma_count_per_unrolled_body": 4,
+    "straight_line_hmma_chain": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "entry_zero_initializer": {
+      "address": 288,
+      "destination_pair_base": "R20",
+      "instruction": "/*0120*/                   CS2R R20, SRZ ;                                                   /* 0x0000000000147805 */"
+    },
+    "loop_backedge": {
+      "address": 1312,
+      "target": 720,
+      "instruction": "/*0520*/              @!P2 BRA 0x2d0 ;                                                       /* 0xfffffffc0068a947 */"
+    },
+    "loop_carried_c_producer": 3,
+    "loop_carried_c_consumer": 0,
+    "loop_carried_register_pair_base": "R20",
+    "cross_iteration_chain": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "all_unrolled_hmma_instructions_covered": true
+  },
+  "independent_accumulator_chain_count": 1,
+  "gates": {
+    "w1_registers_at_most_measured_six_cta_budget": true,
+    "w1_theoretical_six_active_blocks_per_sm": true,
+    "no_stack_or_local_spill_any_kernel": true,
+    "api_local_and_static_shared_zero": true,
+    "w2_instruction_body_unchanged": true,
+    "w1_single_loop_carried_accumulator_chain": true,
+    "w1_partial_store_present": true,
+    "w2_store_present": true,
+    "finish_store_and_no_hmma": true
+  },
+  "passed": true,
+  "resource_limit_is_theoretical_not_measured_occupancy": true,
+  "no_hardware_counter_measured": true,
+  "build": {
+    "object": "build-unit-v1/t1_packed_mma_w1_compact_partial_probe.cuda.o",
+    "object_bytes": 752848,
+    "object_sha256": "ef3f13b7e1d032bc260b9f6ccfbd7333ac3e8f80e9138e33bdaa1fad68d32174",
+    "shared_object": "build-unit-v1/t1_bf16_mma_w1_compact_v1.so",
+    "shared_object_bytes": 478992,
+    "shared_object_sha256": "a833dbb71bcd1c6f8ba7ea3a7639826d0830d2d6d46fd73bf53afd8d429bf93c",
+    "sass": "sass-unit-v1.txt",
+    "sass_sha256": "73f65652c24ddac19da056efa4a445aa1eb096a2d7e82f316ddebfdf7b42ad18",
+    "resource": "resource-usage-unit-v1.txt",
+    "resource_sha256": "995f84a5380c2c8a52e6b6e4f60969c33ce3888f0da31abacbb93d81840a76f8",
+    "w1_chain_extract": "w1-loop-carried-chain-sass-unit-v1.txt",
+    "w1_chain_extract_sha256": "2887d94c076b3d909a38b30104ed120683536f7d033eda3b704d00c404a0edef",
+    "complete_sass_match_parent": false
+  },
+  "forward_calls": 0,
+  "unit_executed": false,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "h20a": null,
+  "h20b": null,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

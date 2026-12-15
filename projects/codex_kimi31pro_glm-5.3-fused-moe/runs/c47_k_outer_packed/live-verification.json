@@ -1,0 +1,438 @@
+{
+  "record_ids_verified": [
+    "c47-k-orouter-staged-rejected",
+    "glm-moe-packed-weight-random-matrix-contract"
+  ],
+  "status": "failed",
+  "dashboard_counts": {
+    "projects": 13,
+    "iterations": 607,
+    "knowledge": 28,
+    "changes": 81
+  },
+  "warnings": [],
+  "evidence_paths_verified": true,
+  "knowledge_usage": [
+    {
+      "id": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "title": "将预打包布局绑定到编译产物",
+      "category": "methodologies",
+      "project": null,
+      "summary": "长度分派及暂存容量回退的验证可从边界前一步开始，用同一权重、独立初始状态连续解码。先核对评分形状，再增加针对性的正确性输入。R188 对 12,288 token 的 BF16 分片切换和 32,768 token 的共享内存容量回退各覆盖三步，所有有效状态与父版逐元素一致。 [边界回放](../../projects/pro6000_KLD/runs/r188/paired.json)",
+      "source": {
+        "path": "knowledge/methodologies/weight-layout-binary-contract.md",
+        "available": true
+      },
+      "uses": [
+        {
+          "uid": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE::c47-k-orouter-staged-rejected",
+          "project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+          "round": 47,
+          "title": "修复WMMA打包数值门禁后，完整MoE自然暂存路径仍显著退化",
+          "workload": "物理GPU5 UUID。微核：56随机BF16 GEMM组合，FP32累积，参考cuBLAS，0.08+0.08|ref|容差，逆pack逐元素相同，memcheck/racecheck。全MoE：H4096 I2048 E256 top8+shared，T512/1000/2048/4096/8192，真实最多expert行数32/56/107/194/386，10warmup+15 CUDA事件，128MiB L2 flush。同wrapper WMMA关闭时逐位核对C18。未锁频，A控/候选/A控重复配对。",
+          "recorded_at": "2026-12-14T06:31:00+00:00",
+          "usage": "实际按WMMA B的N/K地址验证原始[N,K]到[N/16,K/16,16(k),16(n)]的独立逆pack还原，以核值/接口范围而非字节数相同认定布局成功。"
+        },
+        {
+          "uid": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE::round-019-c008-pair-column-store-nominal-01",
+          "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+          "round": 19,
+          "title": "修正pair列步长后四档nominal与cache通过，长序列暂获益",
+          "workload": "物理GPU6 UUID、同一diagnostic GPU reference state_dict、seed2026，T=1/8192/1000/512；10 warmup、15 samples、128 MiB L2 flush、AB/BA、每shape 3轮。仅整轮所有pre/post SM clock、memory clock、event reasons相同者用于speedup；每档2轮可用。观测性频率括号，不是锁频或连续频率证明。随后T=1、5项cache/state、routed/shared共150项物理地址正确性检查均无计时。",
+          "recorded_at": "2026-12-13T11:05:00+00:00",
+          "usage": "用原始参数的独立物理地址与输出tile一次覆盖定位正确性，检查旧步长反例，不把CPU地址模型当GPU correctness替代。"
+        },
+        {
+          "uid": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE::round-018-c008-nominal-failed-01",
+          "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+          "round": 18,
+          "title": "C008公开iterator完成编译，但T=1输出NaN并发现半宽store步长错误",
+          "workload": "物理GPU6 UUID，GLM-5.3 Fused MoE BF16，同一diagnostic GPU reference state_dict，初始T=512，实际nominal shape T=1、seed2026，每模型10 warmup，C004/C008调用之后torch同步及官方correctness tolerance检查。没有C008 timing或clock-compatible paired rounds，不能把本次失败解释为性能退化，没有新增官方轨迹点。相关CPU地址检查共7项通过，含128×128 pair tile到128×64 hidden的覆盖与旧8步长反例。",
+          "recorded_at": "2026-12-13T10:54:00+00:00",
+          "usage": "从物理地址而不只逻辑shape定位2:1 pair reduction的列步长，新增覆盖原则、首尾地址和旧步长反例；CPU证据仅用于定位，不替代GPU reference。"
+        },
+        {
+          "uid": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE::round-017-c008-fused-silu-build-failed-01",
+          "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+          "round": 17,
+          "title": "C008 gate/up交织和融合SiLU候选经启动修复后进入编译，公开接口待修复",
+          "workload": "GLM-5.3 Fused MoE BF16，E256/top_k8/shared1/H4096/I2048，物理GPU6 UUID。R019前补齐了C004原样的官方reference/check/benchmark/problem/shapes入口；计划T=1/8192/1000/512、seed2026、10 warmup、15 samples×3 rounds、AB/BA、128MiB L2 flush及每call SM/memory/event reasons括号。实际没有C008 forward、nominal、计时或正式speedup；R017/R018分别止于shell和argparse。",
+          "recorded_at": "2026-12-13T10:43:35+00:00",
+          "usage": "将gate/up pair视为独立二进制布局契约，按首尾expert、hidden pair与K边界设计地址正例及旧整块packing反例；不将公式相似当成地址或stride证明。CUDA地址验证另待run。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r202-gpu0-mla-scratch128-fixed",
+          "project": "projects/pro6000_KLD",
+          "round": 202,
+          "title": "GPU 0 修正 128 列分组暂存",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T16:58:20+08:00",
+          "usage": "使用相同地址规则在两种组宽下核对分片写入与消费。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r201-gpu0-mla-scratch64-fixed",
+          "project": "projects/pro6000_KLD",
+          "round": 201,
+          "title": "GPU 0 修正 64 列分组暂存",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T16:54:39+08:00",
+          "usage": "检查第二组 MMA 行的 BF16 成对地址与归并一致。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r199-gpu0-mla-scratch128-first-gate",
+          "project": "projects/pro6000_KLD",
+          "round": 199,
+          "title": "GPU 0 检查 128 列分组的初始产物",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T16:53:00+08:00",
+          "usage": "核对长档门禁抓到的位置相关错误。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r198-gpu0-mla-scratch64-first-gate",
+          "project": "projects/pro6000_KLD",
+          "round": 198,
+          "title": "GPU 0 首次检查 64 列分组的归并暂存",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T16:51:21+08:00",
+          "usage": "根据长档门禁补齐 MMA 第二组行的地址核对。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r188-gpu0-mla-pair-boundaries",
+          "project": "projects/pro6000_KLD",
+          "round": 188,
+          "title": "GPU 0 对照两个 MLA 容量切换边界",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T16:40:01+08:00",
+          "usage": "从阈值前一步起回放并核对所有有效状态。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r187-gpu0-mla-local-pair-factors",
+          "project": "projects/pro6000_KLD",
+          "round": 187,
+          "title": "GPU 0 在线程块内归一化 MLA 长档分片",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T16:38:06+08:00",
+          "usage": "将布局切换和共享容量回退纳入连续状态对照。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r184-gpu0-mla-pair-merge",
+          "project": "projects/pro6000_KLD",
+          "round": 184,
+          "title": "GPU 0 MLA 长档成对归并 BF16 分片",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T16:34:39+08:00",
+          "usage": "验证相邻 BF16 成对处理仍保持有效状态。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r161-gpu0-register16-default",
+          "project": "projects/pro6000_KLD",
+          "round": 161,
+          "title": "GPU 0 从默认入口重建 16 行状态暂存",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T15:52:09+08:00",
+          "usage": "重新构建后复验跨长度阈值的分片布局与完整输出和状态。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r155-gpu0-kda-register-capacity-pair",
+          "project": "projects/pro6000_KLD",
+          "round": 155,
+          "title": "GPU 0 复核状态暂存行数并检查跨阈值状态",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T15:43:37+08:00",
+          "usage": "跨 12288 token 连续解码以核对原始状态、真实输出和暂存位宽。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r143-gpu0-kda-inline-reduce-confirm",
+          "project": "projects/pro6000_KLD",
+          "round": 143,
+          "title": "GPU 0 复验 KDA 块内归约和跨阈值状态",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T15:24:01+08:00",
+          "usage": "两种子跨过切换阈值，核对完整输出、KDA 窗口和 MLA 状态。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r139-gpu0-specialized-wide-kda",
+          "project": "projects/pro6000_KLD",
+          "round": 139,
+          "title": "GPU 0 组合专用 MLA 与多线程块 KDA",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T15:17:56+08:00",
+          "usage": "复用编译库声明的 KDA 预备暂存大小，保证组合候选使用正确缓冲区。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r135-gpu0-specialized-mla-tiles",
+          "project": "projects/pro6000_KLD",
+          "round": 135,
+          "title": "GPU 0 给 FP32 和 BF16 暂存使用独立的整步 kernel",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T15:11:33+08:00",
+          "usage": "用原版权重在单次请求内三步跨过切换阈值，逐个核对输出和各状态字段。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r133-gpu0-bf16-tile128",
+          "project": "projects/pro6000_KLD",
+          "round": 133,
+          "title": "GPU 0 同时扩大 MLA 分块并使用 BF16 暂存",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T15:08:02+08:00",
+          "usage": "由原生二进制声明分块数和暂存元素宽度，保持外部 KV 格式。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r132-gpu0-adaptive-mla-interleave",
+          "project": "projects/pro6000_KLD",
+          "round": 132,
+          "title": "GPU 0 交错复核直接写回与按长度切换",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T15:04:33+08:00",
+          "usage": "在相同模型连续运行时跨越缓存布局分界，核对所有状态字段。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r131-gpu0-adaptive-bf16-tiles",
+          "project": "projects/pro6000_KLD",
+          "round": 131,
+          "title": "GPU 0 按上下文切换 MLA 分片存储精度",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T15:03:32+08:00",
+          "usage": "二进制报告切换阈值，逐步验证跨边界前后缓冲区。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r126-gpu0-bf16-tile-output",
+          "project": "projects/pro6000_KLD",
+          "round": 126,
+          "title": "GPU 0 将 MLA 分片输出压缩为 BF16",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T14:56:45+08:00",
+          "usage": "二进制声明每个分片元素的字节数，CPU 预检两种缓冲区。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r125-gpu0-expert-stream-tile128",
+          "project": "projects/pro6000_KLD",
+          "round": 125,
+          "title": "GPU 0 在专家缓存策略下试 128 token 分块",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T14:54:36+08:00",
+          "usage": "按编译库的分块声明分配缓存和临时张量。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r106-gpu0-prmt-mla-latent-pairs",
+          "project": "projects/pro6000_KLD",
+          "round": 106,
+          "title": "GPU 0 每个 warp 处理同一权重字节的两个 MLA latent 值",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T14:21:02+08:00",
+          "usage": "用原始 MLA 打包约定识别同一字节的高低位，维持分组参数和状态布局。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r93-gpu0-kda-fused",
+          "project": "projects/pro6000_KLD",
+          "round": 93,
+          "title": "GPU 0 融合 KDA 递归准备",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T13:56:56+08:00",
+          "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r92-gpu0-mla128",
+          "project": "projects/pro6000_KLD",
+          "round": 92,
+          "title": "GPU 0 扩大 MLA 分块到 128 token",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T13:55:13+08:00",
+          "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r91-gpu0-mla32",
+          "project": "projects/pro6000_KLD",
+          "round": 91,
+          "title": "GPU 0 缩小 MLA 分块到 32 token",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T13:53:31+08:00",
+          "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r90-gpu0-default",
+          "project": "projects/pro6000_KLD",
+          "round": 90,
+          "title": "GPU 0 复测默认 64 token 分块",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition · GPU 0",
+          "recorded_at": "2026-12-10T13:51:51+08:00",
+          "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r89-gpu3-mla32",
+          "project": "projects/pro6000_KLD",
+          "round": 89,
+          "title": "GPU 3 缩小 MLA 分块到 32 token",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T13:50:51+08:00",
+          "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r88-gpu3-kda-fused",
+          "project": "projects/pro6000_KLD",
+          "round": 88,
+          "title": "GPU 3 融合 KDA 递归准备",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T13:49:11+08:00",
+          "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r87-gpu3-default",
+          "project": "projects/pro6000_KLD",
+          "round": 87,
+          "title": "GPU 3 复验 64 token 默认分块",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T13:47:27+08:00",
+          "usage": "加载端使用各候选二进制的分块或暂存声明，保证设备访问与分配一致。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r86-default-abi",
+          "project": "projects/pro6000_KLD",
+          "round": 86,
+          "title": "检查默认候选的缓冲区声明",
+          "workload": "CUDA 原生扩展 · CPU 布局预检",
+          "recorded_at": "2026-12-10T13:47:05+08:00",
+          "usage": "读取二进制提供的分块与暂存尺寸并检查六种缓存边界。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r85-mla128-abi",
+          "project": "projects/pro6000_KLD",
+          "round": 85,
+          "title": "检查 MLA 128 token 分块缓存布局",
+          "workload": "CUDA 原生扩展 · CPU 布局预检",
+          "recorded_at": "2026-12-10T13:47:02+08:00",
+          "usage": "读取二进制提供的分块与暂存尺寸并检查六种缓存边界。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r84-mla32-abi",
+          "project": "projects/pro6000_KLD",
+          "round": 84,
+          "title": "检查 MLA 32 token 分块缓存布局",
+          "workload": "CUDA 原生扩展 · CPU 布局预检",
+          "recorded_at": "2026-12-10T13:47:00+08:00",
+          "usage": "读取二进制提供的分块与暂存尺寸并检查六种缓存边界。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r83-kda-fused-abi",
+          "project": "projects/pro6000_KLD",
+          "round": 83,
+          "title": "检查 KDA 融合缓冲区声明",
+          "workload": "CUDA 原生扩展 · CPU 布局预检",
+          "recorded_at": "2026-12-10T13:46:57+08:00",
+          "usage": "读取二进制提供的分块与暂存尺寸并检查六种缓存边界。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r64-w4a16-128bit-weight-load",
+          "project": "projects/pro6000_KLD",
+          "round": 64,
+          "title": "将同一线程的四组权重合并为 128 位读",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T13:02:34+08:00",
+          "usage": "布局编号 7 让四个相邻 K chunk 按 lane 顺序排好，按照同一原始权重检查输出和状态。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r63-w4a16-split-k-128",
+          "project": "projects/pro6000_KLD",
+          "round": 63,
+          "title": "将 256 K 工作分片缩到 128",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T13:00:40+08:00",
+          "usage": "由所加载的二进制返回 K 分片长度，按实际分片数为 KDA、MLA、MoE 分配暂存，保留旧二进制的默认长度。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r57-bf16-weight-rows-vector-load",
+          "project": "projects/pro6000_KLD",
+          "round": 57,
+          "title": "每个 lane 一次 32 位读取两行 INT4 权重",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T12:47:12+08:00",
+          "usage": "用布局编号 6 声明同一 lane 的两行及两个 K 半片的合并顺序，保持逻辑权重不变。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r55-bf16-weight-rows-dense",
+          "project": "projects/pro6000_KLD",
+          "round": 55,
+          "title": "将稠密权重映射到 MMA 的 16 个输出行",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T12:43:35+08:00",
+          "usage": "密集投影根据布局编号 5 将 16 个输出按 tile 打包，专家维持原版布局。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r52-int4-moe-diagnostic",
+          "project": "projects/pro6000_KLD",
+          "round": 52,
+          "title": "只替换 MoE 的整数投影",
+          "workload": "Decode · 临时整数激活诊断 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T12:38:19+08:00",
+          "usage": "装载同一二进制中各自声明布局的稠密、专家投影，稠密保持 BF16，专家使用 INT4 的有符号表示。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r51-int4-full-diagnostic",
+          "project": "projects/pro6000_KLD",
+          "round": 51,
+          "title": "稠密与专家整数投影诊断",
+          "workload": "Decode · 临时整数激活诊断 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T12:36:39+08:00",
+          "usage": "将整数布局用于稠密与 MoE 权重，分别扩展两条路径的暂存区，检查输出及状态。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r50-int4-dense-diagnostic",
+          "project": "projects/pro6000_KLD",
+          "round": 50,
+          "title": "稠密投影整数指令诊断",
+          "workload": "Decode · 临时整数激活诊断 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T12:35:01+08:00",
+          "usage": "使用稠密库声明的布局 4 打包有符号权重和分组元数据，MoE 继续按自己的布局编号准备。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r49-tiled-quant-parameters",
+          "project": "projects/pro6000_KLD",
+          "round": 49,
+          "title": "按投影 tile 打包比例与偏置",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T12:32:08+08:00",
+          "usage": "加载端根据二进制声明的新布局打包 BF16 比例与偏置，复用原布局的 INT4 字节。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r35-interleave-matched-pair",
+          "project": "projects/pro6000_KLD",
+          "round": 35,
+          "title": "交错复验 INT4 字节交错布局",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T12:03:38+08:00",
+          "usage": "在同一加载器中同时加载原 MMA 布局和字节交错布局，对各自二进制返回的布局编号分别预打包，再用同一参考权重核对输出和状态。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r31-interleaved-mma-input",
+          "project": "projects/pro6000_KLD",
+          "round": 31,
+          "title": "相邻存放 MMA 子矩阵的两组 INT4 字节",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T11:55:43+08:00",
+          "usage": "为 INT4 字节交错版使用独立布局编号，通过同一加载端按编译库回报的编号重打包，并用原版检查验证状态等价。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r27-dense-mma",
+          "project": "projects/pro6000_KLD",
+          "round": 27,
+          "title": "KDA 和 MLA 的 INT4 投影也走 Tensor Core",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T11:52:23+08:00",
+          "usage": "由编译库报告投影布局，加载时只重排列打包 INT4 字节，保留同一套参考权重对照。"
+        },
+        {
+          "uid": "projects/pro6000_KLD::kld-r25-moe-mma",
+          "project": "projects/pro6000_KLD",
+          "round": 25,
+          "title": "MoE 投影选择 Tensor Core 和 8 列权重分块",
+          "workload": "Decode · W4A16 · batch 1 · 2k/8k/16k · PyTorch 2.11 · Server Edition",
+          "recorded_at": "2026-12-10T11:49:06+08:00",
+          "usage": "由编译库报告投影布局，加载时只重排列打包 INT4 字节，保留同一套参考权重对照。"
+        }
+      ],
+      "usage_count": 45
+    }
+  ],
+  "correct_scope": "isolated gate and five-shape native screen; no official score or trajectory insertion",
+  "display": "http://127.0.0.1:8766/"
+}

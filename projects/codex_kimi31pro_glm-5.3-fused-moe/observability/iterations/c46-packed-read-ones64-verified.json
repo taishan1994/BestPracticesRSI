@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "c46-packed-read-ones64-verified",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 46,
+  "recorded_at": "2026-12-14T05:09:05+00:00",
+  "title": "C46全1与64项BF16权重和探针修正后全通过",
+  "summary": "按用户要求只保留全1输入，令输出严格等于每个特征原存储64个BF16权重的和。修复输出漏row、host分块轴以及kernel预排序片段基址，最终显式采用(nblock*K16_BLOCKS+kblock)*256与row-major ld16；同时比较原始[N,K]权重的col-major B输入。最终2048项自然、预排序和参考值全部精确相等，memcheck零错误。",
+  "workload": "GPU5，单group / 16行全1 BF16 / N128 / K64，仅一个WMMA reduction chunk；原始BF16求和经FP32转FP64参考，FP32输出，零容差；全行检查并核对host pack roundtrip。无随机激活、路由、Dbl、多chunk、多shape、计时或榜单推断。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "底层预排序对值与读取地址的约定在这个单一受控情况下成立，可作为后续权重驻留方向的单元门禁。自然vs参考0 mismatch，packed vs参考0 mismatch，路径max delta0，memcheck0 error。旧中间失败日志保留且只描述被修复调试版本。C46仍不是正式全MoE候选，没有进行官方correctness/benchmark，不得由此宣布增速或分数。",
+  "limitations": "原记录沿用当时的最佳成绩，该轮没有新全档分数。只覆盖单group、单chunkK64、N128和全1；不能据此声称其他shape或全模型正确。正式接纳仍需完整官方PASS和同条件配对性能。C40正式最佳peak_fraction仍为0.0890。",
+  "stages": [
+    {
+      "name": "全1 / 原始BF16 64项和严格探针",
+      "status": "completed"
+    },
+    {
+      "name": "自然路径与预排序路径全部行精确一致",
+      "status": "completed"
+    },
+    {
+      "name": "memcheck与失败调试历史留存",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/VERDICT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/ones64-memcheck.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/ones-build.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/ones64.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/probe.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/test.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "用户要求的全1严格数学映射能够决定预排序读取是否值得为真实逐K重访工作保存；这次通过只少底层约束负责，不将取消预算解释为取消真实质量门禁。",
+  "candidate_label": "C46",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": 0.089,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

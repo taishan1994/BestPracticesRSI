@@ -1,0 +1,37 @@
+{
+  "status": "failed_test_before_any_mma_kernel_launch",
+  "task": "b8pfjbsds",
+  "test": "tests/test_t1_mma_fragment_probe.py",
+  "exit_code": 1,
+  "failure_line": 53,
+  "actual_packed_w1_shape": [
+    256,
+    512,
+    256,
+    8,
+    4,
+    2,
+    2
+  ],
+  "required_packed_w1_shape": [
+    256,
+    512,
+    256,
+    32,
+    4
+  ],
+  "classification": "shape-contract failure in weight pack; no numerical verdict about MMA",
+  "mma_forward_called": false,
+  "timing_samples": 0,
+  "official_stress_cases_run": 0,
+  "source_copies": {
+    "t1_packed_mma_probe-shape-contract-v2.cu": "4fd16322d32e8ddd9c7274e4ebe99124ba2d445ca53b12894c2c0f89464d3ed8",
+    "t1_packed_gemv_probe-shape-contract-v2.py": "a5a6295419bf614cc822bfeb07290e5cccedbe35be775d60f54a50f7d70d55b8",
+    "test_t1_mma_fragment_probe-v2.py": "6a30c7a9bce769c03ddf39bd12ba69682d11723dab6c1e5f33f53b1fdef59f37"
+  },
+  "source_sha256": "4fd16322d32e8ddd9c7274e4ebe99124ba2d445ca53b12894c2c0f89464d3ed8",
+  "object_sha256": "da928e49b0960f28fd91ad5e454074a676129f210155d2b4dfdd536bc6bf6b99",
+  "shared_object_sha256": "99f58c858fccf4f9945d96508d333ba751947c33828603f5eb2d1c6cc0b6cfaf",
+  "log_sha256": "5d6b40b17dc661d6023e490cd1b18383df86dca8adf3ead7096a3c9d20e65d28",
+  "fix": "After the unchanged contiguous permutation, explicitly reshape to [E/1,M/8,K/16,32,4], then retry from a new build. No tolerance/gate change."
+}

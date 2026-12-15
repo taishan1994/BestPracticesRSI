@@ -1,0 +1,64 @@
+/usr/local/lib/python3.12/dist-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+args starts row max 31 T 512
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    C50_transform_steps         0.00%       0.000us         0.00%       0.000us       0.000us       8.968ms       100.89%       8.968ms       4.484ms             2  
+void cutlass::Kernel2<cutlass_80_tensorop_bf16_s1681...         0.00%       0.000us         0.00%       0.000us       0.000us       8.667ms        97.49%       8.667ms       4.333ms             2  
+nvjet_sm120_tst_mma_96x128x64_3_96x16x64_tmaAB_bz_TN...         0.00%       0.000us         0.00%       0.000us       0.000us      86.370us         0.97%      86.370us      43.185us             2  
+(anonymous namespace)::routed_accumulate(__nv_bfloat...         0.00%       0.000us         0.00%       0.000us       0.000us      63.809us         0.72%      63.809us      63.809us             1  
+(anonymous namespace)::silu_mul(__nv_bfloat16 const*...         0.00%       0.000us         0.00%       0.000us       0.000us      32.705us         0.37%      32.705us      10.902us             3  
+(anonymous namespace)::gather_order(__nv_bfloat16 co...         0.00%       0.000us         0.00%       0.000us       0.000us      25.632us         0.29%      25.632us      25.632us             1  
+(anonymous namespace)::fp32_accumulate(__nv_bfloat16...         0.00%       0.000us         0.00%       0.000us       0.000us       6.529us         0.07%       6.529us       6.529us             1  
+(anonymous namespace)::cast_to_bf16(float const*, __...         0.00%       0.000us         0.00%       0.000us       0.000us       5.312us         0.06%       5.312us       5.312us             1  
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us       2.433us         0.03%       2.433us       0.608us             4  
+                                    C50_transform_steps         3.77%     444.959us        27.44%       3.236ms       3.236ms       0.000us         0.00%       0.000us       0.000us             1  
+                                            aten::empty         0.54%      64.144us         0.54%      64.144us       7.127us       0.000us         0.00%       0.000us       0.000us             9  
+                                Activity Buffer Request        21.53%       2.538ms        21.53%       2.538ms       2.538ms       0.000us         0.00%       0.000us       0.000us             1  
+                                        cudaEventRecord         0.12%      13.845us         0.12%      13.845us       3.461us       0.000us         0.00%       0.000us       0.000us             4  
+                                    cudaStreamWaitEvent         0.04%       4.522us         0.04%       4.522us       2.261us       0.000us         0.00%       0.000us       0.000us             2  
+                                       cuLaunchKernelEx         0.46%      54.514us         0.46%      54.514us      27.257us       0.000us         0.00%       0.000us       0.000us             2  
+                                       cudaLaunchKernel         0.48%      56.126us         0.48%      56.126us       6.236us       0.000us         0.00%       0.000us       0.000us             9  
+                                        cudaMemcpyAsync         0.34%      39.805us         0.34%      39.805us       9.951us       0.000us         0.00%       0.000us       0.000us             4  
+                                    cudaPeekAtLastError         0.00%       0.410us         0.00%       0.410us       0.205us       0.000us         0.00%       0.000us       0.000us             2  
+                                   cudaFuncSetAttribute         0.05%       5.664us         0.05%       5.664us       2.832us       0.000us         0.00%       0.000us       0.000us             2  
+cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFla...         0.03%       3.604us         0.03%       3.604us       0.901us       0.000us         0.00%       0.000us       0.000us             4  
+                                 cudaDeviceGetAttribute         0.02%       1.975us         0.02%       1.975us       0.987us       0.000us         0.00%       0.000us       0.000us             2  
+                                  cudaFuncGetAttributes         0.07%       8.150us         0.07%       8.150us       4.075us       0.000us         0.00%       0.000us       0.000us             2  
+                                  cudaDeviceSynchronize        72.56%       8.554ms        72.56%       8.554ms       8.554ms       0.000us         0.00%       0.000us       0.000us             1  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 11.790ms
+Self CUDA time total: 8.889ms
+
+args starts row max 31 T 512
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    C50_transform_steps         0.00%       0.000us         0.00%       0.000us       0.000us       8.955ms       100.77%       8.955ms       4.478ms             2  
+void cutlass::Kernel2<cutlass_80_tensorop_bf16_s1681...         0.00%       0.000us         0.00%       0.000us       0.000us       8.657ms        97.42%       8.657ms       4.328ms             2  
+nvjet_sm120_tst_mma_96x128x64_3_96x16x64_tmaAB_bz_TN...         0.00%       0.000us         0.00%       0.000us       0.000us      86.498us         0.97%      86.498us      43.249us             2  
+(anonymous namespace)::routed_accumulate(__nv_bfloat...         0.00%       0.000us         0.00%       0.000us       0.000us      64.033us         0.72%      64.033us      64.033us             1  
+(anonymous namespace)::silu_mul(__nv_bfloat16 const*...         0.00%       0.000us         0.00%       0.000us       0.000us      32.674us         0.37%      32.674us      10.891us             3  
+(anonymous namespace)::gather_order(__nv_bfloat16 co...         0.00%       0.000us         0.00%       0.000us       0.000us      32.065us         0.36%      32.065us      32.065us             1  
+(anonymous namespace)::fp32_accumulate(__nv_bfloat16...         0.00%       0.000us         0.00%       0.000us       0.000us       6.368us         0.07%       6.368us       6.368us             1  
+(anonymous namespace)::cast_to_bf16(float const*, __...         0.00%       0.000us         0.00%       0.000us       0.000us       5.216us         0.06%       5.216us       5.216us             1  
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us       2.528us         0.03%       2.528us       0.632us             4  
+                                    C50_transform_steps         2.22%     252.986us        24.80%       2.826ms       2.826ms       0.000us         0.00%       0.000us       0.000us             1  
+                                            aten::empty         0.51%      57.557us         0.51%      57.557us       6.395us       0.000us         0.00%       0.000us       0.000us             9  
+                                Activity Buffer Request        20.66%       2.354ms        20.66%       2.354ms       2.354ms       0.000us         0.00%       0.000us       0.000us             1  
+                                        cudaEventRecord         0.12%      14.118us         0.12%      14.118us       3.530us       0.000us         0.00%       0.000us       0.000us             4  
+                                    cudaStreamWaitEvent         0.04%       4.755us         0.04%       4.755us       2.378us       0.000us         0.00%       0.000us       0.000us             2  
+                                       cuLaunchKernelEx         0.27%      30.858us         0.27%      30.858us      15.429us       0.000us         0.00%       0.000us       0.000us             2  
+                                       cudaLaunchKernel         0.48%      54.658us         0.48%      54.658us       6.073us       0.000us         0.00%       0.000us       0.000us             9  
+                                        cudaMemcpyAsync         0.33%      37.983us         0.33%      37.983us       9.496us       0.000us         0.00%       0.000us       0.000us             4  
+                                    cudaPeekAtLastError         0.00%       0.417us         0.00%       0.417us       0.208us       0.000us         0.00%       0.000us       0.000us             2  
+                                   cudaFuncSetAttribute         0.05%       5.686us         0.05%       5.686us       2.843us       0.000us         0.00%       0.000us       0.000us             2  
+cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFla...         0.03%       3.557us         0.03%       3.557us       0.889us       0.000us         0.00%       0.000us       0.000us             4  
+                                 cudaDeviceGetAttribute         0.02%       1.730us         0.02%       1.730us       0.865us       0.000us         0.00%       0.000us       0.000us             2  
+                                  cudaFuncGetAttributes         0.07%       7.831us         0.07%       7.831us       3.916us       0.000us         0.00%       0.000us       0.000us             2  
+                                  cudaDeviceSynchronize        75.20%       8.569ms        75.20%       8.569ms       8.569ms       0.000us         0.00%       0.000us       0.000us             1  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 11.396ms
+Self CUDA time total: 8.886ms
+

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-fused-dequant-throughput-gate",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "title": "fused dequant GEMM 原型门禁：同tile纯BF16对照、预登记时间比与绝对TF/s，再决定是否进入W2/grouped",
+  "summary": "在OptimizationRSI算子模板的精度/量化规则后新增一条：把反量化或量化解码放进GEMM主循环时，必须先做单算子fused原型，并在运行前登记与同tile、同数据流纯BF16对照的时间比门限和绝对TF/s门限。规则明确要求计入逐元素解码在global→register→shared路径的指令开销，以及每个M-tile的CTA重复解码同一B列导致的放大；任一门限不通过即停止该字节点，不进入W2/grouped/SiLU或候选构建。",
+  "rationale": "R037证明1.284047 B/weight的3-bit bit-plane表示可逐位反量化且流式带宽与ALU开销均可接受，R038随即在同一CUTLASS MmaPipelined（128×128×32，2 stages）上实现了register路径fused反量化。H5逐位通过（5个M全部fused==plain），但H6显示fused/plain时间比3.35–3.99×、M=256仅17.81 TF/s，M=4096为98.6 vs plain 330.2 TF/s：逐元素拼码/符号扩展/INT→FP32/两次乘加/BF16舍入的固定指令成本，加上每个M-tile重复解码同一B列的M/128倍放大，远大于1.284 B/weight的字节收益。若没有预登记的长度比/绝对吞吐门禁，容易因H5逐位正确而继续投入W2、grouped与SiLU，浪费完整54、audit和官方六档的成本。",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/diagnosis-after.md"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r037-rb3-native-dequant-probe/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r037-rb3-native-dequant-probe/stream-probe-v3.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/gemm-probe-v6.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/gemm-probe-v6.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r038-fused-dequant-gemm-probe/diagnosis-after.md"
+  ],
+  "validation": "R038在物理GPU6完成：单expert W1、K=N=4096、M∈{128,200,256,512,4096}；H5全部fused==plain（max_abs_diff=0、finite=true、packed与R030逐位一致）；有效轮4/5（第3轮SM clock 2392→2422不一致已排除），fused/plain时间比3.35–3.99×，M=256 fused 17.81 TF/s，M=4096 98.6 vs plain 330.2 TF/s。门禁在原型运行前写入diagnosis-before.md，运行后按H6停止路线；没有产生候选、官方分数、trajectory点或C011。该验证覆盖register路径fused解码，不覆盖“先反量化到全局再走纯BF16 GEMM”等其他架构。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T18:44:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-precision-scheme-official-token-gate"
+  ]
+}

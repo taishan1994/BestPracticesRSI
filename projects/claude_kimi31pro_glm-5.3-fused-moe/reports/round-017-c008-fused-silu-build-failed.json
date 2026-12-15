@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "round-017-c008-fused-silu-build-failed-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 17,
+  "recorded_at": "2026-12-13T10:43:35+00:00",
+  "title": "C008 gate/up交织和融合SiLU候选经启动修复后进入编译，公开接口待修复",
+  "summary": "从完整通过门禁的C004隔离出C008：持久化gate/up交织的W1，把第一段grouped GEMM的相邻accumulator pair直接转换成hidden，并删除gate_up workspace及独立SiLU；第二段、TB/warp/instruction/stages、路由和归并不变。C008经历了嵌套shell日志父目录不存在、启动器测试严格输出顺序断言不适当、漏传必需--project三个阶段；修复并显式补全官方输入后，R019真正进入nvcc，但独立epilogue误用本机CUTLASS 4.3.5不公开的iterator字段，7个编译错误使任务exit 1。失败的精确源码单独备份。",
+  "workload": "GLM-5.3 Fused MoE BF16，E256/top_k8/shared1/H4096/I2048，物理GPU6 UUID。R019前补齐了C004原样的官方reference/check/benchmark/problem/shapes入口；计划T=1/8192/1000/512、seed2026、10 warmup、15 samples×3 rounds、AB/BA、128MiB L2 flush及每call SM/memory/event reasons括号。实际没有C008 forward、nominal、计时或正式speedup；R017/R018分别止于shell和argparse。",
+  "status": "failed",
+  "baseline_id": "round-010-c004-official-measured-01",
+  "metrics": {"peak_fraction": null},
+  "decision": "当前不再调整主循环或淘汰参数，只在R020把独立epilogue改为公开iterator API，使用fragment对齐thread map、公开范围检查和半宽store。C004仍为唯一完整门禁候选，官方最佳0.0939；此轮没有新官方分数点，没有跳过54组合或9项audit。",
+  "limitations": "CUTLASS构建失败不能解释成pair映射错误、数值错误、融合无收益或性能退化。首段数学上仍输出4096列，只将hidden D stride缩至2048，逻辑减少T=8192时1,207,959,552字节读写但尚无实测DRAM counter。融合删除少量独立kernel未必改善整体resource/cache行为；NCU occupancy、sector efficiency、真实DRAM bytes仍未测。启动器的CPU通过不是GPU性能通过。",
+  "stages": [
+    {"name": "launcher_failure_r017", "status": "failed"},
+    {"name": "launcher_cpu_and_argparse_preflight_r018", "status": "failed"},
+    {"name": "c008_nvcc_build_r019", "status": "failed"},
+    {"name": "nominal_and_paired_measurement", "status": "not_promoted"},
+    {"name": "full_official_gate", "status": "not_promoted"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r017-c008-fused-silu/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r017-c008-fused-silu/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r017-c008-fused-silu/launch-failure.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r018-c008-fused-silu-build/launcher-preflight.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r018-c008-fused-silu-build/paired-c004-c008/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r019-c008-fused-silu-paired/command.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r019-c008-fused-silu-paired/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r019-c008-fused-silu-paired/paired-c004-c008/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r019-c008-fused-silu-paired/paired-c004-c008/compare.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r019-c008-fused-silu-paired/failed-source-sha256.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r020-c008-public-iterator/diagnosis-before.md"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/weight-layout-binary-contract.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md",
+    "knowledge/confirmed/kimi-linear-decode-sm120.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "将gate/up pair视为独立二进制布局契约，按首尾expert、hidden pair与K边界设计地址正例及旧整块packing反例；不将公式相似当成地址或stride证明。CUDA地址验证另待run。"
+    },
+    {
+      "ref": "knowledge/methodologies/external-kernel-score-reproduction.md",
+      "usage": "保留C004/C008同reference state_dict和完整真实shape，交错AB/BA、逐call频率括号、失败不入官方轨迹以及局部筛选后完整门禁的协议。"
+    },
+    {
+      "ref": "knowledge/confirmed/kimi-linear-decode-sm120.md",
+      "usage": "只采用‘融合未必提速’的风险边界：虽然C008计划删除gate_up读写与独立SiLU，仍要求验证寄存器、窄写和完整step时间。没有读取或导入其他模型的trace或solution。"
+    }
+  ],
+  "change_refs": [
+    "glm-kernel-comparison-output-preflight",
+    "glm-kernel-logged-experiment-launcher"
+  ],
+  "hypothesis": "完整gate_up中间张量的写出与读回比R007独立SiLU kernel表面时长更值得关注；删除它可能带来整体收益，但R019只证明当前独立epilogue接口与本机CUTLASS不兼容，不能支持或否定性能假设。"
+}

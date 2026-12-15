@@ -1,0 +1,54 @@
+{
+  "id": "c59-real-n-only-screen",
+  "round": 59,
+  "stamp": "2026-12-14T10:28:00+00:00",
+  "title": "N-only sliced logged screen: positive T8192 but notT4096",
+  "summary": "C59 reused C50 shared stream, C40decode and all actual rows/K/BF16 withT/N unchanged. For real each expert, outputN is sectioned64/128/256, B offset colK,C offset col andC leading dim fullN. First andrepeat outputs bit match parent. Local fullmodelalternating parent/mode compare isolates gain only to appropriate rowcount.",
+  "workload": "PhysicalGPU5 UUID,E256top8real rownyIndexBF16. FullcompleteMoEwithC50shared expert stream,localT512/T4096/T8192,10 warmup,15CUDA-eventmedian,128MiBflush. Not new benchmark or54 outcome andclocknotlocked.",
+  "status": "observed",
+  "decision": "T8192 three alternatingC50/256:16.963/17.040/16.991vs16.579/16.609/16.625 ms, ~2.2% repeated benefit. T4096 parent about11.15 ms,N25611.208/11.214/11.217everytry slower. Next proposal split only experts with enoughrowcount. N-only isnctiveN/T mistake, not field cat.",
+  "limitations": "Localfullscope route screen noportal new score; only raw known values from this seed warmup; any final official endorsement must original global54 +6 same hard GPU match; micro speed alone not finish.",
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c59_n_slice_native/VERDICT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c59_n_slice_native/n-chunk.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c59_n_slice_native/rerun/run.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "First and repeatbitwise per true pointer disjoint addresses before timing then alternating real full MoE A/B. Degraded shape keepsnewN partition out of whole branch untilrow-gate original evaluation."
+    }
+  ],
+  "change_refs": [],
+  "schema_version": 1,
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "recorded_at": "2026-12-14T10:28:00+00:00",
+  "baseline_id": null,
+  "comparison_key": null,
+  "stages": [
+    {
+      "name": "originalfidelityCorrect FS used / not relevant Fortran",
+      "status": "completed"
+    },
+    {
+      "name": "observed decision captured accurately before next serious candidate",
+      "status": "completed"
+    }
+  ],
+  "hypothesis": "None stated except raw conditional tested; scorer author constraints drive next actual choice.",
+  "candidate_label": "C59",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

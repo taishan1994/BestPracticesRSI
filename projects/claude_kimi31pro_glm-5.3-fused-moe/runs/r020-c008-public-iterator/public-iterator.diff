@@ -1,0 +1,128 @@
+--- /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r019-c008-fused-silu-paired/failed-source/moe_fused_silu.cu	2026-12-13 10:26:31.171366063 +0000
++++ /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c008_fused_silu/moe_fused_silu.cu	2026-12-13 10:40:47.246315037 +0000
+@@ -50,21 +50,18 @@
+   CUTLASS_DEVICE bool is_source_needed() const { return false; }
+ };
+ 
+-// Consume adjacent gate/up outputs without the ordinary full-width epilogue.
+-// Coordinates follow local epilogue_direct_store.h: for the transposed grouped
+-// problem, row is a routed token and nL is an interleaved output channel.
+-template <typename Shape_, typename WarpMmaOperator_, typename OutputTileIterator_>
++// Consume adjacent gate/up accumulators. A tensor-op fragment's pair mapping
++// differs from the ordinary coalesced epilogue thread map, so align the iterator
++// with the fragment instead of relying on PredicatedTileIterator private fields.
++template <typename Shape_, typename WarpMmaOperator_>
+ class PairReducingEpilogue {
+  public:
+   using Shape = Shape_;
+   using WarpMmaOperator = WarpMmaOperator_;
+   using WarpShape = typename WarpMmaOperator::Shape;
+-  using OutputTileIterator = OutputTileIterator_;
+   using OutputOp = SiLuMultiplyOutput;
+   using AccumulatorTile = typename WarpMmaOperator::FragmentC;
+   using ElementAccumulator = typename WarpMmaOperator::ElementC;
+-  using ElementOutput = typename OutputTileIterator::Element;
+-  using Layout = typename OutputTileIterator::Layout;
+   using SharedStorage = struct {};
+   static_assert(Shape::kM % WarpShape::kM == 0 &&
+                 Shape::kN % WarpShape::kN == 0 &&
+@@ -77,56 +74,67 @@
+  private:
+   using WarpCount = cutlass::gemm::GemmShape<
+       Shape::kM / WarpShape::kM, Shape::kN / WarpShape::kN, 1>;
+-  int warp_m_, warp_n_, tid_m_, tid_n_;
++  static constexpr int kRowsPerLane = WarpShape::kM / 8;
++  static constexpr int kColumnsPerLane = WarpShape::kN / 8;
++
++  // This is the m16n8k16 accumulator mapping: lane q = lane / 4,
++  // p = lane % 4 owns row q (+8*r) and channel 2*p (+8*c).
++  struct FragmentMap {
++    static constexpr int kThreads = WarpCount::kM * WarpCount::kN * 32;
++    CUTLASS_DEVICE static cutlass::layout::PitchLinearCoord initial_offset(
++        int thread_idx) {
++      const int warp_mn = (thread_idx / 32) % (WarpCount::kM * WarpCount::kN);
++      const int lane = thread_idx % 32;
++      return {(warp_mn / WarpCount::kM) * WarpShape::kN + 2 * (lane & 3),
++              (warp_mn % WarpCount::kM) * WarpShape::kM + (lane >> 2)};
++    }
++  };
++  using TileShape = cutlass::epilogue::threadblock::OutputTileShape<1, 1, 1, 1, 1>;
++  using Iterations = cutlass::epilogue::threadblock::OutputTileShape<
++      kColumnsPerLane, kRowsPerLane, 1, 1, 1>;
++  using Delta = cutlass::epilogue::threadblock::OutputTileShape<8, 8, 1, 1, 1>;
++  using ThreadMap = cutlass::epilogue::threadblock::OutputTileThreadMap<
++      FragmentMap, TileShape, Iterations, Delta, TileShape>;
+ 
+  public:
+-  CUTLASS_DEVICE PairReducingEpilogue(
+-      SharedStorage&, int, int warp_idx, int lane_idx) {
+-    const int warp_id_mn = warp_idx % (WarpCount::kM * WarpCount::kN);
+-    warp_m_ = warp_id_mn % WarpCount::kM;
+-    warp_n_ = warp_id_mn / WarpCount::kM;
+-    tid_m_ = lane_idx >> 2;
+-    tid_n_ = 2 * (lane_idx & 3);
+-  }
++  using OutputTileIterator = cutlass::epilogue::threadblock::PredicatedTileIterator<
++      ThreadMap, cutlass::bfloat16_t>;
++  using ElementOutput = typename OutputTileIterator::Element;
++  using Layout = typename OutputTileIterator::Layout;
++  static_assert(sizeof(ElementOutput) == sizeof(BF16), "Unexpected output type");
++
++  CUTLASS_DEVICE PairReducingEpilogue(SharedStorage&, int, int, int) {}
+ 
+   CUTLASS_DEVICE void operator()(
+       OutputOp const&, OutputTileIterator destination_iterator,
+       AccumulatorTile const& accumulators, OutputTileIterator) {
+-    static constexpr int kRowsPerLane = WarpShape::kM / 8;
+     using AccumulatorPair = cutlass::Array<ElementAccumulator, 2>;
+     const auto* pairs = reinterpret_cast<const AccumulatorPair*>(&accumulators);
++    typename OutputTileIterator::Fragment outputs;
+ 
++    // Each input pair becomes one output. Keep all original row/column
++    // predicates, then shift the *addresses* into the half-width D allocation.
++    destination_iterator.add_pointer_offset(
++        -static_cast<int64_t>(destination_iterator.thread_start_column()) / 2);
+     CUTLASS_PRAGMA_UNROLL
+-    for (int row_index = 0; row_index < kRowsPerLane; ++row_index) {
+-      const int row = destination_iterator.threadblock_offset.row() +
+-                      WarpShape::kM * warp_m_ + tid_m_ + 8 * row_index;
+-      const int channel_base = destination_iterator.threadblock_offset.column() +
+-                               WarpShape::kN * warp_n_ + tid_n_;
+-      auto* output = reinterpret_cast<BF16*>(destination_iterator.pointer) +
+-                     static_cast<int64_t>(row) * destination_iterator.stride;
+-
++    for (int column = 0; column < kColumnsPerLane; ++column) {
+       CUTLASS_PRAGMA_UNROLL
+-      for (int column_index = 0; column_index < WarpShape::kN / 8; ++column_index) {
+-        const int channel = channel_base + 8 * column_index;
+-        const auto& pair = pairs[row_index + kRowsPerLane * column_index];
+-        if (row < destination_iterator.extent.row() &&
+-            channel + 1 < destination_iterator.extent.column()) {
+-          // Preserve C004's two BF16 GEMM intermediates. Consuming FP32
+-          // accumulators directly here would be a different rounding contract.
+-          const float gate = __bfloat162float(__float2bfloat16(pair[0]));
+-          const float up = __bfloat162float(__float2bfloat16(pair[1]));
+-          output[channel >> 1] = __float2bfloat16(
+-              gate / (1.0f + expf(-gate)) * up);
+-        }
++      for (int row = 0; row < kRowsPerLane; ++row) {
++        const auto& pair = pairs[row + kRowsPerLane * column];
++        // Preserve C004's BF16 intermediate rounding before FP32 SiLU * up.
++        const float gate = __bfloat162float(__float2bfloat16(pair[0]));
++        const float up = __bfloat162float(__float2bfloat16(pair[1]));
++        outputs[row + kRowsPerLane * column] = ElementOutput(
++            gate / (1.0f + expf(-gate)) * up);
+       }
+     }
++    destination_iterator.store(outputs);
+   }
+ };
+ 
+ using PairEpilogue = PairReducingEpilogue<
+     cutlass::gemm::GemmShape<128, 128, 32>,
+-    typename GemmKernel::Mma::Operator,
+-    typename GemmKernel::Epilogue::OutputTileIterator>;
++    typename GemmKernel::Mma::Operator>;
+ using FusedFirstGemmKernel = cutlass::gemm::kernel::GemmGrouped<
+     typename GemmKernel::Mma, PairEpilogue,
+     cutlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle,

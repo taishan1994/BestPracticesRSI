@@ -1,0 +1,15 @@
+cuda_language: ok framework=cuda_raw
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF moe_cuda.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_moe_c001 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/moe_cuda.cu -o moe_cuda.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/moe_cuda.cu(194): warning #177-D: variable "lane" was declared but never referenced
+        const int lane = route % TOP_K;
+                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[2/2] c++ moe_cuda.cuda.o -shared -lcublas -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_moe_c001.so
+T=1: reference ready
+T=1: solution ready
+{"T": 1, "passed": true, "message": "ok (atol=0.08, rtol=0.08)", "max_abs": 0.0234375, "mean_abs": 0.0027436064556241035, "reference_mean_abs": 0.7757136225700378, "finite": true}
+T=512: reference ready
+T=512: solution ready
+{"T": 512, "passed": true, "message": "ok (atol=0.08, rtol=0.08)", "max_abs": 0.03125, "mean_abs": 0.0026268113870173693, "reference_mean_abs": 0.7575687170028687, "finite": true}

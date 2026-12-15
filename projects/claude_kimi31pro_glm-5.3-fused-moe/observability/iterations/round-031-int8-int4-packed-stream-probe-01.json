@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "round-031-int8-int4-packed-stream-probe-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 31,
+  "recorded_at": "2026-12-13T17:07:00+00:00",
+  "title": "packed INT8+INT4 native 探针通过带宽/逐位门禁，但12-bit字节仍不足",
+  "summary": "为回答R030的12-bit级编码能否在native路径以接近HBM上限读取，新增独立CUDA探针：把R030编码物化为hi [E,K,M] int8、residual [E,K/2,M] uint8与scale [E,K/128,M] fp32，先与R030反量化逐位对齐，再在物理GPU6上用128 MiB L2 flush、5 warmup+15 samples、5轮AB/BA、每轮前后clock完全一致测量带宽。边界与真实w1_routed[0]均mismatches=0；packed只读1493.611 GB/s、packed反量化1492.917 GB/s、反量化开销比1.000465，H1/H2/H3全部通过。按实测带宽重算roofline，1.53125 B/weight在T=8192为C010水平0.5416时几何平均约0.1362，即使T=8192达0.826上限也只有约0.1461，因此该字节数本身不足以严格超过0.1440；本轮不产生候选、官方分数或trajectory点。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，nvidia-smi index 6；探针只测流式读取与反量化，不是六官方shape官评。packed布局hi [128,4096,4096] int8、lo [128,2048,4096] uint8（低nibble k=2j、高nibble k=2j+1）、scale [128,32,4096] fp32；每sample前flush 128 MiB，5 warmup+15 samples取median，5轮AB/BA交替，只有每轮前后(SM,memory) clock完全相同才计入。脚本SHA 9be059f68acfee5c50fb3507592694fc785e9915ee21d00fe637a3805e9cd469，CUDA源SHA 3e26e899eef4681a54ffde5b590bea20d08ab3707a5da104d5c6efdbc3debd8b，冻结R030脚本SHA a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4，reference SHA 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "按预声明门禁接受三项假设：H1 packed只读1493.611 GB/s≥1400；H2 packed反量化/只读耗时比1.000465≤1.25；H3边界与真实expert均与R030逐位一致、mismatches=0，最大BF16反量化误差6.103515625e-05与R030一致。5/5轮clocks前后均为[2422,12481]，无不匹配轮次。该结果证明packed表示在本tile读取路径上完全内存受限，25%字节下降可直接转化为读取时间下降；但按同一实测带宽重算，1.53125 B/weight即使T=8192达到413/500理论上限0.826，六档几何平均也只有约0.1461，C010水平0.5416时仅约0.1362。因此不进入完整fused dequant GEMM，先做逐矩阵INT8-only/INT8+INT4隔离，寻找可降到约1.18-1.35 B/weight的精度分配。本轮不产生候选、官方分数或trajectory点，不调整容差、不删seed、不筛选case。",
+  "limitations": "kind=int8_int4_packed_native_stream_probe，仅在单tile同步SMEM读取路径上测带宽，不是grouped GEMM mainloop，不含路由、tile量化、epilogue、workspace/lifetime或完整网络；packed_bytes与bf16_bytes是按1.53125/2 B/weight计算的有效字节，不是标称峰值或NVML/ncu全窗口频率证明。stream-probe-v1/v2为driver错误，v3/v4暴露并修复奇数nibble未右移、lo tile缺k0/2偏移两个kernel bug，原始记录保留。roofline中的T=8192 fraction是假设值，不是实测，也不含tile效率损失；T=1按约9个expert估算。当前完整官方最佳仍为C010的0.0967，严格大于0.1440与强目标0.1500均未达到。",
+  "stages": [
+    {
+      "name": "cpu_pack_unpack_fixture_and_4_unit_tests",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_bit_exact_boundary_and_real_expert",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_packed_stream_bandwidth_and_alu_gate",
+      "status": "completed"
+    },
+    {
+      "name": "fused_dequant_gemm_prototype",
+      "status": "skipped"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_int4_packed_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/cpu-tests-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/cpu-tests-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/stream-probe-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/stream-probe-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/stream-probe-v3.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_int4_packed_stream_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_int8_int4_packed_stream_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/stream-probe-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/stream-probe-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/stream-probe-v3.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/stream-probe-v4.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r031-native-dequant-feasibility/stream-probe-v5.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若R030的12-bit级编码在native路径以每128 K元素为一个tile、按[K,M]列主序读取，并用uint4向量化加载hi/lo/scale，则packed只读应达到接近硬件流式上限（H1≥1400 GB/s），反量化ALU不应使耗时超过只读的1.25倍（H2），且CUDA反量化结果必须与R030逐位一致（H3）。实际观测接受全部三项：1493.611 GB/s、1.000465、mismatches=0；但同一实测带宽下的roofline表明1.53125 B/weight仍不足以严格超过0.1440，因此接受的是“该packed表示可无损、无ALU瓶颈地流式读取”，不是“该字节数足以达标”或“native GEMM可行”。",
+  "candidate_label": "R031",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-int8-int4-packed-native-probe"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-030-int8-int4-weight-only-numerics-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/cpu-tests-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/cpu-tests-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v4.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v4.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v5.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r031-native-dequant-feasibility/stream-probe-v5.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

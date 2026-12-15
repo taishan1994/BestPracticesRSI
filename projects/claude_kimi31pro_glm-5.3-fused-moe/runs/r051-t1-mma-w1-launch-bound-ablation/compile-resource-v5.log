@@ -1,0 +1,11 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF t1_packed_mma_w1_ablation_probe.cuda.o.d -DTORCH_EXTENSION_NAME=t1_bf16_mma_w1_nocap_v1 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_ablation_probe.cu -o t1_packed_mma_w1_ablation_probe.cuda.o 
+[2/2] c++ t1_packed_mma_w1_ablation_probe.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o t1_bf16_mma_w1_nocap_v1.so
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v5.py", line 64, in <module>
+    exec(compile(text, str(generated), "exec"), {"__name__": "__main__", "__file__": str(generated)})
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-generated-v1.py", line 48, in <module>
+    sass = subprocess.run([str(cuobjdump), "--dump-sass", str(so_path)],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/local/cuda-13.2/bin/cuobjdump', '--dump-sass', '/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/t1_bf16_mma_w1_compact_v1.so']' returned non-zero exit status 1.

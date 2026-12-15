@@ -1,0 +1,116 @@
+timestamp=2026-12-13T04:19:52.847Z
+actor=assistant standalone exec_command
+*** Add File: /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/task.yaml
++schema_version: 1
++project:
++  name: projects/codex_kimi31pro_GLM-5.3-Fused-MoE
++  operator: projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe
++  primary_output: solution.py
++  upstream_task_id: 01_glm52_fused_moe
++  upstream_display_name: GLM-5.3 Fused MoE
++  upstream_source: https://github.com/Infatoshi/kernelbench.com/tree/master/benchmarks/cuda/problems-rtxpro6000/01_glm52_fused_moe
++  upstream_mode: CUDA C++ and CUTLASS C++; no Triton or prebuilt MoE operator
++  forbidden_trace_use: Other model kernels, solutions and transcripts from the public leaderboard must not be read or reused.
++model:
++  repository: synthetic GLM-5.2-class MoE structure; no model checkpoint used
++  revision: E=256, top_k=8,
++  weight_variant: BF16 benchmark-initialized weights with FP32 arithmetic oracle
++  quantization: none
++  tokenizer_revision: synthetic-random-inputs-only
++hardware:
++  gpu_model: NVIDIA RTX PRO 6000 Blackwell Server Edition
++  gpu_count: 1
++  inventory_ref: hardware/reports/rtx-pro6000-full-inventory.json
++  acceptance_ref: hardware/reports/rtx-pro6000-cuda0-20261213-inventory.json
++  resource_limits: GPU5 UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b, 188 SM, 97 GiB; local CUDA ordinal 0 through UUID mask
++  target_sm_mhz: 2415
++  target_memory_mhz: 12481
++  clock_lock_status: unavailable; nvidia-smi and NVML both return permission denied, see runs/common/clocks-capability.log
++workload:
++  primary_scenario: official six-shape BF16 fused MoE rollout, 10 warmup and 15 measured samples per shape, L2 evicted before each timed call, CUDA-event median
++  benchmark_profile: official benchmark.py; score is the six-shape geomean of device TFLOP/s / 500
++  matrix_ref: benchmarks/experiment-protocol.md
++  seeds: [42, 123, 456]
++  performance_seed: 2026
++  correctness_oracle: official reference.py, official check.py full-shape and numeric-stress gates, rtol=atol=0.08 unless the official case overrides it
++acceptance:
++  quality_spec_ref: kernels/glm52_fused_moe/contract.md
++  target_peak_fraction_strictly_greater_than: 0.1440
++  public_rank_reference: codex/gpt-6.3-astra [persistent], 0.1440, upstream commit 3b3a329728be0126a10d1e7a5297c0037c7f069d; used only as published target, not as implementation evidence
++  strong_margin_fraction: 0.1500
++  full_matrix_required: true
++  local_pairing_required_for_claim: true
++budget:
++  max_gpu_hours: 12
++  max_wall_clock_hours: 12
++  max_candidates: 40
++  confirmation_gpu_hours: 2
++  max_rounds_without_gain: 5
+*** Add File: /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/experiment-protocol.md
++# 固定评测协议
++
++所有文件来自 [KernelBench-CUDA master](https://github.com/Infatoshi/kernelbench.com/tree/master/benchmarks/cuda)，源文件列表与 SHA-256 见 `upstream-manifest.json`。榜单网页名是 GLM-5.3 Fused MoE，内部冻结题目为 `01_glm52_fused_moe`。只取题面、正确性验证、评分程序和公开汇总分，不读取任何参赛模型 trace、源码或详细解题日志。
++
++- 单卡 `RTX_PRO_6000`，BF16，`E=256`、`top_k=8`、`n_shared=1`、`H=4096`、`I=2048`。
++- 计算：一个 shared expert 无条件作用于每个 token；每个 routed id 权重只作用于对应 token–expert 对。输出 BEFORE 精度为 FP32 oracle 再转 BF16。
++- T 依次为 4096、4127、1、8192、512、1000。不允许只覆盖小 T 或计时采用不同入口绕过 correctness。
++- `check.py` 原始固定版本，三个 seed 乘每个 stress case 的全部六个 shape 必须 PASS。
++- `benchmark.py` 原始固定版本，10 次预热，每 shape 15 次有效计时，L2 flush，CUDA event median。TFLOP/s 分母是官方 500 dense BF16 TF/s，分数为六个 `solution_peak_fraction` 的几何平均。
++- 公开榜首分是 0.1440，必须严格大于，目标留一定余量达 0.1500；本地 score 还没有超过时没有完成目标。
++
++## 频率与环境
++
++- 以 GPU UUID 固定实际 GPU 5；禁止用可见 CUDA ordinal 5 再次选择其他卡。主要 CUDA 进程以 `CUDA_VISIBLE_DEVICES=GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b` 运行。
++- 目标 SM 2415 MHz、memory 12481 MHz。本人的 shell 即使 uid=0 也无 NVML 时钟管理权限；nvidia-smi 和 NVML 均报 NoPermission。这一限制会保存为原始日志。
++- 噪声较小的 screening 保留实际采样；候选晋级或 ret
++ ired 结论以相同实际 SM 档、相同热身及 A/B 配对为准，至少三轮。采样发现不同频率或新降频事件时该轮标 inconclusive，不用它证明收益。
++- 不改官方计时文件来获得分数，不在计时中跳过计算、权重、写回或隐藏异步工作。
++
++## 上界
++
++先实现通用 grouped BF16 GEMM，后续候选只在逐 shape 数值无误、消耗所有真实路由、完整矩阵验证和相同协议计时后才可晋级。可用 cuBLAS 分组内核作对照，不得将其等同于榜单已经验证的 fused MoE 成绩。
+*** Add File: /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/contract.md
++# GLM-5.3 Fused MoE 算子任务契约
++
++## 任务与瓶颈
++
++- 项目：`projects/codex_kimi31pro_GLM-5.3-Fused-MoE`；单 layer 完整 MoE，输入提供路由，不负责路由打分。
++- 目标：在单个 RTX PRO 6000 上实现真实 CUDA BF16 MoE，全六档官方 roofline 分数严格高于榜首 0.1440。
++- 父候选：无。候选 1 使用自实现路由与 CPU 端 grouped-GEMM stream 调用，不是已完成的融合，必须诚实描述。
++- 任务架构：256 routed experts 加 1 个 shared，top 8；一般路由约 4.6 KB 权重/token；12.046875 GiB 常驻权重，188 SM。
++- 瓶颈路线：小 T 穷举全部专家权重几乎无法达到小 T 高分，重点优化有效专家访问；大 T 需把每专家有效 token 组排为高 tensor-core 利用率的 GEMM。shared 主线和 routed 主线需要分别计时。
++- 硬件测量：GPU5 三次独立验收，VRAM copy 1460.81–1462.17 GB/s，BF16 GEMM 407.87–411.97 TF/s；不在存在未知资源占用的 GPU0–4 实验。
++
++## 输入输出和合法语义
++
++- `x`: `[T,4096] contiguous BF16`；`expert_ids`: `[T,8] contiguous int64` 且取值 `[0,256)`；`expert_weights`: `[T,8] contiguous BF16`。
++- 输出 `[T,4096] BF16`，每个有效 token 都加入 shared，并逐个加入由 weight 加权的 top-8 routed 输出。不可省略专家、做结构稀疏化或基于输入内容缓存答案。
++- 每专家内部 gate/up 分别为 `[rows,2048]`，h=`silu(gate)*up`，down 为 `[rows,4096]`。输入/权重是 BF16，累加为 FP32；输出差异允许与其他合理的 FP32 accumulated order 不同，但需 official checker 通过。
++- 尾块 use load masks；T 可变化，每专家 row count 由实际输入生成。
++- 状态：通知名必须与 `reference.Model.state_dict()` 相同，参数名、shape、dtype 均相同；不得存下路由或从特定 seed 推导输出。
++- Reference/timing: 项目 `benchmarks/problems-rtxpro6000/01_glm52_fused_moe/`，源版本保持原样。不改变评分程序、明确固定题目之外的时间或工作量。
++- 允许原生 CUDA、C++ extension、CUB、CUTLASS C++、cuBLAS/CUDA；禁止 Triton、CuTi
++ te Python DSL、预构建 MoE、vLLM、flashinfer、megablocks、scattermoe 与问题列出的其它捷径。
++
++## workload 矩阵
++
++| 场景 | 输入 | shape | 验证命令 | 证据 |
++| --- | --- | --- | --- | --- |
++| 官方小规模反馈 | seed 42、123、456 包含官方压力 case | T=1、512、1000 筛选；所有正式 gate 仍全量 | 官方 `check.py`；`smoke.py` 只使用原生 reference 计算，只在真正带专用契约的缩小测试中缩小权重 | `runs/<id>/` |
++| 官方完整验收 | 同上并改变权重 scale | T=4096、4127、1、8192、512、1000 | 原始 `check.py` 必须 PASS | `runs/<id>/check.log` |
++| 正式性能 | seed 2026 | 六个 T 原文顺序 | 原始 `benchmark.py`，按配对与频率协议重复 | `runs/<id>/benchmark*.log`、`environment.json` |
++| 数值及路由审计 | 连续同址换值、新址同值、权重改值、t=1,512,1000,4096,4127,8192 | 全部输入路径，重复请求，空专家/单专家及重度倾斜覆盖 | 项目 `audit.py` | `runs/<id>/audit.json` |
++
++## 门禁
++
++1. 有效性：全路由全集，无空指针和计数滞后；以安全指针保障空专家但空专家不计为已实际工作。末行尾块均通过 mask。
++2. 正确性：未经改动的 official check PASS；缩 shape / 只测 nominal 不能替代。
++3. 分数：原始六档官方 benchmark 全量有效，公开榜首大于阈值；缺 shape 或计时入口不同时不报分数。
++4. 配对：相同固件、GPU、温度/功耗、实际 SM/memory 档、工具链、输入、权重复制是前提。正式尽量锁定
++ 2415/12481，但 NVML 拒绝权限则依观测有效档逐轮记录。原始官方成绩另保存。
++5. 真伪：独立审读源码、Profile kernel 发射、观察不同 pointers 更新、权重各异、相同地址不同值；正确性与计时必须同源。
++
++## 实现计划
++
++初版本地 heap 析构路由排序，按专家记录 row offset、token、lane、weight，persistent host workspace 不在计时中 memcpy H2D。每个专家通过 cuBLAS grouped BF16 GEMM 完成 gate/up 和 down，而中间 activation 与 reduction 使用自有 CUDA kernel。小 T 保持正确性优先。后续看清 profile，选取减少 GEMM 中间流量、预取权重、合并 epilogue 或统一分组 GEMM 调度的具体改动。
+*** Add File: /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-cuda0-20261213/re

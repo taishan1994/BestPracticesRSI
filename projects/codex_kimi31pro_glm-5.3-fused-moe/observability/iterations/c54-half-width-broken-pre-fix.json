@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "recorded_at": "2026-12-14T09:47:00+00:00",
+  "baseline_id": null,
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先保留独立形状与原输出的验证证据，再执行CUDA event局部筛选；本轮减少筛选矩阵，完整54-case和正式六档仍不可跳过。新同协议性能证据为零时记录空正式分数与不一致指标，不把可读微测外推成新最佳。"
+    }
+  ],
+  "change_refs": [],
+  "id": "c54-half-width-broken-pre-fix",
+  "round": 54,
+  "title": "半幅W1 gate/up原型因复制/寻址错误未进入计时",
+  "summary": "C54把routed W1按完整K拆成gate/up两个half-width grouped GEMM，保持原专家、真实行数和full top_k；shared GEMM类型相同。已有第一个T512输出max_abs=2.59375、1,013,561个容差外元素，立即退出。原源码不作为正确候选。",
+  "workload": "固定物理GPU5 UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b，E=256/top_k=8/n_shared=1/H=4096/I=2048/BF16。保留每条真实route与expert以及原参数；局部 advance检查不可取代原54-case与原六档、10 warmup/15 event median/128MiB flush。",
+  "status": "failed",
+  "comparison_key": null,
+  "decision": "未获得合法计时，也未进入check.py、benchmark.py。当前把它标为broken prototype：优先做独立W1和递归调用元数据生命周期，只有输出bitwise相同后才可讨论性能。",
+  "limitations": "C54首个T512就失败，无其它形状证据，更没有官方分数；不是榜上基线。保留before-copy-failure日志作为原型原始失败，本次诊断不改变正式C50。",
+  "stages": [
+    {
+      "name": "隔离数值与接口事实",
+      "status": "completed"
+    },
+    {
+      "name": "保留局部性能或能力失败",
+      "status": "completed"
+    },
+    {
+      "name": "决定是否进入正式轨迹",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c54_split_gate_up_native/compare-before-copy-failure.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c54_split_gate_up_native/variant-before-copy-fix.cu"
+  ],
+  "candidate_label": "C54",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-local-c54-half-width-broken-pre-fix",
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

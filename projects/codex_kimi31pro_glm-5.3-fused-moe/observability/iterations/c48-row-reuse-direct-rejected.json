@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "c48-row-reuse-direct-rejected",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 48,
+  "recorded_at": "2026-12-14T07:55:00+00:00",
+  "title": "直接寄存器多行权重复用与双缓冲微核淘汰",
+  "summary": "C48在C47大批慢WMMA淘汰后不继续混合WMMA生产化。独立直接读权重的行复用native16与一份双缓冲（以旧snapshot为基础）都完成真实 M/N/K数值，但M16/386在最高两类代码上均远慢于cuBLAS，敏感权重内存请求没有足够在途深度覆盖路径长度。禁止再乘以为没有证据支持的数据流进行大规模权重prepack。",
+  "workload": "GPU5 UUID；BF16 M1/8/16/32/386/512,N4096,K2048/4096随机张量，同形cuBLAS，事件median10 warm +15 sample, 128MiB L2 flush。M386,N4096,K4096是该任务单专家最高行数之一，缩小 gates也覆盖1行与其它行数；不是full MoE benchmark。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "correctness": "所有测试满足0.08+0.08|ref|容差，最大absolute差0.015637，但只作screen。no official full matrix or score",
+  "latency_ms": {
+    "plain_M386_N4096_K4096_c48": 2.08272,
+    "plain_M386_N4096_K4096_blas": 0.078112,
+    "double_M386_N4096_K4096_c48": 1.921472,
+    "double_M386_N4096_K4096_blas": 0.077568,
+    "double_M16_c48": 0.169408,
+    "double_M16_blas": 0.05264
+  },
+  "decision": "拒绝直接GEMV循环族继续接入full MoE，不以寄存器多行复用本身隐含生产化增益，也不增加预包cache装成后续解法。c49后续修正架构识别已知库原生BF16 SM120而非此手工C48。",
+  "limitations": "仅缩小GEMM，不是54-case、不是完整六档测评；speed只从单个小形状思，整体最佳是当时C40 0.0890；不锁频。微kernel里的BF16取整归约相同意思且输出正误通过不能自动等于真实 routed output pass，当时未改正式入口。",
+  "stages": [
+    {
+      "name": "原生多行行权重向量读一次微测",
+      "status": "completed"
+    },
+    {
+      "name": "首个内存请求双缓冲反证",
+      "status": "completed"
+    },
+    {
+      "name": "停止手写C48直接GEMV方向，保留原始证据",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c48_token_parallel/VERDICT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c48_token_parallel/HYPOTHESIS.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c48_token_parallel/double-screen.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c48_token_parallel/probe-screen.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c48_token_parallel/direct-row-reuse-before-double-buffer.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c48_token_parallel/direct-row-reuse.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "用真正匹配的 M/N/K 和同库同协议 0.08+0.08|ref|做后端微数值，随后以远小于1的M16/M386速度比直接拒绝该直接GEMV族；不从小kernel通过外推full MoE性能。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "如果每块权重只读一次，在寄存器保留多个小行的结果可以舍去shared tile/fragment开销；被实测的速度差反证，故关闭，不扩大分支能力证明。",
+  "candidate_label": "C48",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-c48-direct-row-reuse-micro-v1",
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

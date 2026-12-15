@@ -1,0 +1,76 @@
+{
+  "kind": "r069_scoped_n64_correctness_no_timing",
+  "created_utc": "2026-12-14T18:48:19.173382+00:00",
+  "status": "failed",
+  "native_check_passed": false,
+  "independent_audit_passed": false,
+  "native_case_count": 0,
+  "independent_audit_case_count": 0,
+  "native_shapes_in_order": [
+    4096,
+    4127,
+    1,
+    8192,
+    512,
+    1000
+  ],
+  "native_seeds": [
+    42,
+    123,
+    456
+  ],
+  "native_stresses": [
+    "nominal",
+    "small_hidden",
+    "large_hidden"
+  ],
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "source_sha256": {
+    "solution.py": "747f024c9e68734f2212a7a8f69a3a896cd7b25b85f0304b01841ed777c834ca",
+    "moe_fused_silu.cu": "2f5e361ef0ecd989a09ffdc278f0fb2dce15d6d8b25c8d09b59ba293bd1760ba",
+    "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+    "check.py": "eceb80649132c1c4d118593c66877e9809a7a76d92dd3486241b1a1900e98bc2",
+    "benchmark.py": "b25886a58ec30324fd792f8ec2029e4d55e5246cfa09ed50c7b35362dad5609d",
+    "problem.yaml": "72e8b4986a7a5e2a94605d6410876e31fa2fd1b82e44100617f51bedd7fe8516",
+    "shapes.py": "62984536e02bf78490bcbafad9f1a6543844fc4ac579d3a58ca24b147bed4fa9"
+  },
+  "official_dependency_sha256": {
+    "src/eval/correctness.py": "c1c4935a5c523b44740234a11f2f1e159b1b3eea6fbd6714613d154d7a7ab37d",
+    "src/eval/cuda_language.py": "af33ef11ff4b2065130b8572403144d0d466901ec067503e515d4f49ab4a7f93",
+    "src/eval/numeric_stress.py": "82be003ea4b2d1a9f4386038098687cabbd9a8ff689d82d67f4f2a50cf5aff27",
+    "src/eval/roofline.py": "125646ff267f6e512ba19a4cf16ddb62cc13e158f5eb9cdb6ebb9c2f10b72b48",
+    "src/eval/timing.py": "f5a6aff76c1e60d825051e62afe1a93a304b2599383b961c557b7de214da93a3",
+    "src/hardware/__init__.py": "582e1e34299c6bde4b275b673c5386894f8b844dbe1d883e932cf34a6a943bf1",
+    "src/hardware/rtx_pro_6000.py": "23919fd4cfd0237081a40c61f370f8efbfaa7c4519b7fb640a4a2cd3a2ccf6a7",
+    "tools/audit_moe.py": "812916a0db4570b6561272ffb17783bee124033784c4b09bf75ea00cbbd6bbf2"
+  },
+  "object_sha256": "92568dbd567a320e980f91b7ae3d5dde4603ede390a613602724e9cd49b7be8e",
+  "extension_sha256": "7e095a1611600e46a76b298a3487e243dac9e35c77008228ab7d53c497b0f21c",
+  "stages": [
+    {
+      "name": "unchanged_native_full_six_shape_check",
+      "command": [
+        "/usr/bin/python3",
+        "check.py"
+      ],
+      "cwd": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r069-n64-native-and-state-gates/native_problem",
+      "started_at": "2026-12-14T18:48:19.181641+00:00",
+      "status": "failed",
+      "exit_status": 1,
+      "log": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r069-n64-native-and-state-gates/native-check-v1.log",
+      "finished_at": "2026-12-14T18:48:21.589340+00:00",
+      "wall_seconds_bookkeeping_only": 2.4076421689242125
+    }
+  ],
+  "timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "memory_safety_executed": false,
+  "memory_safety_admitted_by_this_round": false,
+  "timing_admitted": false,
+  "kernelbench_build_dir": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1",
+  "error_type": "AssertionError",
+  "error": "unchanged_native_full_six_shape_check failed: /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r069-n64-native-and-state-gates/native-check-v1.log",
+  "finished_utc": "2026-12-14T18:48:21.604611+00:00",
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793"
+}

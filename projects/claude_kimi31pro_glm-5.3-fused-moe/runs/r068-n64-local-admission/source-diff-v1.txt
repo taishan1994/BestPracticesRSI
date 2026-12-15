@@ -1,0 +1,28 @@
+--- /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/moe_fused_silu.cu
++++ /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/moe_fused_silu.cu
+@@ -28,7 +28,7 @@
+     cutlass::ComplexTransform::kNone, 8,
+     cutlass::bfloat16_t, cutlass::layout::ColumnMajor,
+     float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm80,
+-    cutlass::gemm::GemmShape<128, 128, 32>,
++    cutlass::gemm::GemmShape<128, 64, 32>,
+     cutlass::gemm::GemmShape<64, 64, 32>,
+     cutlass::gemm::GemmShape<16, 8, 16>,
+     cutlass::epilogue::thread::LinearCombination<cutlass::bfloat16_t, 8, float, float>,
+@@ -137,7 +137,7 @@
+ };
+ 
+ using PairEpilogue = PairReducingEpilogue<
+-    cutlass::gemm::GemmShape<128, 128, 32>,
++    cutlass::gemm::GemmShape<128, 64, 32>,
+     typename GemmKernel::Mma::Operator>;
+ using FusedFirstGemmKernel = cutlass::gemm::kernel::GemmGrouped<
+     typename GemmKernel::Mma, PairEpilogue,
+@@ -450,5 +450,5 @@
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+   m.def("workspace_bytes", &workspace_bytes, "Workspace bytes for T tokens");
+   m.def("pack_weights", &pack_weights, "Pack [M,K] parameters to persistent [K,M] tensors");
+-  m.def("forward", &moe_forward, "C009 device-generated metadata for interleaved gate/up pair-reducing SiLU grouped BF16 fused MoE forward");
+-}
++  m.def("forward", &moe_forward, "N64 independent prototype; C010 metadata and pair-reduced BF16 mathematics");
++}

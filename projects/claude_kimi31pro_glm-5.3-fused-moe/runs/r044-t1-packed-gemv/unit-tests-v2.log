@@ -1,0 +1,23 @@
+test_dynamic_routes_intermediate_roundtrip_and_fresh_computation (test_t1_packed_gemv_probe.T1PackedGemvTest.test_dynamic_routes_intermediate_roundtrip_and_fresh_computation) ... [1/2] /usr/local/cuda/bin/nvcc -MD -MF t1_packed_gemv_probe.cuda.o.d -DTORCH_EXTENSION_NAME=t1_packed_gemv_probe_v1 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_gemv_probe.cu -o t1_packed_gemv_probe.cuda.o 
+[2/2] c++ t1_packed_gemv_probe.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o t1_packed_gemv_probe_v1.so
+ERROR
+
+======================================================================
+ERROR: test_dynamic_routes_intermediate_roundtrip_and_fresh_computation (test_t1_packed_gemv_probe.T1PackedGemvTest.test_dynamic_routes_intermediate_roundtrip_and_fresh_computation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_t1_packed_gemv_probe.py", line 64, in test_dynamic_routes_intermediate_roundtrip_and_fresh_computation
+    expected, expected_hidden, expected_down = reference()
+                                               ^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_t1_packed_gemv_probe.py", line 54, in reference
+    down = (hidden.float() @ second.t().float()).bfloat16()
+            ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_device.py", line 124, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x2048 and 4096x2048)
+
+----------------------------------------------------------------------
+Ran 1 test in 50.909s
+
+FAILED (errors=1)

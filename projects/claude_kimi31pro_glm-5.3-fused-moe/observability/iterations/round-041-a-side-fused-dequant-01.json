@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "round-041-a-side-fused-dequant-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 41,
+  "recorded_at": "2026-12-14T02:31:00+00:00",
+  "title": "A 侧朝向消除重复解码：每权重只解一次仍 fused/plain 1.99×，register 路径停止",
+  "summary": "检验 R038-R040 的 B 侧探针把 packed 权重放在 B、每个 token M-tile 重解码的缺陷。R041a 新增 A 侧探针（A=[M=4096,K] packed rb3 权重行主序，B=[tokens,K] ColumnMajor，C/D [4096,tokens]），token∈{128,256,512,4096}：H9 逐位通过，H10 失败（m512 3.45×、m4096 2.57×），因为 token>128 产生 token/128 个 N-tile，A tile 每个 N-tile 重解码一次。R041b 把 G=32 个真实 expert 沿 M 堆叠（hi 维0、残差/scale 维1、header.N=131072），tokens=128，得到 1024 CTA、N-tile=1、每权重恰好解一次：H9b 逐位通过（fused 与 plain 以及 torch bf16 matmul 均逐位相等，packed 与 R030 一致），H10b 失败：fused 1.6108 ms / plain 0.8100 ms = 1.989×（门限 ≤0.80×），fused 85.3 TF/s vs plain 169.7 TF/s。packed 字节为 plain 的 0.703，但 fused 有效读带宽 0.469 TB/s vs plain 1.326 TB/s；纯读取 0.517 ms，decode 额外约 0.801 ms（约 1.55×读取时间）。cuobjdump 记录 fused REG 246、plain REG 252、动态 smem 32768，均 2 CTA/SM=8 warps/SM。按预登记永久停止两个朝向的 CUTLASS 2.x MmaPipelined register 路径 fused 反量化。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；单可见设备。R041a 单 expert W1，A=[4096,4096] rb3 packed，M/tokens∈{128,200,256,512,4096}，真实 reference w1_routed[0]，R030 量化 residual_bits=3、R037 pack_rb3；5 warmup+15 samples、每样本128 MiB L2 flush、CUDA events、median、AB/BA 五轮；有效轮 3/5（SM clock 2392–2415 MHz、mem clock 12481 MHz）。R041b G=32 个真实 expert 堆叠，tokens=128，1024 CTA，5/5 有效轮，每轮前后 (SM, mem) clock 均为 (2422,12481) MHz。构建 TORCH_CUDA_ARCH_LIST=12.0、-O3 -lineinfo --fmad=false、CUTLASS 4.3.5。冻结 R030、R037 driver、reference 与 R039/R040 相同。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H9/H9b 通过（A 侧朝向实现正确，堆叠配置与 torch bf16 逐位一致）；H10/H10b 失败（最好聚合比值 1.989×，门限 ≤0.80×）。每权重只解一次的满 GPU 配置下 fused 仍比读 BF16 慢 2×，证明限制来自逐元素 decode 指令流本身而非重复次数或 tile 参数。按预登记永久停止 CUTLASS 2.x MmaPipelined register 路径 fused 反量化（A、B 两侧均停止）。不进入 grouped A 侧原型、W2、SiLU 或 C011。若继续权重压缩，必须换架构（decode 与读取/MMA 真重叠的 producer/consumer 或 warp-specialized，或无逐元素拼码的 FP8/块缩放 INT8 tensor-core），并重新预登记。",
+  "limitations": "仅单层 W1 聚合原型（G=32 堆叠，非真实路由/grouped 语义），CUTLASS 2.x MmaPipelined 2-stage；未做路由、W2、SiLU、grouped 调度、native memcheck、完整54实跑、9项audit、独立构建、官方六档。堆叠配置的 token=128/per-expert 比 T=512 的真实 route_count≈16 更宽松（N 更大、MMA 更多），因此对 fused 有利，仍失败。官方最佳仍为 C010 0.0967，严格>0.1440 与>0.1500 均未达到。",
+  "stages": [
+    {
+      "name": "a_side_single_expert_probe",
+      "status": "completed"
+    },
+    {
+      "name": "a_side_stacked_experts_probe",
+      "status": "completed"
+    },
+    {
+      "name": "grouped_a_side_prototype",
+      "status": "skipped"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r041-a-side-fused-dequant/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_fused_a_gemm_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r041-a-side-fused-dequant/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_fused_a_gemm_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_fused_a_stack_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r041-a-side-fused-dequant/gemm-probe-v10-prefix-failed.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r041-a-side-fused-dequant/gemm-probe-v10.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r041-a-side-fused-dequant/gemm-probe-v9.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "对实际计时构建产物 int8_rb3_fused_a_gemm_probe_ext.so 执行 cuobjdump -res-usage，记录 fused REG 246 / plain REG 252 / 动态 smem 32768，并用 65536/(REG×threads) 夹出 2 CTA/SM=8 warps/SM；把静态占用与 R040 已测的占用-吞吐关系对照，说明本 run 的失败不能归因于占用下降（与控制相同），而从 packed 字节比 0.703 与实测有效带宽 0.469/1.326 TB/s 直接量化 decode 指令时间为读取时间的约 1.55×。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "若 R038-R040 的 4× 慢主要来自 B 侧朝向在每个 M-tile 重复解码，则在 A 侧朝向且每 expert 权重恰好解码一次的满 GPU 聚合配置（G=32、tokens=128、1024 CTA）下，fused 读取的字节只有 plain 的 0.703，fused/plain 时间比应 ≤0.80。实测 1.989×，fused 有效带宽仅为 plain 的 35%，反驳该假设并指向逐元素 decode 指令吞吐。",
+  "candidate_label": "R041",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-040-fused-dequant-tile-occupancy-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r041-a-side-fused-dequant/gemm-probe-v9.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r041-a-side-fused-dequant/gemm-probe-v10d.log"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

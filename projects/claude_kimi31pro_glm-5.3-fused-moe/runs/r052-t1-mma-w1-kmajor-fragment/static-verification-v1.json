@@ -1,0 +1,82 @@
+{
+  "round": 52,
+  "passed": true,
+  "canonical_frozen_hashes_revalidated": true,
+  "real_object_and_sass_hashes_revalidated": true,
+  "w1_actual_address_instruction_body_changed": true,
+  "w2_actual_instruction_body_unchanged": true,
+  "instruction_counts": {
+    "w1": 104,
+    "w2": 104,
+    "finish": 384,
+    "combine": 168
+  },
+  "gates": {
+    "w1_registers_at_most_measured_six_cta_budget": true,
+    "w1_theoretical_six_active_blocks_per_sm": true,
+    "no_stack_or_local_spill_any_kernel": true,
+    "api_local_and_static_shared_zero": true,
+    "w2_instruction_body_unchanged": true,
+    "w1_single_loop_carried_accumulator_chain": true,
+    "w1_partial_store_present": true,
+    "w2_store_present": true,
+    "finish_store_and_no_hmma": true
+  },
+  "resources_api": {
+    "w1": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    },
+    "w2": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    }
+  },
+  "cuobjdump_resource_usage": {
+    "w2": {
+      "symbol": "_ZN65_GLOBAL__N__d260febc_32_t1_packed_mma_w1_kmajor_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "w1": {
+      "symbol": "_ZN65_GLOBAL__N__d260febc_32_t1_packed_mma_w1_kmajor_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "combine": {
+      "symbol": "_ZN65_GLOBAL__N__d260febc_32_t1_packed_mma_w1_kmajor_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+      "registers": 37,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    },
+    "finish": {
+      "symbol": "_ZN65_GLOBAL__N__d260febc_32_t1_packed_mma_w1_kmajor_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+      "registers": 38,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    }
+  },
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "sm": "SM120",
+  "forward_calls": 0,
+  "unit_executions": 0,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "smt120_or_arch_claim_from_disassembly": false,
+  "hardware_counter_or_occupancy_utilization_claimed": false,
+  "note": "Actual SASS comes from the real SM120 build; the key name above is deliberately not an architecture assertion. API theoretical blocks are not measured active occupancy."
+}

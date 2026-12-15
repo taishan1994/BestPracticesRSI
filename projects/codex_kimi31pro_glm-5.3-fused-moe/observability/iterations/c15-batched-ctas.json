@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "c15-batched-ctas",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 15,
+  "recorded_at": "2026-12-13T10:27:00+00:00",
+  "title": "按tile类别合并大N专家问题的CUTLASS调度",
+  "summary": "C14对所有N>=128的专家逐个调用128x64 CTA；C15先把所有大N问题合并为一个CUTLASS分组，再合并所有小N的64x64问题，每阶段分别形成大、小两个真实GPU launch集合。shared expert仍独立作完整计算。修复正式wrapper的源文件命名与延迟加载块后，完整check与原benchmark都已实际执行。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 13.993504 / 14.157952 / 0.793440 / 24.771551 / 9.288896 / 9.697984。几何均值 8.397950 ms。",
+  "workload": "GLM-5.3 Fused MoE，物理GPU 5（容器内nvidia2/CC:00.0映射），E=256，top-8加1 shared，BF16，H=4096，I=2048；官方T=[4096,4127,1,8192,512,1000]，正确性三seed x nominal/small_hidden/large_hidden；性能seed=2026，每档10预热15次L2 flushed CUDA event计时的中位数。",
+  "status": "confirmed",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "latency_by_shape_ms": {
+    "4096": 13.993504,
+    "4127": 14.157952,
+    "1": 0.79344,
+    "8192": 24.771551,
+    "512": 9.288896,
+    "1000": 9.697984
+  },
+  "fraction_by_shape_printed": {
+    "4096": 0.2652,
+    "4127": 0.2641,
+    "1": 0.0011,
+    "8192": 0.2996,
+    "512": 0.0499,
+    "1000": 0.0934
+  },
+  "official_correctness": "PASS（六档三seed、三个压力场景）",
+  "parent_relative_score_ratio": 1.0597,
+  "source_sha256": "297bfcb20dc31a0c165c02f583140873f2b8c928ade764ff8c035bcb64d9034f",
+  "build_cache": "~/.cache/glm52_rsi/batched_ctas_c15",
+  "decision": "确认相对C14综合提高5.9%，当前正式最佳C15；仍低于榜首0.1440，继续提高中小形状效率。",
+  "limitations": "小档T1由0.714退化为0.793ms，T512与T1000基本持平，非全shape加速。未具备锁频权限，无法宣称严格锁频；实测采样SM在2362–2430MHz间变化。原日志分数是四舍五入打印；ratio相对父版用原始几何分数console值计算。",
+  "stages": [
+    {
+      "name": "与同进程C14数值/时延对照",
+      "status": "completed"
+    },
+    {
+      "name": "恢复正式CUDA 源与wrapper入口",
+      "status": "completed"
+    },
+    {
+      "name": "原六档三seed压力correctness PASS",
+      "status": "completed"
+    },
+    {
+      "name": "原benchmark六档0.0694",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c15_batched_tiles/output/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c15_batched_tiles/output/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c15_batched_tiles/compare_c14.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c15_batched_tiles/output/check-wrapper-error.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/common/clocks-capability.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c15_batched_tiles/verified-source.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先做同输入C14/C15的数值与事件筛选，再冻结源码和wrapper，完整重跑三seed与缩放压力后才记录官方晋级。"
+    },
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "保留T1退化结果，不选择只对自己有利的大shape；以完整几何平均决定是否继承，并据中小档瓶颈继续迭代。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "相同tile类问题一次批量发射可减少逐专家初始化与launch浪费；小N场景可能因两个分组及metadata成本退化。实测证实该双面效应，下一轮把CPU计数计划复用和tile分布同时纳入优化。",
+  "candidate_label": "C15",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.0694,
+    "relative_speedup": 1.1358
+  },
+  "metrics": {
+    "roofline_geomean_percent": 6.94,
+    "latency_ms": 8.397950188709297
+  },
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-official-full-v1",
+  "original_baseline_id": "c14-dual-tile-dispatch",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

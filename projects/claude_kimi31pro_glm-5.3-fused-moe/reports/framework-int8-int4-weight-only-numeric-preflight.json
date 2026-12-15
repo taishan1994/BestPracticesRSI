@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-int8-int4-weight-only-numeric-preflight",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "title": "权重INT8+INT4残差数值预检：12-bit级编码、分块量化与九case门禁",
+  "summary": "新增独立driver，加载冻结的FP8、双operand INT8与weight-only INT8父脚本，只把W1/W2的routed/shared权重编码为每128个K元素一个FP32 scale的signed INT8高位加signed INT4残差，反量化到torch.bfloat16；激活保持原始BF16，模拟BF16可精确表示operand的FP32累加。量化按8192个block分块写入预分配输出，避免在多十亿元素权重上物化整张量FP32临时副本。main拒绝部分/错序seed，要求三个真实stress case和恰九条记录，并复用官方tolerance/check连接；INT4 packing本身未执行，只验证数值效果。",
+  "rationale": "R029证明仅权重INT8在三个large_hidden失败，且每block的amax/127步长无法靠更细block补上约2.3倍差距，因此需要提高有效位数而不是继续调block。实验系统必须能独立表达并验证12-bit级编码这一新语义，同时冻结父脚本、真实入口、原容差与失败即停，避免把有限输出或局部更小误差误当成通过。工具可执行与九case数值可行都不等于native可实现或性能收益。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_weight_only_numerics.py",
+    "tests/test_int8_int4_weight_only_numerics.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v4.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/cpu-tests-v4.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v2.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/simulation-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r030-int8-int4-weight-only-numerics/diagnosis-after.md"
+  ],
+  "validation": "cpu-tests-v1的单条failure是测试断言问题：样例block含2.0时BF16舍入误差0.0015625同时主导两种编码，直接比较BF16无法区分INT8与INT8+INT4；改为比较FP32域round-trip误差后通过，原日志保留。cpu-tests-v4为Ran 4 tests in 0.090s及OK，launcher exit_code=0，覆盖类型与shape、残差范围、BF16反量化数学与输入不变性、模拟期间不调用激活量化、真实main三seed×三case与原容差九次连线、部分/错序seed拒绝。simulation-v1的CUDA OOM是整张量FP32临时副本导致的工具问题，不是数值失败，原始记录保留；改为8192 block分块后simulation-v2在物理GPU6完成T=17九case，status=completed、passed=true、exit_code=0，九条记录全部round-trip。该验证不是native kernel、INT4 packing、memcheck、完整54组合、9项audit或官方性能；不宣称权重字节降低转化为带宽或速度。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T16:40:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-weight-only-numeric-preflight",
+    "glm-kernel-int8-numeric-preflight"
+  ]
+}

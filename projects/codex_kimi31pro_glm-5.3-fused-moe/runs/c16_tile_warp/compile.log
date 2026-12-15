@@ -1,0 +1,22 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF variant.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c16_tile_warp -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c16_tile_warp/variant.cu -o variant.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c16_tile_warp/variant.cu(164): warning #1143-D: arithmetic on pointer to void or function type
+   outputs=routed_down;rows.push_back(tokens);a.push_back(shared_hidden.data_ptr());b.push_back(w2s.data_ptr());outputs.push_back(down_storage.data_ptr()+nroutes*H);
+                                                                                                                                                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c16_tile_warp/variant.cu(164): warning #1143-D: arithmetic on pointer to void or function type
+   outputs=routed_down;rows.push_back(tokens);a.push_back(shared_hidden.data_ptr());b.push_back(w2s.data_ptr());outputs.push_back(down_storage.data_ptr()+nroutes*H);
+                                                                                                                                                         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c16_tile_warp/variant.cu(165): warning #550-D: variable "last_row" was set but never used
+   int64_t last_row=nroutes;
+           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c16_tile_warp/variant.cu: In function ‘at::Tensor forward(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor)’:
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c16_tile_warp/variant.cu:164:160: warning: pointer of type ‘void *’ used in arithmetic [-Wpointer-arith]
+  164 |  cast_to_bf16<<<(tokens*H+255)/256,256,0,stream>>>(acc.data_ptr<float>(),(BF16*)output.data_ptr(),tokens*H);
+      |                                                                                                                                                                ^              
+[2/2] c++ variant.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_c16_tile_warp.so

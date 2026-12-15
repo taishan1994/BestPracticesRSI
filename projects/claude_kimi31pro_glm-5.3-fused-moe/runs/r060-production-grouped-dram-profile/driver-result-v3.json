@@ -1,0 +1,81 @@
+{
+  "kind": "unchanged_c010_profiler_driver_only",
+  "official_peak_fraction": null,
+  "source_sha256": {
+    "moe_fused_silu.cu": "e5af4332153b6ae239d216a18682e4757e786b8b761bedd0f0d4ad70f4264296",
+    "solution.py": "2b1acba116c0060dbaa54d0f0d9ff1efb4ac730b51b0aafd6bede5fba197dca2",
+    "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9"
+  },
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "clock_control": "none",
+  "cache_control": "all",
+  "target_processes": "application-only",
+  "profile_kernel_regex": "GemmGrouped",
+  "launch_skip": 2,
+  "launch_count": 4,
+  "extension": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r060-production-grouped-dram-profile/build-c010-sm120-v1/glm52_moe_c010_device_groups_lda.so",
+  "extension_sha256": "cb60683dbd4709b7c2d7e6b7a10369f079e1d32908a44874ce7c87965055fdb3",
+  "object_sha256": "5ee8876ecde28a2cf4c18fd990f4b9c0c8e1efe03d06c32eeabb1b6ed778fc2f",
+  "build_identity_preserved": true,
+  "build_directory_reuses_r027": false,
+  "calls": [
+    {
+      "T": 512,
+      "role": "warmup",
+      "event_ms_profile_context_only": 181.0588836669922,
+      "shape": [
+        512,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "finite": true
+    },
+    {
+      "T": 512,
+      "role": "measured",
+      "event_ms_profile_context_only": 9.853119850158691,
+      "shape": [
+        512,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "finite": true
+    },
+    {
+      "T": 4096,
+      "role": "warmup",
+      "event_ms_profile_context_only": 11.293024063110352,
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "finite": true
+    },
+    {
+      "T": 4096,
+      "role": "measured",
+      "event_ms_profile_context_only": 11.178400039672852,
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "finite": true
+    }
+  ],
+  "inputs": [
+    {
+      "T": 512,
+      "ids_sha256": "58cd8fc4465a052bccdfb0d082fbc6636e0bff98c3dafb566c29b37b01bb8ecc",
+      "unique_experts": 256
+    },
+    {
+      "T": 4096,
+      "ids_sha256": "0a06f26eb1f2fe8b01b3dd2dba4c47cfabbd4f78d8188b0c69ba217647e4dd19",
+      "unique_experts": 256
+    }
+  ],
+  "solution_init_seconds": 0.003964181989431381,
+  "status": "driver_completed_profiler_metrics_pending"
+}

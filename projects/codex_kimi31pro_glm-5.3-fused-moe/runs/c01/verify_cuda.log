@@ -1,0 +1,12 @@
+W1213 04:43:28.592000 16440 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+selected device: physical GPU5
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/test_control/verify_cuda.py", line 8, in <module>
+    print('pytorch UUID:', torch.cuda.get_device_properties(0).uuid, flush=True)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py", line 689, in get_device_properties
+    _lazy_init()  # will define _get_device_properties
+    ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py", line 481, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available

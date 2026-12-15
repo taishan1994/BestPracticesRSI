@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "round-000-c001-attempt-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 0,
+  "recorded_at": "2026-12-13T04:54:35+00:00",
+  "title": "C001 建立真实 grouped BF16 MoE 并进入全量门禁",
+  "summary": "从空父候选建立 CUDA 路由、257 组真实 grouped BF16 GEMM、SiLU-mul 和 FP32 加权归并；工作区按实际 T/device/stream 缓存，输出每次独立分配。候选权重在目标 GPU 初始化后由严格 state_dict 完整覆盖，不在 forward 中修改。T=1/512、seed42 的局部检查通过，随后冻结源码并启动原始全量流程。",
+  "workload": "GPU6 GLM-5.3 FusedMoE；T={4096,4127,1,8192,512,1000}，E256/top8/shared1/H4096/I2048，BF16输入权重与FP32累加reference。官方 correctness seeds={42,123,456}×{nominal,small_hidden,large_hidden}；性能 seed2026，10 warmup/15 samples、128MiB L2 flush、CUDA-event median。",
+  "status": "inconclusive",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "仅记录基线构建和两项局部正确性通过；全量 correctness、独立状态审计、六-shape性能及同频确认均尚未完成，不晋级。",
+  "limitations": "阶段快照，已有后续记录。局部 smoke 只覆盖 T=1/512 seed42 nominal；T=1/512 max abs 分别为0.0234375/0.03125。正式分数与全 stress 数值仍待完成。动态调频不锁定；任何晋级需另外执行相同实际频率协议的至少三轮配对确认。早期未产出数值的中断尝试不当作通过。",
+  "stages": [],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/moe_cuda.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/preflight.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/smoke.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/solution.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/smoke.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "采用真实任务源、固定父/基线和瓶颈→局部验证→完整确认的候选闭环；不把T=1/512 smoke提高为全shape性能证据。"
+    },
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "路由元数据每次从当前输入重建，工作区按T/device/stream隔离，输出不写回共享暂存；额外审计同址换值、新址同值、权重变化与连续请求。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "按每专家实际M进行两组真实grouped GEMM能形成全shape可运行基线，并避免257组专家逐个Python调用。尚无可确认父候选收益，D2H同步、小M效率及权重流必须用profile和六shape绝对时延区分。",
+  "candidate_label": "R000",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-score-metric"
+  ],
+  "original_comparison_key": "gpu6-glm52-fusedmoe-bf16-cublas-c001-v1",
+  "original_baseline_id": null,
+  "archived_unlinked_refs": [],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

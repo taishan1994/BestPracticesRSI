@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "c58-m-slice-full-not-promoted",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 58,
+  "recorded_at": "2026-12-14T10:23:00+00:00",
+  "title": "真实路由 M 分段逐位一致，全 MoE 收益未兑现",
+  "summary": "C58先在独立两专家内对每真实专家的大行M按32/64/128分片，原始T/N、K与FP32 accumulate保持，所需真实计算没有重复或省略。全数微测 bitwise相同且大的micro形状收益明显。随后将同calling rule接入完整C50 routed path，dynamic pointer storage持有每次batch，但全MoE大行列随着grouped kernel整体调度变化无增益。",
+  "workload": "CUDA_VISIBLE_DEVICES=GPU-...UUID、E256、k8、T512/4096/8192各real expert counts。8 warmup + 15 CUDA event median + 128MiB flush (same streamed C50). Micro test is only two expert matrices; not 54-case、不是六档评分。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "总步数值逐位、重复bitwise通过，但不提升总step性能，turn routing M subdivision off. Two-GEMM speedup was a useful micro signal but cannot extrapolate. C59 then changes N-stride (not M) to shift scheduling domain. C50 remains 0.0897, no subset score awarded.",
+  "limitations": "駆动未锁频，不能从单procedure跨shape不同且有变动时序写几何均分。C59 differs hence no direct chosen deeper score continue. Ordinary correctness screen passes are not original54. micro baseline two bare starts cannot compare to whole C50 method.",
+  "stages": [
+    {
+      "name": "原T/N M descriptors验证独立非均匀专家",
+      "status": "completed"
+    },
+    {
+      "name": "完整route bitwise与重复请求",
+      "status": "completed"
+    },
+    {
+      "name": "完整性能筛选拒绝",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c58_m_split_grouped/VERDICT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c58_m_split_grouped/m-slice-armand.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c58_m_split_grouped/quick-ab.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c58_m_split_grouped/variant.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "在原T/N契约下先独立两专家第1调输出与performance筛选，发现现micro收益再扩全真实route，对同node时序MIR报告；完整正向不存在时连micro头也不晋升，不把framework call名称放在真实数据之前。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "希望M细分提高专家权重分块驻留/CTA并行；实际仅简单两征表现，完整总step无一致收益，说明不需要按此线路加count/buffer而需N子列或再无其它正规改进。",
+  "candidate_label": "C58",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-staged-m-pages-v1",
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

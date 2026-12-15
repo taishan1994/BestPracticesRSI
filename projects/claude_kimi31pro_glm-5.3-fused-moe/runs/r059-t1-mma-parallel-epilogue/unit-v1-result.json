@@ -1,0 +1,90 @@
+{
+  "status": "unit_passed_only_not_h20a_or_official_score",
+  "round": 59,
+  "hypothesis": "Parallelize the independent finish/combine output elements over 72/16 CTAs while keeping both GEMMs and all arithmetic order unchanged.",
+  "test_count": 1,
+  "test_elapsed_seconds": 1.166,
+  "skip": false,
+  "log_exit_code": 0,
+  "unit_log_sha256": "8277797cc228f0724d20b24a3e103d7023769554fdb85ad848565b190790a64d",
+  "unit_launcher_sha256": "4d5a2fa0ff6b23309c05c740ab29fb8874e5e84e850a4be60905eb19773fcb72",
+  "source_audit_sha256": "c32c61c8a7fc97f139e37ae7c35f129a7fee6ad098a94956ad932841431cce9f",
+  "complete_finish_18432_and_combine_4096_element_bijections_verified": true,
+  "static_resource_report_sha256": "b806048681db778700514e7a1c42339f6366b647e1ab3dc6a9407879bb222804",
+  "synchronization_report_sha256": "166eb02ca728bcebada99abd1da4fc690afcd31566edaeaba64390aa2e3fd566",
+  "source_sha256": {
+    "cuda_sha256": "d2f8b5d76067a187705f524bd3bd6ca8befa83046298b2a449fe0f4ae49b62f1",
+    "driver_sha256": "60938e3217325d71051705a283553e97780be1acd48746c4d203f323e7df2146",
+    "unit_sha256": "2b49cac0304e3b7c2f3501a353d899dcae8257f53286f65808af1eec4b371431"
+  },
+  "object": {
+    "path": "build-unit-v1/t1_packed_mma_parallel_epilogue_probe.cuda.o",
+    "bytes": 736032,
+    "sha256": "c1634f0d0ec08771c2a69091b801ca0e4e732580dd69f5412074ef61a369beb8"
+  },
+  "shared_object": {
+    "path": "build-unit-v1/t1_bf16_mma_parallel_epilogue_v1.so",
+    "bytes": 460584,
+    "sha256": "59cc8ffe9237f54c6b6cdf9fdb94d6bbee93d7c735b22fdc6fa3fa914b50fe30"
+  },
+  "resources": {
+    "fused": {
+      "symbol": "_ZN73_GLOBAL__N__6d0bd717_40_t1_packed_mma_parallel_epilogue_probe_cu_1fb2ee8618cooperative_phasesEPK13__nv_bfloat16PKlS2_S2_S2_S2_S2_PfPS0_S5_S6_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    }
+  },
+  "cooperative_api_resources": {
+    "num_regs": 40,
+    "theoretical_max_active_blocks_per_sm": 6,
+    "local_bytes": 0,
+    "static_shared_bytes": 32,
+    "max_threads_per_block": 256,
+    "cooperative_device": 1,
+    "multiprocessor_count": 188,
+    "cooperative_grid_blocks": 1128,
+    "cooperative_grid_fits": 1
+  },
+  "cooperative_forward_executed": true,
+  "grid_wide_dependency_boundaries": 3,
+  "cooperative_launch_api": "cudaLaunchCooperativeKernel on current CUDA stream",
+  "physical_grid": [
+    1128,
+    1,
+    1
+  ],
+  "w1_virtual_grid": [
+    576,
+    2,
+    1
+  ],
+  "w2_virtual_grid": [
+    576,
+    2,
+    1
+  ],
+  "expected_forward_sequence_length": 19,
+  "repeat_calls": 16,
+  "workspace_poison_before_every_repeat": true,
+  "deterministic_outputs_and_independent_storage_verified": true,
+  "fresh_input_and_route_verified": true,
+  "w1_and_w2_low_high_fp32_partial_dependencies_verified": true,
+  "intermediate_hidden_down_and_output_verified_against_independent_reference": true,
+  "duplicate_and_unselected_expert_routes_exercised": true,
+  "non_origin_and_w2_half_boundary_pack_coordinates_verified": true,
+  "w1_misalignment_rejected_before_forward": true,
+  "resource_is_theoretical_not_measured_active_occupancy": true,
+  "hardware_counter_measured": false,
+  "retained_failures": {
+    "host_syntax_and_write_text_preparation_errors": true,
+    "unexecuted_unit_stale_extension_variant_and_checker_audit_binding_repaired": true,
+    "no_executed_r059_unit_failure_is_hidden_by_this_pass_record": true
+  },
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "knowledge_uses": []
+}

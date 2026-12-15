@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "round-069-n64-native54-and-nine-audits-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 69,
+  "recorded_at": "2026-12-14T19:12:40.014204+00:00",
+  "title": "N64未修改native54通过且九项route/state审计通过，仍未测试速度与memory-safety",
+  "summary": "沿用hash核验的同一N64对象，不重复失败的N192。修正零forward的主机import路径后，未修改native checker在真实六个shape×三seed×三stress完成54个reference比较，含T=8192；独立audit_moe九项route/输入地址/输出独立/权值地址审计全部通过。本次只有correctness，不给speed/occupancy或cache结论。",
+  "workload": "原始N64 solution/reference由固定问题路径导入，不变checker绝对路径执行、fresh clone cwd读取相同problem/source和写sidecar；实际顺序4096,4127,1,8192,512,1000，seed42/123/456，nominal/small_hidden/large_hidden。另一独立进程固定route/输入权重变异审计九例。GPU UUID固定GPU6 mask后ordinal0，BF16/FP32 accum、top-k8+shared、全K/I。无benchmark或CUDA timing。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "N64现在具备完整native correctness和独立状态证据；本round明确跳过memory-safety与timing，因此不是production promotion不是C011，也不创建trajectory点。后续只能另行办理N64自己的memory-safety及准入；不能用C010旧memcheck替代。",
+  "limitations": "无N64 sanitizer/memcheck，未获准或实施timing，无matched clocks/ABBA/逐shape样本/官方peak_fraction。未证明N64快于C010，也不从token padding推导收益。保留v1 host import失败：它发生在任何CUDA forward之前，并非数值拒绝。CUDA静态资源不能换算动态占用率或stall。真实官方最好仍为0.0967，未严格超过0.1440或0.1500。knowledge_uses为空，无其他模型trace/未授权commit/push。",
+  "stages": [
+    {
+      "name": "first_clone_host_import_path_failure_zero_forward",
+      "status": "failed"
+    },
+    {
+      "name": "corrected_host_path_with_identical_candidate_and_dependencies",
+      "status": "completed"
+    },
+    {
+      "name": "native_full_six_shape_seed_stress_check_54",
+      "status": "completed"
+    },
+    {
+      "name": "nine_independent_route_state_audits",
+      "status": "completed"
+    },
+    {
+      "name": "n64_memory_safety",
+      "status": "skipped"
+    },
+    {
+      "name": "timing_benchmark_candidate_and_trajectory",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/audit-v2/audit.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/gates-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/host-preparation-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/native-check-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/native-check-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/unit-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/audit-v2/audit.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/frozen-sources-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/gate-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/gate-result-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/native_problem/cuda_language.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/official-dependencies-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/run_correctness_gates_v2.py"
+  ],
+  "hypothesis": "N64降低低route-count expert的token padding可能改善中小shape，但大expert可能增加reload；native54和九审计只排除数值/状态不成立，不能决定性能取舍。下一场是独立memory-safety gate；之后才可能有同频AB/BA逐shape实测。",
+  "formal_correctness_records": 63,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "eeaa5222e32be3c0858c39adb6c9b623e7a98d7c4f73b7413d02448feba2a634",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "candidate_label": "R069",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-068-n64-local-numerical-admission-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r069-n64-native-and-state-gates/gates-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/glm52_moe_n64_prototype.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/round-068-n64-local-numerical-admission-01.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

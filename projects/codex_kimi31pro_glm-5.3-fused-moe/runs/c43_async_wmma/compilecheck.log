@@ -1,0 +1,239 @@
+runs/c43_async_wmma/probe.cu(33): error: identifier "BF16" is undefined
+    const BF16* wg=w[group]+(blockIdx.x*WARPS*16)*reduction+base;
+          ^
+
+runs/c43_async_wmma/probe.cu(53): error: expression must be a modifiable lvalue
+     activations[row][k]=value;
+     ^
+
+runs/c43_async_wmma/probe.cu(59): error: no instance of overloaded function "nvcuda::wmma::load_matrix_sync" matches the argument list
+            argument types are: (nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, __nv_bfloat16, nvcuda::wmma::row_major>, __nv_bfloat16 (*)[64], int)
+     wmma::load_matrix_sync(a,&activations[0][k],64);
+     ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(535): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 8, 8, 4, double, void> &, const double *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 8, 8, 4, double>& a, const double* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(534): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 8, 4, double, nvcuda::wmma::col_major> &, const double *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 8, 4, double, col_major>& a, const double* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(533): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 8, 4, double, nvcuda::wmma::row_major> &, const double *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 8, 4, double, row_major>& a, const double* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(532): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 8, 4, double, nvcuda::wmma::col_major> &, const double *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 8, 4, double, col_major>& a, const double* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(531): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 8, 4, double, nvcuda::wmma::row_major> &, const double *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 8, 4, double, row_major>& a, const double* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(526): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 8, float, void> &, const float *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 16, 16, 8, float>& a, const float* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(525): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 8, nvcuda::wmma::precision::tf32, nvcuda::wmma::col_major> &, const float *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 8, precision::tf32, col_major>& a, const float* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(524): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 8, nvcuda::wmma::precision::tf32, nvcuda::wmma::row_major> &, const float *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 8, precision::tf32, row_major>& a, const float* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(523): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 8, nvcuda::wmma::precision::tf32, nvcuda::wmma::col_major> &, const float *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 8, precision::tf32, col_major>& a, const float* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(522): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 8, nvcuda::wmma::precision::tf32, nvcuda::wmma::row_major> &, const float *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 8, precision::tf32, row_major>& a, const float* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(513): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 8, 8, 128, int, void> &, const int *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 8, 8, 128, int>& a, const int* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(512): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 8, 128, nvcuda::wmma::experimental::precision::b1, nvcuda::wmma::col_major> &, const void *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 8, 128, experimental::precision::b1, col_major>& a, const void* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(511): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 8, 128, nvcuda::wmma::experimental::precision::b1, nvcuda::wmma::row_major> &, const void *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 8, 128, experimental::precision::b1, row_major>& a, const void* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(506): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 8, 8, 32, int, void> &, const int *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 8, 8, 32, int>& a, const int* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(504): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 8, 32, nvcuda::wmma::experimental::precision::u4, nvcuda::wmma::col_major> &, const void *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 8, 32, experimental::precision::u4, col_major>& a, const void* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(503): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 8, 32, nvcuda::wmma::experimental::precision::s4, nvcuda::wmma::col_major> &, const void *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 8, 32, experimental::precision::s4, col_major>& a, const void* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(502): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 8, 32, nvcuda::wmma::experimental::precision::u4, nvcuda::wmma::row_major> &, const void *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 8, 32, experimental::precision::u4, row_major>& a, const void* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(501): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 8, 32, nvcuda::wmma::experimental::precision::s4, nvcuda::wmma::row_major> &, const void *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 8, 32, experimental::precision::s4, row_major>& a, const void* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(494): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 32, 16, __nv_bfloat16, nvcuda::wmma::col_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 32, 16, __nv_bfloat16, col_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(493): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 32, 16, __nv_bfloat16, nvcuda::wmma::row_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 32, 16, __nv_bfloat16, row_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(492): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 32, 16, __nv_bfloat16, nvcuda::wmma::col_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 32, 16, __nv_bfloat16, col_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(491): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 32, 16, __nv_bfloat16, nvcuda::wmma::row_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 32, 16, __nv_bfloat16, row_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(487): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 8, 32, 16, int, void> &, const int *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 8, 32, 16, int>& a, const int* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(486): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 32, 16, unsigned char, nvcuda::wmma::col_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 32, 16, unsigned char, col_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(485): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 32, 16, unsigned char, nvcuda::wmma::row_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 32, 16, unsigned char, row_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(484): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 32, 16, signed char, nvcuda::wmma::col_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 32, 16, signed char, col_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(483): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 32, 16, signed char, nvcuda::wmma::row_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 32, 16, signed char, row_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(482): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 32, 16, unsigned char, nvcuda::wmma::col_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 32, 16, unsigned char, col_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(481): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 32, 16, unsigned char, nvcuda::wmma::row_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 32, 16, unsigned char, row_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(480): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 32, 16, signed char, nvcuda::wmma::col_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 32, 16, signed char, col_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(479): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 32, 16, signed char, nvcuda::wmma::row_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 32, 16, signed char, row_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(476): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 8, 32, 16, float, void> &, const float *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 8, 32, 16, float>& a, const float* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(475): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 8, 32, 16, __half, void> &, const __half *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 8, 32, 16, __half>& a, const __half* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(474): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 32, 16, __half, nvcuda::wmma::col_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 32, 16, __half, col_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(473): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 8, 32, 16, __half, nvcuda::wmma::row_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 8, 32, 16, __half, row_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(472): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 32, 16, __half, nvcuda::wmma::col_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 32, 16, __half, col_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(471): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 8, 32, 16, __half, nvcuda::wmma::row_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 8, 32, 16, __half, row_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(465): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 32, 8, 16, __nv_bfloat16, nvcuda::wmma::col_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 32, 8, 16, __nv_bfloat16, col_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(464): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 32, 8, 16, __nv_bfloat16, nvcuda::wmma::row_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 32, 8, 16, __nv_bfloat16, row_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(463): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 32, 8, 16, __nv_bfloat16, nvcuda::wmma::col_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 32, 8, 16, __nv_bfloat16, col_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(462): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 32, 8, 16, __nv_bfloat16, nvcuda::wmma::row_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 32, 8, 16, __nv_bfloat16, row_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(458): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 32, 8, 16, int, void> &, const int *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 32, 8, 16, int>& a, const int* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(457): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 32, 8, 16, unsigned char, nvcuda::wmma::col_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 32, 8, 16, unsigned char, col_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(456): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 32, 8, 16, unsigned char, nvcuda::wmma::row_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 32, 8, 16, unsigned char, row_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(455): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 32, 8, 16, signed char, nvcuda::wmma::col_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 32, 8, 16, signed char, col_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(454): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 32, 8, 16, signed char, nvcuda::wmma::row_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 32, 8, 16, signed char, row_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(453): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 32, 8, 16, unsigned char, nvcuda::wmma::col_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 32, 8, 16, unsigned char, col_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(452): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 32, 8, 16, unsigned char, nvcuda::wmma::row_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 32, 8, 16, unsigned char, row_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(451): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 32, 8, 16, signed char, nvcuda::wmma::col_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 32, 8, 16, signed char, col_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(450): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 32, 8, 16, signed char, nvcuda::wmma::row_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 32, 8, 16, signed char, row_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(447): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 32, 8, 16, float, void> &, const float *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 32, 8, 16, float>& a, const float* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(446): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 32, 8, 16, __half, void> &, const __half *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 32, 8, 16, __half>& a, const __half* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(445): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 32, 8, 16, __half, nvcuda::wmma::col_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 32, 8, 16, __half, col_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(444): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 32, 8, 16, __half, nvcuda::wmma::row_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 32, 8, 16, __half, row_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(443): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 32, 8, 16, __half, nvcuda::wmma::col_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 32, 8, 16, __half, col_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(442): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 32, 8, 16, __half, nvcuda::wmma::row_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 32, 8, 16, __half, row_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(436): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, __nv_bfloat16, nvcuda::wmma::col_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 16, __nv_bfloat16, col_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(435): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, __nv_bfloat16, nvcuda::wmma::row_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 16, __nv_bfloat16, row_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(434): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, __nv_bfloat16, nvcuda::wmma::col_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 16, __nv_bfloat16, col_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(433): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, __nv_bfloat16, nvcuda::wmma::row_major> &, const __nv_bfloat16 *, unsigned int)" does not match because argument #2 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 16, __nv_bfloat16, row_major>& a, const __nv_bfloat16* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(429): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, int, void> &, const int *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 16, 16, 16, int>& a, const int* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(428): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, unsigned char, nvcuda::wmma::col_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 16, unsigned char, col_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(427): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, unsigned char, nvcuda::wmma::row_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 16, unsigned char, row_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(426): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, signed char, nvcuda::wmma::col_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 16, signed char, col_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(425): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, signed char, nvcuda::wmma::row_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 16, signed char, row_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(424): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, unsigned char, nvcuda::wmma::col_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 16, unsigned char, col_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(423): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, unsigned char, nvcuda::wmma::row_major> &, const unsigned char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 16, unsigned char, row_major>& a, const unsigned char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(422): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, signed char, nvcuda::wmma::col_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 16, signed char, col_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(421): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, signed char, nvcuda::wmma::row_major> &, const signed char *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 16, signed char, row_major>& a, const signed char* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(418): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float, void> &, const float *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 16, 16, 16, float>& a, const float* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(417): note #3322-D: number of parameters of function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, __half, void> &, const __half *, unsigned int, nvcuda::wmma::layout_t)" does not match the call
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<accumulator, 16, 16, 16, __half>& a, const __half* p, unsigned ldm, layout_t layout) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(416): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, __half, nvcuda::wmma::col_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 16, __half, col_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(415): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, __half, nvcuda::wmma::row_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_b, 16, 16, 16, __half, row_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(414): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, __half, nvcuda::wmma::col_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 16, __half, col_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+/usr/local/cuda/bin/../targets/x86_64-linux/include/crt/mma.h(413): note #3326-D: function "nvcuda::wmma::load_matrix_sync(nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, __half, nvcuda::wmma::row_major> &, const __half *, unsigned int)" does not match because argument #1 does not match parameter
+    static __attribute__((device)) __inline__ void load_matrix_sync(fragment<matrix_a, 16, 16, 16, __half, row_major>& a, const __half* p, unsigned ldm) { }
+                                                   ^
+
+3 errors detected in the compilation of "runs/c43_async_wmma/probe.cu".

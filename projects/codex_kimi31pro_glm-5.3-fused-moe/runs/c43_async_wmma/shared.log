@@ -1,0 +1,8 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF probe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c43_async_wmma -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c43_async_wmma/probe.cu -o probe.cuda.o 
+[2/2] c++ probe.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_c43_async_wmma.so
+CASE 8 1 4096 4096 max 3.0994415283203125e-05 mean 4.279517270333599e-06
+TIME 8 1 4096 4096 0.31727999448776245 GBPS_WEIGHT 846.0522587734525
+CASE 256 16 4096 2048 max 1.239776611328125e-05 mean 7.375011819021893e-07
+TIME 256 16 4096 2048 3.089247941970825 GBPS_WEIGHT 1390.2954300456604
+CASE 256 16 4096 4096 max 3.62396240234375e-05 mean 2.6066982172778808e-06
+TIME 256 16 4096 4096 5.995967864990234 GBPS_WEIGHT 1432.6185172131488

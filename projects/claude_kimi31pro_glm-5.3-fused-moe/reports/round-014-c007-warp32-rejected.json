@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "round-014-c007-warp32-rejected-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 14,
+  "recorded_at": "2026-12-13T10:23:32+00:00",
+  "title": "C007单独缩小warp M，四档nominal通过但无同频一致收益",
+  "summary": "从已完整通过门禁的C004隔离，唯一计算配置变化是把CUTLASS warp shape从64×64×32改为32×64×32；TB 128×128×32、instruction 16×8×16、4 stages、packed权重、路由、SiLU和归并均不变。四档nominal均通过。T=1三个合格轮为0.9782597796/1.0310633400/1.0215511223，T=1000两个合格轮为0.9994674952/1.0009644916，T=512两个合格轮为0.9994183760/1.0003248534。T=8192三轮均不满足严格频率括号，没有speedup。没有支持晋级的同频一致收益。",
+  "workload": "物理GPU6的UUID遮罩，GLM-5.3 Fused MoE BF16，共享同一份GPU reference state_dict；T=1/8192/1000/512，seed2026，双方各10 warmup、15个样本×3轮，AB/BA顺序交错，每样本128MiB L2 flush。每个call前后采样SM/memory/event reasons，整轮所有括号完全一致才有speedup。另按原始telemetry独立复核。合格轮为SM2272/memory12481/event0x400；T=8192含2257/2265/2272/2280MHz及0x0/0x4/0x400混合，不使用它的原始median作正式加速比。T=1000/512各仅2个合格轮。",
+  "status": "not_promoted",
+  "comparison_key": "gpu6-glm52-fusedmoe-c004-c007-paired-v1",
+  "baseline_id": "round-010-c004-official-measured-01",
+  "metrics": {"peak_fraction": null},
+  "decision": "淘汰C007，不运行负候选的完整54组合、9项audit或原始六档官评，不添加官方轨迹点。C004官方最佳仍为0.0939。下一轮从C004单独实现gate/up持久交织与pair-reducing SiLU-mul epilogue，不混入C007的warp变更。",
+  "limitations": "只完成四档seed2026 nominal，未替代完整官方CPU reference门禁。T=8192没有任何严格合格轮，不能据此确认长序列更快或退化幅度；其余档两轮/三轮也不证明普遍收益。没有取得NCU硬件counter，不能声称occupancy、MFU或MBU改善。监视频率不等于锁频或连续频率证明。R013源报告limitations中把R015的T=1000和T=512误写为3合格轮，原始JSON分别只有2个合格轮，本轮explicit更正且不覆盖旧iteration。",
+  "stages": [
+    {"name": "isolated_cuda_build", "status": "completed"},
+    {"name": "four_shape_nominal", "status": "completed"},
+    {"name": "clock_strict_paired_measurement", "status": "completed"},
+    {"name": "full_official_gate", "status": "not_promoted"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r016-c007-warp32/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r016-c007-warp32/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r016-c007-warp32/paired-c004-c007/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r016-c007-warp32/paired-c004-c007/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r016-c007-warp32/source-sha256.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r016-c007-warp32/tool-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-comparison-output-preflight"],
+  "hypothesis": "更小warp M可能改变指令并行和资源利用，但在相同TB、instruction和stages下，实际合格轮没有形成一致提速；长序列必须排除不合格频率轮，不能用显示样本替代同协议证据。"
+}

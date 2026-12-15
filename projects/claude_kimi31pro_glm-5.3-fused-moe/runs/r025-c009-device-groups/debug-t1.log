@@ -1,0 +1,22 @@
+forward_start=0
+[c009-debug] checking count_routes
+[c009-debug] checking prepare_metadata
+[c009-debug] checking gather_scatter
+[c009-debug] checking prepare_groups_first
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/isolate_forward.py", line 96, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/isolate_forward.py", line 71, in main
+    actual = model(*inputs)
+             ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/prototypes/c009-device-groups-debug/solution.py", line 78, in forward
+    return _ext.forward(
+           ^^^^^^^^^^^^^
+RuntimeError: CUTLASS grouped GEMM failed with status 7

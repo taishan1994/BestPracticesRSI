@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "c50-shared-overlap-official",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 50,
+  "recorded_at": "2026-12-14T08:13:00+00:00",
+  "title": "共享专家与真实路由旁流并行，完整六档由0.0890升至0.0897",
+  "summary": "C50保留C40真实路由与完整BF16权重：先把shared的标量W1、SiLU和W2放到独立CUDA支流提前执行，与首轮真实routed GEMM并行，必要时等待shared完成后再按原有shared→routed顺序FP32归约；三层shared tensor持有至主流join，N维度对[n_shared,N,K]显式映射而不是错误的size(0)。T1不使用这条分支，原C40特殊decoder不变。未修改的check.py已完成全部54 case PASS，benchmark.py全六档输出peak_fraction0.0897。所有判断来自同一已筛选source与本机独立编译，禁止把老WMMA失败分支或可变数据当优化。独立source/binary hash、关闭/开启初调的bitwise以及回滚file均归档。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 11.400544 / 11.364832 / 0.379936 / 17.840864 / 9.111808 / 9.404736。几何均值 6.497720 ms。",
+  "workload": "物理GPU5 UUID，E256 top8+1shared BF16 H4096 I2048，原始六档T4096/T4127/T1/T8192/T512/T1000。每档三seed42,123,456×nominal/small_hidden/large_hidden共54 case PASS；性能 seed=2026、10 warmup和15 CUDA-event median、每采样前128MiB L2 flush。GPU5默认boost无力锁频；本轮与前次原始C40比较必须保留相对漂移与退化记录。无Triton、预建MoE插件或外部模型优化trace。",
+  "status": "confirmed",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "parent_score_ratio": 1.0078651685393258,
+  "latency_ms": {
+    "4096": 11.400544,
+    "4127": 11.364832,
+    "1": 0.379936,
+    "8192": 17.840864,
+    "512": 9.111808,
+    "1000": 9.404736
+  },
+  "latency_ms_shape_index": {
+    "0": 11.400544,
+    "1": 11.364832,
+    "2": 0.379936,
+    "3": 17.840864,
+    "4": 9.111808,
+    "5": 9.404736
+  },
+  "relative_latency_speedup": {
+    "4096": 1.0071912357866433,
+    "4127": 1.0121131575020204,
+    "1": 0.9983997304809231,
+    "8192": 1.0250158848809114,
+    "512": 0.9985776697665272,
+    "1000": 1.0064478152284124
+  },
+  "printed_score_fraction": {
+    "4096": 0.3255,
+    "4127": 0.329,
+    "1": 0.0024,
+    "8192": 0.416,
+    "512": 0.0509,
+    "1000": 0.0963
+  },
+  "source_sha256": "dc13605fcc0ca83ac2fbeb559e8899976d9ecd891812bf95ef89803bbf1a7bbe",
+  "native_binary_sha256": "44f91a81c97955344f645870875525173e233a030e328343ffc298cba1a80445",
+  "official_correctness": "PASS54",
+  "decision": "正式接纳C50为最新正式最优六档scores：0.0890（C40）变为0.0897，时间比几何均值较C40 1.0079（仅0.79%）；T4096/T4127/T8192/T1000加速，而T512/T1略慢，不宣称全部shape一致性或榜首翻越。当前仍低于严格目标>0.1440，后续继续真实routed小行GEMM调用调度与单token权重流优化，不把只优化shared小桥接当作已完成总任务。",
+  "limitations": "严格锁频权限不可用；C40/C50是不同时间进程各自原生协议测量，无绝对同频结论，外部GPU5干扰/时钟boost也保留报告不确定性。10warmup、15sample、128MiB L2 flush是原benchmark定义，全54 case是原checker；检查中CPU RNG初始化很慢但不属于计时median，对 wrapper不静默缩短原 seed或减少路由。screen阶段1.46/1.53%几何时间收益和该次原benchmark净提升0.79%数值不同，不能互换/夸大。当前0.0897仍远非目标。退化模板对战此候选实测量列表，无需删掉小负差。",
+  "stages": [
+    {
+      "name": "保留C47/C48淘汰及C49原生BF16能力分层",
+      "status": "completed"
+    },
+    {
+      "name": "修复共享权重shape和三层tensor生命周期，初调bitwise",
+      "status": "completed"
+    },
+    {
+      "name": "第一轮及重复六档完整输出筛选均无误差",
+      "status": "completed"
+    },
+    {
+      "name": "原始check.py正式全54-case PASS",
+      "status": "completed"
+    },
+    {
+      "name": "原始benchmark.py六档peak_fraction 0.0897",
+      "status": "completed"
+    },
+    {
+      "name": "回滚/source/binary frozen证据与dashboard同步",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/official/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/official/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/compare-final-screen.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/compare-repeat-screen.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/structured-smoke.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/common/clocks-capability.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/solution_c50_after_c40.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/official/benchmark-script-snapshot.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/official/native-binary-sha256.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/official/solution-snapshot.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/official/source-probesha256.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/source.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c50_shared_overlap/verified-parent-latency.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "把screen和原生54 case六档score严格剥离，基于实际主matrix后再候选晋升；C50全局收益和小档退化并列保留，按真实source和evaluation数据决定停止该stream分支的后续扩展。"
+    },
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "按候选side修订文档与原始C40父候选快照关联，shader微扩大失败被stop，小stream重叠独立元路径单一修改经过首调、全面压力与原计时再晋升，而非复用旧草稿局部证明。"
+    },
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "把T1和较小T的权重读取瓶颈与large T grouped调度/占用不足区分。此项shared并行收益只在其他工作足够可重叠时成立，后续仍必须看真实routed权重流和eGWOP，而不从总逻辑带宽公式虚假宣称等效 DRAM 利用率。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "在独立 shared expert与routed GEMM之间执行交叉阶段调度，可弥补小行grouped GEMM的占用不足或启动尾部等待，为大token场景带来有限真实收益，而不改变精度、EFA选择或解决权重流瓶颈。实际六档略提升支持这条有限机制，不足以实现全leader目标。",
+  "candidate_label": "C50",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.0897,
+    "relative_speedup": 1.0079172125739895
+  },
+  "metrics": {
+    "roofline_geomean_percent": 8.97,
+    "latency_ms": 6.497720339693185
+  },
+  "archived_change_ids": [
+    "glm-moe-shared-stream-tensor-contract"
+  ],
+  "original_comparison_key": "glm52-official-full-v1",
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+  "latency_by_shape_ms": {
+    "4096": 11.400544,
+    "4127": 11.364832,
+    "1": 0.379936,
+    "8192": 17.840864,
+    "512": 9.111808,
+    "1000": 9.404736
+  }
+}

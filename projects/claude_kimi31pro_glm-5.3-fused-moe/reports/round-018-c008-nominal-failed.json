@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "round-018-c008-nominal-failed-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 18,
+  "recorded_at": "2026-12-13T10:54:00+00:00",
+  "title": "C008公开iterator完成编译，但T=1输出NaN并发现半宽store步长错误",
+  "summary": "R020将独立epilogue改为公开CUTLASS OutputTileThreadMap/PredicatedTileIterator接口，仍因自定义FragmentMap漏掉kElementsPerAccess=1而编译失败，其他3个nvcc错误为其级联。R021补齐常量后成功构建，第一次真实C008 forward在T=1失败：共享输入下C004 baseline max_abs=0.015625通过，C008 solution contains NaN。代码复核发现iterator内部仍按源channel delta=8前进，而半宽hidden应每8个输入pair channel只前进4，初始地址单独除以2会留下未写洞。R022采用一列8行store后公开add_pointer_offset(4)，不改变主循环或权重布局。",
+  "workload": "物理GPU6 UUID，GLM-5.3 Fused MoE BF16，同一diagnostic GPU reference state_dict，初始T=512，实际nominal shape T=1、seed2026，每模型10 warmup，C004/C008调用之后torch同步及官方correctness tolerance检查。没有C008 timing或clock-compatible paired rounds，不能把本次失败解释为性能退化，没有新增官方轨迹点。相关CPU地址检查共7项通过，含128×128 pair tile到128×64 hidden的覆盖与旧8步长反例。",
+  "status": "failed",
+  "baseline_id": "round-010-c004-official-measured-01",
+  "metrics": {"peak_fraction": null},
+  "decision": "只修复半宽输出列步长，在R022重新执行四档真实nominal、严格clock-bracket配对及串行packed-W1/cache检查。此候选若继续数值失败或无稳定收益，不晋级54组合、audit或官方六档；不把一次构建成功等同于正确或更快。官方C004为0.0939，总目标仍严格大于0.1440，内部目标大于0.1500。",
+  "limitations": "NaN产生机制具备明确的未写洞解释，但只有新真实输出才能验证是否已完全修复。当前只有T=1 nominal，未定位旁路或其他可能的fragment地址错误。没有真实DRAM/occupancy/MFU测量。精确R014历史更正另行说明：R014 workloa把C007 T=8192的event状态写成0x0/0x4/0x400，原始telemetry在R016的T=8192只有0x4与0x400；0x0见于其他shape的不合格轮。该更正不覆盖旧immutable iteration，也不改变C007不前决定。",
+  "stages": [
+    {"name": "public_iterator_threadmap_r020", "status": "failed"},
+    {"name": "scalar_access_and_nvcc_r021", "status": "completed"},
+    {"name": "t1_nominal_r021", "status": "failed"},
+    {"name": "cpu_pair_layout_and_output_coverage", "status": "completed"},
+    {"name": "four_shape_pairing_and_full_official_gate", "status": "not_promoted"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r020-c008-public-iterator/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r020-c008-public-iterator/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r020-c008-public-iterator/paired-c004-c008/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r020-c008-public-iterator/paired-c004-c008/compare.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r021-c008-scalar-iterator/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r021-c008-scalar-iterator/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r021-c008-scalar-iterator/paired-c004-c008/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r021-c008-scalar-iterator/paired-c004-c008/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r021-c008-scalar-iterator/failed-source-sha256.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/pair-address-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r016-c007-warp32/paired-c004-c007/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r022-c008-pair-column-store/diagnosis-before.md"
+  ],
+  "knowledge_refs": ["knowledge/methodologies/weight-layout-binary-contract.md"],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/weight-layout-binary-contract.md",
+      "usage": "从物理地址而不只逻辑shape定位2:1 pair reduction的列步长，新增覆盖原则、首尾地址和旧步长反例；CPU证据仅用于定位，不替代GPU reference。"
+    }
+  ],
+  "change_refs": ["glm-kernel-logged-experiment-launcher"],
+  "hypothesis": "C008是否通过融合gate_up读写而受益仍待有效nominal后的整步测量；NaN与两种iterator接口错误均不能作为融合性能方向的证据。"
+}

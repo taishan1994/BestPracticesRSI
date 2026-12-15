@@ -104,7 +104,7 @@
     }
   ],
   "description": "GLM-5.3 Fused MoE · RTX PRO 6000 · GPU6",
-  "note": "R6 取得首个六档成绩时，完整正确性检查尚未确认。R6 到 R23 提升 1.67 个百分点。R27 全量通过但仅 8.47%，R29 超出共享内存上限，R30 缺少完整原检结论。 目标 > 11.30%，未达到。",
+  "note": "R6 取得首个六档成绩时，完整正确性检查尚未确认。R6 到 R23 提升 1.67 个百分点。R27 全量通过但仅 8.47%，R29 超出共享内存上限，R30 缺少完整原检结论。 目标 > 11.30%，未达到。 R6 至 R23 六档延迟几何均值为 8.494208 → 6.833965 ms，观测加速 1.243×，不代表相对 R0 的加速。",
   "operator": {
     "name": "GLM-5.3 Fused MoE",
     "result_id": "r23-remove-redundant-count-sum-0853",
@@ -122,6 +122,60 @@
       "r23-remove-redundant-count-sum-0853",
       "r27-cutlass-n256-native-0847"
     ],
-    "initial_id": "r0-compact-routed-baseline"
+    "initial_id": "r0-compact-routed-baseline",
+    "baseline_candidate": "R6",
+    "baseline_score": 6.86,
+    "baseline_record_id": "r6-full-native-baseline-0686",
+    "latency_speedup": 1.2429398526899544,
+    "timing_only": true,
+    "initial_candidate": "R0",
+    "initial_summary": "逐路由收集完整专家权重，使用 M=1 批量矩阵乘法，CUDA 完成激活和归并。",
+    "initial_status": "初版筛选后淘汰，无六档成绩。R6 首次完成六档计时，正确性待确认。R7 首次完整通过检查，得分 7.87%。",
+    "measured_only": false,
+    "reference": {
+      "date": "2026-12-15",
+      "score": 1.1763556504590724,
+      "ms": 49.547004114237296,
+      "final_ms": 6.83396546452062,
+      "speedup": 7.250110403903373,
+      "shapes": [
+        [
+          4096,
+          76.92124938964844,
+          12.654208
+        ],
+        [
+          4127,
+          73.91747283935547,
+          12.631744
+        ],
+        [
+          1,
+          7.773183822631836,
+          0.381984
+        ],
+        [
+          8192,
+          88.63536071777344,
+          18.148512
+        ],
+        [
+          512,
+          60.79679870605469,
+          9.2104
+        ],
+        [
+          1000,
+          62.11897659301758,
+          9.980992
+        ]
+      ],
+      "files": [
+        "benchmarks/kernelbench-cuda/problems-rtxpro6000/01_glm52_fused_moe/reference.py",
+        "benchmarks/measurements/glm-5.3-fused-moe/2026-12-15/gpu6.log",
+        "benchmarks/measurements/glm-5.3-fused-moe/2026-12-15/measure_reference.py",
+        "projects/dsh_kimi31pro_glm-5.3-fused-moe/runs/r23/benchmark.log"
+      ]
+    }
   }
 }

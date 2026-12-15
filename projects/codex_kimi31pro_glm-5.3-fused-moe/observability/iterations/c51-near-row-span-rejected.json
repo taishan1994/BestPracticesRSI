@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "recorded_at": "2026-12-14T09:47:00+00:00",
+  "baseline_id": null,
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先保留独立形状与原输出的验证证据，再执行CUDA event局部筛选；本轮减少筛选矩阵，完整54-case和正式六档仍不可跳过。新同协议性能证据为零时记录空正式分数与不一致指标，不把可读微测外推成新最佳。"
+    }
+  ],
+  "change_refs": [],
+  "id": "c51-near-row-span-rejected",
+  "round": 51,
+  "title": "近行数 span 分组，只改变分组UI计时不改真实GEMM行数",
+  "summary": "C51将相邻非空专家的行数差限制在16或64的同一分组调用；真实行数、row pointer、完整top_k归约及C50 shared旁流不变。初筛4127与8192按span0/16/64交错三次、10 warmup、15 CUDA-event median；另有512、1000、8192比较和全路由集中一专家bitwise检查。",
+  "workload": "固定物理GPU5 UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b，E=256/top_k=8/n_shared=1/H=4096/I=2048/BF16。保留每条真实route与expert以及原参数；局部 advance检查不可取代原54-case与原六档、10 warmup/15 event median/128MiB flush。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "decision": "原输出初筛一致；4127无一致增益，8192 span16/64出现多笔可复现退化，例如父17.224513 ms对span64 17.386881 ms。本结构未改变原有CUTLASS模板和小行GEMM低效数据流，因而拒绝，不进正式轨迹。",
+  "limitations": "仅局部形状、局部随机seed且没有54-case，不应横向拿本批parent与其它batches比较；没有高于0.0897的新分数。目标GPU5 UUID固定，NVML无锁频权限。",
+  "stages": [
+    {
+      "name": "隔离数值与接口事实",
+      "status": "completed"
+    },
+    {
+      "name": "保留局部性能或能力失败",
+      "status": "completed"
+    },
+    {
+      "name": "决定是否进入正式轨迹",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c51_count_bucket_native/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c51_count_bucket_native/final-grid-screen.log"
+  ],
+  "candidate_label": "C51",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-local-c51-near-row-span-rejected",
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

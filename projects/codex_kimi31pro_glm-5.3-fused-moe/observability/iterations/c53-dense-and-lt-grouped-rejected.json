@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "recorded_at": "2026-12-14T09:47:00+00:00",
+  "baseline_id": null,
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先保留独立形状与原输出的验证证据，再执行CUDA event局部筛选；本轮减少筛选矩阵，完整54-case和正式六档仍不可跳过。新同协议性能证据为零时记录空正式分数与不一致指标，不把可读微测外推成新最佳。"
+    }
+  ],
+  "change_refs": [],
+  "id": "c53-dense-and-lt-grouped-rejected",
+  "round": 53,
+  "title": "逐专家 native dense 与实验性 Lt grouped 分列接口/性能失败",
+  "summary": "C53把C50的grouped routed GEMM改为每专家完整batch for-loop dense cuBLAS，以可工作的native SM120将真实专家调用完整执行；另以独立小例重试cublasLtGroupedMatrixLayoutCreate。dense shapes 512–8192的容差检查通过，但时间明显拉长；Lt描述符构造仍在setter收到INVALID_VALUE或host SIGSEGV，未获输出，不能声称真正运行了grouped BF16。",
+  "workload": "固定物理GPU5 UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b，E=256/top_k=8/n_shared=1/H=4096/I=2048/BF16。保留每条真实route与expert以及原参数；局部 advance检查不可取代原54-case与原六档、10 warmup/15 event median/128MiB flush。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "decision": "逐专家dense不能消除小行GEMM的重复B流：512父18.531521/18.536863 ms、候选22.633312/22.633633；8192父36.948223/36.934239 ms、候选41.189697/41.234528。实验性Lt descriptor未完成集成，不能进主候选或外推GPU不支持。保留原错误与bt关闭这条双线。",
+  "limitations": "两实验共享C53区别于C50的hypothesis，不把dense候选线的未验证重叠语义当作54-case；也不是完整benchmark或score。Lt没有valid output或性能，记录能力接入不完整，而非硬件能力否定。",
+  "stages": [
+    {
+      "name": "隔离数值与接口事实",
+      "status": "completed"
+    },
+    {
+      "name": "保留局部性能或能力失败",
+      "status": "completed"
+    },
+    {
+      "name": "决定是否进入正式轨迹",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c53_dense_native_dispatch/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c53_instrumented_lt_grouped/grouped-constructor.cu",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c53_instrumented_lt_grouped/probe.cu",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c53_instrumented_lt_grouped/grouped-backtrace.txt"
+  ],
+  "candidate_label": "C53",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-local-c53-dense-and-lt-grouped-rejected",
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c53_instrumented_lt_grouped/actual-api-result.txt"
+  ],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

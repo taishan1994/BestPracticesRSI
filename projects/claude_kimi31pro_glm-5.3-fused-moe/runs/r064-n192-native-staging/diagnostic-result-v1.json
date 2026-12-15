@@ -1,0 +1,585 @@
+{
+  "kind": "r064_native_frozen_n192_saved_stage_cpu_recovery",
+  "original_driver_sha256": "d7ed48b19f0a5d5e4d53d49b0202858fd3577d46b237a12c296cff9b6bf9a603",
+  "cpu_recovery_sha256": "d4c93855f01a0a1225618fa4081373c0b8618de21bf5d55864676245e641a92c",
+  "diagnosis_before_sha256": "0c13e6e54a624644fc613054e919b24f4f847c00a083da8dd0e9d3525e175655",
+  "original_driver_exit_code": 1,
+  "post_forward_host_serialization_error": true,
+  "execution_instrumentation": "none",
+  "compute_sanitizer_executed": false,
+  "original_forward_after_sync_marker_count": 1,
+  "additional_solution_forward_count": 0,
+  "additional_reference_forward_count": 0,
+  "cuda_initialized_during_recovery": false,
+  "source_sha256": {
+    "moe_fused_silu.cu": "ec5c090964fd9de04d69d60b6d05cbd7f27ad27f980ed45eb6bc1e9a7746d726",
+    "solution.py": "e7917f47ed6e8d495b8ba60b487fdf243e574457195ff8445f3e5f2d264bc36b",
+    "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9"
+  },
+  "object_sha256": "7dd4cb8451e4c787d600b11d8003dc69be2ecc6fb124822412a78a60c6a4b165",
+  "extension_sha256": "0bd5859f93df55d02f478a45cb501dfc35a996e56102a14ea3b8a22d7092cc1b",
+  "input": {
+    "T": 1,
+    "seed": 42,
+    "shape": [
+      1,
+      4096
+    ],
+    "expert_ids": [
+      [
+        37,
+        77,
+        107,
+        229,
+        3,
+        86,
+        64,
+        93
+      ]
+    ]
+  },
+  "saved_input_matches_r062": true,
+  "new_weight_initialization": {
+    "device": "cuda:0",
+    "seed_for_all_cuda_generators": 2026,
+    "initial_cuda_rng_state_sha256": "a8f02cd10262012d33a1c2be90b4ab03bbf252d62bb11f5371301bcfccc7b1a7",
+    "same_as_r061_cpu_rng_weights_claimed": false
+  },
+  "workspace_poison_byte": 255,
+  "actual_n192_forward_count": 1,
+  "reference_output_all_finite": true,
+  "official_check_correctness_pass": false,
+  "official_check_message": "solution contains NaN",
+  "nominal_tolerance": 0.08,
+  "xg_matches_nine_true_rows": false,
+  "xg_row_matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "stages": {
+    "gathered_x": {
+      "shape": [
+        9,
+        4096
+      ],
+      "elements": 36864,
+      "finite": 0,
+      "nan": 36864,
+      "inf": 0,
+      "all_finite": false,
+      "poison_ffff_count": 36864,
+      "nonfinite_diag": [
+        {
+          "index": [
+            0,
+            0
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            1
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            2
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            3
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            4
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            5
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            6
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            7
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            8
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            9
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            10
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            11
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            12
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            13
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            14
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            15
+          ],
+          "bf16_bits": "0xffff"
+        }
+      ],
+      "raw_sha256": "592bf32120590af1d1791d3341772a813f0ef90b24765630164c5b311f080ff8",
+      "bitwise_equal_to_r062": true
+    },
+    "w1_hidden": {
+      "shape": [
+        9,
+        2048
+      ],
+      "elements": 18432,
+      "finite": 0,
+      "nan": 18432,
+      "inf": 0,
+      "all_finite": false,
+      "poison_ffff_count": 18432,
+      "nonfinite_diag": [
+        {
+          "index": [
+            0,
+            0
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            1
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            2
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            3
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            4
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            5
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            6
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            7
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            8
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            9
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            10
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            11
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            12
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            13
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            14
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            15
+          ],
+          "bf16_bits": "0xffff"
+        }
+      ],
+      "raw_sha256": "93c11643664e45d5c0698eb690c9162789f01ba58f36b09ba1bc9cd3b9d49603",
+      "bitwise_equal_to_r062": true
+    },
+    "w2_down": {
+      "shape": [
+        9,
+        4096
+      ],
+      "elements": 36864,
+      "finite": 0,
+      "nan": 36864,
+      "inf": 0,
+      "all_finite": false,
+      "poison_ffff_count": 36864,
+      "nonfinite_diag": [
+        {
+          "index": [
+            0,
+            0
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            1
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            2
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            3
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            4
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            5
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            6
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            7
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            8
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            9
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            10
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            11
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            12
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            13
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            14
+          ],
+          "bf16_bits": "0xffff"
+        },
+        {
+          "index": [
+            0,
+            15
+          ],
+          "bf16_bits": "0xffff"
+        }
+      ],
+      "raw_sha256": "592bf32120590af1d1791d3341772a813f0ef90b24765630164c5b311f080ff8",
+      "bitwise_equal_to_r062": true
+    },
+    "output": {
+      "shape": [
+        1,
+        4096
+      ],
+      "elements": 4096,
+      "finite": 1344,
+      "nan": 2752,
+      "inf": 0,
+      "all_finite": false,
+      "poison_ffff_count": 0,
+      "nonfinite_diag": [
+        {
+          "index": [
+            0,
+            0
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            1
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            2
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            3
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            4
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            5
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            6
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            7
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            8
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            9
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            10
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            11
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            12
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            13
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            14
+          ],
+          "bf16_bits": "0x7fff"
+        },
+        {
+          "index": [
+            0,
+            15
+          ],
+          "bf16_bits": "0x7fff"
+        }
+      ],
+      "raw_sha256": "ed8f95a49aa97d5193ea3fe19550024e5280911a438fa2033797818aaf802189",
+      "bitwise_equal_to_r062": true
+    }
+  },
+  "recovery_used_only_saved_bits_for_outputs": true,
+  "timing_samples": 0,
+  "formal_correctness_records": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

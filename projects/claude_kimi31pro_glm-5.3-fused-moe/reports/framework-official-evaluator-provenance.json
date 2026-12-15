@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-official-evaluator-provenance",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "官方辅助源码指纹、原子阶段状态与中断终态",
+  "summary": "run_eval_pipeline.py在原有候选和check/benchmark等文件冻结之外，额外冻结七个本地evaluator/hardware模块与独立audit脚本的SHA256；在各阶段前后及最终解析后重新核对。新版resume要求old result的辅助源码指纹完全一致，缺失旧字段不会被当成相同。每阶段开始即原子保存state=running及exit_status:null，子进程返回后保存真实状态、elapsed和exit code；KeyboardInterrupt记录cancelled与进程返回码130。success mock没有六个shape或无法解析官方几何时，结果仍保持failed，不造分。main新增可选argv，默认命令行入口不变。此版本运行于当前快照之后，不能追溯为已加载旧代码的R027官方进程使用了这些能力。",
+  "rationale": "C010长时间官方check/audit/benchmark过程中，候选源哈希不足以证明本地correctness、stress、timing或500 TF/s硬件分母没有改变；只有启动后控制台也不能可靠区分运行、返回零、工具解析失败和取消。FP8 stress选择漏洞进一步要求实验框架保留进程实际依赖和未完成状态，而非用RESULT: OK或工具退出零掩盖测量缺口。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/run_eval_pipeline.py",
+    "tests/test_eval_pipeline_progress.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/pipeline-progress-unit-tests-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/pipeline-progress-unit-tests-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/pipeline-progress-unit-tests-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/pipeline-progress-unit-tests-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/framework-source-syntax-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/check.py"
+  ],
+  "validation": "v1三项CPU测试均暴露main不接受argv的TypeError，保留为工具故障而非measurement结果。增加argv后，v2真实unittest文本为Ran3 tests in0.026s与OK，launcher exit_code=0。测试在临时目录复制七项本地辅助源并mock子进程，分别验证running到completed进度、无六shape时不能造分、中途改变官方timing.py必须停止，以及KeyboardInterrupt时phase与result均为cancelled且返回130。四个相关Python文件的py_compile亦exit 0。测试没有调用CUDA或运行真实模型；这验证了工具控制流而非真实GPU pipeline的完整soak，也没有哈希外部Python、PyTorch/CUDA、驱动或完整硬件状态。频率括号不是锁频或连续同频证明。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T15:29:33+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-running-experiment-metadata",
+    "glm-kernel-candidate-source-freezing",
+    "glm-kernel-stress-case-selection"
+  ]
+}

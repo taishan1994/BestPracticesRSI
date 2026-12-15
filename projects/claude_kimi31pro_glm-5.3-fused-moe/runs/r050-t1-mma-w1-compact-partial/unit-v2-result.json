@@ -1,0 +1,124 @@
+{
+  "status": "unit_passed_only_not_h20a_or_official_score",
+  "round": 50,
+  "test_count": 1,
+  "skip": false,
+  "exit_code": 0,
+  "seconds": 1.143,
+  "required_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "unit_log": "unit-v2.log",
+  "unit_log_sha256": "29d118c5f279c98a4ed33b5ba09f86bc60b9e166189e5b46cf4cd5d555febe6b",
+  "launcher": "unit-v2.log.launcher.json",
+  "launcher_sha256": "b7535c6ff27b36131c1a8db0622636150f58c34492bbf023db02d2f542d16ff0",
+  "static_resource_report": "compile-resource-v1.json",
+  "static_resource_report_sha256": "6c006b43a908d09cc7d623542c5f77edbed621bf1b81f9c5006799b4fda62ae7",
+  "static_analysis_script": "inspect-build-v1.py",
+  "static_analysis_script_sha256": "49943312fc50213ee1c56feb4d5f11c609aefeb807bb44a9e0c89fa9eb33794f",
+  "object": "build-unit-v1/t1_packed_mma_w1_compact_partial_probe.cuda.o",
+  "object_bytes": 752848,
+  "object_sha256": "ef3f13b7e1d032bc260b9f6ccfbd7333ac3e8f80e9138e33bdaa1fad68d32174",
+  "shared_object": "build-unit-v1/t1_bf16_mma_w1_compact_v1.so",
+  "shared_object_bytes": 478992,
+  "shared_object_sha256": "a833dbb71bcd1c6f8ba7ea3a7639826d0830d2d6d46fd73bf53afd8d429bf93c",
+  "sass": "sass-unit-v1.txt",
+  "sass_sha256": "73f65652c24ddac19da056efa4a445aa1eb096a2d7e82f316ddebfdf7b42ad18",
+  "resource_usage": "resource-usage-unit-v1.txt",
+  "resource_usage_sha256": "995f84a5380c2c8a52e6b6e4f60969c33ce3888f0da31abacbb93d81840a76f8",
+  "resources": {
+    "w2": {
+      "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "w1": {
+      "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "combine": {
+      "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+      "registers": 37,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    },
+    "finish": {
+      "symbol": "_ZN74_GLOBAL__N__21ef0f48_41_t1_packed_mma_w1_compact_partial_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+      "registers": 38,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    }
+  },
+  "cuda_api_resources": {
+    "w1": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    },
+    "w2": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    }
+  },
+  "w1_independent_chains_in_compiled_body": 1,
+  "loop_chain": {
+    "mma_count_per_unrolled_body": 4,
+    "straight_line_hmma_chain": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "entry_zero_initializer": {
+      "address": 288,
+      "destination_pair_base": "R20",
+      "instruction": "/*0120*/                   CS2R R20, SRZ ;                                                   /* 0x0000000000147805 */"
+    },
+    "loop_backedge": {
+      "address": 1312,
+      "target": 720,
+      "instruction": "/*0520*/              @!P2 BRA 0x2d0 ;                                                       /* 0xfffffffc0068a947 */"
+    },
+    "loop_carried_c_producer": 3,
+    "loop_carried_c_consumer": 0,
+    "loop_carried_register_pair_base": "R20",
+    "cross_iteration_chain": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "all_unrolled_hmma_instructions_covered": true
+  },
+  "w2_instruction_body_unchanged": true,
+  "partial_address_equivalence": "blockIdx.y*9*4096+global_m+2*lane == (blockIdx.y*9+route)*4096+local_m+2*lane",
+  "dynamic_routes_repeated_ids_input_recompute_independent_output_pack_identity_and_partials_checked": true,
+  "first_attempt": {
+    "status": "invalid_launcher_not_counted_as_validated_unit_or_numeric_failure",
+    "raw_log": "unit-v1.log",
+    "raw_log_sha256": "e32f866274d9318c6f1eab3ed0de3b0af6b9a2b26b62f302904a85daa54193be",
+    "raw_launcher_sha256": "5596b278336eeafc87ba0e662b11d22a3ff456345881e62abe7eaefab724b765",
+    "recorded_mask": "GPU-d1c81c9d-b0e0-c004-0aa0-9998d4dffa36",
+    "expected_mask": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+    "raw_unittest_reported_ok": true,
+    "used_for_promotion": false,
+    "corrected_repetition": "unit-v2.log"
+  },
+  "engineering_tolerance_not_official": 0.002,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "h20a_passed": null,
+  "h20b_passed": null,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

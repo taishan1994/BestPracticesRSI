@@ -1,0 +1,56 @@
+timestamp 2026-12-13 04:34:26.930150+00:00
+source /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu True
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF glm52_fused_moe_solution.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_control_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu -o glm52_fused_moe_solution.cuda.o 
+FAILED: [code=2] glm52_fused_moe_solution.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF glm52_fused_moe_solution.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_control_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu -o glm52_fused_moe_solution.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu(37): error: identifier "intT" is undefined
+    intT{0};auto n=(int64_t)routes.numel()*x.size(1);
+    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu(37): error: expected a ";"
+    intT{0};auto n=(int64_t)routes.numel()*x.size(1);
+        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu(48): error: a namespace name is not allowed
+    reduce<<<blocks(y.numel()),256,0,at::cuda:getCurrentCUDAStream()>>>((const __nv_bfloat16*)y.data_ptr(),routes.data_ptr<int>(),(const __nv_bfloat16*)weights.data_ptr(),acc.data_ptr<float>(),k,y.numel());
+                                     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu(48): error: expected a ">>>"
+    reduce<<<blocks(y.numel()),256,0,at::cuda:getCurrentCUDAStream()>>>((const __nv_bfloat16*)y.data_ptr(),routes.data_ptr<int>(),(const __nv_bfloat16*)weights.data_ptr(),acc.data_ptr<float>(),k,y.numel());
+                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu(48): error: expected a "("
+    reduce<<<blocks(y.numel()),256,0,at::cuda:getCurrentCUDAStream()>>>((const __nv_bfloat16*)y.data_ptr(),routes.data_ptr<int>(),(const __nv_bfloat16*)weights.data_ptr(),acc.data_ptr<float>(),k,y.numel());
+                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu(48): error: too few arguments in function call
+    reduce<<<blocks(y.numel()),256,0,at::cuda:getCurrentCUDAStream()>>>((const __nv_bfloat16*)y.data_ptr(),routes.data_ptr<int>(),(const __nv_bfloat16*)weights.data_ptr(),acc.data_ptr<float>(),k,y.numel());
+                                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu(48): error: expected an expression
+    reduce<<<blocks(y.numel()),256,0,at::cuda:getCurrentCUDAStream()>>>((const __nv_bfloat16*)y.data_ptr(),routes.data_ptr<int>(),(const __nv_bfloat16*)weights.data_ptr(),acc.data_ptr<float>(),k,y.numel());
+                                                                      ^
+
+7 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_solution.cu".
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '8']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_control_v1'

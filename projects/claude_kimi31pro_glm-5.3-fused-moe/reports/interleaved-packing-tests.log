@@ -1,0 +1,16 @@
+E....
+======================================================================
+ERROR: test_gate_up_pairs_match_source_addresses_on_cpu (tests.test_moe_packed_cache.PairPackedLayoutTest.test_gate_up_pairs_match_source_addresses_on_cpu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_moe_packed_cache.py", line 23, in test_gate_up_pairs_match_source_addresses_on_cpu
+    result = packed_cache.verify_interleaved_w1(packed, original)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/check_packed_cache.py", line 23, in verify_interleaved_w1
+    raise ValueError(f"Incompatible W1 shapes: original={original.shape}, packed={packed.shape}")
+ValueError: Incompatible W1 shapes: original=torch.Size([1, 4, 2]), packed=torch.Size([2, 4])
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.201s
+
+FAILED (errors=1)

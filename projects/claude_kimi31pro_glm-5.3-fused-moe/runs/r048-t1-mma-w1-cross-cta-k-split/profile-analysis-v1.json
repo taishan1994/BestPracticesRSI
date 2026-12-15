@@ -1,0 +1,2279 @@
+{
+  "scope": "R048 NSYS four-kernel diagnostic; not H20b timing, DRAM counters, native54 or an official score",
+  "analysis_method": "Correlate CUDA runtime launches inside ten r048-forward NVTX ranges with GPU kernel rows by correlationId",
+  "source_hashes": {
+    "nsys-v1.log": "b8f04a125d2cfede42642eaa0a2ce5c2144ca77a1d5352708de2ca65a29aced8",
+    "nsys-v1.log.launcher.json": "ded50f961a33341cdedd78272b555e10997372588048c8f838b995115f457688",
+    "phase-nsys-v1.json": "31107001c457f71cf7c786621a88a22f30edd933adda9ae32f0588c69443a6af",
+    "nsys-phase-v1.nsys-rep": "c670744703d40d47b7215d0f87257c74295f75f529e597e6577112eebed357dd",
+    "nsys-phase-v1.sqlite": "cc2cfa60da66cf18e5a3f975046230ffd95d70891b41ef0a79aae19d3bee0df6"
+  },
+  "sqlite_provenance": {
+    "source": "automatic_export_by_nsys_profile_stats_true",
+    "raw_nsys_log_generated_entries": [
+      "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-phase-v1.nsys-rep",
+      "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-phase-v1.sqlite"
+    ],
+    "explicit_export_executed": false,
+    "export_preflight_status": "stopped_before_run_logged_by_existing_sqlite_guard",
+    "export_helper_sha256": "1526b898c0869b99ea1271114e524a38f361009dd21319e9970a14c2659b1089",
+    "export_helper_not_reexecuted": true,
+    "sqlite_open_mode": "read-only URI",
+    "sqlite_overwritten_by_analysis": false,
+    "gpu_memory_stats_skipped": "does not contain GPU memory data",
+    "skipped_stats_are_not_zero_traffic": true
+  },
+  "phase_driver_path": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_mma_w1_split_phase_profile.py",
+  "phase_driver_sha256": "9f0d6ae1d3d839b447ba950e138527229b4ac01cae9901bbcd13ce065b34e75a",
+  "analysis_script_sha256": "efeea0b9dfb266d577d21aa9f43b1dec82b6fd75c6c3eeb31981f9cc3a919981",
+  "profile_source_sha256": "823d117555f7d0b041426ffdfa957f8bb029538f66d86a3564322061eef2a67e",
+  "profile_driver_sha256": "9812010f0669071a8acfd7d69b110f2988ac73bafb340f43354610cda3f2e567",
+  "profile_analysis_driver_sha256": "9f0d6ae1d3d839b447ba950e138527229b4ac01cae9901bbcd13ce065b34e75a",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "capture_call_count": 10,
+  "captured_kernel_count_by_kind": {
+    "l2_flush": 10,
+    "w1_mma": 10,
+    "w1_finish": 10,
+    "w2_mma": 10,
+    "combine": 10
+  },
+  "kernel_launch_resources": {
+    "w1_mma": {
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    "w1_finish": {
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    "w2_mma": {
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    "combine": {
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    }
+  },
+  "kernel_summary": {
+    "w1_mma": {
+      "count": 10,
+      "min_ns": 254117,
+      "median_ns": 254949.0,
+      "max_ns": 255717,
+      "mean_ns": 254884.9,
+      "population_stddev_ns": 516.9016250699933,
+      "duration_samples_ns": [
+        254533,
+        255237,
+        255717,
+        254725,
+        255268,
+        254117,
+        254469,
+        255173,
+        255397,
+        254213
+      ],
+      "logical_selected_weight_bytes_per_call": 301989888,
+      "logical_bytes_per_median_second": 1184510972782.7917,
+      "logical_rate_is_not_a_dram_counter": true,
+      "fp32_partial_store_bytes_per_call": 294912
+    },
+    "w1_finish": {
+      "count": 10,
+      "min_ns": 2816,
+      "median_ns": 2848.5,
+      "max_ns": 2976,
+      "mean_ns": 2870.5,
+      "population_stddev_ns": 43.00058139141842,
+      "duration_samples_ns": [
+        2848,
+        2880,
+        2880,
+        2848,
+        2849,
+        2848,
+        2912,
+        2816,
+        2848,
+        2976
+      ],
+      "logical_selected_weight_bytes_per_call": 0,
+      "logical_bytes_per_median_second": 0.0,
+      "logical_rate_is_not_a_dram_counter": true,
+      "declared_partial_read_and_bf16_hidden_write_bytes_per_call": 331776
+    },
+    "w2_mma": {
+      "count": 10,
+      "min_ns": 99905,
+      "median_ns": 100082.0,
+      "max_ns": 100450,
+      "mean_ns": 100171.5,
+      "population_stddev_ns": 173.10184863253195,
+      "duration_samples_ns": [
+        100450,
+        100386,
+        100290,
+        100066,
+        99905,
+        100354,
+        100034,
+        100098,
+        100066,
+        100066
+      ],
+      "logical_selected_weight_bytes_per_call": 150994944,
+      "logical_bytes_per_median_second": 1508712295917.3477,
+      "logical_rate_is_not_a_dram_counter": true
+    },
+    "combine": {
+      "count": 10,
+      "min_ns": 4512,
+      "median_ns": 4576.0,
+      "max_ns": 4768,
+      "mean_ns": 4588.9,
+      "population_stddev_ns": 67.40986574678813,
+      "duration_samples_ns": [
+        4544,
+        4576,
+        4544,
+        4576,
+        4577,
+        4512,
+        4576,
+        4640,
+        4576,
+        4768
+      ],
+      "logical_selected_weight_bytes_per_call": 0,
+      "logical_bytes_per_median_second": 0.0,
+      "logical_rate_is_not_a_dram_counter": true
+    }
+  },
+  "per_call_target_kernel_samples": [
+    {
+      "index": 0,
+      "nvtx_start_ns": 260427368,
+      "nvtx_end_ns": 260718717,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 260546679,
+          "end_ns": 260801212,
+          "duration_ns": 254533,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 260801500,
+          "end_ns": 260804348,
+          "duration_ns": 2848,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 260804668,
+          "end_ns": 260905118,
+          "duration_ns": 100450,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 260905438,
+          "end_ns": 260909982,
+          "duration_ns": 4544,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 362375,
+      "target_kernel_span_ns": 363303,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        320
+      ]
+    },
+    {
+      "index": 1,
+      "nvtx_start_ns": 696144252,
+      "nvtx_end_ns": 696407836,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 696283093,
+          "end_ns": 696538330,
+          "duration_ns": 255237,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 696538618,
+          "end_ns": 696541498,
+          "duration_ns": 2880,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 696541818,
+          "end_ns": 696642204,
+          "duration_ns": 100386,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 696642492,
+          "end_ns": 696647068,
+          "duration_ns": 4576,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 363079,
+      "target_kernel_span_ns": 363975,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        288
+      ]
+    },
+    {
+      "index": 2,
+      "nvtx_start_ns": 1126104015,
+      "nvtx_end_ns": 1126399606,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 1126252935,
+          "end_ns": 1126508652,
+          "duration_ns": 255717,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 1126508940,
+          "end_ns": 1126511820,
+          "duration_ns": 2880,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 1126512140,
+          "end_ns": 1126612430,
+          "duration_ns": 100290,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 1126612718,
+          "end_ns": 1126617262,
+          "duration_ns": 4544,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 363431,
+      "target_kernel_span_ns": 364327,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        288
+      ]
+    },
+    {
+      "index": 3,
+      "nvtx_start_ns": 1539111497,
+      "nvtx_end_ns": 1539333701,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 1539211802,
+          "end_ns": 1539466527,
+          "duration_ns": 254725,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 1539466815,
+          "end_ns": 1539469663,
+          "duration_ns": 2848,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 1539469983,
+          "end_ns": 1539570049,
+          "duration_ns": 100066,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 1539570337,
+          "end_ns": 1539574913,
+          "duration_ns": 4576,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 362215,
+      "target_kernel_span_ns": 363111,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        288
+      ]
+    },
+    {
+      "index": 4,
+      "nvtx_start_ns": 1978101243,
+      "nvtx_end_ns": 1978315598,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 1978196742,
+          "end_ns": 1978452010,
+          "duration_ns": 255268,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 1978452298,
+          "end_ns": 1978455147,
+          "duration_ns": 2849,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 1978455467,
+          "end_ns": 1978555372,
+          "duration_ns": 99905,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 1978555660,
+          "end_ns": 1978560237,
+          "duration_ns": 4577,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 362599,
+      "target_kernel_span_ns": 363495,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        288
+      ]
+    },
+    {
+      "index": 5,
+      "nvtx_start_ns": 2391475641,
+      "nvtx_end_ns": 2391768205,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 2391633546,
+          "end_ns": 2391887663,
+          "duration_ns": 254117,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 2391887951,
+          "end_ns": 2391890799,
+          "duration_ns": 2848,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 2391891119,
+          "end_ns": 2391991473,
+          "duration_ns": 100354,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 2391991761,
+          "end_ns": 2391996273,
+          "duration_ns": 4512,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 361831,
+      "target_kernel_span_ns": 362727,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        288
+      ]
+    },
+    {
+      "index": 6,
+      "nvtx_start_ns": 2823759917,
+      "nvtx_end_ns": 2824016227,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 2823881456,
+          "end_ns": 2824135925,
+          "duration_ns": 254469,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 2824136213,
+          "end_ns": 2824139125,
+          "duration_ns": 2912,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 2824139445,
+          "end_ns": 2824239479,
+          "duration_ns": 100034,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 2824239799,
+          "end_ns": 2824244375,
+          "duration_ns": 4576,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 361991,
+      "target_kernel_span_ns": 362919,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        320
+      ]
+    },
+    {
+      "index": 7,
+      "nvtx_start_ns": 3237287172,
+      "nvtx_end_ns": 3237605827,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 3237433399,
+          "end_ns": 3237688572,
+          "duration_ns": 255173,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 3237688860,
+          "end_ns": 3237691676,
+          "duration_ns": 2816,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 3237691996,
+          "end_ns": 3237792094,
+          "duration_ns": 100098,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 3237792414,
+          "end_ns": 3237797054,
+          "duration_ns": 4640,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 362727,
+      "target_kernel_span_ns": 363655,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        320
+      ]
+    },
+    {
+      "index": 8,
+      "nvtx_start_ns": 3652180061,
+      "nvtx_end_ns": 3652422432,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 3652290838,
+          "end_ns": 3652546235,
+          "duration_ns": 255397,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 3652546523,
+          "end_ns": 3652549371,
+          "duration_ns": 2848,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 3652549691,
+          "end_ns": 3652649757,
+          "duration_ns": 100066,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 3652650077,
+          "end_ns": 3652654653,
+          "duration_ns": 4576,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 362887,
+      "target_kernel_span_ns": 363815,
+      "inter_kernel_gaps_ns": [
+        288,
+        320,
+        320
+      ]
+    },
+    {
+      "index": 9,
+      "nvtx_start_ns": 4116460380,
+      "nvtx_end_ns": 4116732828,
+      "kernel_records": [
+        {
+          "kind": "w1_mma",
+          "start_ns": 4116603693,
+          "end_ns": 4116857906,
+          "duration_ns": 254213,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            2,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 44
+        },
+        {
+          "kind": "w1_finish",
+          "start_ns": 4116858226,
+          "end_ns": 4116861202,
+          "duration_ns": 2976,
+          "stream": 7,
+          "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+          "short_name": "w1_finish",
+          "grid": [
+            9,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 38
+        },
+        {
+          "kind": "w2_mma",
+          "start_ns": 4116861490,
+          "end_ns": 4116961556,
+          "duration_ns": 100066,
+          "stream": 7,
+          "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "mma_kernel",
+          "grid": [
+            576,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 40
+        },
+        {
+          "kind": "combine",
+          "start_ns": 4116961844,
+          "end_ns": 4116966612,
+          "duration_ns": 4768,
+          "stream": 7,
+          "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "short_name": "combine_one",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers_per_thread": 37
+        }
+      ],
+      "sum_target_kernel_duration_ns": 362023,
+      "target_kernel_span_ns": 362919,
+      "inter_kernel_gaps_ns": [
+        320,
+        288,
+        288
+      ]
+    }
+  ],
+  "all_kernel_records": [
+    {
+      "kind": "l2_flush",
+      "start_ns": 43631802,
+      "end_ns": 43681531,
+      "duration_ns": 49729,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 260546679,
+      "end_ns": 260801212,
+      "duration_ns": 254533,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 260801500,
+      "end_ns": 260804348,
+      "duration_ns": 2848,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 260804668,
+      "end_ns": 260905118,
+      "duration_ns": 100450,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 260905438,
+      "end_ns": 260909982,
+      "duration_ns": 4544,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 479906818,
+      "end_ns": 479949091,
+      "duration_ns": 42273,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 696283093,
+      "end_ns": 696538330,
+      "duration_ns": 255237,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 696538618,
+      "end_ns": 696541498,
+      "duration_ns": 2880,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 696541818,
+      "end_ns": 696642204,
+      "duration_ns": 100386,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 696642492,
+      "end_ns": 696647068,
+      "duration_ns": 4576,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 912063517,
+      "end_ns": 912105790,
+      "duration_ns": 42273,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 1126252935,
+      "end_ns": 1126508652,
+      "duration_ns": 255717,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 1126508940,
+      "end_ns": 1126511820,
+      "duration_ns": 2880,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 1126512140,
+      "end_ns": 1126612430,
+      "duration_ns": 100290,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 1126612718,
+      "end_ns": 1126617262,
+      "duration_ns": 4544,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 1327941543,
+      "end_ns": 1327983176,
+      "duration_ns": 41633,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 1539211802,
+      "end_ns": 1539466527,
+      "duration_ns": 254725,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 1539466815,
+      "end_ns": 1539469663,
+      "duration_ns": 2848,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 1539469983,
+      "end_ns": 1539570049,
+      "duration_ns": 100066,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 1539570337,
+      "end_ns": 1539574913,
+      "duration_ns": 4576,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 1765113728,
+      "end_ns": 1765155777,
+      "duration_ns": 42049,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 1978196742,
+      "end_ns": 1978452010,
+      "duration_ns": 255268,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 1978452298,
+      "end_ns": 1978455147,
+      "duration_ns": 2849,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 1978455467,
+      "end_ns": 1978555372,
+      "duration_ns": 99905,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 1978555660,
+      "end_ns": 1978560237,
+      "duration_ns": 4577,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 2178736292,
+      "end_ns": 2178778084,
+      "duration_ns": 41792,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 2391633546,
+      "end_ns": 2391887663,
+      "duration_ns": 254117,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 2391887951,
+      "end_ns": 2391890799,
+      "duration_ns": 2848,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 2391891119,
+      "end_ns": 2391991473,
+      "duration_ns": 100354,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 2391991761,
+      "end_ns": 2391996273,
+      "duration_ns": 4512,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 2609922358,
+      "end_ns": 2609964151,
+      "duration_ns": 41793,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 2823881456,
+      "end_ns": 2824135925,
+      "duration_ns": 254469,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 2824136213,
+      "end_ns": 2824139125,
+      "duration_ns": 2912,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 2824139445,
+      "end_ns": 2824239479,
+      "duration_ns": 100034,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 2824239799,
+      "end_ns": 2824244375,
+      "duration_ns": 4576,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 3035964903,
+      "end_ns": 3036007144,
+      "duration_ns": 42241,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 3237433399,
+      "end_ns": 3237688572,
+      "duration_ns": 255173,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 3237688860,
+      "end_ns": 3237691676,
+      "duration_ns": 2816,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 3237691996,
+      "end_ns": 3237792094,
+      "duration_ns": 100098,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 3237792414,
+      "end_ns": 3237797054,
+      "duration_ns": 4640,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 3451442610,
+      "end_ns": 3451484627,
+      "duration_ns": 42017,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 3652290838,
+      "end_ns": 3652546235,
+      "duration_ns": 255397,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 3652546523,
+      "end_ns": 3652549371,
+      "duration_ns": 2848,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 3652549691,
+      "end_ns": 3652649757,
+      "duration_ns": 100066,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 3652650077,
+      "end_ns": 3652654653,
+      "duration_ns": 4576,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    },
+    {
+      "kind": "l2_flush",
+      "start_ns": 3873264697,
+      "end_ns": 3873307066,
+      "duration_ns": 42369,
+      "stream": 7,
+      "demangled_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "short_name": "vectorized_elementwise_kernel",
+      "grid": [
+        65536,
+        1,
+        1
+      ],
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "registers_per_thread": 16
+    },
+    {
+      "kind": "w1_mma",
+      "start_ns": 4116603693,
+      "end_ns": 4116857906,
+      "duration_ns": 254213,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        2,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 44
+    },
+    {
+      "kind": "w1_finish",
+      "start_ns": 4116858226,
+      "end_ns": 4116861202,
+      "duration_ns": 2976,
+      "stream": 7,
+      "demangled_name": "<unnamed>::w1_finish(const float *, __nv_bfloat16 *)",
+      "short_name": "w1_finish",
+      "grid": [
+        9,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 38
+    },
+    {
+      "kind": "w2_mma",
+      "start_ns": 4116861490,
+      "end_ns": 4116961556,
+      "duration_ns": 100066,
+      "stream": 7,
+      "demangled_name": "void <unnamed>::mma_kernel<(bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const long *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float *, __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "mma_kernel",
+      "grid": [
+        576,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 40
+    },
+    {
+      "kind": "combine",
+      "start_ns": 4116961844,
+      "end_ns": 4116966612,
+      "duration_ns": 4768,
+      "stream": 7,
+      "demangled_name": "<unnamed>::combine_one(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *)",
+      "short_name": "combine_one",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "registers_per_thread": 37
+    }
+  ],
+  "per_call_sum_target_kernel_duration_ns": {
+    "count": 10,
+    "min_ns": 361831,
+    "median_ns": 362487.0,
+    "max_ns": 363431,
+    "mean_ns": 362515.8,
+    "population_stddev_ns": 494.128080562115
+  },
+  "per_call_target_kernel_span_ns": {
+    "count": 10,
+    "min_ns": 362727,
+    "median_ns": 363399.0,
+    "max_ns": 364327,
+    "mean_ns": 363424.6,
+    "population_stddev_ns": 493.8378681308269
+  },
+  "clock_samples": [
+    {
+      "index": 0,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 1,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 2,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 3,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 4,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 5,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 6,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 7,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 8,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    },
+    {
+      "index": 9,
+      "before": [
+        2280,
+        12481
+      ],
+      "after": [
+        2280,
+        12481
+      ]
+    }
+  ],
+  "clock_before_after_all_equal": true,
+  "clock_locking_claimed": false,
+  "formal_pair_clocks_sm_mhz": [
+    2272
+  ],
+  "formal_pair_context": {
+    "baseline_median_ms": 0.4065279960632324,
+    "r048_median_ms": 0.37068799138069153,
+    "time_ratio": 0.911838778559875,
+    "valid_round_count": 5,
+    "absolute_gate_ms": 0.35,
+    "formal_speed_gate_passed": false
+  },
+  "clock_window_warning": "Do not substitute these diagnostic durations for formal medians or combine them with another round's clocks.",
+  "memory_counter_permission": "R046 NCU returned ERR_NVGPUCTRPERM on this physical GPU; R048 did not obtain hardware counters. Logical selected-weight bytes and partial bytes are source-derived, not actual DRAM traffic or cache counters.",
+  "limits": "No measured stall, cache-hit, active-occupancy, DRAM bandwidth or MFU claim. NVTX CPU ranges end before asynchronous GPU completion and do not equal CUDA-event elapsed time. Runtime grids and registers are observed kernel-launch records, not occupancy utilization measurements."
+}

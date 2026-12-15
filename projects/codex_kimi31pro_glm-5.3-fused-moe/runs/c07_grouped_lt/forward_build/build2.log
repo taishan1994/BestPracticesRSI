@@ -1,0 +1,29 @@
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(65): error: argument of type "void *" is incompatible with parameter of type "const void *const *"
+   p[0].exec(handle,pointers.data_ptr(),pointers.data_ptr<int64_t>()+active,(void*const*)(pointers.data_ptr<int64_t>()+2*active));
+                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(65): error: argument of type "int64_t *" (aka "signed long *") is incompatible with parameter of type "const void *const *"
+   p[0].exec(handle,pointers.data_ptr(),pointers.data_ptr<int64_t>()+active,(void*const*)(pointers.data_ptr<int64_t>()+2*active));
+                                        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(67): error: argument of type "void *" is incompatible with parameter of type "const void *const *"
+   p[1].exec(handle,pointers2.data_ptr(),pointers2.data_ptr<int64_t>()+active,(void*const*)(pointers2.data_ptr<int64_t>()+2*active));
+                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(67): error: argument of type "int64_t *" (aka "signed long *") is incompatible with parameter of type "const void *const *"
+   p[1].exec(handle,pointers2.data_ptr(),pointers2.data_ptr<int64_t>()+active,(void*const*)(pointers2.data_ptr<int64_t>()+2*active));
+                                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(69): error: unrecognized token
+   auto shared_gu=x@w1s[0].transpose(0,1),shared_h=torch::empty({tokens,I},x.options());
+                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(69): error: expected a ";"
+   auto shared_gu=x@w1s[0].transpose(0,1),shared_h=torch::empty({tokens,I},x.options());
+                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(70): error: identifier "shared_h" is undefined
+   activation<<<(tokens*I+255)/256,256,0,stream>>>((const BF16*)shared_gu.data_ptr(),(BF16*)shared_h.data_ptr(),(int64_t)tokens*I);
+                                                                                            ^
+
+7 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu".

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-comparison-preflight",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI", "Dashboard"],
+  "title": "配对诊断前置输入校验并完整显示双方正确性检查",
+  "summary": "compare_moe.py在创建GPU诊断reference之前验证项目评估器、baseline solution及candidate的solution/reference/metadata/shapes必要文件；缺失时列出角色与实际路径。控制台摘要由错误的 checks[:1] 改为完整checks，不再把单独标为baseline的第一项误当作完整candidate检查。JSON仍含双方原名和结果。",
+  "rationale": "C004首次启动因baseline路径末尾多写1，在初始化大型reference后才触发FileNotFoundError。C002/C004修复运行时双方都通过，但控制台打印只取checks[:1]，容易漏看candidate结果。将此类启动和报告错误在GPU消耗前拦截，保留原错误与已有数据，不回填旧hash。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py",
+    "tests/test_moe_compare.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/paired-c002-c004/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r003-cutlass-packed-weights/paired-c002-c004-corrected/compare-fixed.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/comparison-preflight-tests.log"
+  ],
+  "validation": "新增两个纯CPU临时目录测试：缺baseline时明确报错；全部必要输入存在时通过。修改后完整仓库unittest discover 39项全部通过。新工具hash 48e1cce0a696f44497279950b0e39f38f1358f28aa68169973ddce56ea4abff9。旧配对JSON保持原工具hash；完整candidate结果仍保存在其candidate_checks和每轮数据。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T06:21:34+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": []
+}

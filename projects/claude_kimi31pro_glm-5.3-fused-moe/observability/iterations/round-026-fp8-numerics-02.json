@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "round-026-fp8-numerics-02",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 26,
+  "recorded_at": "2026-12-13T15:54:58+00:00",
+  "title": "128-block E4M3完成九组合预检，6/9失败后停止native方案",
+  "summary": "修复真实预检入口的作用域及CUDA OOM后的第三次作业，在GPU6上完整执行T=17、seed42/123/456与nominal/small_hidden/large_hidden的九个双operand E4M3块量化模拟。三档small_hidden通过，三档nominal与三档large_hidden失败；遵守事先定义的任一失败即停止门禁，未native探针、未memcheck、未创建C011、未官评。保留先前两次工具/资源故障的原始记录，不把其解释为数值通过。",
+  "workload": "GPU6 GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；默认模型权重与T=17的自有预检，不是六官方shape官评。两条约束权重路径各自真实的E与router。A/B都按K维128元素独立FP32 scale量化为torch.float8_e4m3fn；references和block组合在FP32中完成，最高matmul精度，官方case发现、输入缩放及atol/rtol原样加载。输出max_abs、逐元素excess/bad counts和真实九cases。",
+  "status": "failed",
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "9/9 case完成但仅3/9满足原容差，故这一具体128-block E4M3方案停止。seed42/123/456的nominal max_abs依次为0.28662109375、0.265625、0.2734375；large_hidden依次为20.0、19.5、21.0。small_hidden max_abs为2.0504e-5、2.21729e-5、2.00272e-5量级，全部通过但不能抵消任何失败，也没有据此选择成功case或调整容差。",
+  "baseline_id": null,
+  "change_refs": [],
+  "limitations": "kind=numeric_simulation_only，不是官方correctness/54组合/九audit，也没有任何native实现证明或性能。量化权重rt max误差约0.00377–0.00398，输出全finite仍不足以推理精度通过。T17与小样本只能作为本次固定预检的反例，不映射到官方peak_fraction；没有完成权重量化各组分、激活与各算子的误差隔离，不能把观测根因归结到单个算子。native源码审查和编译对象保留为review/compile证据，但没有运行、memcheck、时钟配对或频率锁定。此前应对NameError/CUDA OOM的修复只保证此次主流程到达真实九case，且非任意输入的显存上界证明。本次分数不进入官方trajectory，当前完整官方最佳仍为C010的0.0967，未严格超过0.1440及0.1500。",
+  "stages": [
+    {
+      "name": "real_entry_and_memory_failures",
+      "status": "completed"
+    },
+    {
+      "name": "cpu_main_fixture_and_8_unit_tests",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_three_seed_three_case_e4m3_numeric_simulation",
+      "status": "completed"
+    },
+    {
+      "name": "numeric_acceptance_gate",
+      "status": "failed"
+    },
+    {
+      "name": "native_fp8_and_memcheck",
+      "status": "skipped"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/probe-compile-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/probe-review-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/simulation-unit-tests-v9.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/simulation-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/simulation-v3.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/simulation.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_fp8_numerics.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r026-fp8-numerics/simulation-v3.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "hypothesis": "若E4M3以每行/每token的128元素独立FP32 scale同时量化A/B，可在small/nominal/large三约束下保留输出精度，并作为native一byte权重流量方案的前置数值门禁。实际观测拒绝了该具体方案在全部九个case上的通过假设，不是用频率差异能解释的计时问题。其他不同数值格式或未量化native研究必须自立数值/接口假设，不继承本次任何假想通过。",
+  "comparison_key": null,
+  "candidate_label": "R026",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-stress-case-selection",
+    "glm-kernel-fp8-entry-memory-and-real-cases"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-026-fp8-numerics-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v9.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-v3.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

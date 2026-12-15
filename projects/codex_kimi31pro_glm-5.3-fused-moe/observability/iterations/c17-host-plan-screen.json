@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "c17-host-plan-screen",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 17,
+  "recorded_at": "2026-12-13T10:28:45+00:00",
+  "title": "两阶段GEMM复用真实行计数主机计划",
+  "summary": "继承C15的双tile合批，把每阶段两次for e的count_cpu[e].item()改为一次性连续int32/int64 CPU读，缓存此次forward的行offsets与expert ids（非输出缓存）；两个GEMM stage只重算input/weight/output指针。gate/up、silu、down、shared和FP32归约均不改变。",
+  "workload": "同父C15的GLM-5.3 Fused MoE与物理GPU 5的独立native-forward同进程比较，T=[1,512,1024,2048,4096,8192]，各15次L2 flush事件，不做服务吞吐比较。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "native_latency_by_shape_ms_c15": {
+    "1": 0.590848,
+    "512": 9.13408,
+    "1024": 9.50064,
+    "2048": 11.657184,
+    "4096": 14.01648,
+    "8192": 24.649696
+  },
+  "native_latency_by_shape_ms_c17": {
+    "1": 0.39424,
+    "512": 8.936416,
+    "1024": 9.35216,
+    "2048": 11.594752,
+    "4096": 14.023648,
+    "8192": 24.575968
+  },
+  "output_delta": "All tested shapes bitwise equal to C15 (max_abs=0).",
+  "correctness_progress": "C17 formal checker later emitted PASS; official benchmark separate id pending.",
+  "source_sha256": "85b92c95c88330da04abb29ecefdda8700453b83ba1fd3c803250dce51c67c72",
+  "decision": "筛选进入完整官方门禁：T1减少约0.197ms、T512减少2.17%，大shape近似持平。保留为父版C15之上的候选；此id本身不声明完整综合成绩。",
+  "limitations": "本entry是直接native筛选日志；官方recipes另有完整check/benchmark记录。未锁频，单进程顺序测量并非ABBA随机i；权重scale大巡对抗另由正式check覆盖。",
+  "stages": [
+    {
+      "name": "发现逐元素CPU count重复开销",
+      "status": "completed"
+    },
+    {
+      "name": "复用行计划保持bitwise值",
+      "status": "completed"
+    },
+    {
+      "name": "直接native配对筛选",
+      "status": "completed"
+    },
+    {
+      "name": "正式性能总成绩",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c17_host_plan/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c17_host_plan/compare.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c17_host_plan/source.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "使用同输入同事件协议保留大中小档全部结果再进行完整gate；未将初次bitwise相等等同于服务晋级。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "小N场景受CPU标量访问与重复主机计划影响；用同一forward内行游标复用降低host发射间隔，而不假设跨请求routes固定，不能缓存答案。",
+  "candidate_label": "C17",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": 1.049
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-c17-native-screen-v1",
+  "original_baseline_id": "c15-batched-ctas",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

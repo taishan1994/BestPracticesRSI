@@ -1,0 +1,19 @@
+test_fragment_mapping_dynamic_routes_and_fresh_computation (__main__.T1MmaCooperativePhasesTest.test_fragment_mapping_dynamic_routes_and_fresh_computation) ... ninja: no work to do.
+ERROR
+
+======================================================================
+ERROR: test_fragment_mapping_dynamic_routes_and_fresh_computation (__main__.T1MmaCooperativePhasesTest.test_fragment_mapping_dynamic_routes_and_fresh_computation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_t1_mma_cooperative_grid_lifetime_probe.py", line 154, in test_fragment_mapping_dynamic_routes_and_fresh_computation
+    expected_part = expected_hidden[route:route+1].float() @ source[split*i//2:(split+1)*i//2].float()
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_device.py", line 124, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x2048 and 1024x4096)
+
+----------------------------------------------------------------------
+Ran 1 test in 1.321s
+
+FAILED (errors=1)

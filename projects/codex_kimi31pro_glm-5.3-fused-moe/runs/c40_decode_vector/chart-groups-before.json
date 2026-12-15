@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "default_group": "official-full-score",
+  "groups": [
+    {
+      "id": "official-full-score",
+      "title": "GLM-5.3 Fused MoE · 原始六档评分",
+      "note": "同一物理GPU 5和官方CUDA event协议的真实候选谱系；分数不是严格锁频结果，未达标候选不弱化目标。",
+      "points": [
+        {"id": "c08-cutlass-grouped-baseline", "label": "C08 64x64"},
+        {"id": "c14-dual-tile-dispatch", "label": "C14 dual"},
+        {"id": "c15-batched-ctas", "label": "C15 batched"},
+        {"id": "c17-host-plan-official", "label": "C17 host-plan"},
+        {"id": "c18-cublas-grouped-official", "label": "C18 cuBLAS"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "round-012-c005-n256-rejected-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 12,
+  "recorded_at": "2026-12-13T10:00:25+00:00",
+  "title": "C005大token tile：T=8192一致退化，淘汰且不进入官评",
+  "summary": "从完整通过的C004隔离复制C005，唯一数学无关的kernel配置改动是threadblock tile从128×128×32变为128×256×32，warp64×64×32、4 stages、device-only schedule及packed cache不变。真实编译后做C004/C005同输入10 warmup×15 samples×3 rounds交错AB/BA。T=8192的两个严格同频合格轮speedup为0.9836276411368983/0.9832337019031699，一致退化；T=512三个合格轮为0.998965499984057/1.001381743107004/1.0037136604621308，方向轻微反转。双方两档nominal均通过，最大误差与C004相同。",
+  "workload": "物理GPU6 UUID mask，GLM-5.3 Fused MoE；局部诊断T=8192/512，seed2026，双方严格加载同一GPU reference state_dict。官方等价的数据类型、L2 flush、warmup和15 samples；AB/BA交错，每call前后采集SM,memory,event reasons，只有整轮全部状态完全一致的round参与speedup。T=8192 round0存在SM2370/2392/2422，不把其原始时间计算为speedup。两个合格长序列轮及全部小形状合格轮均SM2422、memory12481、event0x0。央C004/C005 median ms分别为13.757535934448242/13.986528396606445、13.757311820983887/13.991904258728027；T=512为9.023136138916016/9.032480239868164、9.06719970703125/9.054688453674316、9.06396770477295/9.030431747436523。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "淘汰C005的128×256×32配置，不建立mixed-tile，不回改C004，不运行完整54组合、独立audit或官方六档。没有官方score，不增加官方轨迹点；C004仍为最佳官方0.0939，继续优化。下一独立候选验证同packed布局的直接cuBLAS grouped调用，而不是重复测试该tile。",
+  "limitations": "仅T=8192/512和seed2026 nominal correctness，未完成其他shape、54组或audit；长序列另有一个频率不合格轮，只有两个合格轮，所以不构成大样本严格确认，但两个轮次一致负方向足以淘汰而不晋级。观测频率括号不是连续锁频证明，无hardware counters无法确定退化的cache/DRAM根因。首次R008 shell重定向父目录不存在，Python未启动；R009才是真实compile/pair结果。首次启动失败和工具修复不做性能credit。",
+  "stages": [
+    {
+      "name": "isolated_c005_source",
+      "status": "completed"
+    },
+    {
+      "name": "r008_shell_launch",
+      "status": "failed"
+    },
+    {
+      "name": "comparison_directory_preflight",
+      "status": "completed"
+    },
+    {
+      "name": "r009_nominal_correctness",
+      "status": "completed"
+    },
+    {
+      "name": "r009_clock_compatible_paired_timing",
+      "status": "completed"
+    },
+    {
+      "name": "full_official_gate",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r009-c005-n256/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/reports/comparison-output-preflight-tests.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r008-c005-n256/launch-failure.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r009-c005-n256/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r009-c005-n256/paired-c004-c005/compare.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r008-c005-n256/source-sha256.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r009-c005-n256/paired-c004-c005/compare.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r009-c005-n256/source-sha256.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r009-c005-n256/tool-sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "将单一tile变化隔离为独立候选，先在代表性shape上做同输入一致性检查及交错配对，再决定是否投入完整评测；负结果保留原始证据并停止该配置链，不将profile差值说成收益。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "从R007主要GEMM阶段推测较大token输出tile可能改善长序列的权重复用与调度；实际合格配对反驳了这个方向：长序列一致约1.7%退化，小专家形状没有稳定收益。当前瓶颈不能靠此单一N tile配置消除，且未测counter不支持虚构根因。",
+  "candidate_label": "R012",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-comparison-output-preflight"
+  ],
+  "original_comparison_key": "gpu6-glm52-fusedmoe-c004-c005-paired-v1",
+  "original_baseline_id": "round-010-c004-official-measured-01",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

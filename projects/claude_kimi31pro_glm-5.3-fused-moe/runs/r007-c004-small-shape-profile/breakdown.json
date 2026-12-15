@@ -1,0 +1,498 @@
+{
+  "kind": "diagnostic_profile_breakdown",
+  "attribution": "L2 flush kernels delimit each forward; 18 H2D metadata copies per call combined. GPU span is diagnostic first-to-last activity; no NVTX-name filter, no official score and no counter data. profile.json absent because nsys returned exit 143 after capture/export.",
+  "iterations": [
+    {
+      "T": 1,
+      "iteration": 0,
+      "gpu_span_ms": 0.530186,
+      "gpu_activity_ms": 0.3897990000000002,
+      "grouped_gemms_ms": [
+        0.263813,
+        0.10589
+      ],
+      "gap_ms": 0.14038699999999987,
+      "other_stages": [
+        [
+          "memset",
+          0.000448
+        ],
+        [
+          "count_routes",
+          0.001088
+        ],
+        [
+          "d2h",
+          0.000832
+        ],
+        [
+          "prepare_metadata",
+          0.00112
+        ],
+        [
+          "gather_scatter",
+          0.002144
+        ],
+        [
+          "silu_multiply",
+          0.001024
+        ],
+        [
+          "combine",
+          0.007456
+        ]
+      ]
+    },
+    {
+      "T": 1,
+      "iteration": 1,
+      "gpu_span_ms": 0.467785,
+      "gpu_activity_ms": 0.3897360000000002,
+      "grouped_gemms_ms": [
+        0.264037,
+        0.106178
+      ],
+      "gap_ms": 0.07804899999999981,
+      "other_stages": [
+        [
+          "memset",
+          0.000481
+        ],
+        [
+          "count_routes",
+          0.000928
+        ],
+        [
+          "d2h",
+          0.0008
+        ],
+        [
+          "prepare_metadata",
+          0.001056
+        ],
+        [
+          "gather_scatter",
+          0.001952
+        ],
+        [
+          "silu_multiply",
+          0.000992
+        ],
+        [
+          "combine",
+          0.007296
+        ]
+      ]
+    },
+    {
+      "T": 1,
+      "iteration": 2,
+      "gpu_span_ms": 0.463817,
+      "gpu_activity_ms": 0.3885830000000002,
+      "grouped_gemms_ms": [
+        0.264005,
+        0.105378
+      ],
+      "gap_ms": 0.0752339999999998,
+      "other_stages": [
+        [
+          "memset",
+          0.000448
+        ],
+        [
+          "count_routes",
+          0.000992
+        ],
+        [
+          "d2h",
+          0.000448
+        ],
+        [
+          "prepare_metadata",
+          0.00112
+        ],
+        [
+          "gather_scatter",
+          0.001888
+        ],
+        [
+          "silu_multiply",
+          0.00096
+        ],
+        [
+          "combine",
+          0.007296
+        ]
+      ]
+    },
+    {
+      "T": 512,
+      "iteration": 0,
+      "gpu_span_ms": 8.879752,
+      "gpu_activity_ms": 8.834055000000003,
+      "grouped_gemms_ms": [
+        5.804718,
+        2.930679
+      ],
+      "gap_ms": 0.04569699999999699,
+      "other_stages": [
+        [
+          "memset",
+          0.000832
+        ],
+        [
+          "count_routes",
+          0.001568
+        ],
+        [
+          "d2h",
+          0.000448
+        ],
+        [
+          "prepare_metadata",
+          0.001024
+        ],
+        [
+          "gather_scatter",
+          0.035712
+        ],
+        [
+          "silu_multiply",
+          0.025825
+        ],
+        [
+          "combine",
+          0.024225
+        ]
+      ]
+    },
+    {
+      "T": 512,
+      "iteration": 1,
+      "gpu_span_ms": 8.878855,
+      "gpu_activity_ms": 8.830471000000001,
+      "grouped_gemms_ms": [
+        5.807502,
+        2.925207
+      ],
+      "gap_ms": 0.04838399999999865,
+      "other_stages": [
+        [
+          "memset",
+          0.000448
+        ],
+        [
+          "count_routes",
+          0.001568
+        ],
+        [
+          "d2h",
+          0.000448
+        ],
+        [
+          "prepare_metadata",
+          0.001024
+        ],
+        [
+          "gather_scatter",
+          0.036321
+        ],
+        [
+          "silu_multiply",
+          0.025664
+        ],
+        [
+          "combine",
+          0.024224
+        ]
+      ]
+    },
+    {
+      "T": 512,
+      "iteration": 2,
+      "gpu_span_ms": 8.872232,
+      "gpu_activity_ms": 8.827079000000001,
+      "grouped_gemms_ms": [
+        5.803917,
+        2.924183
+      ],
+      "gap_ms": 0.04515299999999911,
+      "other_stages": [
+        [
+          "memset",
+          0.000448
+        ],
+        [
+          "count_routes",
+          0.001536
+        ],
+        [
+          "d2h",
+          0.000448
+        ],
+        [
+          "prepare_metadata",
+          0.000992
+        ],
+        [
+          "gather_scatter",
+          0.036321
+        ],
+        [
+          "silu_multiply",
+          0.025249
+        ],
+        [
+          "combine",
+          0.024705
+        ]
+      ]
+    },
+    {
+      "T": 1000,
+      "iteration": 0,
+      "gpu_span_ms": 9.061611,
+      "gpu_activity_ms": 9.014634000000004,
+      "grouped_gemms_ms": [
+        5.848942,
+        2.982456
+      ],
+      "gap_ms": 0.04697699999999472,
+      "other_stages": [
+        [
+          "memset",
+          0.000448
+        ],
+        [
+          "count_routes",
+          0.0024
+        ],
+        [
+          "d2h",
+          0.00048
+        ],
+        [
+          "prepare_metadata",
+          0.000992
+        ],
+        [
+          "gather_scatter",
+          0.069282
+        ],
+        [
+          "silu_multiply",
+          0.051777
+        ],
+        [
+          "combine",
+          0.049473
+        ]
+      ]
+    },
+    {
+      "T": 1000,
+      "iteration": 1,
+      "gpu_span_ms": 9.066891,
+      "gpu_activity_ms": 9.021419000000003,
+      "grouped_gemms_ms": [
+        5.855311,
+        2.980632
+      ],
+      "gap_ms": 0.045471999999996626,
+      "other_stages": [
+        [
+          "memset",
+          0.000416
+        ],
+        [
+          "count_routes",
+          0.002208
+        ],
+        [
+          "d2h",
+          0.000416
+        ],
+        [
+          "prepare_metadata",
+          0.000992
+        ],
+        [
+          "gather_scatter",
+          0.07197
+        ],
+        [
+          "silu_multiply",
+          0.051169
+        ],
+        [
+          "combine",
+          0.049825
+        ]
+      ]
+    },
+    {
+      "T": 1000,
+      "iteration": 2,
+      "gpu_span_ms": 9.043179,
+      "gpu_activity_ms": 8.997930000000002,
+      "grouped_gemms_ms": [
+        5.845071,
+        2.970456
+      ],
+      "gap_ms": 0.04524899999999832,
+      "other_stages": [
+        [
+          "memset",
+          0.000416
+        ],
+        [
+          "count_routes",
+          0.00224
+        ],
+        [
+          "d2h",
+          0.000416
+        ],
+        [
+          "prepare_metadata",
+          0.00096
+        ],
+        [
+          "gather_scatter",
+          0.069537
+        ],
+        [
+          "silu_multiply",
+          0.051265
+        ],
+        [
+          "combine",
+          0.050049
+        ]
+      ]
+    },
+    {
+      "T": 8192,
+      "iteration": 0,
+      "gpu_span_ms": 13.667778,
+      "gpu_activity_ms": 13.624352000000002,
+      "grouped_gemms_ms": [
+        7.837397,
+        4.13147
+      ],
+      "gap_ms": 0.04342599999999841,
+      "other_stages": [
+        [
+          "memset",
+          0.000416
+        ],
+        [
+          "count_routes",
+          0.014016
+        ],
+        [
+          "d2h",
+          0.000416
+        ],
+        [
+          "prepare_metadata",
+          0.00096
+        ],
+        [
+          "gather_scatter",
+          0.515401
+        ],
+        [
+          "silu_multiply",
+          0.622699
+        ],
+        [
+          "combine",
+          0.494825
+        ]
+      ]
+    },
+    {
+      "T": 8192,
+      "iteration": 1,
+      "gpu_span_ms": 13.684994,
+      "gpu_activity_ms": 13.628577000000002,
+      "grouped_gemms_ms": [
+        7.846516,
+        4.130254
+      ],
+      "gap_ms": 0.05641699999999794,
+      "other_stages": [
+        [
+          "memset",
+          0.000384
+        ],
+        [
+          "count_routes",
+          0.014048
+        ],
+        [
+          "d2h",
+          0.000416
+        ],
+        [
+          "prepare_metadata",
+          0.00096
+        ],
+        [
+          "gather_scatter",
+          0.511978
+        ],
+        [
+          "silu_multiply",
+          0.62302
+        ],
+        [
+          "combine",
+          0.493449
+        ]
+      ]
+    },
+    {
+      "T": 8192,
+      "iteration": 2,
+      "gpu_span_ms": 13.673698,
+      "gpu_activity_ms": 13.623553,
+      "grouped_gemms_ms": [
+        7.840948,
+        4.130926
+      ],
+      "gap_ms": 0.05014500000000055,
+      "other_stages": [
+        [
+          "memset",
+          0.000384
+        ],
+        [
+          "count_routes",
+          0.014048
+        ],
+        [
+          "d2h",
+          0.000416
+        ],
+        [
+          "prepare_metadata",
+          0.00096
+        ],
+        [
+          "gather_scatter",
+          0.513545
+        ],
+        [
+          "silu_multiply",
+          0.622924
+        ],
+        [
+          "combine",
+          0.492585
+        ]
+      ]
+    }
+  ]
+}

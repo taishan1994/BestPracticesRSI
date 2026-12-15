@@ -1,0 +1,153 @@
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(11): error: argument of type "cublasLtHandle_t" (aka "cublasLtContext *") is incompatible with parameter of type "cublasLtMatrixLayout_t" (aka "cublasLtMatrixLayoutOpaque_t *")
+  static void attr(cublasLtHandle_t h,cublasLtMatrixLayout_t d,cublasLtMatrixLayoutAttribute_t a,const void*p,size_t size){blas(cublasLtMatrixLayoutSetAttribute(h,d,a,p,size),"set layout");}
+                                                                                                                                                                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(11): error: argument of type "cublasLtMatrixLayout_t" (aka "cublasLtMatrixLayoutOpaque_t *") is incompatible with parameter of type "cublasLtMatrixLayoutAttribute_t"
+  static void attr(cublasLtHandle_t h,cublasLtMatrixLayout_t d,cublasLtMatrixLayoutAttribute_t a,const void*p,size_t size){blas(cublasLtMatrixLayoutSetAttribute(h,d,a,p,size),"set layout");}
+                                                                                                                                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(11): error: argument of type "cublasLtMatrixLayoutAttribute_t" is incompatible with parameter of type "const void *"
+  static void attr(cublasLtHandle_t h,cublasLtMatrixLayout_t d,cublasLtMatrixLayoutAttribute_t a,const void*p,size_t size){blas(cublasLtMatrixLayoutSetAttribute(h,d,a,p,size),"set layout");}
+                                                                                                                                                                     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(11): error: argument of type "const void *" is incompatible with parameter of type "size_t" (aka "unsigned long")
+  static void attr(cublasLtHandle_t h,cublasLtMatrixLayout_t d,cublasLtMatrixLayoutAttribute_t a,const void*p,size_t size){blas(cublasLtMatrixLayoutSetAttribute(h,d,a,p,size),"set layout");}
+                                                                                                                                                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(11): error: too many arguments in function call
+  static void attr(cublasLtHandle_t h,cublasLtMatrixLayout_t d,cublasLtMatrixLayoutAttribute_t a,const void*p,size_t size){blas(cublasLtMatrixLayoutSetAttribute(h,d,a,p,size),"set layout");}
+                                                                                                                                                                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(25): error: argument of type "cublasLtHandle_t *" (aka "cublasLtContext **") is incompatible with parameter of type "cublasLtMatrixLayout_t *" (aka "cublasLtMatrixLayoutOpaque_t **")
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&ad,CUDA_R_16BF,groups,dK,dN,dK),"A");
+                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(25): error: argument of type "cublasLtMatrixLayout_t *" (aka "cublasLtMatrixLayoutOpaque_t **") is incompatible with parameter of type "cudaDataType" (aka "cudaDataType_t")
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&ad,CUDA_R_16BF,groups,dK,dN,dK),"A");
+                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(25): error: argument of type "int" is incompatible with parameter of type "const void *"
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&ad,CUDA_R_16BF,groups,dK,dN,dK),"A");
+                                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(25): error: too many arguments in function call
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&ad,CUDA_R_16BF,groups,dK,dN,dK),"A");
+                                                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(26): error: argument of type "cublasLtHandle_t *" (aka "cublasLtContext **") is incompatible with parameter of type "cublasLtMatrixLayout_t *" (aka "cublasLtMatrixLayoutOpaque_t **")
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&bd,CUDA_R_16BF,groups,dK,dM,dK),"B");
+                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(26): error: argument of type "cublasLtMatrixLayout_t *" (aka "cublasLtMatrixLayoutOpaque_t **") is incompatible with parameter of type "cudaDataType" (aka "cudaDataType_t")
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&bd,CUDA_R_16BF,groups,dK,dM,dK),"B");
+                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(26): error: argument of type "int" is incompatible with parameter of type "const void *"
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&bd,CUDA_R_16BF,groups,dK,dM,dK),"B");
+                                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(26): error: too many arguments in function call
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&bd,CUDA_R_16BF,groups,dK,dM,dK),"B");
+                                                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(27): error: argument of type "cublasLtHandle_t *" (aka "cublasLtContext **") is incompatible with parameter of type "cublasLtMatrixLayout_t *" (aka "cublasLtMatrixLayoutOpaque_t **")
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&yd,CUDA_R_16BF,groups,dNx,dM,dM),"D");
+                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(27): error: argument of type "cublasLtMatrixLayout_t *" (aka "cublasLtMatrixLayoutOpaque_t **") is incompatible with parameter of type "cudaDataType" (aka "cudaDataType_t")
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&yd,CUDA_R_16BF,groups,dNx,dM,dM),"D");
+                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(27): error: argument of type "int" is incompatible with parameter of type "const void *"
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&yd,CUDA_R_16BF,groups,dNx,dM,dM),"D");
+                                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(27): error: too many arguments in function call
+   blas(cublasLtGroupedMatrixLayoutCreate(&lt,&yd,CUDA_R_16BF,groups,dNx,dM,dM),"D");
+                                                                            ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(37): error: argument of type "cublasLtHandle_t *" (aka "cublasLtContext **") is incompatible with parameter of type "cublasLtMatmulDesc_t *" (aka "cublasLtMatmulDescOpaque_t **")
+   cublasLtMatmulDesc_t op;blas(cublasLtMatmulDescCreate(&lt,&op,CUBLAS_COMPUTE_32F,CUDA_R_32F),"op");
+                                                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(37): error: argument of type "cublasLtMatmulDesc_t *" (aka "cublasLtMatmulDescOpaque_t **") is incompatible with parameter of type "cublasComputeType_t"
+   cublasLtMatmulDesc_t op;blas(cublasLtMatmulDescCreate(&lt,&op,CUBLAS_COMPUTE_32F,CUDA_R_32F),"op");
+                                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(37): error: argument of type "cublasComputeType_t" is incompatible with parameter of type "cudaDataType_t"
+   cublasLtMatmulDesc_t op;blas(cublasLtMatmulDescCreate(&lt,&op,CUBLAS_COMPUTE_32F,CUDA_R_32F),"op");
+                                                                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(37): error: too many arguments in function call
+   cublasLtMatmulDesc_t op;blas(cublasLtMatmulDescCreate(&lt,&op,CUBLAS_COMPUTE_32F,CUDA_R_32F),"op");
+                                                                                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(39): error: argument of type "cublasLtHandle_t" (aka "cublasLtContext *") is incompatible with parameter of type "cublasLtMatmulDesc_t" (aka "cublasLtMatmulDescOpaque_t *")
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSA,&ta,sizeof(ta)),"ta");
+                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(39): error: argument of type "cublasLtMatmulDesc_t" (aka "cublasLtMatmulDescOpaque_t *") is incompatible with parameter of type "cublasLtMatmulDescAttributes_t"
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSA,&ta,sizeof(ta)),"ta");
+                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(39): error: argument of type "cublasLtMatmulDescAttributes_t" is incompatible with parameter of type "const void *"
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSA,&ta,sizeof(ta)),"ta");
+                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(39): error: argument of type "cublasOperation_t *" is incompatible with parameter of type "size_t" (aka "unsigned long")
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSA,&ta,sizeof(ta)),"ta");
+                                                                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(39): error: too many arguments in function call
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSA,&ta,sizeof(ta)),"ta");
+                                                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(40): error: argument of type "cublasLtHandle_t" (aka "cublasLtContext *") is incompatible with parameter of type "cublasLtMatmulDesc_t" (aka "cublasLtMatmulDescOpaque_t *")
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSB,&tb,sizeof(tb)),"tb");
+                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(40): error: argument of type "cublasLtMatmulDesc_t" (aka "cublasLtMatmulDescOpaque_t *") is incompatible with parameter of type "cublasLtMatmulDescAttributes_t"
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSB,&tb,sizeof(tb)),"tb");
+                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(40): error: argument of type "cublasLtMatmulDescAttributes_t" is incompatible with parameter of type "const void *"
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSB,&tb,sizeof(tb)),"tb");
+                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(40): error: argument of type "cublasOperation_t *" is incompatible with parameter of type "size_t" (aka "unsigned long")
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSB,&tb,sizeof(tb)),"tb");
+                                                                         ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(40): error: too many arguments in function call
+   blas(cublasLtMatmulDescSetAttribute(lt,op,CUBLASLT_MATMUL_DESC_TRANSB,&tb,sizeof(tb)),"tb");
+                                                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(41): error: argument of type "cublasLtHandle_t *" (aka "cublasLtContext **") is incompatible with parameter of type "cublasLtMatmulPreference_t *" (aka "cublasLtMatmulPreferenceOpaque_t **")
+   cublasLtMatmulPreference_t pref;blas(cublasLtMatmulPreferenceCreate(&lt,&pref),"pref");
+                                                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(41): error: too many arguments in function call
+   cublasLtMatmulPreference_t pref;blas(cublasLtMatmulPreferenceCreate(&lt,&pref),"pref");
+                                                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(42): error: argument of type "cublasLtHandle_t" (aka "cublasLtContext *") is incompatible with parameter of type "cublasLtMatmulPreference_t" (aka "cublasLtMatmulPreferenceOpaque_t *")
+   size_t wb=1<<20;blas(cublasLtMatmulPreferenceSetAttribute(lt,pref,CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES,&wb,8),"workspace");
+                                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(42): error: argument of type "cublasLtMatmulPreference_t" (aka "cublasLtMatmulPreferenceOpaque_t *") is incompatible with parameter of type "cublasLtMatmulPreferenceAttributes_t"
+   size_t wb=1<<20;blas(cublasLtMatmulPreferenceSetAttribute(lt,pref,CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES,&wb,8),"workspace");
+                                                                ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(42): error: argument of type "cublasLtMatmulPreferenceAttributes_t" is incompatible with parameter of type "const void *"
+   size_t wb=1<<20;blas(cublasLtMatmulPreferenceSetAttribute(lt,pref,CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES,&wb,8),"workspace");
+                                                                     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(42): error: argument of type "size_t *" (aka "unsigned long *") is incompatible with parameter of type "size_t" (aka "unsigned long")
+   size_t wb=1<<20;blas(cublasLtMatmulPreferenceSetAttribute(lt,pref,CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES,&wb,8),"workspace");
+                                                                                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu(42): error: too many arguments in function call
+   size_t wb=1<<20;blas(cublasLtMatmulPreferenceSetAttribute(lt,pref,CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES,&wb,8),"workspace");
+                                                                                                                  ^
+
+38 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/probe.cu".

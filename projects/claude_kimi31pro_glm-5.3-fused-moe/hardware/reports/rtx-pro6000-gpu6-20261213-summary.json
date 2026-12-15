@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "title": "GPU6 三轮基础实测与满载证据缺口",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "node": "本节点物理 GPU6, UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36, PCI 00000000:CD:00.0",
+  "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition，目标1卡，188 SM，97887 MiB",
+  "recorded_at": "2026-12-13T04:34:46+00:00",
+  "analysis": "此报告只覆盖 GPU6，不外推整机。设备身份、可运行性、单尺寸复制/PCIe和GEMM均有三轮原始值。原始脚本没有提供尺寸扫描和实际预热/稳态秒数，故保留saturation_gaps；它们是后续补测项，不是隐藏掉的失败。单卡项目没有NCCL/NVLink/RDMA任务负载。其他GPU的忙碌与历史记录不作为GPU6候选证据。",
+  "specifications": [
+    {
+      "name": "GPU型号/卡数/显存",
+      "observed": "RTX PRO 6000 Blackwell Server Edition；目标1张GPU6；188 SM；97887 MiB",
+      "official": null,
+      "source": null,
+      "analysis": "nvidia-smi实测身份，禁止将CUDA_VISIBLE_DEVICES后的ordinal 0再解释为物理GPU0。"
+    },
+    {
+      "name": "CPU/NUMA/内存",
+      "observed": "GPU6位于NUMA节点1；主机128逻辑CPU；本报告不推断未核实内存规格",
+      "official": null,
+      "source": null,
+      "analysis": "PCIe pinned-copy测试使用进程当时的NUMA策略；正式kernel不跨GPU。"
+    },
+    {
+      "name": "PCIe代际/宽度",
+      "observed": "宽度x16，空闲Gen1，负载后Gen5",
+      "official": null,
+      "source": null,
+      "analysis": "测时前核对实际协商状态，不以SKU假设实际链路。"
+    },
+    {
+      "name": "NVLink/NVSwitch拓扑",
+      "observed": "本任务仅GPU6；节点拓扑见原始nvidia-smi输出",
+      "official": null,
+      "source": null,
+      "analysis": "单卡候选不使用P2P；不适用不代表未支持的硬件功能已通过。"
+    },
+    {
+      "name": "NIC/RDMA速率与映射",
+      "observed": "原始盘点保存mlx5设备与网口状态",
+      "official": null,
+      "source": null,
+      "analysis": "本候选没有RDMA或跨机通信，不据此建立网络性能主张。"
+    },
+    {
+      "name": "驱动/CUDA/固件/功耗上限",
+      "observed": "torch CUDA 13.2，驱动615.71.09；遥测含动态频率、功耗、温度",
+      "official": null,
+      "source": null,
+      "analysis": "没有锁定频率；候选配对使用相同实际时钟协议且保留逐秒遥测。"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "GPU6 BF16稠密GEMM",
+      "unit": "TFLOP/s",
+      "measured": 410.38,
+      "official": null,
+      "measured_basis": "单卡，8192³，BF16输入/输出，torch.mm，FMA按2 FLOP；三次进程内50次测量中位数，再取三进程值的中位数",
+      "official_basis": null,
+      "official_source": null,
+      "command": "python3 skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --gpus 6 --mib 512 --iters 50 --matrix 8192 --expect-count 8 --expect-model 'NVIDIA RTX PRO 6000 Blackwell Server Edition' --min-vram-mib 90000 --output <raw-round.json>",
+      "tool_version": "gpu_acceptance.py活动版本; torch 2.11.0a0+a6c236b9fd.nv26.03.46836102, CUDA 13.2",
+      "evidence": [
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/report.md",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/preflight.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/benchmark.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r1.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r2.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r3.json"
+      ],
+      "round_values": [
+        413.246,
+        410.38,
+        409.015
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": 3,
+        "sweep": [],
+        "telemetry": [
+          "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/telemetry.log"
+        ],
+        "limit_analysis": "仅目标 GPU6，进程内 ordinal 0 按 UUID 映射。每次测量包含4次预热及3组50次操作，取中位数；这里另外执行三个独立进程。工具未记录预热/稳态秒数，且只测单一尺寸，所以仍缺逐秒窗口和多档平台证据，不声称满载材料齐全。"
+      }
+    },
+    {
+      "name": "GPU6 FP16稠密GEMM",
+      "unit": "TFLOP/s",
+      "measured": 399.45,
+      "official": null,
+      "measured_basis": "单卡，8192³，FP16输入/输出，torch.mm，FMA按2 FLOP；三次进程内50次测量中位数，再取三进程值的中位数",
+      "official_basis": null,
+      "official_source": null,
+      "command": "python3 skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --gpus 6 --mib 512 --iters 50 --matrix 8192 --expect-count 8 --expect-model 'NVIDIA RTX PRO 6000 Blackwell Server Edition' --min-vram-mib 90000 --output <raw-round.json>",
+      "tool_version": "gpu_acceptance.py活动版本; torch 2.11.0a0+a6c236b9fd.nv26.03.46836102, CUDA 13.2",
+      "evidence": [
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/report.md",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/preflight.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/benchmark.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r1.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r2.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r3.json"
+      ],
+      "round_values": [
+        401.974,
+        399.45,
+        397.546
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": 3,
+        "sweep": [],
+        "telemetry": [
+          "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/telemetry.log"
+        ],
+        "limit_analysis": "仅目标 GPU6，进程内 ordinal 0 按 UUID 映射。每次测量包含4次预热及3组50次操作，取中位数；这里另外执行三个独立进程。工具未记录预热/稳态秒数，且只测单一尺寸，所以仍缺逐秒窗口和多档平台证据，不声称满载材料齐全。"
+      }
+    },
+    {
+      "name": "GPU6 FP32稠密GEMM",
+      "unit": "TFLOP/s",
+      "measured": 76.671,
+      "official": null,
+      "measured_basis": "单卡，8192³，FP32输入/输出，禁用TF32，torch.mm，FMA按2 FLOP；三进程值的中位数",
+      "official_basis": null,
+      "official_source": null,
+      "command": "python3 skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --gpus 6 --mib 512 --iters 50 --matrix 8192 --expect-count 8 --expect-model 'NVIDIA RTX PRO 6000 Blackwell Server Edition' --min-vram-mib 90000 --output <raw-round.json>",
+      "tool_version": "gpu_acceptance.py活动版本; torch 2.11.0a0+a6c236b9fd.nv26.03.46836102, CUDA 13.2",
+      "evidence": [
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/report.md",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/preflight.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/benchmark.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r1.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r2.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r3.json"
+      ],
+      "round_values": [
+        77.122,
+        76.671,
+        76.306
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": 3,
+        "sweep": [],
+        "telemetry": [
+          "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/telemetry.log"
+        ],
+        "limit_analysis": "仅目标 GPU6，进程内 ordinal 0 按 UUID 映射。每次测量包含4次预热及3组50次操作，取中位数；这里另外执行三个独立进程。工具未记录预热/稳态秒数，且只测单一尺寸，所以仍缺逐秒窗口和多档平台证据，不声称满载材料齐全。"
+      }
+    },
+    {
+      "name": "GPU6显存复制",
+      "unit": "GB/s",
+      "measured": 1462.086,
+      "official": null,
+      "measured_basis": "单卡，512 MiB device-to-device，读加写流量；三进程值的中位数",
+      "official_basis": null,
+      "official_source": null,
+      "command": "python3 skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --gpus 6 --mib 512 --iters 50 --matrix 8192 --expect-count 8 --expect-model 'NVIDIA RTX PRO 6000 Blackwell Server Edition' --min-vram-mib 90000 --output <raw-round.json>",
+      "tool_version": "gpu_acceptance.py活动版本; torch 2.11.0a0+a6c236b9fd.nv26.03.46836102, CUDA 13.2",
+      "evidence": [
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/report.md",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/preflight.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/benchmark.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r1.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r2.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r3.json"
+      ],
+      "round_values": [
+        1461.975,
+        1462.086,
+        1462.394
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": 3,
+        "sweep": [],
+        "telemetry": [
+          "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/telemetry.log"
+        ],
+        "limit_analysis": "仅目标 GPU6，进程内 ordinal 0 按 UUID 映射。每次测量包含4次预热及3组50次操作，取中位数；这里另外执行三个独立进程。工具未记录预热/稳态秒数，且只测单一尺寸，所以仍缺逐秒窗口和多档平台证据，不声称满载材料齐全。"
+      }
+    },
+    {
+      "name": "GPU6 PCIe H2D",
+      "unit": "GB/s",
+      "measured": 55.507,
+      "official": null,
+      "measured_basis": "单卡目标链路，512 MiB pinned-host to device，单向应用流量；三进程值的中位数",
+      "official_basis": null,
+      "official_source": null,
+      "command": "python3 skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --gpus 6 --mib 512 --iters 50 --matrix 8192 --expect-count 8 --expect-model 'NVIDIA RTX PRO 6000 Blackwell Server Edition' --min-vram-mib 90000 --output <raw-round.json>",
+      "tool_version": "gpu_acceptance.py活动版本; torch 2.11.0a0+a6c236b9fd.nv26.03.46836102, CUDA 13.2",
+      "evidence": [
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/report.md",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/preflight.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/benchmark.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r1.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r2.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r3.json"
+      ],
+      "round_values": [
+        54.971,
+        55.511,
+        55.507
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": 3,
+        "sweep": [],
+        "telemetry": [
+          "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/telemetry.log"
+        ],
+        "limit_analysis": "仅目标 GPU6，进程内 ordinal 0 按 UUID 映射。每次测量包含4次预热及3组50次操作，取中位数；这里另外执行三个独立进程。工具未记录预热/稳态秒数，且只测单一尺寸，所以仍缺逐秒窗口和多档平台证据，不声称满载材料齐全。"
+      }
+    },
+    {
+      "name": "GPU6 PCIe D2H",
+      "unit": "GB/s",
+      "measured": 57.286,
+      "official": null,
+      "measured_basis": "单卡目标链路，512 MiB device to pinned-host，单向应用流量；三进程值的中位数",
+      "official_basis": null,
+      "official_source": null,
+      "command": "python3 skills/gpu-hardware-acceptance/scripts/gpu_acceptance.py --bench --gpus 6 --mib 512 --iters 50 --matrix 8192 --expect-count 8 --expect-model 'NVIDIA RTX PRO 6000 Blackwell Server Edition' --min-vram-mib 90000 --output <raw-round.json>",
+      "tool_version": "gpu_acceptance.py活动版本; torch 2.11.0a0+a6c236b9fd.nv26.03.46836102, CUDA 13.2",
+      "evidence": [
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/report.md",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/preflight.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/benchmark.log",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r1.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r2.json",
+        "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/raw-r3.json"
+      ],
+      "round_values": [
+        57.286,
+        57.285,
+        57.287
+      ],
+      "load": {
+        "coverage": 1,
+        "warmup_seconds": null,
+        "steady_seconds": null,
+        "repeats": 3,
+        "sweep": [],
+        "telemetry": [
+          "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/hardware/acceptance/rtx-pro6000-gpu6-20261213/telemetry.log"
+        ],
+        "limit_analysis": "仅目标 GPU6，进程内 ordinal 0 按 UUID 映射。每次测量包含4次预热及3组50次操作，取中位数；这里另外执行三个独立进程。工具未记录预热/稳态秒数，且只测单一尺寸，所以仍缺逐秒窗口和多档平台证据，不声称满载材料齐全。"
+      }
+    }
+  ]
+}

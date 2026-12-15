@@ -1,0 +1,612 @@
+{
+  "created_at": "2026-12-14T13:10:15.975763+00:00",
+  "round": 51,
+  "id": "round-051-t1-mma-w1-launch-bound-ablation-01",
+  "status": "failed_static_gate_no_formal_compute",
+  "passed": false,
+  "decision": "Removing minBlocksPerSM=6 did not change actual W1/W2/finish/combine instruction bodies or W1 40 registers/API six-CTA limit. Preregistered five-CTA admission failed; stop before unit/formal compute. No performance result or C011.",
+  "parent": {
+    "run": "r050-t1-mma-w1-compact-partial",
+    "manifest_sha256": "c10455564924b3b915a1ed4de9590816a5a7e08175e6731b314953392825874e",
+    "files_revalidated": 52,
+    "changed_or_missing_files": []
+  },
+  "source": {
+    "created_at": "2026-12-14T13:03:56.242842+00:00",
+    "round": 51,
+    "hypothesis": "H23: isolate only __launch_bounds__ W1/cap6 on identical compact partial calculation",
+    "parent_r050_manifest_sha256": "c10455564924b3b915a1ed4de9590816a5a7e08175e6731b314953392825874e",
+    "parent_r050_files_revalidated": 52,
+    "parent_changed_files": [],
+    "canonical": {
+      "cuda": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_ablation_probe.cu",
+      "driver": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_ablation_probe.py",
+      "unit": "tests/test_t1_mma_w1_ablation_probe.py"
+    },
+    "frozen": {
+      "cuda": "cuda-source-v1.cu",
+      "driver": "driver-source-v1.py",
+      "unit": "unit-source-v1.py"
+    },
+    "source_sha256": {
+      "cuda_sha256": "2c9398a291c43457ad5392dcf1558c43d6ec0adb251c7b5f841a80182a2e726a",
+      "driver_sha256": "0047df01ad101af451e6066a8d03407d94b2cef26ec97cbe7864662a4feb11f6",
+      "unit_sha256": "abe06247cd51c79dccdb2ef42217b6e0fde20a106c613b30335b2b4e2e451f1e"
+    },
+    "cuda_single_change": "__launch_bounds__(THREADS, First ? 6 : 1) -> __launch_bounds__(THREADS)",
+    "address_layout_and_computation_unchanged": true,
+    "w2_source_unchanged": true,
+    "unit_compare_no_cap_and_frozen_cap6": true,
+    "primary_18_numeric_records_excluding_nine_cap6_records": true,
+    "main_pair_five_rounds_150_samples": true,
+    "cap6_diagnostic_pair_five_rounds_150_samples": true,
+    "timing_samples_total": 300,
+    "clock_boundaries_and_joint_valid_rounds_retained": true,
+    "simultaneous_thresholds": {
+      "time_ratio_at_most": 0.9,
+      "candidate_median_ms_at_most": 0.35
+    },
+    "candidate_created": false,
+    "official_peak_fraction": null,
+    "unit_or_formal_probe_executed": false,
+    "reference_or_tolerance_changed": false,
+    "knowledge_cards_used": [],
+    "other_models_or_website_optimization_traces_used": false
+  },
+  "static": {
+    "scope": "R051 real candidate compilation, host resource API and static SASS gate; no forward call",
+    "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+    "device_sm": "SM120",
+    "cuda_arch": "sm_120",
+    "source_audit": "source-audit-v1.json",
+    "sources": {
+      "cuda": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_ablation_probe.cu",
+      "driver": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_ablation_probe.py",
+      "unit": "tests/test_t1_mma_w1_ablation_probe.py"
+    },
+    "source_sha256": {
+      "cuda_sha256": "2c9398a291c43457ad5392dcf1558c43d6ec0adb251c7b5f841a80182a2e726a",
+      "driver_sha256": "0047df01ad101af451e6066a8d03407d94b2cef26ec97cbe7864662a4feb11f6",
+      "unit_sha256": "abe06247cd51c79dccdb2ef42217b6e0fde20a106c613b30335b2b4e2e451f1e"
+    },
+    "only_device_code_intent": "Only remove the six-CTA target; compact address/K mapping/grid/finish/W2/combine unchanged",
+    "resources_api": {
+      "w1": {
+        "num_regs": 40,
+        "theoretical_max_active_blocks_per_sm": 6,
+        "local_bytes": 0,
+        "static_shared_bytes": 0,
+        "max_threads_per_block": 256
+      },
+      "w2": {
+        "num_regs": 40,
+        "theoretical_max_active_blocks_per_sm": 6,
+        "local_bytes": 0,
+        "static_shared_bytes": 0,
+        "max_threads_per_block": 256
+      }
+    },
+    "cuobjdump_resource_usage": {
+      "w2": {
+        "symbol": "_ZN67_GLOBAL__N__c54bcab7_34_t1_packed_mma_w1_ablation_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+        "registers": 40,
+        "stack": 0,
+        "shared": 0,
+        "local": 0
+      },
+      "w1": {
+        "symbol": "_ZN67_GLOBAL__N__c54bcab7_34_t1_packed_mma_w1_ablation_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+        "registers": 40,
+        "stack": 0,
+        "shared": 0,
+        "local": 0
+      },
+      "combine": {
+        "symbol": "_ZN67_GLOBAL__N__c54bcab7_34_t1_packed_mma_w1_ablation_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+        "registers": 37,
+        "stack": 0,
+        "shared": 1056,
+        "local": 0
+      },
+      "finish": {
+        "symbol": "_ZN67_GLOBAL__N__c54bcab7_34_t1_packed_mma_w1_ablation_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+        "registers": 38,
+        "stack": 0,
+        "shared": 0,
+        "local": 0
+      }
+    },
+    "instruction_comparison": {
+      "w1": {
+        "actual_instruction_count": 104,
+        "parent_instruction_count": 104,
+        "instruction_texts_equal": true,
+        "actual_instruction_sha256": "e33d47d4a0224724a74f70bb8b0ebb4aa73b6d1faeb34c5e193b028f21a9ed9b",
+        "parent_instruction_sha256": "e33d47d4a0224724a74f70bb8b0ebb4aa73b6d1faeb34c5e193b028f21a9ed9b"
+      },
+      "w2": {
+        "actual_instruction_count": 104,
+        "parent_instruction_count": 104,
+        "instruction_texts_equal": true,
+        "actual_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b",
+        "parent_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b"
+      }
+    },
+    "w1_records": [
+      {
+        "sequence": 0,
+        "address": 1120,
+        "destination": "R16",
+        "a": "R16",
+        "b": "R32",
+        "c": "R20",
+        "straight_line_c_producer": null,
+        "instruction": "/*0460*/                   HMMA.16816.F32.BF16 R16, R16, R32, R20 ;                          /* 0x000000201010723c */"
+      },
+      {
+        "sequence": 1,
+        "address": 1168,
+        "destination": "R12",
+        "a": "R12",
+        "b": "R28",
+        "c": "R16",
+        "straight_line_c_producer": 0,
+        "instruction": "/*0490*/                   HMMA.16816.F32.BF16 R12, R12, R28, R16 ;                          /* 0x0000001c0c0c723c */"
+      },
+      {
+        "sequence": 2,
+        "address": 1216,
+        "destination": "R8",
+        "a": "R8",
+        "b": "R26",
+        "c": "R12",
+        "straight_line_c_producer": 1,
+        "instruction": "/*04c0*/                   HMMA.16816.F32.BF16 R8, R8, R26, R12 ;                            /* 0x0000001a0808723c */"
+      },
+      {
+        "sequence": 3,
+        "address": 1264,
+        "destination": "R20",
+        "a": "R4",
+        "b": "R24",
+        "c": "R8",
+        "straight_line_c_producer": 2,
+        "instruction": "/*04f0*/                   HMMA.16816.F32.BF16 R20, R4, R24, R8 ;                            /* 0x000000180414723c */"
+      }
+    ],
+    "w1_loop_chain": {
+      "mma_count_per_unrolled_body": 4,
+      "straight_line_hmma_chain": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entry_zero_initializer": {
+        "address": 288,
+        "destination_pair_base": "R20",
+        "instruction": "/*0120*/                   CS2R R20, SRZ ;                                                   /* 0x0000000000147805 */"
+      },
+      "loop_backedge": {
+        "address": 1312,
+        "target": 720,
+        "instruction": "/*0520*/              @!P2 BRA 0x2d0 ;                                                       /* 0xfffffffc0068a947 */"
+      },
+      "loop_carried_c_producer": 3,
+      "loop_carried_c_consumer": 0,
+      "loop_carried_register_pair_base": "R20",
+      "cross_iteration_chain": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "all_unrolled_hmma_instructions_covered": true
+    },
+    "independent_accumulator_chain_count": 1,
+    "gates": {
+      "w1_registers_within_44_parent_budget": true,
+      "w1_theoretical_at_most_five_without_six_cta_target": false,
+      "launch_bound_removed_from_all_branches": true,
+      "no_stack_or_local_spill_any_kernel": true,
+      "api_local_and_static_shared_zero": true,
+      "w2_instruction_body_unchanged": true,
+      "w1_single_loop_carried_accumulator_chain": true,
+      "w1_partial_store_present": true,
+      "w2_store_present": true,
+      "finish_store_and_no_hmma": true
+    },
+    "passed": false,
+    "resource_limit_is_theoretical_not_measured_occupancy": true,
+    "no_hardware_counter_measured": true,
+    "build": {
+      "object": "build-unit-v1/t1_packed_mma_w1_ablation_probe.cuda.o",
+      "object_bytes": 750568,
+      "object_sha256": "ad15d4869340e886ab52a64878fd816ee24e75dcf432f1ed33e8dd7d24c250ac",
+      "shared_object": "build-unit-v1/t1_bf16_mma_w1_nocap_v1.so",
+      "shared_object_bytes": 478768,
+      "shared_object_sha256": "40fddc14eefbe527f9ce898b215b14a90c3a029c83efda7e0bcf1bab169ff804",
+      "sass": "sass-unit-v1.txt",
+      "sass_sha256": "a81958cdbd2610ddcde450c307c8ec84817cfc44c46ed32fd73c44c963cac7bc",
+      "resource": "resource-usage-unit-v1.txt",
+      "resource_sha256": "179a21eb5f22b06c83b18cc2cada75f037a7ad6c25c1d012f7a96275fa9b3132",
+      "w1_chain_extract": "w1-loop-carried-chain-sass-unit-v1.txt",
+      "w1_chain_extract_sha256": "2887d94c076b3d909a38b30104ed120683536f7d033eda3b704d00c404a0edef",
+      "complete_sass_match_parent": false
+    },
+    "forward_calls": 0,
+    "unit_executed": false,
+    "formal_correctness_records": 0,
+    "formal_timing_samples": 0,
+    "h20a": null,
+    "h20b": null,
+    "candidate_created": false,
+    "official_peak_fraction": null,
+    "analyzer_template_sha256": "49943312fc50213ee1c56feb4d5f11c609aefeb807bb44a9e0c89fa9eb33794f",
+    "expanded_analyzer_sha256": "b5d4ed5faa4527112d05393100ec5ed8be8e15c45f162f4e29ed441ef487b8b4",
+    "source_generation_audit_sha256": "860fcb821b465b78171ffff499cb814728a0bf47e21600f8afa494d963eec6a0",
+    "frozen_cap6_object_sha256": "87ea48cf2389fc88d83b620e1872ee2a270bfda551a3064a770d0947530aba7b",
+    "resume_static_artifacts": {
+      "sass-unit-v1.txt": "a81958cdbd2610ddcde450c307c8ec84817cfc44c46ed32fd73c44c963cac7bc",
+      "resource-usage-unit-v1.txt": "179a21eb5f22b06c83b18cc2cada75f037a7ad6c25c1d012f7a96275fa9b3132",
+      "w1-loop-carried-chain-sass-unit-v1.txt": "2887d94c076b3d909a38b30104ed120683536f7d033eda3b704d00c404a0edef"
+    }
+  },
+  "instruction_and_boundary_verification": {
+    "round": 51,
+    "status": "failed_preregistered_static_gate_no_formal_compute",
+    "passed": false,
+    "failed_gate": {
+      "w1_theoretical_at_most_five_without_six_cta_target": false
+    },
+    "w1_no_cap_api": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    },
+    "w1_cap6_api": [
+      40,
+      6,
+      0,
+      0,
+      256
+    ],
+    "all_stack_and_local_zero": true,
+    "all_instruction_body_comparison": {
+      "w1": {
+        "count": 104,
+        "all_instruction_texts_equal": true,
+        "instruction_text_sha256": "e33d47d4a0224724a74f70bb8b0ebb4aa73b6d1faeb34c5e193b028f21a9ed9b"
+      },
+      "w2": {
+        "count": 104,
+        "all_instruction_texts_equal": true,
+        "instruction_text_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b"
+      },
+      "finish": {
+        "count": 384,
+        "all_instruction_texts_equal": true,
+        "instruction_text_sha256": "15d462b29b689c65be2899670cc34ed2f6700c568061516e476d663b8689c5af"
+      },
+      "combine": {
+        "count": 168,
+        "all_instruction_texts_equal": true,
+        "instruction_text_sha256": "fffa6f4b094e03fe52b0e2dcf67551543f4e59749c93bc3fc0d87e61bc796db2"
+      }
+    },
+    "only_instruction_bodies_not_whole_binary_or_sass_equal": true,
+    "object": "build-unit-v1/t1_packed_mma_w1_ablation_probe.cuda.o",
+    "object_bytes": 750568,
+    "object_sha256": "ad15d4869340e886ab52a64878fd816ee24e75dcf432f1ed33e8dd7d24c250ac",
+    "shared_object_sha256": "40fddc14eefbe527f9ce898b215b14a90c3a029c83efda7e0bcf1bab169ff804",
+    "complete_sass_equal": false,
+    "meaning": "The no-cap source compiled to exactly the same W1/W2/finish/combine instruction bodies and register/block limits as frozen R050 cap6. This blocks the planned launch-bound performance ablation; it does not establish a faster no-cap implementation.",
+    "actual_unit_executions": 0,
+    "formal_correctness_records": 0,
+    "formal_timing_samples": 0,
+    "forward_calls": 0,
+    "no_probe_or_c010_rebuild_created": true,
+    "candidate_created": false,
+    "official_peak_fraction": null,
+    "native54_completed": false,
+    "memcheck_completed": false,
+    "nine_audits_completed": false,
+    "official_six_shape_completed": false,
+    "parent_r050_files_revalidated": 52,
+    "parent_r050_changed_files": [],
+    "helper_attempts_and_compiler_boundary": {
+      "v1-v4": "host template/path/namespace checks stopped before compilation; preserve raw logs and source",
+      "v5": "generated actual SM120 object, no forward; cuobjdump pointed to old shared-object name",
+      "v6": "dumped actual sass/resource, no forward; report namespace NameError",
+      "v7": "all closed artifact bytes matched; final static API theoretical blocks=6 admission failed"
+    },
+    "knowledge_uses": [],
+    "other_models_or_website_optimization_traces_used": false
+  },
+  "engineering_unit": {
+    "executed": false,
+    "why": "static theoretical-CTA gate failed before unit",
+    "logs_matching_unit": 0
+  },
+  "correctness": {
+    "executed": false,
+    "main_records": 0,
+    "cap6_ablation_records": 0,
+    "h20a_passed": null
+  },
+  "timing": {
+    "executed": false,
+    "main_samples": 0,
+    "cap6_ablation_samples": 0,
+    "planned_but_not_executed_samples": 300,
+    "valid_rounds": 0,
+    "h20b_passed": null,
+    "none_deleted_or_selected": true
+  },
+  "profile": {
+    "nsys_or_ncu_executed": false,
+    "hardware_counter_claimed": false,
+    "kernel_time_claimed": false,
+    "api_is_theoretical_not_active_occupancy": true
+  },
+  "real_build": {
+    "object": "build-unit-v1/t1_packed_mma_w1_ablation_probe.cuda.o",
+    "object_bytes": 750568,
+    "object_sha256": "ad15d4869340e886ab52a64878fd816ee24e75dcf432f1ed33e8dd7d24c250ac",
+    "shared_object": "build-unit-v1/t1_bf16_mma_w1_nocap_v1.so",
+    "shared_object_bytes": 478768,
+    "shared_object_sha256": "40fddc14eefbe527f9ce898b215b14a90c3a029c83efda7e0bcf1bab169ff804",
+    "sass": "sass-unit-v1.txt",
+    "sass_sha256": "a81958cdbd2610ddcde450c307c8ec84817cfc44c46ed32fd73c44c963cac7bc"
+  },
+  "candidate_created": false,
+  "score_claimed": false,
+  "official_peak_fraction": null,
+  "native54_completed": false,
+  "memcheck_completed": false,
+  "nine_audits_completed": false,
+  "official_six_shape_completed": false,
+  "new_official_trajectory_point": null,
+  "official_trajectory_points": [
+    {
+      "id": "C001",
+      "peak_fraction": 0.0908
+    },
+    {
+      "id": "C004",
+      "peak_fraction": 0.0939
+    },
+    {
+      "id": "C008",
+      "peak_fraction": 0.0953
+    },
+    {
+      "id": "C010",
+      "peak_fraction": 0.0967
+    }
+  ],
+  "inventory_scope": "All ordinary R051 files at manifest creation plus real object/SASS and helper errors; excludes only this manifest, its live launcher/log and bytecode caches. Dashboard registration follows manifest closure.",
+  "file_count": 54,
+  "files": {
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/.ninja_deps": {
+      "bytes": 557560,
+      "sha256": "ec283e3c1fb07382216f819c951d4cf5e0aa6550e75d1d7fb48bc25b4c1cbb6e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/.ninja_log": {
+      "bytes": 175,
+      "sha256": "1df2dd3b2cee38601dfe76105083692f43810a8539d8acd711ce583d65b8fc94"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/build.ninja": {
+      "bytes": 1961,
+      "sha256": "ba5b06fe23c78553a3c116e43767c4c8330723b9472bc01dccab976661d6fc8d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/t1_bf16_mma_w1_nocap_v1.so": {
+      "bytes": 478768,
+      "sha256": "40fddc14eefbe527f9ce898b215b14a90c3a029c83efda7e0bcf1bab169ff804"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/t1_packed_mma_w1_ablation_probe.cuda.o": {
+      "bytes": 750568,
+      "sha256": "ad15d4869340e886ab52a64878fd816ee24e75dcf432f1ed33e8dd7d24c250ac"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v1.json": {
+      "bytes": 7648,
+      "sha256": "937198c6776c9679229b7e160b57162d48e71655fde2b193d465f3706d72b78a"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v1.log": {
+      "bytes": 320,
+      "sha256": "58bbaa7d977432eab44256d0cb1aa8007bada37633b208025495f7da95e62a28"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v1.log.launcher.json": {
+      "bytes": 623,
+      "sha256": "ab68336117c02321c641118d6c4531846ea819b56a3b190d317496233a14a16d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v2.log": {
+      "bytes": 295,
+      "sha256": "524fbfab0f0d9fe74c13e85376601bdc564d84f56ab0b9ce2ed1c82cac393d42"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v2.log.launcher.json": {
+      "bytes": 623,
+      "sha256": "f9758d390b7ad26e77db09711cb9f7092580d58a5d0cd42a9f6d559c2cdd81df"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v3.log": {
+      "bytes": 320,
+      "sha256": "68868bbdb6d2fa7abdc2f3bae6b4dacd95732daa80ed1d1652062421f8e478f2"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v3.log.launcher.json": {
+      "bytes": 623,
+      "sha256": "03105a039e5bc2df1470eeb1ee4d4b09ce2a169f3cebfd9b198fd0d9c3598953"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v4.log": {
+      "bytes": 372,
+      "sha256": "585d53ffa463a3e20ab3260ee01aaebb4bcaca37cc3dd29ed6f0502a965980d1"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v4.log.launcher.json": {
+      "bytes": 623,
+      "sha256": "2a88a9f6c349d142b4351b2f02bd62ac4fdfb8691f207d8bbb073d9f9e6e1449"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v5.log": {
+      "bytes": 2158,
+      "sha256": "2906bd1fffab856e06d55c887f0f23abd972b2f2d4b4576f0a454ebff500fb5d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v5.log.launcher.json": {
+      "bytes": 623,
+      "sha256": "2580e1b5ba1cfdcd02f85ba854bedf6b0354534f963a5df9f9ac3c8f11c2214d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v6.log": {
+      "bytes": 682,
+      "sha256": "88828be9b54c1fb4d7799e09fae0cc4464225fca8eb9e143698394341d756419"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v6.log.launcher.json": {
+      "bytes": 623,
+      "sha256": "129f87a233baedfbe76cc111df4d26dbabf2d69fc63c66aa73b2e83d7900c9c7"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v7.log": {
+      "bytes": 2890,
+      "sha256": "9e4e7c339a67311a525ba32d3f5727d56412871d2d9944a75e66e277040b5810"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v7.log.launcher.json": {
+      "bytes": 623,
+      "sha256": "f376834dc08ff5611d50625ffc11d8bda3e2f46f4e721ae26824300e24f1bcdd"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/cuda-source-v1.cu": {
+      "bytes": 12630,
+      "sha256": "2c9398a291c43457ad5392dcf1558c43d6ec0adb251c7b5f841a80182a2e726a"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/diagnosis-after.md": {
+      "bytes": 3517,
+      "sha256": "228f4da5ec1662a81112f71813f7a23a496b392121682b4c7884304967903ea3"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/diagnosis-before.md": {
+      "bytes": 4225,
+      "sha256": "e1c4909c4571f4d958adfd72c2feb9dbfbfaad47c27b62fe7f254b04ec928ac9"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/driver-source-v1.py": {
+      "bytes": 18046,
+      "sha256": "0047df01ad101af451e6066a8d03407d94b2cef26ec97cbe7864662a4feb11f6"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/generate-evidence-v1.py": {
+      "bytes": 4820,
+      "sha256": "192ec4f4e45b31d8c310a0d27a3a50f849d0fbdc20fe28e9a74dfb35b336a2fa"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v1.py": {
+      "bytes": 4000,
+      "sha256": "7ab15cc03821e630f41ff59b2a34c4a5f01f3a36282125fcedf25a1dfc17f58b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v2.py": {
+      "bytes": 4126,
+      "sha256": "bc1eb8f9897e83c3df2568f92f3d2eb39b156de666480bdc30cd9508ab25d1cb"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v3.py": {
+      "bytes": 4133,
+      "sha256": "97fa26972b503bb84c50b11136db32aea442853b484ee722d341a7ceee31d8dd"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v4.py": {
+      "bytes": 4145,
+      "sha256": "a8a1c50eefa8decfa4184bf89d89cc7cbba348144cc5e71cf323b1ed019fce67"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v5.py": {
+      "bytes": 4130,
+      "sha256": "3253336080aed3e981fc33c479d4d93bdf60c8e8b9f7dfeb024c066d2dd33fab"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v6.py": {
+      "bytes": 4607,
+      "sha256": "19057ea47db07c9719a8615ee032b858fa1eab3dc1d9a74f7bc1055f9eaccc88"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v7.py": {
+      "bytes": 5668,
+      "sha256": "fc09fc2258d494583b57dd2084ba8398237764926f1dbcfb5a38ed6fbd6ea3f4"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-generated-v1.py": {
+      "bytes": 11363,
+      "sha256": "24a177b9c6fec433c93a1f35d323919b95d61266edbbe3821fdbeee4034f4355"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-generated-v2.py": {
+      "bytes": 11566,
+      "sha256": "423094c767e2c24b1ee207e46d113e860d45f4d87470ce5e20046a5dc05ec015"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-generated-v3.py": {
+      "bytes": 11841,
+      "sha256": "b5d4ed5faa4527112d05393100ec5ed8be8e15c45f162f4e29ed441ef487b8b4"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v1.log": {
+      "bytes": 391,
+      "sha256": "fd72a44c14bcc961c27a323dbb7b538112422b55ef61dd974085c8c51e6b930c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v1.log.launcher.json": {
+      "bytes": 516,
+      "sha256": "d9e96f46a6966415541b44960127aa7af3bbf7e52b37cf7e8dca02413e82fd03"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v1.py": {
+      "bytes": 7778,
+      "sha256": "0be00c64b45fe75f371cbd3bb473944bc01bea9a1e9799a1518bb7fac0fb10a6"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v2.log": {
+      "bytes": 1886,
+      "sha256": "617dfe95dd2203311bc3514e2cfb10121927a0ca2474eb2e61d3a293ac71a00c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v2.log.launcher.json": {
+      "bytes": 516,
+      "sha256": "5d747cf272db43276d1fa2bd355cb2400b2d0539672824b74f684484308d07de"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v2.py": {
+      "bytes": 7921,
+      "sha256": "860fcb821b465b78171ffff499cb814728a0bf47e21600f8afa494d963eec6a0"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/resource-usage-unit-v1.txt": {
+      "bytes": 1304,
+      "sha256": "179a21eb5f22b06c83b18cc2cada75f037a7ad6c25c1d012f7a96275fa9b3132"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/sass-unit-v1.txt": {
+      "bytes": 196845,
+      "sha256": "a81958cdbd2610ddcde450c307c8ec84817cfc44c46ed32fd73c44c963cac7bc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/source-audit-v1.json": {
+      "bytes": 1886,
+      "sha256": "617dfe95dd2203311bc3514e2cfb10121927a0ca2474eb2e61d3a293ac71a00c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/static-ablation-result-v1.json": {
+      "bytes": 2846,
+      "sha256": "f6885d85b3e88912800633e1163383509f742304268aaed14e3501df7c840306"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/unit-source-v1.py": {
+      "bytes": 10509,
+      "sha256": "abe06247cd51c79dccdb2ef42217b6e0fde20a106c613b30335b2b4e2e451f1e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v1.log": {
+      "bytes": 1243,
+      "sha256": "4f6d5a06ba3b28c520cdb3fc6884ef9b488c84c96d84cfcd2879388c6998a441"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v1.log.launcher.json": {
+      "bytes": 510,
+      "sha256": "a4a53d388f697db7a9225c11cc7e17ae291b42edf63f9964ec2331e504934c63"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v1.py": {
+      "bytes": 6400,
+      "sha256": "b48983d7e44e5fc43d9bbf5b819aa8481bc753965ff26a1994ca45942bf46d56"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v2.log": {
+      "bytes": 446,
+      "sha256": "d1a5bdfb5d009258a291565ede2ea41943f903689aeba2db2b4704a45b201918"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v2.log.launcher.json": {
+      "bytes": 510,
+      "sha256": "b909744c8a8e9127d8774062f9d26f7cef00f5f30e920043a020300abfd066d3"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v3.log": {
+      "bytes": 2846,
+      "sha256": "f6885d85b3e88912800633e1163383509f742304268aaed14e3501df7c840306"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v3.log.launcher.json": {
+      "bytes": 510,
+      "sha256": "049c96d66d5bb2fb85d06ab3b06374a7968459956e15d041d70a6940d7d39287"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/w1-loop-carried-chain-sass-unit-v1.txt": {
+      "bytes": 2358,
+      "sha256": "2887d94c076b3d909a38b30104ed120683536f7d033eda3b704d00c404a0edef"
+    }
+  },
+  "knowledge_cards_used": [],
+  "other_models_or_website_optimization_traces_used": false
+}

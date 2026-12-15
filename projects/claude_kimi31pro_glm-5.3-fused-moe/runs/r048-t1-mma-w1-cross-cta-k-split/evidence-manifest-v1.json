@@ -1,0 +1,1469 @@
+{
+  "created_at": "2026-12-14T12:18:23.108011+00:00",
+  "round": 48,
+  "id": "round-048-t1-mma-w1-cross-cta-k-split-01",
+  "status": "failed_h20b_closed_probe_not_project",
+  "passed": false,
+  "decision": "H20a passed; both H20b relative and absolute speed conditions failed. No C011, native54, memcheck, nine audits, official six-shape score or new official trajectory point.",
+  "numeric_gate": {
+    "passed": true,
+    "scope": "T=1 C010/R048 versus Torch reference for three seeds and three cases: 18 records, not native54",
+    "record_count": 18,
+    "r048_record_count": 9,
+    "r048_max_abs_diff_by_case": {
+      "large_hidden": 2.0,
+      "nominal": 0.015625,
+      "small_hidden": 1.9073486328125e-06
+    },
+    "official_case_tolerances_retained": true,
+    "unit_is_not_h20a": true
+  },
+  "engineering_unit": {
+    "passed": true,
+    "test_count": 1,
+    "seconds": 51.819,
+    "exit_code": 0,
+    "skipped": false,
+    "failed_unit_attempts": [
+      {
+        "status": "unit_fixture_error_before_partial_comparison",
+        "exit_code": 1,
+        "test_count": 1,
+        "errors": 1,
+        "python_unittest_seconds_including_compilation": 50.395,
+        "is_official_timing_sample": false,
+        "error": "The diagnostic reference passed full 4096-wide x to a 2048-wide half-K matrix.",
+        "traceback_line_sha_preserved": true,
+        "unit_log_sha256": "059ebce49bf18a768c64131b733bae6d4d1a906f83b1a81684c8415572df3105",
+        "unit_launcher_sha256": "cc99cb704f241a177172d880138f6d8856e4c4016b8babc22a1e17fb7f2a1b23",
+        "source_sha256": "09390d4b8ce6c2b2f5be3351f1d0083fe81f0749b1bddddee0008b17d8a52b82",
+        "frozen_source": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-attempt-v1.py",
+        "object": {
+          "path": "build-unit-v1/t1_packed_mma_w1_split_probe.cuda.o",
+          "bytes": 741328,
+          "sha256": "ead6af10b957c1dbcfa7189a9d6386ea3539496c84b1e7660a82b17ec86bb7b0"
+        },
+        "shared_object": {
+          "path": "build-unit-v1/t1_bf16_mma_w1_split_v1.so",
+          "bytes": 469200,
+          "sha256": "b668f78c7f46c4ddab704520d8af1bf1bb447d38b583b7e2bf99eb9eec284a01"
+        },
+        "cuda_source_sha256": "e783c08905a1d49cde38701a57b848c08f331e569f9de64a12cbf8153bfaf627",
+        "driver_sha256": "9812010f0669071a8acfd7d69b110f2988ac73bafb340f43354610cda3f2e567",
+        "probe_forward_api_calls_reached_before_fixture_error": 1,
+        "partial_values_compared_before_error": 0,
+        "official_correctness_cases_run": 0,
+        "paired_timing_samples": 0,
+        "h20a": "not_evaluated",
+        "h20b": "not_evaluated",
+        "unit_passed": false,
+        "official_score": null,
+        "candidate_created": false,
+        "next": "Only slice x by the same begin/end K range in the unit's diagnostic partial reference; no kernel, driver or tolerance change."
+      },
+      {
+        "status": "unit_partial_reference_disagreement_before_output_checks",
+        "exit_code": 1,
+        "test_count": 1,
+        "failures": 1,
+        "observed_max_abs_diff": 0.08972601592540741,
+        "failing_partial": {
+          "route": 0,
+          "split": 0
+        },
+        "unittest_seconds_including_compilation": 52.745,
+        "is_official_timing_sample": false,
+        "unit_log_sha256": "88c46c022293c791b6136a0bc39e49faf34d72bf0e0ec926482e8ba6f0a5d178",
+        "source": "unit-attempt-v2.py",
+        "source_sha256": "6661f9198fb8b640af4e64e8376c021cf6682caf6f31722aac83f26c48b0e79e",
+        "object": {
+          "path": "build-unit-v2/t1_packed_mma_w1_split_probe.cuda.o",
+          "bytes": 741328,
+          "sha256": "247d3967b3ce8f48b2c6df3ab8299188efaaf4028556006987cab2b4260cf3d3"
+        },
+        "shared_object": {
+          "path": "build-unit-v2/t1_bf16_mma_w1_split_v1.so",
+          "bytes": 469200,
+          "sha256": "37959cd2a968921fd33bdb6cd53adbc7676ef8fc7bcdd3ad2f00f125dbdf941d"
+        },
+        "reference_review": "The added diagnostic used grouped gate/up rows as if they were original interleaved partial N columns. Replace only that new reference with raw source[K,N]; the pre-existing full reference and all kernel computations are unchanged.",
+        "kernel_numerical_pass_or_fail_established": false,
+        "h20a": "not_evaluated",
+        "h20b": "not_evaluated",
+        "official_correctness_cases_run": 0,
+        "paired_timing_samples": 0,
+        "tolerance_changed": false,
+        "kernel_or_driver_changed_in_next_attempt": false,
+        "official_score": null,
+        "candidate_created": false
+      },
+      {
+        "status": "unit_failed_high_half_activation_out_of_bounds",
+        "exit_code": 1,
+        "test_count": 1,
+        "failures": 1,
+        "raw_log": "unit-v3.log",
+        "raw_log_sha256": "37a598e5e6d8bb9c42b5e5ea15610c90e99b2a62a5cae72cd7dbcb1c23f432bf",
+        "observed_max_abs_diff": 2.917918716424546e+36,
+        "failing_partial": {
+          "route": 0,
+          "split": 1
+        },
+        "partial_checks_observed": {
+          "route0_split0": "passed",
+          "route0_split1": "failed",
+          "route8_split0_and_split1": "not_reached_after_first_failure"
+        },
+        "full_hidden_down_output_checks": 0,
+        "source_review": "W1 input was x + blockIdx.y*2048 while k_begin also selected the high half. High-half reads started at x+4096.",
+        "source": "cuda-attempt-v3.cu",
+        "source_sha256": "e783c08905a1d49cde38701a57b848c08f331e569f9de64a12cbf8153bfaf627",
+        "unit_source": "unit-attempt-v3.py",
+        "unit_source_sha256": "206d0e8f09b19a983c071e028964ca41d845ea7a2de6a06e070710962407f575",
+        "object": {
+          "path": "cuda-attempt-v3.cuda.o",
+          "bytes": 741328,
+          "sha256": "4b51804e01005993106d26b71d00065b9bd325425d554eca911b297ebfeb7a20"
+        },
+        "shared_object": {
+          "path": "cuda-attempt-v3.so",
+          "bytes": 469200,
+          "sha256": "9f71a14d1bdb1d6764b37dff189caa8fbfe3c510395d594e01494cf0ca0a7fe8"
+        },
+        "is_official_numerical_result": false,
+        "kernel_numerical_pass_or_fail_established": true,
+        "h20a": "not_evaluated",
+        "h20b": "not_evaluated",
+        "official_correctness_cases_run": 0,
+        "paired_timing_samples": 0,
+        "tolerance_changed": false,
+        "official_score": null,
+        "candidate_created": false
+      }
+    ],
+    "failed_units_are_not_formal_h20a_or_h20b": true
+  },
+  "speed_gate": {
+    "timing": {
+      "valid_rounds": 5,
+      "paired_rounds": 5,
+      "c010_median_ms": 0.4065279960632324,
+      "gemv_median_ms": 0.37068799138069153,
+      "baseline_over_gemv_speedup": 1.0966850977530958,
+      "gemv_over_baseline_time_ratio": 0.911838778559875,
+      "logical_weight_bytes_per_second": 1222011078138.1929,
+      "H16_numeric_passed": true,
+      "H16_speed_passed": false
+    },
+    "required_ratio_max": 0.9,
+    "required_probe_median_ms_max": 0.35,
+    "ratio_passed": false,
+    "absolute_passed": false,
+    "ratio_excess": 0.01183877855987503,
+    "absolute_gate_excess_ms": 0.02068799138069155,
+    "valid_pairs": 5,
+    "paired_rounds": 5,
+    "all_formal_paired_rounds_and_all_150_samples": [
+      {
+        "round": 0,
+        "before": [
+          2272,
+          12481
+        ],
+        "after": [
+          2272,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "c010": {
+            "median_ms": 0.4065279960632324,
+            "min_ms": 0.4044800102710724,
+            "max_ms": 0.43212801218032837,
+            "samples": [
+              0.4065279960632324,
+              0.43212801218032837,
+              0.41676801443099976,
+              0.40959998965263367,
+              0.40755200386047363,
+              0.4126720130443573,
+              0.40857601165771484,
+              0.4055039882659912,
+              0.4044800102710724,
+              0.4044800102710724,
+              0.4055039882659912,
+              0.4055039882659912,
+              0.4044800102710724,
+              0.4044800102710724,
+              0.4065279960632324
+            ]
+          },
+          "gemv": {
+            "median_ms": 0.37068799138069153,
+            "min_ms": 0.37068799138069153,
+            "max_ms": 0.37273600697517395,
+            "samples": [
+              0.37171199917793274,
+              0.37068799138069153,
+              0.37171199917793274,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37273600697517395,
+              0.37171199917793274,
+              0.37273600697517395,
+              0.37068799138069153,
+              0.37171199917793274,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37171199917793274
+            ]
+          }
+        }
+      },
+      {
+        "round": 1,
+        "before": [
+          2272,
+          12481
+        ],
+        "after": [
+          2272,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "gemv": {
+            "median_ms": 0.37171199917793274,
+            "min_ms": 0.3696640133857727,
+            "max_ms": 0.37273600697517395,
+            "samples": [
+              0.37171199917793274,
+              0.37068799138069153,
+              0.37171199917793274,
+              0.37273600697517395,
+              0.37171199917793274,
+              0.37068799138069153,
+              0.3696640133857727,
+              0.37171199917793274,
+              0.37171199917793274,
+              0.37171199917793274,
+              0.37171199917793274,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37171199917793274,
+              0.37171199917793274
+            ]
+          },
+          "c010": {
+            "median_ms": 0.4044800102710724,
+            "min_ms": 0.40243199467658997,
+            "max_ms": 0.4106239974498749,
+            "samples": [
+              0.4034560024738312,
+              0.40243199467658997,
+              0.4044800102710724,
+              0.4065279960632324,
+              0.4044800102710724,
+              0.4044800102710724,
+              0.4034560024738312,
+              0.4055039882659912,
+              0.4106239974498749,
+              0.4055039882659912,
+              0.4055039882659912,
+              0.4044800102710724,
+              0.40959998965263367,
+              0.4055039882659912,
+              0.4033919870853424
+            ]
+          }
+        }
+      },
+      {
+        "round": 2,
+        "before": [
+          2272,
+          12481
+        ],
+        "after": [
+          2272,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "c010": {
+            "median_ms": 0.41676801443099976,
+            "min_ms": 0.4055039882659912,
+            "max_ms": 0.4331519901752472,
+            "samples": [
+              0.4055039882659912,
+              0.43007999658584595,
+              0.4208639860153198,
+              0.4177919924259186,
+              0.41676801443099976,
+              0.41574400663375854,
+              0.41574400663375854,
+              0.42393600940704346,
+              0.419840008020401,
+              0.4331519901752472,
+              0.41471999883651733,
+              0.41676801443099976,
+              0.4177919924259186,
+              0.41574400663375854,
+              0.41574400663375854
+            ]
+          },
+          "gemv": {
+            "median_ms": 0.37068799138069153,
+            "min_ms": 0.37068799138069153,
+            "max_ms": 0.37273600697517395,
+            "samples": [
+              0.37171199917793274,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37171199917793274,
+              0.37273600697517395,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37171199917793274,
+              0.37171199917793274,
+              0.37273600697517395,
+              0.37273600697517395
+            ]
+          }
+        }
+      },
+      {
+        "round": 3,
+        "before": [
+          2272,
+          12481
+        ],
+        "after": [
+          2272,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "gemv": {
+            "median_ms": 0.3724159896373749,
+            "min_ms": 0.3686400055885315,
+            "max_ms": 0.37408000230789185,
+            "samples": [
+              0.37171199917793274,
+              0.37408000230789185,
+              0.37171199917793274,
+              0.37376001477241516,
+              0.3724159896373749,
+              0.37273600697517395,
+              0.37379199266433716,
+              0.37171199917793274,
+              0.37273600697517395,
+              0.37273600697517395,
+              0.37068799138069153,
+              0.37171199917793274,
+              0.37270399928092957,
+              0.37068799138069153,
+              0.3686400055885315
+            ]
+          },
+          "c010": {
+            "median_ms": 0.4065279960632324,
+            "min_ms": 0.40140798687934875,
+            "max_ms": 0.4126720130443573,
+            "samples": [
+              0.40140798687934875,
+              0.4126720130443573,
+              0.40755200386047363,
+              0.4065279960632324,
+              0.4065279960632324,
+              0.40857601165771484,
+              0.4055039882659912,
+              0.4065279960632324,
+              0.40959998965263367,
+              0.40755200386047363,
+              0.4044800102710724,
+              0.4055039882659912,
+              0.4126720130443573,
+              0.4055039882659912,
+              0.4044800102710724
+            ]
+          }
+        }
+      },
+      {
+        "round": 4,
+        "before": [
+          2272,
+          12481
+        ],
+        "after": [
+          2272,
+          12481
+        ],
+        "valid": true,
+        "measurements": {
+          "c010": {
+            "median_ms": 0.4177919924259186,
+            "min_ms": 0.4034560024738312,
+            "max_ms": 0.4663679897785187,
+            "samples": [
+              0.4034560024738312,
+              0.4663679897785187,
+              0.43724799156188965,
+              0.4556800127029419,
+              0.4188160002231598,
+              0.42393600940704346,
+              0.4177919924259186,
+              0.41574400663375854,
+              0.4177919924259186,
+              0.41471999883651733,
+              0.4177919924259186,
+              0.40959998965263367,
+              0.40755200386047363,
+              0.4044800102710724,
+              0.40755200386047363
+            ]
+          },
+          "gemv": {
+            "median_ms": 0.37068799138069153,
+            "min_ms": 0.3696640133857727,
+            "max_ms": 0.37273600697517395,
+            "samples": [
+              0.3696640133857727,
+              0.37171199917793274,
+              0.37171199917793274,
+              0.37068799138069153,
+              0.3696640133857727,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37273600697517395,
+              0.37068799138069153,
+              0.37273600697517395,
+              0.37171199917793274,
+              0.37068799138069153,
+              0.37068799138069153,
+              0.37171199917793274
+            ]
+          }
+        }
+      }
+    ],
+    "raw_timing_sample_count": 150,
+    "launcher_exit_code": 1,
+    "legacy_h16_json_keys_mean_h20": true,
+    "r047_or_other_clock_window_comparison_claimed": false
+  },
+  "profile": {
+    "artifact": "profile-analysis-v1.json",
+    "scope": "Separate NSYS kernel diagnostic; not formal timing, hardware counters or an official score",
+    "call_count": 10,
+    "kernel_counts": {
+      "l2_flush": 10,
+      "w1_mma": 10,
+      "w1_finish": 10,
+      "w2_mma": 10,
+      "combine": 10
+    },
+    "kernel_summary": {
+      "w1_mma": {
+        "count": 10,
+        "min_ns": 254117,
+        "median_ns": 254949.0,
+        "max_ns": 255717,
+        "mean_ns": 254884.9,
+        "population_stddev_ns": 516.9016250699933,
+        "duration_samples_ns": [
+          254533,
+          255237,
+          255717,
+          254725,
+          255268,
+          254117,
+          254469,
+          255173,
+          255397,
+          254213
+        ],
+        "logical_selected_weight_bytes_per_call": 301989888,
+        "logical_bytes_per_median_second": 1184510972782.7917,
+        "logical_rate_is_not_a_dram_counter": true,
+        "fp32_partial_store_bytes_per_call": 294912
+      },
+      "w1_finish": {
+        "count": 10,
+        "min_ns": 2816,
+        "median_ns": 2848.5,
+        "max_ns": 2976,
+        "mean_ns": 2870.5,
+        "population_stddev_ns": 43.00058139141842,
+        "duration_samples_ns": [
+          2848,
+          2880,
+          2880,
+          2848,
+          2849,
+          2848,
+          2912,
+          2816,
+          2848,
+          2976
+        ],
+        "logical_selected_weight_bytes_per_call": 0,
+        "logical_bytes_per_median_second": 0.0,
+        "logical_rate_is_not_a_dram_counter": true,
+        "declared_partial_read_and_bf16_hidden_write_bytes_per_call": 331776
+      },
+      "w2_mma": {
+        "count": 10,
+        "min_ns": 99905,
+        "median_ns": 100082.0,
+        "max_ns": 100450,
+        "mean_ns": 100171.5,
+        "population_stddev_ns": 173.10184863253195,
+        "duration_samples_ns": [
+          100450,
+          100386,
+          100290,
+          100066,
+          99905,
+          100354,
+          100034,
+          100098,
+          100066,
+          100066
+        ],
+        "logical_selected_weight_bytes_per_call": 150994944,
+        "logical_bytes_per_median_second": 1508712295917.3477,
+        "logical_rate_is_not_a_dram_counter": true
+      },
+      "combine": {
+        "count": 10,
+        "min_ns": 4512,
+        "median_ns": 4576.0,
+        "max_ns": 4768,
+        "mean_ns": 4588.9,
+        "population_stddev_ns": 67.40986574678813,
+        "duration_samples_ns": [
+          4544,
+          4576,
+          4544,
+          4576,
+          4577,
+          4512,
+          4576,
+          4640,
+          4576,
+          4768
+        ],
+        "logical_selected_weight_bytes_per_call": 0,
+        "logical_bytes_per_median_second": 0.0,
+        "logical_rate_is_not_a_dram_counter": true
+      }
+    },
+    "per_call_target_kernel_span_ns": {
+      "count": 10,
+      "min_ns": 362727,
+      "median_ns": 363399.0,
+      "max_ns": 364327,
+      "mean_ns": 363424.6,
+      "population_stddev_ns": 493.8378681308269
+    },
+    "per_call_sum_target_kernel_duration_ns": {
+      "count": 10,
+      "min_ns": 361831,
+      "median_ns": 362487.0,
+      "max_ns": 363431,
+      "mean_ns": 362515.8,
+      "population_stddev_ns": 494.128080562115
+    },
+    "clocks": [
+      {
+        "index": 0,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 1,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 2,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 3,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 4,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 5,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 6,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 7,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 8,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      },
+      {
+        "index": 9,
+        "before": [
+          2280,
+          12481
+        ],
+        "after": [
+          2280,
+          12481
+        ]
+      }
+    ],
+    "parser_sha256": "efeea0b9dfb266d577d21aa9f43b1dec82b6fd75c6c3eeb31981f9cc3a919981",
+    "sqlite_provenance": {
+      "source": "automatic_export_by_nsys_profile_stats_true",
+      "raw_nsys_log_generated_entries": [
+        "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-phase-v1.nsys-rep",
+        "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-phase-v1.sqlite"
+      ],
+      "explicit_export_executed": false,
+      "export_preflight_status": "stopped_before_run_logged_by_existing_sqlite_guard",
+      "export_helper_sha256": "1526b898c0869b99ea1271114e524a38f361009dd21319e9970a14c2659b1089",
+      "export_helper_not_reexecuted": true,
+      "sqlite_open_mode": "read-only URI",
+      "sqlite_overwritten_by_analysis": false,
+      "gpu_memory_stats_skipped": "does not contain GPU memory data",
+      "skipped_stats_are_not_zero_traffic": true
+    },
+    "preflight_export_stop_has_no_standalone_log": true,
+    "counter_evidence": "R046 NCU returned ERR_NVGPUCTRPERM on this physical GPU; R048 did not obtain hardware counters. Logical selected-weight bytes and partial bytes are source-derived, not actual DRAM traffic or cache counters."
+  },
+  "compiled_sass": {
+    "analysis": {
+      "analysis_version": 2,
+      "kind": "r048_v3_compiled_w1_loop_carried_c_use_graph",
+      "scope": "Static instruction and loop-carried use evidence only, not latency, bandwidth-occupancy-counter, runtime grid or a K-coalesced score.",
+      "source": "analyze-unit-v4-sass-v2.py",
+      "source_sha256": "5b949171670aff47d109866fe37d25b98f23aae2891bdcc5321f56c55683684d",
+      "supersedes_failed_guard": "sass-analysis-guard-v1.json",
+      "object": "build-unit-v4/t1_packed_mma_w1_split_probe.cuda.o",
+      "object_sha256": "32b5bd8797601a2492c3041b42dc963bbb4ff0bc042d3f53119f374df976b86c",
+      "sass": "sass-unit-v4.txt",
+      "sass_sha256": "003c7959aef268a5f6413b7262ec500c4ec55f055e000a5e129578845ed847ae",
+      "resource_usage": {
+        "w2": {
+          "symbol": "_ZN64_GLOBAL__N__cf66c729_31_t1_packed_mma_w1_split_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+          "registers": 40,
+          "stack": 0,
+          "shared": 0,
+          "local": 0
+        },
+        "w1": {
+          "symbol": "_ZN64_GLOBAL__N__cf66c729_31_t1_packed_mma_w1_split_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+          "registers": 44,
+          "stack": 0,
+          "shared": 0,
+          "local": 0
+        },
+        "combine": {
+          "symbol": "_ZN64_GLOBAL__N__cf66c729_31_t1_packed_mma_w1_split_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+          "registers": 37,
+          "stack": 0,
+          "shared": 1056,
+          "local": 0
+        },
+        "finish": {
+          "symbol": "_ZN64_GLOBAL__N__cf66c729_31_t1_packed_mma_w1_split_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+          "registers": 38,
+          "stack": 0,
+          "shared": 0,
+          "local": 0
+        }
+      },
+      "mma_opcode": "HMMA.16816.F32.BF16",
+      "records": [
+        {
+          "sequence": 0,
+          "address": 1120,
+          "destination": "R16",
+          "a": "R16",
+          "b": "R32",
+          "c": "R20",
+          "straight_line_c_producer": null,
+          "instruction": "/*0460*/                   HMMA.16816.F32.BF16 R16, R16, R32, R20 ;                          /* 0x000000201010723c */"
+        },
+        {
+          "sequence": 1,
+          "address": 1168,
+          "destination": "R12",
+          "a": "R12",
+          "b": "R28",
+          "c": "R16",
+          "straight_line_c_producer": 0,
+          "instruction": "/*0490*/                   HMMA.16816.F32.BF16 R12, R12, R28, R16 ;                          /* 0x0000001c0c0c723c */"
+        },
+        {
+          "sequence": 2,
+          "address": 1216,
+          "destination": "R8",
+          "a": "R8",
+          "b": "R26",
+          "c": "R12",
+          "straight_line_c_producer": 1,
+          "instruction": "/*04c0*/                   HMMA.16816.F32.BF16 R8, R8, R26, R12 ;                            /* 0x0000001a0808723c */"
+        },
+        {
+          "sequence": 3,
+          "address": 1264,
+          "destination": "R20",
+          "a": "R4",
+          "b": "R24",
+          "c": "R8",
+          "straight_line_c_producer": 2,
+          "instruction": "/*04f0*/                   HMMA.16816.F32.BF16 R20, R4, R24, R8 ;                            /* 0x000000180414723c */"
+        }
+      ],
+      "loop_chain": {
+        "straight_line_hmma_chain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "entry_zero_initializer": {
+          "address": 288,
+          "destination_pair_base": "R20",
+          "instruction": "/*0120*/                   CS2R R20, SRZ ;                                                   /* 0x0000000000147805 */"
+        },
+        "loop_backedge": {
+          "address": 1312,
+          "target": 720,
+          "instruction": "/*0520*/              @!P2 BRA 0x2d0 ;                                                       /* 0xfffffffc0068a947 */"
+        },
+        "loop_carried_c_producer": 3,
+        "loop_carried_c_consumer": 0,
+        "loop_carried_register_pair_base": "R20",
+        "cross_iteration_chain": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "all_four_unrolled_hmma_instructions_covered": true
+      },
+      "independent_chain_count": 1,
+      "w1_partial_store_present": true,
+      "finish_has_no_mma": true,
+      "runtime_grid_or_dram_proved_by_static_sass": false,
+      "h20a_passed": null,
+      "h20b_passed": null
+    },
+    "complete_unit_probe_sass_equal": true,
+    "whole_object_or_shared_object_equal": false
+  },
+  "build": {
+    "status": "real_probe_build_and_sass_frozen_but_h20b_failed",
+    "object": {
+      "path": "build-probe-v1/t1_packed_mma_w1_split_probe.cuda.o",
+      "bytes": 741328,
+      "sha256": "7a0c8b5b9b85cf95490980576cf132917132111d874f9b5c15a3de7d27a06442"
+    },
+    "shared_object": {
+      "path": "build-probe-v1/t1_bf16_mma_w1_split_v1.so",
+      "bytes": 469200,
+      "sha256": "56b1f0fb05eb75a4be308706e8a8372d9cfe2a8cfc8c492564fd38f8c7a9b9fc"
+    },
+    "source_audit_version": 5,
+    "cuda_sha256": "823d117555f7d0b041426ffdfa957f8bb029538f66d86a3564322061eef2a67e",
+    "driver_sha256": "9812010f0669071a8acfd7d69b110f2988ac73bafb340f43354610cda3f2e567",
+    "raw_probe_sha256": "9b96065796e86f85fed22255cca5389924a6b3481ad2492c79286efd125f65ad",
+    "raw_probe_log_sha256": "8f9e2963ed9faf0233d7c9fb492aecbe8fba2b0b0dac052996fb1da011c5f5d4",
+    "resource_usage_sha256": "f865ea7a196dc373aabbb33e810ffd207e88d63203b801c60e2f455cd31b4cfa",
+    "main_sass_sha256": "003c7959aef268a5f6413b7262ec500c4ec55f055e000a5e129578845ed847ae",
+    "object_matches_passed_unit_v4": false,
+    "shared_object_matches_passed_unit_v4": false,
+    "sass_matches_passed_unit_v4": true,
+    "numeric_gate": "18 full records passed and finite",
+    "formal_timing_samples": 150,
+    "gemv_median_ms": 0.37068799138069153,
+    "time_ratio": 0.911838778559875,
+    "candidate_creation_allowed": false,
+    "official_peak_fraction": null
+  },
+  "official_peak_fraction_for_this_round": null,
+  "official_best_peak_fraction": 0.0967,
+  "official_trajectory_points": [
+    "round-000-c001-official-baseline-01",
+    "round-010-c004-official-measured-01",
+    "round-024-c008-official-measured-01",
+    "round-027-c010-device-groups-01"
+  ],
+  "score_claimed": false,
+  "candidate_created": false,
+  "native_54_completed": false,
+  "memcheck_completed": false,
+  "nine_audit_completed": false,
+  "six_shape_official_evaluation_completed": false,
+  "other_models_or_website_optimization_traces_used": false,
+  "knowledge_cards_used": [],
+  "prior_r047_evidence": {
+    "manifest_path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r047-t1-mma-interleaved-accum/evidence-manifest-v1.json",
+    "manifest_sha256": "5797058075e3ad2be8934ae0f41548381f4134522a4d15c0ec25f790fbc1f233",
+    "files_revalidated_for_same_bytes_and_hash": 88
+  },
+  "input_inventory_note": "All closed regular files in this R048 run except Python cache and this manifest's live producer log/sidecar, plus required canonical sources and official problem configuration. Build directories, failed attempt sources and objects, helpers and raw profile files remain included. Terminal-only helper stops are described in diagnosis-after rather than represented as nonexistent raw logs.",
+  "files": {
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/analyze-unit-v4-sass-v2.py": {
+      "bytes": 10746,
+      "sha256": "5b949171670aff47d109866fe37d25b98f23aae2891bdcc5321f56c55683684d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-c010-v1/.ninja_deps": {
+      "bytes": 604836,
+      "sha256": "f0018515222cc37954147bb780f5f8d858615483125f8741273b5c2788f47c5e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-c010-v1/.ninja_log": {
+      "bytes": 166,
+      "sha256": "8df478fe297f999f1fcec8e711e5259b398b1a47f5d69d8436b86c3e12bd1ae6"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-c010-v1/build.ninja": {
+      "bytes": 2011,
+      "sha256": "b8962f2470b784aea3c77d05e771fa24deed2cd1240307f7769589c27d208612"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-c010-v1/glm52_moe_c010_device_groups_lda.so": {
+      "bytes": 1076000,
+      "sha256": "2b43e387fa6f3f8371dc6b9031106694ba5a69500f21a25dd52fc08209e0d084"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-c010-v1/moe_fused_silu.cuda.o": {
+      "bytes": 1359096,
+      "sha256": "e673237bf8acc7c332facddf977644ae881c6b571d729539eba5ef1b0a230629"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-probe-v1/.ninja_deps": {
+      "bytes": 557552,
+      "sha256": "85c3fd4c78c8067973503fde647bc23260a361b1f5ddab1bd09cdcf65ed71325"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-probe-v1/.ninja_log": {
+      "bytes": 172,
+      "sha256": "163e284c78858202eacebb7a51881950fe3670dfcc62c186364504b488f1acd7"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-probe-v1/build.ninja": {
+      "bytes": 1952,
+      "sha256": "b1428ddaeda64cd54c6f7e17120d1e7d7691528b6891dd062bac21788e75d6de"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-probe-v1/t1_bf16_mma_w1_split_v1.so": {
+      "bytes": 469200,
+      "sha256": "56b1f0fb05eb75a4be308706e8a8372d9cfe2a8cfc8c492564fd38f8c7a9b9fc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-probe-v1/t1_packed_mma_w1_split_probe.cuda.o": {
+      "bytes": 741328,
+      "sha256": "7a0c8b5b9b85cf95490980576cf132917132111d874f9b5c15a3de7d27a06442"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v1/.ninja_deps": {
+      "bytes": 557552,
+      "sha256": "79eac036bc6dad45706a652caa552d2cb97e300e89976566b05df84126860d02"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v1/.ninja_log": {
+      "bytes": 172,
+      "sha256": "9711bc9790105e1c39e5a9b43a31a3ddf754c6882231def2bc136d2bbf6a94b7"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v1/build.ninja": {
+      "bytes": 1952,
+      "sha256": "b1428ddaeda64cd54c6f7e17120d1e7d7691528b6891dd062bac21788e75d6de"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v1/t1_bf16_mma_w1_split_v1.so": {
+      "bytes": 469200,
+      "sha256": "b668f78c7f46c4ddab704520d8af1bf1bb447d38b583b7e2bf99eb9eec284a01"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v1/t1_packed_mma_w1_split_probe.cuda.o": {
+      "bytes": 741328,
+      "sha256": "ead6af10b957c1dbcfa7189a9d6386ea3539496c84b1e7660a82b17ec86bb7b0"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v2/.ninja_deps": {
+      "bytes": 557552,
+      "sha256": "6a29f4450306bffaf1158607594a867ab2654844897139709d6884fa21da73ed"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v2/.ninja_log": {
+      "bytes": 172,
+      "sha256": "eba0e0f8baa59ae30b4a5966c1e5caea15d657573d606a1a590b5d364bb20460"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v2/build.ninja": {
+      "bytes": 1952,
+      "sha256": "b1428ddaeda64cd54c6f7e17120d1e7d7691528b6891dd062bac21788e75d6de"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v2/t1_bf16_mma_w1_split_v1.so": {
+      "bytes": 469200,
+      "sha256": "37959cd2a968921fd33bdb6cd53adbc7676ef8fc7bcdd3ad2f00f125dbdf941d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v2/t1_packed_mma_w1_split_probe.cuda.o": {
+      "bytes": 741328,
+      "sha256": "247d3967b3ce8f48b2c6df3ab8299188efaaf4028556006987cab2b4260cf3d3"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v3/.ninja_deps": {
+      "bytes": 557552,
+      "sha256": "f243c62bb75d432e47ebb066675ad1d9af75963d8a73aa45b68eef6bc4d951fd"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v3/.ninja_log": {
+      "bytes": 172,
+      "sha256": "39365697d64327e1c3100fa575d9d8a9b396907732662918130f477cea28860d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v3/build.ninja": {
+      "bytes": 1952,
+      "sha256": "b1428ddaeda64cd54c6f7e17120d1e7d7691528b6891dd062bac21788e75d6de"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v3/t1_bf16_mma_w1_split_v1.so": {
+      "bytes": 469200,
+      "sha256": "9f71a14d1bdb1d6764b37dff189caa8fbfe3c510395d594e01494cf0ca0a7fe8"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v3/t1_packed_mma_w1_split_probe.cuda.o": {
+      "bytes": 741328,
+      "sha256": "4b51804e01005993106d26b71d00065b9bd325425d554eca911b297ebfeb7a20"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v4/.ninja_deps": {
+      "bytes": 557552,
+      "sha256": "ad0dc9492520118b12f9dd1a5ec59e4f06b7299afb4715738c0cacf0e0649258"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v4/.ninja_log": {
+      "bytes": 172,
+      "sha256": "546bb6b9313af305f71773084cd8968db197918fbc19a8867c3f164939a78835"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v4/build.ninja": {
+      "bytes": 1952,
+      "sha256": "b1428ddaeda64cd54c6f7e17120d1e7d7691528b6891dd062bac21788e75d6de"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v4/t1_bf16_mma_w1_split_v1.so": {
+      "bytes": 469200,
+      "sha256": "98fb4ebf8f04c9a5dc7de3bdb432ce87ae4f2766458c250002b63231c855b200"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/build-unit-v4/t1_packed_mma_w1_split_probe.cuda.o": {
+      "bytes": 741328,
+      "sha256": "32b5bd8797601a2492c3041b42dc963bbb4ff0bc042d3f53119f374df976b86c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-attempt-v3.cu": {
+      "bytes": 11407,
+      "sha256": "e783c08905a1d49cde38701a57b848c08f331e569f9de64a12cbf8153bfaf627"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-attempt-v3.cuda.o": {
+      "bytes": 741328,
+      "sha256": "4b51804e01005993106d26b71d00065b9bd325425d554eca911b297ebfeb7a20"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-attempt-v3.so": {
+      "bytes": 469200,
+      "sha256": "9f71a14d1bdb1d6764b37dff189caa8fbfe3c510395d594e01494cf0ca0a7fe8"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-source-v1.cu": {
+      "bytes": 11290,
+      "sha256": "7a8ae3c10edeeeb41a60600d80fcf4185b0826e3be3076142ed5898b2ad0be88"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-source-v2.cu": {
+      "bytes": 11407,
+      "sha256": "e783c08905a1d49cde38701a57b848c08f331e569f9de64a12cbf8153bfaf627"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-source-v3.cu": {
+      "bytes": 11452,
+      "sha256": "823d117555f7d0b041426ffdfa957f8bb029538f66d86a3564322061eef2a67e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/diagnosis-after.md": {
+      "bytes": 10597,
+      "sha256": "1fd970a8ad19fa7e7bc8b9d5aa9a09db246b96350cff8ebbe69f6c78b69e01fe"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/diagnosis-before.md": {
+      "bytes": 6435,
+      "sha256": "b01b56e7a2d5b0b5c5622037163aafabbe2a7af56c1394b007b8e73004c0e787"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/driver-source-v1.py": {
+      "bytes": 14134,
+      "sha256": "9812010f0669071a8acfd7d69b110f2988ac73bafb340f43354610cda3f2e567"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/driver-source-v2.py": {
+      "bytes": 14134,
+      "sha256": "9812010f0669071a8acfd7d69b110f2988ac73bafb340f43354610cda3f2e567"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-generator-audit-v2.json": {
+      "bytes": 1735,
+      "sha256": "0354004201010eae434b7e431ff45f7203854abebec39e65fe781a177c29ee44"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-generator-v1.log": {
+      "bytes": 363,
+      "sha256": "d80a82972e55d886e34e7fbd6c106ddb50c78614420f5285dd575d740f44a5b5"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-generator-v2.log.launcher.json": {
+      "bytes": 474,
+      "sha256": "d502bda115c933f99d737c64e4767c6de8d53ced9416aac89fa7dc90700dc675"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-repair-v2.log": {
+      "bytes": 366,
+      "sha256": "f343892b0ef05a05bc1a2faed7c8fdb15af040332ef2f20dce9a904424bd5116"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-repair-v2.log.launcher.json": {
+      "bytes": 496,
+      "sha256": "36ad751d05264fa698e734406a90a8d16705a3ff035f3c5985e218182a9937c3"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-resume-v2.log": {
+      "bytes": 476,
+      "sha256": "267656407a52a83086274b78292bf6abc2576ce179f3945e2d45a4f4900c143e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-resume-v2.log.launcher.json": {
+      "bytes": 496,
+      "sha256": "2eccb8c38526588f924553eec3bc8a75e40bf640b4e8d66359a8ee9cfd8ef017"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/export-profile-v1.py": {
+      "bytes": 1055,
+      "sha256": "1526b898c0869b99ea1271114e524a38f361009dd21319e9970a14c2659b1089"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/freeze-probe-v1.py": {
+      "bytes": 3795,
+      "sha256": "af6f83a42c73d0192141bbb8eea9fcfed8e2d057ece6b6ca76467a5865144426"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/freeze-unit-v1.py": {
+      "bytes": 7284,
+      "sha256": "fa476df5799d469f14392674cd71ce4be5eb19578fafdd88d9734be569f28316"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/freeze-unit-v2.py": {
+      "bytes": 7290,
+      "sha256": "74c1afb9fac90300b824f442a5040d40a0685433971d2a05590258fcce698511"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/freeze-unit-v3.py": {
+      "bytes": 7260,
+      "sha256": "b1cc132493149a3d41fcd3da5686b5242d2068d5ca004612ba60e44d27b18fa9"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/freeze-unit-v4.py": {
+      "bytes": 7155,
+      "sha256": "dcf5c13f7d2166f5d1de5a0dd4a7aa901aa32b239378fb2dda9225572c10531c"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/generate-evidence-attempt-v1.py": {
+      "bytes": 16819,
+      "sha256": "056d3ccb80ddc05b13fdebec712aca11e30965bb71fb4ae34a0fbbfe1d3e9950"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/generate-evidence-v1.py": {
+      "bytes": 16819,
+      "sha256": "056d3ccb80ddc05b13fdebec712aca11e30965bb71fb4ae34a0fbbfe1d3e9950"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/generate-evidence-v2.py": {
+      "bytes": 16959,
+      "sha256": "e4b24d789fdc8a1f629d03754af0199ec99836c3ddf79227bc3c44ef59c67234"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/generate-profile-v1.py": {
+      "bytes": 3280,
+      "sha256": "f17bb14cb968125a687af9a42bc1faac45f141c0c3799dd48a92ea75305284ef"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/generate-source-v1.log": {
+      "bytes": 3112,
+      "sha256": "fc466406c5c917a781c6dde0a98e62ecbc6a7f87951a00ea26f08ba41d1ba1fc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/generate-source-v1.log.launcher.json": {
+      "bytes": 496,
+      "sha256": "233a57e398fcbbe8c80c87829c78a8a78c58bf524fd964a3ba1103dfb079da38"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/generate-source-v1.py": {
+      "bytes": 14911,
+      "sha256": "e6049a6cc33388cb4129fee0316a4dda3c9e94d8182003fc107a9eb458b3a1e1"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/launch-probe-v1.py": {
+      "bytes": 3114,
+      "sha256": "09596bab5fa9e5c614e954bf819e8e7f974657d9cd5c07018b63df88220cc63f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/launch-probe-v2.py": {
+      "bytes": 3774,
+      "sha256": "e250c487616233b11de03f8a08aebfa2a767110c0562c2a0273303e627b09009"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/launch-profile-v1.py": {
+      "bytes": 2299,
+      "sha256": "38c2e90644d2caeb0d1044491ad290fd174acffeaad223fa845c7a9c05841e1e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/launch-unit-v1.py": {
+      "bytes": 1713,
+      "sha256": "dbf9da10987397cd971da3f9926d1b0b25b91bf987fe0dcb7114f856b2d9b356"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/launch-unit-v2.py": {
+      "bytes": 2088,
+      "sha256": "1ec78837b111218c2ef9e58f60c649ceb692f60e8fcaf10ae80c1f1e491827e3"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/launch-unit-v3.py": {
+      "bytes": 1979,
+      "sha256": "dc48681ad4c6cb422879f3da3291758b332d2cc9b7f29d4712bf24bd1fe248de"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/launch-unit-v4.py": {
+      "bytes": 2147,
+      "sha256": "e9d616da04e8d27f2045d8c8d8dbc1059a2a37aedc5fd16165b1a585a9dc3936"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-phase-v1.nsys-rep": {
+      "bytes": 102874,
+      "sha256": "c670744703d40d47b7215d0f87257c74295f75f529e597e6577112eebed357dd"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-phase-v1.sqlite": {
+      "bytes": 352256,
+      "sha256": "cc2cfa60da66cf18e5a3f975046230ffd95d70891b41ef0a79aae19d3bee0df6"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-v1.log": {
+      "bytes": 12663,
+      "sha256": "b8f04a125d2cfede42642eaa0a2ce5c2144ca77a1d5352708de2ca65a29aced8"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-v1.log.launcher.json": {
+      "bytes": 1805,
+      "sha256": "ded50f961a33341cdedd78272b555e10997372588048c8f838b995115f457688"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/parse-profile-v1.py": {
+      "bytes": 12016,
+      "sha256": "efeea0b9dfb266d577d21aa9f43b1dec82b6fd75c6c3eeb31981f9cc3a919981"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/phase-nsys-v1.json": {
+      "bytes": 2558,
+      "sha256": "31107001c457f71cf7c786621a88a22f30edd933adda9ae32f0588c69443a6af"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/probe-build-result-v1.json": {
+      "bytes": 1375,
+      "sha256": "d523af69ee957b90fe3eaca36a8fe8c2d565fd027aaaf6f50b7941e25d509ee6"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/probe-v1.json": {
+      "bytes": 17661,
+      "sha256": "9b96065796e86f85fed22255cca5389924a6b3481ad2492c79286efd125f65ad"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/probe-v1.log": {
+      "bytes": 6082,
+      "sha256": "8f9e2963ed9faf0233d7c9fb492aecbe8fba2b0b0dac052996fb1da011c5f5d4"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/probe-v1.log.launcher.json": {
+      "bytes": 1422,
+      "sha256": "3c4e15a077a821d55eee00440309ec657b00170e05468a6c9416a735bb53d355"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/profile-analysis-v1.json": {
+      "bytes": 60286,
+      "sha256": "c466728a38ba39307192c085465d937eb5f31e2e834b3c30bd2c856ead2bbfbc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/profile-analysis-v1.log": {
+      "bytes": 4010,
+      "sha256": "32e68ac11f6fe6f7c4371a4968c4cc65f93c832d2fa2b4aa3ccdf118f2449e28"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/profile-analysis-v1.log.launcher.json": {
+      "bytes": 495,
+      "sha256": "5c2e4ea5b19f555d3d57a1311bd242648a5cbbd691632d14087030238447b7cb"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/profile-source-audit-v1.json": {
+      "bytes": 1005,
+      "sha256": "5cebdfba8f411975e39deb42406ad357fe10c2f21221a088c1a4867eb5691dfc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-driver-v1.py": {
+      "bytes": 3715,
+      "sha256": "ddf6d44aec3d580006ebf36ff43f2b0c18cd3a85aad33da41a739d04f8354927"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-evidence-v2.py": {
+      "bytes": 3028,
+      "sha256": "f9027eb3f341b147b0bc8b53e0136c4d971d4b29fd8e5ec95b0da324ed0ef7d2"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-source-v2.log": {
+      "bytes": 1849,
+      "sha256": "1d9fdd81d68f75515ffad65b4e0e96ca116dc01ef0df1b3446a49fe747241597"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-source-v2.log.launcher.json": {
+      "bytes": 492,
+      "sha256": "61138284d8cc0ee76815dbb291cb8b7342765cf7b73923bf270caa995735df54"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-source-v2.py": {
+      "bytes": 3525,
+      "sha256": "ae58bf9ef6b79cfe0222143e931c779897b17000bdfe6cf7969f5d7b364e57c2"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-unit-v2.log": {
+      "bytes": 539,
+      "sha256": "4805e103f05b3f4477131bca48532f266315416df729539a0ad03ef2d348b7b2"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-unit-v2.log.launcher.json": {
+      "bytes": 488,
+      "sha256": "f1dd592ded9ee766ce93f32ba9dbff4d4985a47eda8e56a8807c5e795dacf240"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-unit-v2.py": {
+      "bytes": 6096,
+      "sha256": "0b75a48bdf1db65cad616d6496da647280f738d49b10caef84241559295f1c4e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-unit-v3.log": {
+      "bytes": 353,
+      "sha256": "f4f825f0c67a689a47f7995ee828ba6247c9e6b8b68d07bbb509893fe8a09829"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-unit-v3.log.launcher.json": {
+      "bytes": 488,
+      "sha256": "0c2f6aec3d2c312c8bc102ac5a9fa7fb576608da825fbfae32e6c161ef2e4577"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-unit-v3.py": {
+      "bytes": 6730,
+      "sha256": "a5c86281d1b2934f7cd58804ab87795137f3bf07e80d6e852baf86c89efc5d60"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/repair-w1-address-v1.py": {
+      "bytes": 11252,
+      "sha256": "1a617139fc70853221854729725bc10e70a49bbaef920dcf63fcd9f5f826ad4b"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/resource-usage-probe-v1.txt": {
+      "bytes": 1289,
+      "sha256": "f865ea7a196dc373aabbb33e810ffd207e88d63203b801c60e2f455cd31b4cfa"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/resource-usage-unit-v4.txt": {
+      "bytes": 1289,
+      "sha256": "f865ea7a196dc373aabbb33e810ffd207e88d63203b801c60e2f455cd31b4cfa"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/resume-evidence-v2.py": {
+      "bytes": 3482,
+      "sha256": "9446b1def111e49f5e21f7cb75ae477b4540c153b60d372e9c94a72ccc3434c1"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/sass-analysis-guard-v1.json": {
+      "bytes": 596,
+      "sha256": "cfa20636eb408b974e29e784ade87fc468ccd943cd28c9b1eef48ea73473730e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/sass-analysis-unit-v4.json": {
+      "bytes": 3984,
+      "sha256": "f3c0d200ab67201a0f419d4e1470a225713f0a7fb6038d7f963f0b9d3f60f5d4"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/sass-probe-v1.txt": {
+      "bytes": 196830,
+      "sha256": "003c7959aef268a5f6413b7262ec500c4ec55f055e000a5e129578845ed847ae"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/sass-unit-v4.txt": {
+      "bytes": 196830,
+      "sha256": "003c7959aef268a5f6413b7262ec500c4ec55f055e000a5e129578845ed847ae"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/source-audit-v1.json": {
+      "bytes": 3112,
+      "sha256": "fc466406c5c917a781c6dde0a98e62ecbc6a7f87951a00ea26f08ba41d1ba1fc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/source-audit-v2.json": {
+      "bytes": 1849,
+      "sha256": "1d9fdd81d68f75515ffad65b4e0e96ca116dc01ef0df1b3446a49fe747241597"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/source-audit-v3.json": {
+      "bytes": 1467,
+      "sha256": "49c40fec5596b7e2ebd9985cb239dca979c98d904d406e9fa089e36933027163"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/source-audit-v4.json": {
+      "bytes": 921,
+      "sha256": "392705cdfe6eaf3df5021d6705bcb2b3f691ba518d1f1b732aa1ad780e3c5f62"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/source-audit-v5.json": {
+      "bytes": 1285,
+      "sha256": "6696e3f22c4e91712536e8cf22090007c7c9f474558f83258f7fb28046466244"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-attempt-v1.py": {
+      "bytes": 8705,
+      "sha256": "09390d4b8ce6c2b2f5be3351f1d0083fe81f0749b1bddddee0008b17d8a52b82"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-attempt-v2.py": {
+      "bytes": 8730,
+      "sha256": "6661f9198fb8b640af4e64e8376c021cf6682caf6f31722aac83f26c48b0e79e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-attempt-v3.py": {
+      "bytes": 8775,
+      "sha256": "206d0e8f09b19a983c071e028964ca41d845ea7a2de6a06e070710962407f575"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-source-v1.py": {
+      "bytes": 8705,
+      "sha256": "09390d4b8ce6c2b2f5be3351f1d0083fe81f0749b1bddddee0008b17d8a52b82"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-source-v2.py": {
+      "bytes": 8705,
+      "sha256": "09390d4b8ce6c2b2f5be3351f1d0083fe81f0749b1bddddee0008b17d8a52b82"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-source-v3.py": {
+      "bytes": 8730,
+      "sha256": "6661f9198fb8b640af4e64e8376c021cf6682caf6f31722aac83f26c48b0e79e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-source-v4.py": {
+      "bytes": 8775,
+      "sha256": "206d0e8f09b19a983c071e028964ca41d845ea7a2de6a06e070710962407f575"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v1-result.json": {
+      "bytes": 1735,
+      "sha256": "37885fcd6c045198edadde35c1eec269203ef514b7164047b22a86e70bff1808"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v1.log": {
+      "bytes": 2097,
+      "sha256": "059ebce49bf18a768c64131b733bae6d4d1a906f83b1a81684c8415572df3105"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v1.log.launcher.json": {
+      "bytes": 692,
+      "sha256": "cc99cb704f241a177172d880138f6d8856e4c4016b8babc22a1e17fb7f2a1b23"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v2-result.json": {
+      "bytes": 1479,
+      "sha256": "167011474c63d2d870a733b87f1c38548b8d5bd499a6966f279e4a28a4417baf"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v2.log": {
+      "bytes": 1850,
+      "sha256": "88c46c022293c791b6136a0bc39e49faf34d72bf0e0ec926482e8ba6f0a5d178"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v2.log.launcher.json": {
+      "bytes": 692,
+      "sha256": "69c215db85debe08e8a814a9b31be202653354a6e645669bfde223d0c0f86e39"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v3-result.json": {
+      "bytes": 1556,
+      "sha256": "5ec11ccfebe841ae120579cdf6e71f2b3143f94d9d3ccd6e1d1d31c44f56a55f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v3.log": {
+      "bytes": 1854,
+      "sha256": "37a598e5e6d8bb9c42b5e5ea15610c90e99b2a62a5cae72cd7dbcb1c23f432bf"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v3.log.launcher.json": {
+      "bytes": 692,
+      "sha256": "c19298e6e6f96c14a22320c056fcb2033d9b4a0d7a7fd28d20462a9d0f5ba758"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v4-result.json": {
+      "bytes": 3043,
+      "sha256": "19c67d9891c3bef6d804b0dbc76d71314dd7bb7323d37fdf4069e430abdd1268"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v4.log": {
+      "bytes": 1194,
+      "sha256": "63690c1cd3736690588eb8d367c7384110f079b5f517a992d2dacbe0ba0ab03a"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v4.log.launcher.json": {
+      "bytes": 692,
+      "sha256": "6951be94e5621ae32c8b7690031ce4fff3ba82dc380deb9b084d6e6db5eab7fc"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/w1-loop-carried-chain-sass-unit-v4.txt": {
+      "bytes": 1255,
+      "sha256": "df55f8b2fe6d6d9235361e9c629aa5229f4c74dfb35cb74381af17d7618164ba"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/w1-single-chain-sass-unit-v4.txt": {
+      "bytes": 4263,
+      "sha256": "f6a9052107cbea72c8721c00de67cb4aac4c9813639cb25086d09491f8baa94f"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_split_probe.cu": {
+      "bytes": 11452,
+      "sha256": "823d117555f7d0b041426ffdfa957f8bb029538f66d86a3564322061eef2a67e"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_split_probe.py": {
+      "bytes": 14134,
+      "sha256": "9812010f0669071a8acfd7d69b110f2988ac73bafb340f43354610cda3f2e567"
+    },
+    "tests/test_t1_mma_w1_split_probe.py": {
+      "bytes": 8775,
+      "sha256": "206d0e8f09b19a983c071e028964ca41d845ea7a2de6a06e070710962407f575"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_mma_w1_split_phase_profile.py": {
+      "bytes": 5650,
+      "sha256": "9f0d6ae1d3d839b447ba950e138527229b4ac01cae9901bbcd13ce065b34e75a"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_probe.cu": {
+      "bytes": 9139,
+      "sha256": "28bbace3eafbabc3b5ac83d875173eb98430c5bd6718ed4f09191b62157e8311"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_gemv_probe.py": {
+      "bytes": 13645,
+      "sha256": "99df30d3575345c3eb71aafa26d0fe6cf8172332f6bebd0fb93cc39c647bc994"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/observability/trajectory.json": {
+      "bytes": 2347,
+      "sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r047-t1-mma-interleaved-accum/evidence-manifest-v1.json": {
+      "bytes": 37363,
+      "sha256": "5797058075e3ad2be8934ae0f41548381f4134522a4d15c0ec25f790fbc1f233"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/benchmark.py": {
+      "bytes": 3251,
+      "sha256": "b25886a58ec30324fd792f8ec2029e4d55e5246cfa09ed50c7b35362dad5609d"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/check.py": {
+      "bytes": 3828,
+      "sha256": "eceb80649132c1c4d118593c66877e9809a7a76d92dd3486241b1a1900e98bc2"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/cuda_language.json": {
+      "bytes": 227,
+      "sha256": "4944c59f3eb74aba64cd2dde98556f4a1d0ed2df460a22b7b0206c19dcf57aba"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/framework.txt": {
+      "bytes": 8,
+      "sha256": "e160fa4e86fe2d49bf3d819a93ab9e239507cfe40555e76cdc6eaa30e552d287"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/moe_fused_silu.cu": {
+      "bytes": 19614,
+      "sha256": "e5af4332153b6ae239d216a18682e4757e786b8b761bedd0f0d4ad70f4264296"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/problem.yaml": {
+      "bytes": 1232,
+      "sha256": "72e8b4986a7a5e2a94605d6410876e31fa2fd1b82e44100617f51bedd7fe8516"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/reference.py": {
+      "bytes": 3596,
+      "sha256": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/shapes.py": {
+      "bytes": 1370,
+      "sha256": "62984536e02bf78490bcbafad9f1a6543844fc4ac579d3a58ca24b147bed4fa9"
+    },
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/solution.py": {
+      "bytes": 3068,
+      "sha256": "2b1acba116c0060dbaa54d0f0d9ff1efb4ac730b51b0aafd6bede5fba197dca2"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+========= COMPUTE-SANITIZER
+UNIT 1 128 64 max 0.0 bad 0
+UNIT 1 128 256 max 0.0 bad 0
+TAIL row0=0 actual=1 feature0=128 width=129 reduction=256 out=0x7adb3cc00000 start_weights=-0.0206299 -0.0274658 0.00576782 result=3.03827e+31
+UNIT 1 129 256 max 3.0423614405477506e+31 bad 1
+ref tensor([[-6.3281e-01,  7.7148e-02, -2.0123e-04,  2.2461e-02,  1.4258e-01,
+          6.0547e-01,  1.2402e-01,  3.2031e-01,  9.1797e-02, -6.2988e-02,
+         -2.5000e-01,  1.2793e-01]], device='cuda:0') actual tensor([[-6.3281e-01,  7.7148e-02, -2.0123e-04,  2.2461e-02,  1.4258e-01,
+          6.0547e-01,  1.2402e-01,  3.2031e-01,  9.1797e-02, -6.2988e-02,
+         -2.5000e-01,  1.2793e-01]], device='cuda:0')
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c47_k_outer_packed/unit.py", line 21, in <module>
+    assert not bad, (rows, N, K)
+           ^^^^^^^
+AssertionError: (1, 129, 256)
+========= Target application returned an error
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "round-005-c003-smaller-token-tile-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 5,
+  "recorded_at": "2026-12-13T06:06:45+00:00",
+  "title": "C003 token维TB_M 128→64、stages 4→3：统一tile不采用",
+  "summary": "以通过local nominal的C002 RowMajor为对照，C003只将CUTLASS TB从128×128×32改为64×128×32、stages从4变3。源哈希c12a507a36055708054f6e0c9a860f6a59c5f692b467d8823260ab2f9deef1f8。三个shape的nominal均通过；每shape三轮均有效。T=1 speedup为0.9531/1.0245/1.0414，T=512为0.9937/0.9915/0.9962，T=1000为0.9880/0.9909/0.9895。小shape改善不稳定，其余真实测量一致略回退。",
+  "workload": "物理GPU6 UUID，GLM-5.3 FusedMoE T=1/512/1000，seed2026，C002/C003共享同一GPU initialized diagnostic reference和严格state_dict；10 warmup，15 samples×3 rounds，AB/BA，逐调用L2 flush及CUDA events。所有9轮的每个调用前后SM均为2272MHz、memory12481MHz、event为persistent Reliability 0x400；非锁频。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": "round-003-c002-rowmajor-local-01",
+  "metrics": {"peak_fraction": null},
+  "decision": "淘汰C003作为统一tile生产候选，不进入full stress、独立audit和官方六shape性能。保留T=1的shape-specific可能性，但尚未建立相对C001的稳定收益。下一步按实际memory/occupancy证据独立评估权重预打包，不把本tile候选的假设或退化转移到下一个方案。",
+  "limitations": "只有T=1/512/1000 nominal，不是54组合 correctness。三组局部speedup不是官方六shape几何平均，也不能外推T=4096/4127/8192。持续Reliability事件没有隐藏，但前后括号不是全程clock trace；未锁频。未使用C003 NCU证明padding、occupancy或DRAM机制。",
+  "stages": [
+    {"name": "isolated_c003_build", "status": "completed"},
+    {"name": "three_shape_nominal", "status": "completed"},
+    {"name": "nine_clock_compatible_rounds", "status": "completed"},
+    {"name": "official_suite", "status": "cancelled"}
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r002-cutlass-smaller-token-tile/paired-c002-c003/compare.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r002-cutlass-smaller-token-tile/paired-c002-c003/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r002-cutlass-smaller-token-tile/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r002-cutlass-smaller-token-tile/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r002-cutlass-smaller-token-tile/paired-c002-c003/source-sha256.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-persistent-clock-event-fences"],
+  "hypothesis": "若小token组的padding是C002主要瓶颈，减少内部TB_M及mainloop buffers应给出跨形状改善。实际九轮mixed/回退结果反驳了统一tile方案的充分性；这只是淘汰当前配置，不证明所有tile、layout或专用CUDA kernel无效。"
+}

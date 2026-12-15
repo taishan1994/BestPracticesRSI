@@ -1,0 +1,39 @@
+CUDA_VISIBLE_DEVICES=GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b
+BUILD_SOURCE=/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/grouped_moe.cu
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF grouped_moe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_grouped_api -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/grouped_moe.cu -o grouped_moe.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/grouped_moe.cu(10): warning #177-D: variable "<unnamed>::E" was declared but never referenced
+  constexpr int E = 256, H = 4096, I = 2048, THREADS = 256;
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/grouped_moe.cu(13): warning #177-D: function "<unnamed>::blocks" was declared but never referenced
+  inline int blocks(int64_t n) { return (n + THREADS - 1) / THREADS; }
+             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/grouped_moe.cu(19): warning #177-D: function "<unnamed>::plan_grouped" was declared but never referenced
+            void plan_grouped(const int* routes, int topk, int tokens,
+                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/grouped_moe.cu(52): warning #177-D: function "<unnamed>::pack_grouped" was declared but never referenced
+            void pack_grouped(const int* routes, int topk, int tokens,
+                 ^
+
+[2/2] c++ grouped_moe.cuda.o -shared -lcublas -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_grouped_api.so
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/build_probe.py", line 8, in <module>
+    ext=load('glm52_grouped_api',sources=[str(root/'kernels/glm52_fused_moe/grouped_moe.cu')],build_directory=str(build),verbose=True,extra_ldflags=['-lcublas'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2273, in _jit_compile
+    return _import_module_from_library(name, build_directory, is_python_module)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2791, in _import_module_from_library
+    module = importlib.util.module_from_spec(spec)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 813, in module_from_spec
+  File "<frozen importlib._bootstrap_external>", line 1289, in create_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+ImportError: /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/build/glm52_grouped_api.so: undefined symbol: _ZNK2at10TensorBase8data_ptrIPvEEPT_v

@@ -1,0 +1,83 @@
+--- guard_and_run_paired_v1.py
++++ guard_and_run_paired_v2.py
+@@ -2,6 +2,7 @@
+ 
+ Without --launch-approved-local this performs CPU-only preparation, including guards and
+ read-only-directory symlinks for the existing comparison tool. No torch import in preparation.
++The timing child uses the pinned direct-SO import adapter after the existing C010 lock guard.
+ """
+ from datetime import datetime, timezone
+ from pathlib import Path
+@@ -19,11 +20,12 @@
+ candidate = project / 'benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype'
+ base_build = project / 'runs/r027-c010-device-groups-lda/build-local'
+ candidate_build = project / 'runs/r068-n64-local-admission/build-n64-sm120-v1'
+-layout = run / 'frozen-import-layout-v1'
+-preparation_path = run / 'preparation-v1.json'
++layout = run / 'frozen-import-layout-v2'
++preparation_path = run / 'preparation-v2.json'
+ result_path = run / 'paired-result-v1.json'
+ summary_path = run / 'paired-completion-v1.json'
+ tool = project / 'benchmarks/tools/compare_moe.py'
++stage = run / 'direct_so_compare_stage_v1.py'
+ uuid = 'GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36'
+ expected_source = {
+     'baseline_moe_fused_silu.cu': 'e5af4332153b6ae239d216a18682e4757e786b8b761bedd0f0d4ad70f4264296',
+@@ -69,8 +71,6 @@
+ 
+ def prepare():
+     guard()
+-    assert not (base_build / 'lock').exists(), 'do not wait for an existing C010 JIT lock'
+-    assert not (candidate_build / 'lock').exists(), 'do not wait for an existing N64 JIT lock'
+     assert not preparation_path.exists()
+     assert not result_path.exists() and not summary_path.exists()
+     assert not layout.exists() and not layout.is_symlink()
+@@ -81,7 +81,7 @@
+     assert (layout / 'candidate').is_symlink()
+     assert (layout / 'baseline').resolve() == base_build.resolve()
+     assert (layout / 'candidate').resolve() == candidate_build.resolve()
+-    command = [sys.executable, str(tool), '--project', str(project),
++    command = [sys.executable, str(stage), '--project', str(project),
+                '--candidate', str(candidate), '--baseline', str(baseline),
+                '--build', str(layout), '--output', str(result_path),
+                '--shapes', '4096', '4127', '1', '8192', '512', '1000',
+@@ -96,7 +96,10 @@
+         'driver_sha256': sha(Path(__file__).resolve()),
+         'diagnosis_before_sha256': sha(run / 'diagnosis-before.md'),
+         'comparison_tool_sha256': sha(tool),
++        'direct_so_stage_sha256': sha(stage),
++        'host_preparation_v2_sha256': sha(run / 'host-preparation-v2.md'),
+         'fixed_protocol_sha256': sha(project / 'benchmarks/experiment-protocol.md'),
++        'host_loader_boundary': 'only import-time torch cpp_extension.load redirects to the exact retained SO; original wrappers and comparison/timing logic are unchanged; no JIT lock is touched or awaited',
+         'layout': {'baseline': str((layout / 'baseline').resolve()),
+                    'candidate': str((layout / 'candidate').resolve())},
+         'source_hashes': {'baseline': source_hashes(baseline), 'candidate': source_hashes(candidate)},
+@@ -119,15 +122,15 @@
+     assert preparation['driver_sha256'] == sha(Path(__file__).resolve())
+     assert preparation['diagnosis_before_sha256'] == sha(run / 'diagnosis-before.md')
+     assert preparation['comparison_tool_sha256'] == sha(tool)
++    assert preparation['direct_so_stage_sha256'] == sha(stage)
++    assert preparation['host_preparation_v2_sha256'] == sha(run / 'host-preparation-v2.md')
+     assert os.environ.get('CUDA_VISIBLE_DEVICES') == uuid
+     assert os.environ.get('TORCH_CUDA_ARCH_LIST') == '12.0'
+     assert (layout / 'baseline').resolve() == base_build.resolve()
+     assert (layout / 'candidate').resolve() == candidate_build.resolve()
+     guard()
+-    assert not (base_build / 'lock').exists(), 'existing C010 JIT lock: stop'
+-    assert not (candidate_build / 'lock').exists(), 'existing N64 JIT lock: stop'
+     command = preparation['child_command']
+-    assert command[1] == str(tool)
++    assert command[1] == str(stage)
+     assert command[command.index('--shapes') + 1:command.index('--samples')] == [
+         '4096', '4127', '1', '8192', '512', '1000']
+     assert command[command.index('--samples') + 1] == '15'
+@@ -146,6 +149,9 @@
+         'finished_at_utc': datetime.now(timezone.utc).isoformat(),
+         'driver_sha256': sha(Path(__file__).resolve()),
+         'comparison_tool_sha256': sha(tool),
++        'direct_so_stage_sha256': sha(stage),
++        'direct_so_staging_result_exists': (run / 'direct-so-staging-v1.json').is_file(),
++        'host_preparation_v2_sha256': sha(run / 'host-preparation-v2.md'),
+         'preparation_sha256': sha(preparation_path),
+         'source_object_hashes_verified_after_child': True,
+         'official_benchmark_invoked': False, 'candidate_created': False,

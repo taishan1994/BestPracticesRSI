@@ -1,0 +1,14 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF one_warp.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c39_one_warp -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c39_wmma_address/one_warp.cu -o one_warp.cuda.o 
+[2/2] c++ one_warp.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_c39_one_warp.so
+CASE 3 1 128 128 max 1.1920928955078125e-07 mean 2.1667801775038242e-08
+TIME 3 1 128 128 0.010239999741315842
+CASE 3 1 8192 128 max 1.7881393432617188e-07 mean 2.2273866306932177e-08
+TIME 3 1 8192 128 0.017376000061631203
+CASE 8 16 4096 4096 max 3.1948089599609375e-05 mean 2.624364697112469e-06
+TIME 8 16 4096 4096 0.9215999841690063
+CASE 256 16 4096 2048 max 5.477902412414551 mean 0.3611546456813812
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c39_wmma_address/one_warp.py", line 11, in <module>
+    assert torch.allclose(y,e,atol=.02,rtol=.02)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

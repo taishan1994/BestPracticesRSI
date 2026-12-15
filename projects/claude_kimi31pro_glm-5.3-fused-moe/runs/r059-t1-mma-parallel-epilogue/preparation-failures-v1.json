@@ -1,0 +1,29 @@
+{
+  "scope": "Observed host-only preparation failures; no CUDA import, compile, forward call or formal timing",
+  "v1_initial_syntax_error": {
+    "command": "python3 -m py_compile runs/r059-t1-mma-parallel-epilogue/prepare-r059-v1.py",
+    "error": "SyntaxError: unterminated string literal (detected at line 132)",
+    "repair": "Split two adjacent driver-metadata Python string literals correctly; no CUDA source had been created.",
+    "original_tool_output_retained_in_session": true
+  },
+  "v1_freezing_error": {
+    "command": "python3 runs/r059-t1-mma-parallel-epilogue/prepare-r059-v1.py",
+    "error": "TypeError: data must be str, not bytes",
+    "line": "frozen_path.write_text(path.read_bytes())",
+    "canonical_sources_created_before_error": [
+      "benchmarks/tools/t1_packed_mma_parallel_epilogue_probe.cu",
+      "benchmarks/tools/t1_packed_mma_parallel_epilogue_probe.py",
+      "tests/test_t1_mma_parallel_epilogue_probe.py"
+    ],
+    "frozen_sources_created": 0,
+    "helper_scripts_created": 0,
+    "source_audit_created": false,
+    "repair": "v2 regenerates all three canonical texts deterministically and requires byte equality with files left by v1. It uses write_bytes for new frozen copies and refuses different existing contents.",
+    "original_tool_output_retained_in_session": true
+  },
+  "cuda_forward_calls": 0,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

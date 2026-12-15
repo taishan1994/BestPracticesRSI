@@ -1,0 +1,331 @@
+{
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "tokens": 17,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "status": "completed",
+  "passed": false,
+  "kind": "int8_numeric_simulation_only",
+  "scope": "Both operands quantized to signed INT8 per 128 K elements with FP32 scales. FP32 block products simulate integer codes; no native INT8 GEMM, performance, official score, or full-gate claim.",
+  "native_status": "not_run",
+  "quantization_block_size": 128,
+  "signed_int8_range": [
+    -127,
+    127
+  ],
+  "integer_block_dot_bound": 2064512,
+  "simulation_accumulation": "FP32 products of exactly represented INT8-valued codes and FP32 scale combination with highest matmul precision; mathematical INT32 per-block dot bound checked, not hardware-executed here",
+  "script_sha256": "019d35e788869021feaa413fcee49623be9a8beba362623817976305865323b4",
+  "parent_script": "fp8_numerics.py",
+  "parent_script_sha256": "0fb241dc1c535d3b6a1175a742450b03185e20ecea70815ab351cc9675ea8914",
+  "stress_module_sha256": "82be003ea4b2d1a9f4386038098687cabbd9a8ff689d82d67f4f2a50cf5aff27",
+  "reference_sha256": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+  "stress_problem_name": "01_glm52_fused_moe",
+  "stress_case_names": [
+    "nominal",
+    "small_hidden",
+    "large_hidden"
+  ],
+  "cases": [
+    {
+      "seed": 42,
+      "case": "nominal",
+      "input_scale": 1.0,
+      "passed": true,
+      "message": "ok (atol=0.08, rtol=0.08)",
+      "tolerance": {
+        "atol": 0.08,
+        "rtol": 0.08
+      },
+      "max_abs": 0.0859375,
+      "max_excess": -0.011201170273125172,
+      "bad_elements": 0,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0004873201251029968,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005017369985580444,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "case": "small_hidden",
+      "input_scale": 0.01,
+      "passed": true,
+      "message": "ok (atol=0.0005, rtol=0.05)",
+      "tolerance": {
+        "atol": 0.0005,
+        "rtol": 0.05
+      },
+      "max_abs": 6.4373016357421875e-06,
+      "max_excess": -0.0004948114510625601,
+      "bad_elements": 0,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0004873201251029968,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005017369985580444,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "case": "large_hidden",
+      "input_scale": 8.0,
+      "passed": false,
+      "message": "tolerance exceeded: max_abs_diff=5.5 max_rel_diff=548.446 bad=2063/69632 worst_idx=(4, 3810) (atol=1.5, rtol=0.05)",
+      "tolerance": {
+        "atol": 1.5,
+        "rtol": 0.05
+      },
+      "max_abs": 5.5,
+      "max_excess": 3.526562452316284,
+      "bad_elements": 2063,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0004873201251029968,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005017369985580444,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    },
+    {
+      "seed": 123,
+      "case": "nominal",
+      "input_scale": 1.0,
+      "passed": true,
+      "message": "ok (atol=0.08, rtol=0.08)",
+      "tolerance": {
+        "atol": 0.08,
+        "rtol": 0.08
+      },
+      "max_abs": 0.08343505859375,
+      "max_excess": 0.0022973651066422462,
+      "bad_elements": 1,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005178377032279968,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0004887618124485016,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    },
+    {
+      "seed": 123,
+      "case": "small_hidden",
+      "input_scale": 0.01,
+      "passed": true,
+      "message": "ok (atol=0.0005, rtol=0.05)",
+      "tolerance": {
+        "atol": 0.0005,
+        "rtol": 0.05
+      },
+      "max_abs": 5.9604644775390625e-06,
+      "max_excess": -0.0004944977699778974,
+      "bad_elements": 0,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005178377032279968,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0004887618124485016,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    },
+    {
+      "seed": 123,
+      "case": "large_hidden",
+      "input_scale": 8.0,
+      "passed": false,
+      "message": "tolerance exceeded: max_abs_diff=5.1875 max_rel_diff=219.308 bad=2043/69632 worst_idx=(8, 1859) (atol=1.5, rtol=0.05)",
+      "tolerance": {
+        "atol": 1.5,
+        "rtol": 0.05
+      },
+      "max_abs": 5.1875,
+      "max_excess": 2.962890625,
+      "bad_elements": 2043,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005178377032279968,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0004887618124485016,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    },
+    {
+      "seed": 456,
+      "case": "nominal",
+      "input_scale": 1.0,
+      "passed": true,
+      "message": "ok (atol=0.08, rtol=0.08)",
+      "tolerance": {
+        "atol": 0.08,
+        "rtol": 0.08
+      },
+      "max_abs": 0.0859375,
+      "max_excess": -0.015253904275596142,
+      "bad_elements": 0,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.000528410542756319,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005065435543656349,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    },
+    {
+      "seed": 456,
+      "case": "small_hidden",
+      "input_scale": 0.01,
+      "passed": true,
+      "message": "ok (atol=0.0005, rtol=0.05)",
+      "tolerance": {
+        "atol": 0.0005,
+        "rtol": 0.05
+      },
+      "max_abs": 6.198883056640625e-06,
+      "max_excess": -0.0004944178508594632,
+      "bad_elements": 0,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.000528410542756319,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005065435543656349,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    },
+    {
+      "seed": 456,
+      "case": "large_hidden",
+      "input_scale": 8.0,
+      "passed": false,
+      "message": "tolerance exceeded: max_abs_diff=5.5 max_rel_diff=220.235 bad=1982/69632 worst_idx=(11, 372) (atol=1.5, rtol=0.05)",
+      "tolerance": {
+        "atol": 1.5,
+        "rtol": 0.05
+      },
+      "max_abs": 5.5,
+      "max_excess": 3.346874952316284,
+      "bad_elements": 1982,
+      "finite": true,
+      "weight_quantization": {
+        "w1": {
+          "elements": 4311744512,
+          "blocks": 33685504,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.000528410542756319,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        },
+        "w2": {
+          "elements": 2155872256,
+          "blocks": 16842752,
+          "zero_blocks": 0,
+          "max_abs_roundtrip_error": 0.0005065435543656349,
+          "encoded_dtype": "torch.int8",
+          "scale_dtype": "torch.float32"
+        }
+      }
+    }
+  ]
+}

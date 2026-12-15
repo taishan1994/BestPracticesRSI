@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "round-028-int8-numerics-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 28,
+  "recorded_at": "2026-12-13T16:22:00+00:00",
+  "title": "128-block signed INT8完成九组合预检，3个large_hidden失败后停止",
+  "summary": "在R026拒绝128-block E4M3后，改用独立显式假设：两个operand都按最后K维每128元素一个FP32 scale量化为signed torch.int8[-127,127]，并在FP32中组合精确整数码乘积。物理GPU6上完成T=17、seed42/123/456与nominal/small_hidden/large_hidden的九个真实case。按原check六个通过、三个large_hidden失败；遵守事先定义的任一失败即停止门禁，未native探针、未memcheck、未创建C011、未官评。R026的E4M3结论未被重跑或改写。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；T=17的固定数值预检，不是六官方shape官评。实际调用项目01_glm52_fused_moe的真实stress discovery与tolerance/check；两个operand都量化，reference路由、top-k权重、shared expert、gate/up切分、BF16 round-trip与FP32 SiLU*up保持。脚本SHA 019d35e788869021feaa413fcee49623be9a8beba362623817976305865323b4，父脚本SHA 0fb241dc1c535d3b6a1175a742450b03185e20ecea70815ab351cc9675ea8914，reference SHA 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "9/9 case完成，按原check六个通过、三个large_hidden失败；三个seed的large_hidden max_abs为5.5、5.1875、5.5，atol=1.5，max_excess为3.527、2.963、3.347。任一失败即停止这一具体128-block signed INT8方案：不启动native INT8探针、不执行memcheck、不建立C011、不产生官方分数、不进入trajectory。nominal虽通过但max_abs已接近0.08 atol；seed123 nominal出现check返回ok而helper逐元素计数bad_elements=1，两个原始值并列保留，不据此调整容差或筛选case。",
+  "limitations": "kind=int8_numeric_simulation_only，不是官方correctness/54组合/九audit，也没有native INT8实现、memcheck、性能或频率配对。输出全finite不代表通过。权重round-trip max_abs约4.88e-4至5.28e-4、zero_blocks为0，不能据此推理整个MoE输出精度。T17与小样本只作为本次固定预检的反例，不映射到官方peak_fraction；没有分离gate/up、activation与weight各组分误差，不能把根因归到单一算子。per-block整数点积界2064512只是数学界，未在INT32 tensor-core执行。无完整54组合、9项audit或六shape benchmark，因此本次不进入官方trajectory；当前完整官方最佳仍为C010的0.0967，严格大于0.1440和强目标大于0.1500均未达到。此前无结论的BF16只读源码调查已停止，不构成API或性能证据。",
+  "stages": [
+    {
+      "name": "cpu_int8_and_reused_fp8_tests",
+      "status": "completed"
+    },
+    {
+      "name": "gpu6_three_seed_three_case_int8_numeric_simulation",
+      "status": "completed"
+    },
+    {
+      "name": "numeric_acceptance_gate",
+      "status": "failed"
+    },
+    {
+      "name": "native_int8_and_memcheck",
+      "status": "skipped"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r028-int8-numerics/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r028-int8-numerics/cpu-tests-v5.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r028-int8-numerics/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r028-int8-numerics/simulation-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_numerics.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_int8_numerics.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r028-int8-numerics/simulation-v1.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "在同样的128 reduction元素独立FP32 scale粒度下，signed INT8的最多127级正负编码可能改善E4M3低尾数精度造成的端值误差，使T=17、seed42/123/456与三档stress共九case全部满足原容差。实际观测拒绝该假设：三个large_hidden均失败，而nominal的余量也已很薄。此拒绝只针对这一具体128-block signed INT8方案，不能外推为所有INT8或未量化路线的结论；后续任何方案都必须重新给出显式假设与独立预检。",
+  "candidate_label": "R028",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-int8-numeric-preflight"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-026-fp8-numerics-02",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/cpu-tests-v5.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r028-int8-numerics/simulation-v1.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

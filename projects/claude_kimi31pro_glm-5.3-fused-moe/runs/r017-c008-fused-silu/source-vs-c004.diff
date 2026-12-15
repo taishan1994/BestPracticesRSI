@@ -1,0 +1,281 @@
+--- /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c004_packed/moe_packed.cu	2026-12-13 06:14:50.763266117 +0000
++++ /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c008_fused_silu/moe_fused_silu.cu	2026-12-13 10:26:31.171366063 +0000
+@@ -36,8 +36,109 @@
+     4, cutlass::gemm::kernel::GroupScheduleMode::kDeviceOnly>::GemmKernel;
+ using GroupedGemm = cutlass::gemm::device::GemmGrouped<GemmKernel>;
+ 
++struct SiLuMultiplyOutput {
++  using ElementOutput = cutlass::bfloat16_t;
++  using ElementAccumulator = float;
++  using ElementCompute = float;
++  static int const kCount = 2;
++
++  struct Params {
++    CUTLASS_HOST_DEVICE Params(float = 1.0f, float = 0.0f) {}
++  };
++
++  CUTLASS_DEVICE explicit SiLuMultiplyOutput(Params const&) {}
++  CUTLASS_DEVICE bool is_source_needed() const { return false; }
++};
++
++// Consume adjacent gate/up outputs without the ordinary full-width epilogue.
++// Coordinates follow local epilogue_direct_store.h: for the transposed grouped
++// problem, row is a routed token and nL is an interleaved output channel.
++template <typename Shape_, typename WarpMmaOperator_, typename OutputTileIterator_>
++class PairReducingEpilogue {
++ public:
++  using Shape = Shape_;
++  using WarpMmaOperator = WarpMmaOperator_;
++  using WarpShape = typename WarpMmaOperator::Shape;
++  using OutputTileIterator = OutputTileIterator_;
++  using OutputOp = SiLuMultiplyOutput;
++  using AccumulatorTile = typename WarpMmaOperator::FragmentC;
++  using ElementAccumulator = typename WarpMmaOperator::ElementC;
++  using ElementOutput = typename OutputTileIterator::Element;
++  using Layout = typename OutputTileIterator::Layout;
++  using SharedStorage = struct {};
++  static_assert(Shape::kM % WarpShape::kM == 0 &&
++                Shape::kN % WarpShape::kN == 0 &&
++                WarpShape::kM % 16 == 0 && WarpShape::kN % 8 == 0,
++                "The pair epilogue requires whole 16x8 tensor-op tiles");
++  static_assert(sizeof(AccumulatorTile) ==
++                    WarpShape::kM * WarpShape::kN * sizeof(float) / 32,
++                "Unexpected accumulator fragment size");
++
++ private:
++  using WarpCount = cutlass::gemm::GemmShape<
++      Shape::kM / WarpShape::kM, Shape::kN / WarpShape::kN, 1>;
++  int warp_m_, warp_n_, tid_m_, tid_n_;
++
++ public:
++  CUTLASS_DEVICE PairReducingEpilogue(
++      SharedStorage&, int, int warp_idx, int lane_idx) {
++    const int warp_id_mn = warp_idx % (WarpCount::kM * WarpCount::kN);
++    warp_m_ = warp_id_mn % WarpCount::kM;
++    warp_n_ = warp_id_mn / WarpCount::kM;
++    tid_m_ = lane_idx >> 2;
++    tid_n_ = 2 * (lane_idx & 3);
++  }
++
++  CUTLASS_DEVICE void operator()(
++      OutputOp const&, OutputTileIterator destination_iterator,
++      AccumulatorTile const& accumulators, OutputTileIterator) {
++    static constexpr int kRowsPerLane = WarpShape::kM / 8;
++    using AccumulatorPair = cutlass::Array<ElementAccumulator, 2>;
++    const auto* pairs = reinterpret_cast<const AccumulatorPair*>(&accumulators);
++
++    CUTLASS_PRAGMA_UNROLL
++    for (int row_index = 0; row_index < kRowsPerLane; ++row_index) {
++      const int row = destination_iterator.threadblock_offset.row() +
++                      WarpShape::kM * warp_m_ + tid_m_ + 8 * row_index;
++      const int channel_base = destination_iterator.threadblock_offset.column() +
++                               WarpShape::kN * warp_n_ + tid_n_;
++      auto* output = reinterpret_cast<BF16*>(destination_iterator.pointer) +
++                     static_cast<int64_t>(row) * destination_iterator.stride;
++
++      CUTLASS_PRAGMA_UNROLL
++      for (int column_index = 0; column_index < WarpShape::kN / 8; ++column_index) {
++        const int channel = channel_base + 8 * column_index;
++        const auto& pair = pairs[row_index + kRowsPerLane * column_index];
++        if (row < destination_iterator.extent.row() &&
++            channel + 1 < destination_iterator.extent.column()) {
++          // Preserve C004's two BF16 GEMM intermediates. Consuming FP32
++          // accumulators directly here would be a different rounding contract.
++          const float gate = __bfloat162float(__float2bfloat16(pair[0]));
++          const float up = __bfloat162float(__float2bfloat16(pair[1]));
++          output[channel >> 1] = __float2bfloat16(
++              gate / (1.0f + expf(-gate)) * up);
++        }
++      }
++    }
++  }
++};
++
++using PairEpilogue = PairReducingEpilogue<
++    cutlass::gemm::GemmShape<128, 128, 32>,
++    typename GemmKernel::Mma::Operator,
++    typename GemmKernel::Epilogue::OutputTileIterator>;
++using FusedFirstGemmKernel = cutlass::gemm::kernel::GemmGrouped<
++    typename GemmKernel::Mma, PairEpilogue,
++    cutlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle,
++    cutlass::gemm::kernel::GroupScheduleMode::kDeviceOnly, true>;
++using FusedFirstGroupedGemm = cutlass::gemm::device::GemmGrouped<FusedFirstGemmKernel>;
++
++template <bool Second>
++using GroupedGemmFor = typename cutlass::platform::conditional<
++    Second, GroupedGemm, FusedFirstGroupedGemm>::type;
++
+ struct Layout {
+-  int64_t xg, gate_up, hidden, down;
++  int64_t xg, hidden, down;
+   int64_t inverse, counts, offsets, row_ptr;
+   int64_t problems, lda, ldb, ldc, ldd;
+   int64_t a, b, c, d;
+@@ -57,7 +158,6 @@
+   int64_t offset = 0;
+   Layout layout;
+   layout.xg = allocate(offset, rows * 4096 * 2);
+-  layout.gate_up = allocate(offset, rows * 4096 * 2);
+   layout.hidden = allocate(offset, rows * 2048 * 2);
+   layout.down = allocate(offset, rows * 4096 * 2);
+   layout.inverse = allocate(offset, routed_rows * sizeof(int));
+@@ -83,7 +183,7 @@
+ }
+ 
+ struct Workspace {
+-  BF16 *xg, *gate_up, *hidden, *down;
++  BF16 *xg, *hidden, *down;
+   int *inverse, *counts, *offsets, *row_ptr;
+   cutlass::gemm::GemmCoord* problems;
+   int64_t *lda, *ldb, *ldc, *ldd;
+@@ -94,7 +194,6 @@
+   uint8_t* base = storage.data_ptr<uint8_t>();
+   return {
+       at_offset<BF16>(base, layout.xg),
+-      at_offset<BF16>(base, layout.gate_up),
+       at_offset<BF16>(base, layout.hidden),
+       at_offset<BF16>(base, layout.down),
+       at_offset<int>(base, layout.inverse),
+@@ -163,17 +262,6 @@
+   for (int i = threadIdx.x; i < 512; i += blockDim.x) target[i] = source[i];
+ }
+ 
+-__global__ void silu_multiply(const BF16* gate_up, BF16* hidden, int64_t elements) {
+-  const int64_t index = static_cast<int64_t>(blockIdx.x) * blockDim.x + threadIdx.x;
+-  if (index < elements) {
+-    const int64_t row = index / 2048;
+-    const int column = static_cast<int>(index - row * 2048);
+-    const float gate = __bfloat162float(gate_up[row * 4096 + column]);
+-    const float up = __bfloat162float(gate_up[row * 4096 + 2048 + column]);
+-    hidden[index] = __float2bfloat16(gate / (1.0f + expf(-gate)) * up);
+-  }
+-}
+-
+ __global__ void combine(
+     const BF16* down, const int* inverse, const BF16* expert_weights,
+     BF16* output, int t) {
+@@ -207,26 +295,28 @@
+               static_cast<int>(status));
+ }
+ 
++template <bool Second>
+ void grouped_gemm(
+     const Workspace& workspace,
+     const std::array<cutlass::gemm::GemmCoord, CAPACITY>& problems,
+     int count, cudaStream_t stream) {
+-  auto blocks = GroupedGemm::sufficient(problems.data(), count);
++  using Operation = GroupedGemmFor<Second>;
++  auto blocks = Operation::sufficient(problems.data(), count);
+   TORCH_CHECK(blocks > 0, "CUTLASS grouped GEMM has no available threadblocks");
+   static_assert(sizeof(cutlass::bfloat16_t) == sizeof(BF16));
+   auto* a = reinterpret_cast<cutlass::bfloat16_t**>(workspace.a);
+   auto* b = reinterpret_cast<cutlass::bfloat16_t**>(workspace.b);
+   auto* c = reinterpret_cast<cutlass::bfloat16_t**>(workspace.c);
+   auto* d = reinterpret_cast<cutlass::bfloat16_t**>(workspace.d);
+-  typename GroupedGemm::Arguments arguments(
++  typename Operation::Arguments arguments(
+       workspace.problems, count, blocks,
+-      typename GroupedGemm::EpilogueOutputOp::Params(1.0f, 0.0f),
++      typename Operation::EpilogueOutputOp::Params(1.0f, 0.0f),
+       a, b, c, d,
+       workspace.lda, workspace.ldb, workspace.ldc, workspace.ldd,
+       const_cast<cutlass::gemm::GemmCoord*>(problems.data()));
+-  TORCH_CHECK(GroupedGemm::get_workspace_size(arguments) == 0,
++  TORCH_CHECK(Operation::get_workspace_size(arguments) == 0,
+               "Device-only grouped scheduling should not allocate a CUTLASS workspace");
+-  GroupedGemm gemm;
++  Operation gemm;
+   check_cutlass(gemm.initialize(arguments, nullptr, stream), "CUTLASS initialize");
+   check_cutlass(gemm.run(stream), "CUTLASS grouped GEMM");
+ }
+@@ -250,10 +340,18 @@
+   TORCH_CHECK(w2_routed.sizes() == std::vector<int64_t>({E, 4096, 2048}));
+   TORCH_CHECK(w1_shared.sizes() == std::vector<int64_t>({1, 4096, 4096}));
+   TORCH_CHECK(w2_shared.sizes() == std::vector<int64_t>({1, 4096, 2048}));
+-  // Each packed expert is raw [K,M]. It is logical A=[M,K] ColumnMajor below.
+-  return {w1_routed.transpose(1, 2).contiguous(),
++  auto pack_w1 = [](const torch::Tensor& weight) {
++    // [gate0..gate2047,up0..up2047] -> [gate0,up0,gate1,up1,...].
++    auto interleaved = weight
++        .view({weight.size(0), 2, 2048, 4096})
++        .permute({0, 2, 1, 3})
++        .reshape({weight.size(0), 4096, 4096});
++    return interleaved.transpose(1, 2).contiguous();
++  };
++  // Raw [K,M] is logical A=[M,K] ColumnMajor. W2 keeps C004's layout.
++  return {pack_w1(w1_routed),
+           w2_routed.transpose(1, 2).contiguous(),
+-          w1_shared.transpose(1, 2).contiguous(),
++          pack_w1(w1_shared),
+           w2_shared.transpose(1, 2).contiguous()};
+ }
+ 
+@@ -305,7 +403,7 @@
+   std::array<int64_t, CAPACITY> host_lda, host_ldb, host_ldc, host_ldd;
+   int count = 0, offset = 0;
+   auto add_group = [&](int m, int a_columns, int k, const BF16* a, const BF16* b,
+-                       BF16* c) {
++                       BF16* c, int output_stride) {
+     host_problems[count] = cutlass::gemm::GemmCoord(m, a_columns, k);
+     host_a[count] = const_cast<BF16*>(a);
+     host_b[count] = const_cast<BF16*>(b);
+@@ -314,21 +412,22 @@
+     host_lda[count] = m;
+     host_ldb[count] = k;
+     host_ldb[count] = k;
+-    host_ldc[count] = m;
+-    host_ldd[count] = m;
++    host_ldc[count] = output_stride;
++    host_ldd[count] = output_stride;
+     ++count;
+   };
+   auto make_groups = [&](bool second) {
+     count = 0;
+     offset = 0;
++    const int output_stride = second ? 4096 : 2048;
+     for (int e = 0; e < E; ++e) {
+       const int m = host_counts[e];
+       if (m != 0) {
+         const BF16* weights = second ? w2r + static_cast<int64_t>(e) * 4096 * 2048
+                                      : w1r + static_cast<int64_t>(e) * 4096 * 4096;
+         const BF16* input = (second ? workspace.hidden : workspace.xg) + static_cast<int64_t>(offset) * (second ? 2048 : 4096);
+-        BF16* output = (second ? workspace.down : workspace.gate_up) + static_cast<int64_t>(offset) * 4096;
+-        add_group(4096, m, second ? 2048 : 4096, weights, input, output);
++        BF16* output = (second ? workspace.down : workspace.hidden) + static_cast<int64_t>(offset) * output_stride;
++        add_group(4096, m, second ? 2048 : 4096, weights, input, output, output_stride);
+       }
+       offset += m;
+     }
+@@ -338,7 +437,8 @@
+         : reinterpret_cast<const BF16*>(w1_shared_packed.data_ptr());
+     add_group(4096, t, second ? 2048 : 4096, shared_weights,
+               (second ? workspace.hidden : workspace.xg) + shared_row * (second ? 2048 : 4096),
+-              (second ? workspace.down : workspace.gate_up) + shared_row * 4096);
++              (second ? workspace.down : workspace.hidden) + shared_row * output_stride,
++              output_stride);
+   };
+   auto upload_groups = [&]() {
+     upload(stream, workspace.problems, host_problems, count);
+@@ -354,13 +454,10 @@
+ 
+   make_groups(false);
+   upload_groups();
+-  const int64_t rows = t64 * (TOP_K + 1);
+-  grouped_gemm(workspace, host_problems, count, stream);
+-  silu_multiply<<<(rows * 2048 + 255) / 256, 256, 0, stream>>>(
+-      workspace.gate_up, workspace.hidden, rows * 2048);
++  grouped_gemm<false>(workspace, host_problems, count, stream);
+   make_groups(true);
+   upload_groups();
+-  grouped_gemm(workspace, host_problems, count, stream);
++  grouped_gemm<true>(workspace, host_problems, count, stream);
+   torch::Tensor output = torch::empty({t64, 4096}, x.options());
+   combine<<<t, 256, 0, stream>>>(
+       workspace.down, workspace.inverse,
+@@ -373,5 +470,5 @@
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+   m.def("workspace_bytes", &workspace_bytes, "Workspace bytes for T tokens");
+   m.def("pack_weights", &pack_weights, "Pack [M,K] parameters to persistent [K,M] tensors");
+-  m.def("forward", &moe_forward, "C004 packed-weight CUTLASS grouped BF16 fused MoE forward");
++  m.def("forward", &moe_forward, "C008 interleaved gate/up pair-reducing SiLU grouped BF16 fused MoE forward");
+ }

@@ -1,0 +1,38 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF variant.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c61_adaptive_n256 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -DUSE_CUBLAS_GROUPED -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c61_adaptive_n256/variant.cu -o variant.cuda.o 
+FAILED: [code=2] variant.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF variant.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c61_adaptive_n256 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -DUSE_CUBLAS_GROUPED -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c61_adaptive_n256/variant.cu -o variant.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c61_adaptive_n256/variant.cu(255): error: no instance of overloaded function "std::vector<_Tp, _Alloc>::push_back [with _Tp=void *, _Alloc=std::allocator<void *>]" matches the argument list
+            argument types are: (const <unnamed>::BF16 *)
+            object type is: std::vector<void *, std::allocator<void *>>
+       cc.push_back(static_cast<const BF16*>(c[g])+col);
+          ^
+/usr/include/c++/13/bits/stl_vector.h(1298): note #3326-D: function "std::vector<_Tp, _Alloc>::push_back(std::vector<_Tp, _Alloc>::value_type &&) [with _Tp=void *, _Alloc=std::allocator<void *>]" does not match because argument #1 does not match parameter
+        push_back(value_type&& __x)
+        ^
+/usr/include/c++/13/bits/stl_vector.h(1281): note #3326-D: function "std::vector<_Tp, _Alloc>::push_back(const std::vector<_Tp, _Alloc>::value_type &) [with _Tp=void *, _Alloc=std::allocator<void *>]" does not match because argument #1 does not match parameter
+        push_back(const value_type& __x)
+        ^
+
+1 error detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c61_adaptive_n256/variant.cu".
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_c61_adaptive_n256'

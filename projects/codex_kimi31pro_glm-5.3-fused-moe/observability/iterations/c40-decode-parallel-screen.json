@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "c40-decode-parallel-screen",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 40,
+  "recorded_at": "2026-12-13T15:52:00+00:00",
+  "title": "decode down由9个CTA展开到4608个CTA减少串行",
+  "summary": "保留C18所有较大shape，新增T=1专用CUDA BF16向量矩阵与FP32归约。C09原型没有性能采用且down仅发9个block：每slot的8个warps串行循环4096个hidden输出。C40改为512×9二维grid，每block的8个warps分别计算一个hidden row；9个真实slot全部进行gate/up/Silu/down，以路由权重或shared的1累加。普通与重复slot针对C18的native时延为0.429664→0.374528ms、0.176192→0.138304ms。",
+  "workload": "物理GPU5，T=1 H=4096 I=2048 E=256 top8+1 shared，BF16全部真实权重，FP32 accumulator/atomic归约；独立普通路由和8slots指向expert255，10 warmup，15 CUDA event，每次zero_ 128MiB L2 flush。",
+  "status": "confirmed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "official_correctness": "PASS",
+  "official_correctness_evidence": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c40_decode_vector/output/check.log",
+  "native_c18_ms": {
+    "1_regular": 0.429664,
+    "1_concentrated": 0.176192
+  },
+  "native_c40_ms": {
+    "1_regular": 0.374528,
+    "1_concentrated": 0.138304
+  },
+  "numerics": {
+    "regular_max_abs_diff": 0.015625,
+    "regular_outside_tolerance": 0,
+    "concentrated_max_abs_diff": 0.03125,
+    "concentrated_outside_tolerance": 0
+  },
+  "decision": "C18混合原checker已完整PASS，含T1的三seed/全部场景；原benchmark运行中，未拿到六档score之前不接受为新best。",
+  "limitations": "checker为原文件外层加行追踪，全六档PASS；原benchmark尚未完成，不能计算或声称geomean。未锁频。",
+  "stages": [
+    {
+      "name": "识别旧原型9CTA串行输出",
+      "status": "completed"
+    },
+    {
+      "name": "down 2D-grid展开",
+      "status": "completed"
+    },
+    {
+      "name": "regular与concentrated路由及native事件筛选",
+      "status": "completed"
+    },
+    {
+      "name": "完整混合协议",
+      "status": "running"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/direct-hybrid.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/parallel.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c40_decode_vector/variant.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "把单shape decode候选与六档评分离层，采用同GPU与同事件L2 flush协议做父子native A/B，并加入集中路由压力对照。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "grid.X覆盖4096 hidden rows增加down权重流的SM占用，减少T=1串行计算；所有9条路径仍被实际计算。完整六档score须combo验证。",
+  "candidate_label": "C40",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": 1.147739
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-c40-native-decode-screen-v1",
+  "original_baseline_id": "c18-cublas-grouped-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

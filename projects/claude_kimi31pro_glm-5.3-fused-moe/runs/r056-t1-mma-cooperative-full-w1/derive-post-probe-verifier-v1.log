@@ -1,0 +1,73 @@
+--- r055-verifier
++++ r056-verifier
+@@ -1,4 +1,4 @@
+-"""Independently recompute R055 H20 and inspect the actual cooperative timed object."""
++"""Independently recompute R056 H20 and inspect the actual cooperative timed object."""
+ from pathlib import Path
+ import collections
+ import hashlib
+@@ -13,14 +13,14 @@
+ root = project.parents[1]
+ sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+ raw = json.loads((run / "probe-v1.json").read_text())
+-audit = json.loads((run / "source-audit-v2.json").read_text())
++audit = json.loads((run / "source-audit-v1.json").read_text())
+ unit = json.loads((run / "unit-v1-result.json").read_text())
+ static = json.loads((run / "compile-resource-v2.json").read_text())
+ launcher = json.loads((run / "probe-v1.log.launcher.json").read_text())
+-assert raw["variant"] == "mma8cooperativephases"
++assert raw["variant"] == "mma8coopfullw1"
+ assert raw["tile"]["w1_unroll_factor"] == 2
+ assert raw["cooperative_phase_execution"]["grid_wide_dependency_boundaries"] == 3
+-assert raw["cooperative_phase_execution"]["physical_grid"] == [576, 1, 1]
++assert raw["cooperative_phase_execution"]["physical_grid"] == [1128, 1, 1]
+ assert raw["source_sha256"] == audit["source_sha256"]["driver_sha256"]
+ assert raw["cuda_sha256"] == audit["source_sha256"]["cuda_sha256"] == static["source_sha256"]["cuda_sha256"]
+ reference_path = project / "benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/reference.py"
+@@ -38,6 +38,14 @@
+ assert unit["repeat_calls"] == 16 and unit["workspace_poison_before_every_repeat"]
+ assert unit["fresh_input_and_route_verified"] and unit["partial_dependencies_verified"]
+ assert static["passed"] is True and static["forward_calls"] == 0
++assert static["resources_api"]["num_regs"] == 40
++assert static["resources_api"]["theoretical_max_active_blocks_per_sm"] == 6
++assert static["resources_api"]["cooperative_grid_blocks"] == 1128
++assert static["resources_api"]["cooperative_grid_fits"] == 1
++assert len(static["grid_membar_instructions"]) == 3
++assert static["gates"]["additional_div_paths_do_not_introduce_grid_boundaries_or_early_exit"]
++correction = json.loads((run / "static-parser-correction-v1.json").read_text())
++assert correction["passed"] and correction["source_and_cuda_object_unchanged"]
+ records = raw["correctness_records"]
+ numeric_passed = len(records) == 18 and all(
+     item["passed"] and item["finite"] and item["bad_elements"] == 0 for item in records)
+@@ -85,8 +93,8 @@
+ assert raw["passed"] == (numeric_passed and joint_passed)
+ 
+ # Dump the object that actually presented formal samples. This is not the unit object.
+-obj = run / "build-probe-v1/t1_packed_mma_cooperative_phases_probe.cuda.o"
+-so = run / "build-probe-v1/t1_bf16_mma_cooperative_phases_v1.so"
++obj = run / "build-probe-v1/t1_packed_mma_cooperative_full_w1_probe.cuda.o"
++so = run / "build-probe-v1/t1_bf16_mma_cooperative_full_w1_v1.so"
+ cuobjdump = "/usr/local/cuda-13.2/bin/cuobjdump"
+ sass = subprocess.run([cuobjdump, "--dump-sass", str(so)], check=True, text=True, capture_output=True).stdout
+ resource = subprocess.run([cuobjdump, "--dump-resource-usage", str(obj)], check=True,
+@@ -113,7 +121,7 @@
+     return result
+ 
+ 
+-unit_sass = (run / "sass-unit-v2.txt").read_text()
++unit_sass = (run / "sass-unit-v1.txt").read_text()
+ unit_instructions = instructions(unit_sass)
+ probe_instructions = instructions(sass)
+ usage = {}
+@@ -154,8 +162,8 @@
+ failure_stage = None if raw["passed"] else (
+     "correctness" if not numeric_passed else ("timing" if timing_complete else "probe_or_clock_protocol"))
+ result = {
+-    "status": status, "failure_stage": failure_stage, "round": 55,
+-    "hypothesis": "H27 single cooperative four-phase kernel with three real grid-wide boundaries",
++    "status": status, "failure_stage": failure_stage, "round": 56,
++    "hypothesis": "H28 1128 resident CTAs cover all 1152 original W1 virtual tiles in one real cooperative kernel",
+     "unit_gate": {"test_count": unit["test_count"], "skip": unit["skip"],
+                    "log_sha256": unit["unit_log_sha256"], "cooperative_launch_executed": True,
+                    "grid_boundaries_in_frozen_source": 3},
+

@@ -1,0 +1,8 @@
+IDS [165, 18, 56, 113, 31, 97, 202, 179]
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c09_decode_gemv/debug_stages.py:25: UserWarning: The use of `x.T` on tensors of dimension other than 2 to reverse their shape is deprecated and it will throw an error in a future release. Consider `x.mT` to transpose batches of matrices or `x.permute(*torch.arange(x.ndim - 1, -1, -1))` to reverse the dimensions of a tensor. (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4480.)
+  reference=hidden @ w2.float().T
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c09_decode_gemv/debug_stages.py", line 25, in <module>
+    reference=hidden @ w2.float().T
+              ~~~~~~~^~~~~~~~~~~~~~
+RuntimeError: Expected size for first two dimensions of batch2 tensor to be: [2048, 2048] but got: [2048, 4096].

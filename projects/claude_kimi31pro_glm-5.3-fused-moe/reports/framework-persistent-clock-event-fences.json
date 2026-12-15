@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-persistent-clock-event-fences",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI", "Dashboard"],
+  "title": "诊断计时区分持续clock event与新事件，并要求整轮状态一致",
+  "summary": "原compare工具要求reason只属0x0/0x1，任何持续Reliability 0x400都会将整轮拒绝；这与协议新增降频事件判无效的条件混淆。新纯函数汇总所有调用前后SM、memory和event reason，只有完全一个状态时该轮才可计算speedup。持续事件仍原样展示，不宣称无throttle、锁频或连续频率监控。采样括号工具自身SHA-256写入结果，旧0 eligible记录不回填。",
+  "rationale": "C001/C002的T=1/512/1000各三次测量被旧规则全部拒绝，其中T=1所有括号实际均为SM2272/memory12481和同一0x400；频率部分没有变化，但因旧no_throttling=false而拒绝。需要让持续和新事件可分辨，同时仍拒绝T=512/1000观察到的频率变化和新事件。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py",
+    "tests/test_moe_compare.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/paired-t1-t512-t1000/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/clock-fence-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r002-cutlass-smaller-token-tile/paired-c002-c003/compare.json"
+  ],
+  "validation": "新增6项CPU边界测试，包含同reason持久事件与完全无事件可通过，以及within-call或between-call新事件、SM/memory改变被拒绝；同运行11项unittest通过。新工具SHA-256为2f069219d8d6fc356c2c0f453b02bf86fd2aea63dfa385b553d55bcb9841f460。真实GPU6 C002/C003的T=1/512/1000各3轮在新规则下均为2272/12481与persistent 0x400，产生有效轮次；这不修改官方benchmark、不代表54正确性或锁频。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T06:06:30+00:00"
+}

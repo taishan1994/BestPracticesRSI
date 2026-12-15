@@ -1,0 +1,111 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF glm52_fused_moe_grouped.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_grouped_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu -o glm52_fused_moe_grouped.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu(82): warning #177-D: variable "last" was declared but never referenced
+   int last=-1;
+       ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu(33): warning #177-D: function "<unnamed>::reduce" was declared but never referenced
+                                   void reduce(const BF16*shared,const BF16*down,const BF16*weights,const int*routes,BF16*out,int64_t n){
+                                        ^
+
+[2/2] c++ glm52_fused_moe_grouped.cuda.o -shared -lcublas -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_grouped_v1.so
+Ending 128 0 128
+Packed diff 4.75
+Expert 4 n 1 id match True
+Expert 6 n 1 id match True
+Expert 8 n 1 id match True
+Expert 11 n 3 id match False
+Expert 13 n 2 id match False
+Expert 15 n 1 id match True
+Expert 17 n 1 id match True
+Expert 20 n 1 id match True
+Expert 24 n 1 id match True
+Expert 26 n 1 id match True
+Expert 31 n 1 id match True
+Expert 44 n 1 id match True
+Expert 49 n 2 id match False
+Expert 53 n 4 id match False
+Expert 56 n 1 id match True
+Expert 59 n 1 id match True
+Expert 62 n 3 id match False
+Expert 64 n 2 id match False
+Expert 65 n 1 id match True
+Expert 67 n 1 id match True
+Expert 69 n 2 id match False
+Expert 76 n 2 id match False
+Expert 77 n 1 id match True
+Expert 80 n 1 id match True
+Expert 81 n 2 id match False
+Expert 86 n 1 id match True
+Expert 88 n 1 id match True
+Expert 89 n 1 id match True
+Expert 98 n 2 id match False
+Expert 99 n 1 id match True
+Expert 101 n 1 id match True
+Expert 106 n 1 id match True
+Expert 110 n 1 id match True
+Expert 111 n 2 id match False
+Expert 113 n 1 id match True
+Expert 114 n 1 id match True
+Expert 115 n 1 id match True
+Expert 119 n 1 id match True
+Expert 120 n 1 id match True
+Expert 123 n 1 id match True
+Expert 124 n 2 id match False
+Expert 126 n 1 id match True
+Expert 130 n 3 id match False
+Expert 132 n 1 id match True
+Expert 139 n 2 id match False
+Expert 141 n 1 id match True
+Expert 144 n 1 id match True
+Expert 148 n 1 id match True
+Expert 149 n 1 id match True
+Expert 150 n 1 id match True
+Expert 152 n 1 id match True
+Expert 153 n 1 id match True
+Expert 157 n 1 id match True
+Expert 161 n 1 id match True
+Expert 163 n 2 id match False
+Expert 166 n 1 id match True
+Expert 169 n 1 id match True
+Expert 174 n 1 id match True
+Expert 175 n 1 id match True
+Expert 177 n 1 id match True
+Expert 178 n 1 id match True
+Expert 179 n 1 id match True
+Expert 182 n 1 id match True
+Expert 185 n 1 id match True
+Expert 186 n 1 id match True
+Expert 190 n 1 id match True
+Expert 191 n 1 id match True
+Expert 193 n 1 id match True
+Expert 194 n 1 id match True
+Expert 196 n 2 id match False
+Expert 197 n 2 id match False
+Expert 200 n 1 id match True
+Expert 201 n 1 id match True
+Expert 210 n 1 id match True
+Expert 213 n 2 id match False
+Expert 214 n 1 id match True
+Expert 215 n 1 id match True
+Expert 216 n 2 id match False
+Expert 217 n 1 id match True
+Expert 219 n 1 id match True
+Expert 220 n 1 id match True
+Expert 228 n 2 id match False
+Expert 229 n 1 id match True
+Expert 230 n 1 id match True
+Expert 232 n 1 id match True
+Expert 234 n 2 id match False
+Expert 235 n 2 id match False
+Expert 238 n 1 id match True
+Expert 239 n 1 id match True
+Expert 240 n 3 id match False
+Expert 243 n 1 id match True
+Expert 245 n 2 id match False
+Expert 247 n 1 id match True
+Expert 248 n 2 id match False
+Expert 252 n 1 id match True
+Expert 254 n 1 id match True
+Expert 255 n 1 id match True

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "id": "round-048-t1-mma-w1-cross-cta-k-split-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 48,
+  "recorded_at": "2026-12-14T12:20:25.056278+00:00",
+  "title": "W1跨CTA分K：18条数值通过，相对和绝对速度门限均失败，拒绝晋级",
+  "summary": "R048将真实BF16 m16n8k16 W1沿K分成两个CTA：[0,2048)与[2048,4096)，每CTA一条FP32 accumulator链，输出[2,9,4096] FP32 partial；w1_finish按low+high固定顺序求和，再gate/up BF16 round-trip与FP32 SiLU*up。九路真实动态路由、shared expert、W2、down和route-weighted combine完整保留，workspace为405504B。unit-v4真实1 test通过且无skip，H20a的18条C010/R048对Torch reference全passed/finite、bad_elements=0。H20b五组配对全有效，[2272,12481]MHz边界相同，C010 median 0.4065279960632324ms，R048 0.37068799138069153ms，时间比0.911838778559875，同时不满足<=0.90与<=0.350ms，150个timing samples全保留。真实probe/unit整个.o/.so不同，但完整SASS一致；W1四HMMA加真实回边构成单链，W1 44 registers且无stack/local。独立NSYS十次诊断验证实际grid[576,2,1]及四kernel顺序，W1 median 254949ns，不替代正式配对或官方六shape。无C011、peak_fraction或新轨迹点。",
+  "workload": "实体GPU UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，SM120/188SM；shape-isolated T=1、H4096/I2048，BF16输入/权重/输出及FP32累加。H20a为seed 42/123/456乘nominal/small_hidden/large_hidden，C010/reference与R048/reference共18条，沿用原tolerance，不是native54。H20b使用seed2026、同一C010 packed BF16数值来源、每实现每轮10 warmup+15 samples、每sample前128MiB L2 flush、CUDA event median、AB/BA五轮；5组边界[2272,12481]MHz相同且全部有效，150样本完整。独立NSYS为10预热和10标记forward，时钟[2280,12481]MHz；不锁频，不混合两个窗口。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H20a通过；H20b相对和绝对门限分别失败。R048 median高于0.350ms的差距为0.02068799138069155ms，时间比高于0.90的差距为0.01183877855987503。不能选择最佳样本、重算baseline或降低门限放行，不创建C011或增加官方轨迹点。R047数据只保留为前序事实，不与本轮不同频率窗口拼接成收益。后续若测试W1资源/调度，需要先查询真实设备上限和CUDA occupancy API并独立预登记，不将44 registers等同于实测stall/active occupancy。通过后仍需native54、memcheck、9 audit和官方六shape才能产生分数。",
+  "limitations": "仅为T=1独立probe，不是生产候选或项目结项；native54、memcheck、9 audit、完整候选和官方六shape均未执行，peak_fraction必须为null。逻辑选中权重452984832B除以时间不是DRAM/counter；NCU ERR_NVGPUCTRPERM未在本轮变为可用，不能声称实测stall、cache hit、active occupancy、DRAM或MFU。NSYS无GPU memory data，不再推导零流量；NVTX CPU range不是GPU elapsed。辅助错误与真实边界均保留：unit-v1是未切half-K的fixture错误，v2是新partial reference列布局错误，v3是kernel high-half activation双重偏移；v4才真正通过。旧SASS guard遗漏回边，v2 analyzer对同一SASS补全跨迭代producer/consumer。SQLite由stats=true自动生成，独立export preflight停止无export日志。证据helper初次因unit-v3的raw_log_sha256字段名而停止；随后修复helper又把含不同path的字典整体比较，均发生在manifest写入前。原始helper、快照、logs、修复审计及成功evidence-generator-v2均保留，144个manifest文件逐项有bytes/hash。没有使用其他模型或网站优化trace，没有新知识卡使用记录。",
+  "stages": [
+    {
+      "name": "independent_split_k_source_and_diagnosis_preregistration",
+      "status": "completed"
+    },
+    {
+      "name": "unit_v1_half_k_fixture_error",
+      "status": "failed"
+    },
+    {
+      "name": "unit_v2_partial_n_layout_reference_error",
+      "status": "failed"
+    },
+    {
+      "name": "unit_v3_duplicate_activation_offset_failure",
+      "status": "failed"
+    },
+    {
+      "name": "unit_v4_dynamic_routes_mutation_fresh_outputs_and_half_k",
+      "status": "completed"
+    },
+    {
+      "name": "old_straight_line_sass_guard_stopped",
+      "status": "failed"
+    },
+    {
+      "name": "complete_loop_carried_single_chain_sass_and_probe_object",
+      "status": "completed"
+    },
+    {
+      "name": "h20a_18_numeric_records",
+      "status": "completed"
+    },
+    {
+      "name": "h20b_five_valid_pairs_joint_speed_gate",
+      "status": "failed"
+    },
+    {
+      "name": "scoped_nsys_and_readonly_correlation_analysis",
+      "status": "completed"
+    },
+    {
+      "name": "separate_nsys_export_guard_stopped_before_execution",
+      "status": "skipped"
+    },
+    {
+      "name": "failed_evidence_helper_and_successful_v2_closure",
+      "status": "completed"
+    },
+    {
+      "name": "c011_native54_memcheck_audit_and_official_six_shape",
+      "status": "skipped"
+    },
+    {
+      "name": "next_preregistered_w1_resource_and_scheduling_hypothesis",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_w1_split_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-attempt-v3.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-source-v3.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-generator-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-generator-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-repair-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/probe-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/profile-analysis-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v3.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v4.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_mma_w1_split_phase_profile.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_w1_split_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_t1_mma_w1_split_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/driver-source-v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-generator-audit-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/export-profile-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/launch-probe-v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/parse-profile-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/phase-nsys-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/probe-build-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/probe-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/profile-analysis-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/profile-source-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/resource-usage-probe-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/resource-usage-unit-v4.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/sass-analysis-guard-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/sass-analysis-unit-v4.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/sass-probe-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/sass-unit-v4.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/source-audit-v5.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-source-v4.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v1-result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v2-result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v3-result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v4-result.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "跨CTA half-K single-chain调度已实际编译、通过unit和18条数值并完成五组同频配对，但两个速度条件都失败；不能保留旧结论继续复述为瓶颈。下一假设只针对W1编译资源和调度容量，先用真实设备属性与CUDA API验证，再实现并检验，不宣称未测硬件counter。",
+  "previous_probe": {
+    "round_id": "round-047-t1-mma-interleaved-accum-01",
+    "gemv_median_ms": 0.3686400055885315,
+    "time_ratio": 0.8812729709197515,
+    "official_score": null,
+    "new_improvement_claim": false,
+    "cross_clock_performance_conclusion": null
+  },
+  "raw_probe_sha256": "9b96065796e86f85fed22255cca5389924a6b3481ad2492c79286efd125f65ad",
+  "evidence_manifest_sha256": "0695f627d476101c1305c7f7e8389b83cdf6b246191b7c6cc55b1264cc389ad3",
+  "candidate_label": "R048",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-shell-safe-logged-launcher"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-027-c010-device-groups-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-v4.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-attempt-v3.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-attempt-v3.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/probe-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-phase-v1.nsys-rep",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/nsys-phase-v1.sqlite",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/profile-analysis-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-generator-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-repair-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/evidence-generator-v2.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

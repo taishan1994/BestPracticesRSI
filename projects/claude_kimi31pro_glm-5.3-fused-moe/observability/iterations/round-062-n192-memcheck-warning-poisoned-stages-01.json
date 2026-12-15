@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "round-062-n192-memcheck-warning-poisoned-stages-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 62,
+  "recorded_at": "2026-12-14T17:44:09.356251+00:00",
+  "title": "N192单次memcheck遇到重编译警告，真实中间缓冲区保留poison",
+  "summary": "冻结的N192对象在指定GPU上完成一次真实T=1前向；使用新GPU种子权重，未声称与R061权重相同。原始官方checker返回solution contains NaN，4096个输出中1344 finite、2752 NaN。gathered XG、W1 hidden和W2 down原始值仍全部0xFFFF poison。memcheck未给出Invalid access，但出现Selective device code recompilation API warning，总计1 error并exit 99，因此既不是越界证据也不是clean memcheck。",
+  "workload": "固定GPU UUID、SM120、T=1/seed42输入、八个不同routed experts和一个shared expert，真实完整H4096/I2048/BF16前向，新设备权重seed2026及RNG状态已记录，工作区预填0xFF。保存三个9行中间stage及输出BF16 bits，官方checker名义tolerance验收失败。没有重复失败case、没有计时、没有官方评分。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H35未获得可判定的invalid access，也未通过clean memcheck；N192仍淘汰且不恢复计时。保存的poison数据不能推出所有自定义kernel没有执行，不能定位pair epilogue，更不能推断动态指令/DRAM/occupancy。下一轮若做C010同条件控制必须独立预登记，不能用重跑N192挑选窗口。",
+  "limitations": "不同于R061的GPU生成权重和poison条件；只有本次一个前向。API warning偏后的host backtrace指向BF16 finite谓词，但尚无证据证明它导致前序kernel结果。没有initcheck、每个kernel的执行trace或时钟实测，没有后续54 correctness、native54、九项audit、官方分数或C011。diagnostic_completed只表示脚本完成，不是候选通过。未读其他模型/网站trace，不commit/push。",
+  "stages": [
+    {
+      "name": "frozen_object_and_required_uuid_verified",
+      "status": "completed"
+    },
+    {
+      "name": "one_real_n192_forward_and_reference",
+      "status": "completed"
+    },
+    {
+      "name": "unchanged_official_numeric_checker",
+      "status": "failed"
+    },
+    {
+      "name": "raw_stage_bits_preserved",
+      "status": "completed"
+    },
+    {
+      "name": "memcheck_invalid_access_conclusion",
+      "status": "inconclusive"
+    },
+    {
+      "name": "timing_native54_audits_and_official_score",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r062-n192-failure-memory-staging/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r062-n192-failure-memory-staging/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r062-n192-failure-memory-staging/memcheck-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r062-n192-failure-memory-staging/diagnostic-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r062-n192-failure-memory-staging/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r062-n192-failure-memory-staging/interpretation-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r062-n192-failure-memory-staging/memcheck_stage_driver_v1.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "H35能否用一次真实memcheck/staging观察检测无效访问并缩小N192失败阶段：日志未给invalid access，上游三stage全部保留poison，recompilation warning让clean pass和kernel级归因均不成立。",
+  "actual_n192_forward_count": 1,
+  "formal_correctness_records": 0,
+  "reference_matched_pass_count": 0,
+  "formal_timing_samples": 0,
+  "memcheck_exit_code": 99,
+  "memcheck_reported_errors": 1,
+  "invalid_access_reported": false,
+  "clean_memcheck": false,
+  "output_finite_count": 1344,
+  "output_nan_count": 2752,
+  "poisoned_intermediate_stage_count": 3,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "cfb1ecaf8fb817193cc254a1a4cefd829179f4013b45a9e1b5f2140857aebc8b",
+  "candidate_label": "R062",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-061-n192-static-pass-numeric-fail-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r062-n192-failure-memory-staging/memcheck-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r062-n192-failure-memory-staging/gathered_x-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r062-n192-failure-memory-staging/w1_hidden-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r062-n192-failure-memory-staging/w2_down-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r062-n192-failure-memory-staging/output-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r062-n192-failure-memory-staging/reference-output-bf16-bits-v1.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/build-n192-sm120-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r061-n192-static-resource-audit/build-n192-sm120-v1/glm52_moe_n192_prototype.so"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

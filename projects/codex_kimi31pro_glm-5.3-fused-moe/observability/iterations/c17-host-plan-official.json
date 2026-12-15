@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "c17-host-plan-official",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 17,
+  "recorded_at": "2026-12-13T11:07:00+00:00",
+  "title": "CPU行计划复用通过六档并提高至0.0743",
+  "summary": "把C15每个GEMM阶段重复的count_cpu标量访问和行偏移计算合并为本次forward仅一次CPU plan，供两阶段的真实专家/共享MLP继续使用，不改变原计算数量和数值结果。正式正式solution加载glm52_batched_ctas.cu的C17源，完成独立check与benchmark。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 14.021792 / 14.180960 / 0.541952 / 24.841024 / 9.095296 / 9.535168。几何均值 7.839664 ms。",
+  "workload": "GLM-5.3完整原协议，物理GPU5，T=[4096,4127,1,8192,512,1000]，BF16，E=256，top-8及1shared；3 seeds 42/123/456和小/大hidden压力正确性，seed=2026下每档10warmup、15个L2 flush CUDA event中位。",
+  "status": "confirmed",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "parent_relative_score_ratio": 1.0704,
+  "latency_by_shape_ms": {
+    "4096": 14.021792,
+    "4127": 14.18096,
+    "1": 0.541952,
+    "8192": 24.841024,
+    "512": 9.095296,
+    "1000": 9.535168
+  },
+  "fraction_by_shape_printed": {
+    "4096": 0.2646,
+    "4127": 0.2637,
+    "1": 0.0017,
+    "8192": 0.2988,
+    "512": 0.051,
+    "1000": 0.095
+  },
+  "official_correctness": "PASS",
+  "source_sha256": "85b92c95c88330da04abb29ecefdda8700453b83ba1fd3c803250dce51c67c72",
+  "decision": "在五档近似持平或更快、T1官测0.793->0.542ms且T512/T1000明显改善的条件下，将C17确认为当前最佳。仍远低于0.1440，不能结项；下一步针对GPU occupied work与中小N GEMM后端。",
+  "limitations": "未获锁频权限，不能把不同进程<1%的噪声当成提升。T1虽然改善仍明显受外层路由/map和launch开销限制，大shape 128x64的Tensor Core使用率仍偏低。",
+  "stages": [
+    {
+      "name": "全部六档三seed数值校验",
+      "status": "completed"
+    },
+    {
+      "name": "六档原benchmark",
+      "status": "completed"
+    },
+    {
+      "name": "源码hash和原日志证据",
+      "status": "completed"
+    },
+    {
+      "name": "更新正式最佳候选",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c17_host_plan/output/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c17_host_plan/output/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c17_host_plan/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/common/clocks-capability.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c17_host_plan/source.sha256.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先同父版独立native筛选，再完整复验后登记真实分数，零误差的六个screen shape并不被用来代替正式压力gate。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "不是每个host操作都按唯一kernel计时：C17最小重构复用每次真实routes的行计划可小于1us；CUDA event所示空白区及PyTorch标量更新是decode path的重要组成部分，直接消除可量化。",
+  "candidate_label": "C17",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.0743,
+    "relative_speedup": 1.216
+  },
+  "metrics": {
+    "roofline_geomean_percent": 7.43,
+    "latency_ms": 7.8396638765557976
+  },
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-official-full-v1",
+  "original_baseline_id": "c15-batched-ctas",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

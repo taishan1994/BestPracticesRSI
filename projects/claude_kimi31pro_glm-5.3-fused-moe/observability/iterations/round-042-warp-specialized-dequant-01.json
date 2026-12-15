@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "round-042-warp-specialized-dequant-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 42,
+  "recorded_at": "2026-12-14T09:03:51+00:00",
+  "title": "独立 producer/consumer 修正后逐位正确，但 fused/plain 3.19×，关闭 rb3 GEMM 内联路线",
+  "summary": "R042 把 R041 同一 warp 串行 global-load/decode/smem-store/MMA 改为 4 producer warps + 4 consumer warps、4-stage 64 KiB smem 循环缓冲和 ready/empty named barriers；G=32 堆叠、tokens=128 保持每权重只解码一次。原 v11 的 fused/plain 均 NaN，不能用于性能判断。补上 SM120 所需的 warp_mma.transform 已加载 fragment→transformed fragment 数据路径，并去掉 producer 额外逐元素临时 fragment 拷贝后，v12 H11 通过：fused 与 plain 逐位相等且 packed 参考与 R030 一致。H12 失败：3 轮有效 clock 配对的 fused 2.639872 ms / plain 0.827392 ms = 3.190594×，门限 ≤0.80；fused 52.06 TF/s vs plain 166.11 TF/s。packed 高位、残差和 scale 合计 1.40625 B/weight，为 BF16 的 0.703125，但没有兑现时间收益。按预登记停止当前 rb3 逐元素 fused-dequant 的 GEMM 内联路线，不再为其微调 tile/stage/warp。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；单可见设备，launcher 在 import torch 前选择 UUID 并传入独立 build-v12。聚合单层 W1 GEMM：G=32 个真实 reference expert 沿 M 堆叠，M_total=131072，tokens=128，K=4096，1024 CTA、N-tile=1；A 为 R030/R037 冻结 packed residual_bits=3 权重，B 为 BF16 token block，FP32 accumulate、BF16 输出。fused/plain 只差 A iterator，共用 256线程、4+4 warps、128×128×32 block tile、4-stage 64KiB smem、barrier 与 epilogue。5 warmup + 15 samples、每样本 128MiB L2 flush、CUDA events、median、AB/BA 五轮；R1/R3/R4 前后 (SM,mem) clock 完全一致，计入3/5；有效 SM clock 2272或2317 MHz、mem 12481 MHz。NVML无锁频权限，R0/R2 因前后SM clock不同而排除。构建 -O3 -lineinfo --fmad=false、SM120、CUTLASS 4.3.5。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "v11 failed_correctness 保留；v12 H11 通过，H12 失败（3.190594×，目标 ≤0.80、且 ≥1.0）。关闭本 rb3 逐元素 fused-dequant GEMM 内联方向，不进入 grouped A 侧原型或正式候选。结论限于已测的 CUTLASS 2.x 组件与 WS 实现，不夸大为任意硬件支持类型或独立预处理均失败。下一轮需换技术路线并重新做正确性、资源和性能预登记；官方最佳 C010 0.0967 不变。",
+  "limitations": "仅聚合单层 W1，不是路由/grouped 语义；不含 W2、SiLU、真实路由、完整 native 54、memcheck、9 audit、独立候选构建或官方六-shape。小样本 128³ 的 atol=5e-5 通过仅用于修错；正式门禁采用大堆叠配置 bitwise fused/plain。三轮有效配对中 SM clock 有2272/2317 MHz 两档，但每轮前后匹配符合预登记；无锁频宣称。逻辑操作数字节不是 DRAM 计数器；没有 per-warp stall、动态指令计数或独立 occupancy API，因此不能将 slowdown 精确归到单一 barrier/ALU 原因。cuobjdump 显示 fused/plain 均220 REG、0 STACK、0 LOCAL，资源上限1 CTA/SM=8 warps/SM。probe 不属于官方 peak_fraction 序列，所以不把本轮插入官方六-shape 轨迹或填造图表测点；仍在轮次表保留完整证据。",
+  "stages": [
+    {
+      "name": "sm120_fragment_and_producer_repair",
+      "status": "completed"
+    },
+    {
+      "name": "stacked_fused_plain_bitwise_gate_h11",
+      "status": "completed"
+    },
+    {
+      "name": "paired_overlap_gate_h12",
+      "status": "completed"
+    },
+    {
+      "name": "grouped_a_side_prototype",
+      "status": "skipped"
+    },
+    {
+      "name": "candidate_and_official_six_shape_gate",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r042-warp-specialized-dequant/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_ws_gemm_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r042-warp-specialized-dequant/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_ws_gemm_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r042-warp-specialized-dequant/gemm-probe-v11.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r042-warp-specialized-dequant/gemm-probe-v12.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r042-warp-specialized-dequant/resource-usage-v12.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "对本次实际计时 build-v12 的 CUDA 对象执行 cuobjdump -res-usage，分开核对 fused/plain 实例并保存原始输出和二进制 SHA-256；两者均为220 REG、0 STACK、0 LOCAL，动态 smem 65536。用资源上限解释1 CTA/SM=8 warps/SM，并明确静态寄存器/共享内存上限不等于实测驻留或动态 stalls，避免把失败无证据地归到 spill 或 occupancy。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "若 R041 的1.989× slowdown 主要来自同一 warp 内 decode、global load 和 MMA 串行，则用独立 producer/consumer 与4-stage smem 把三者解耦后，packed 0.703125 字节比应使 fused/plain ≤0.80。v12 的 bitwise fused/plain 证明这一对照已正确实现，但实测3.190594×，直接反驳该重叠假设；不再围绕同一 decode 内联配方调参数。",
+  "candidate_label": "R042",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-041-a-side-fused-dequant-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r042-warp-specialized-dequant/gemm-probe-v11.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r042-warp-specialized-dequant/gemm-probe-v11.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r042-warp-specialized-dequant/gemm-probe-v12.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r042-warp-specialized-dequant/gemm-probe-v12.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r042-warp-specialized-dequant/build-v12/build.ninja",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r042-warp-specialized-dequant/build-v12/int8_rb3_ws_gemm_probe.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r042-warp-specialized-dequant/build-v12/int8_rb3_ws_gemm_probe_ext.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/.tmpdebug/build-int8_rb3_ws_gemm_probe-fragment_copy_v1/report.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/.tmpdebug/check_ws.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/.tmpdebug/run_r042.py"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

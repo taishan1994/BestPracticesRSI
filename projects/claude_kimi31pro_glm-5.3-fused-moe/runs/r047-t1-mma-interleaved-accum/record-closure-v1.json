@@ -1,0 +1,132 @@
+{
+  "round": 47,
+  "iteration_id": "round-047-t1-mma-interleaved-accum-01",
+  "iteration_path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/round-047-t1-mma-interleaved-accum-01.json",
+  "iteration_sha256": "692b27d00f9e62651bd90f31eb48bf4e932bd8c327db1ab8a34b96941beb7080",
+  "registration_input_sha256": "692b27d00f9e62651bd90f31eb48bf4e932bd8c327db1ab8a34b96941beb7080",
+  "evidence_manifest_sha256": "5797058075e3ad2be8934ae0f41548381f4134522a4d15c0ec25f790fbc1f233",
+  "evidence_manifest_completed_before_dashboard_registration": true,
+  "dashboard_record_exit_code": 0,
+  "dashboard_export_exit_code": 0,
+  "dashboard_check_warning_count": 8,
+  "dashboard_check_warnings_for_this_iteration": [],
+  "dashboard_check_warnings": [
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/c56-sm120-grouped-bf16-unsupported.json: [Errno 13] Permission denied: '/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/c56-sm120-grouped-bf16-unsupported.json'",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/c58-m-slice-full-not-promoted.json: [Errno 13] Permission denied: '/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/c58-m-slice-full-not-promoted.json'",
+    "core/evolution/changes/glm-moe-adaptive-維度-contract.json: schema_version 必须为 1",
+    "core/evolution/changes/glm-moe-c41-c43-closeout-and-rsi-scope.json: [Errno 13] Permission denied: '/home/redacted1/p6000/BestPracticesRSI/core/evolution/changes/glm-moe-c41-c43-closeout-and-rsi-scope.json'",
+    "core/evolution/changes/glm-moe-grouped-interface-and-score-bootstrap.json: [Errno 13] Permission denied: '/home/redacted1/p6000/BestPracticesRSI/core/evolution/changes/glm-moe-grouped-interface-and-score-bootstrap.json'",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE::c08-cutlass-grouped-baseline: 框架变更不存在: glm-moe-grouped-interface-and-score-bootstrap",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE::c43-capacity-closeout: 框架变更不存在: glm-moe-c41-c43-closeout-and-rsi-scope",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE::c43-shared-tile-moe-rejected: 框架变更不存在: glm-moe-c41-c43-closeout-and-rsi-scope"
+  ],
+  "dashboard_export_bytes_before": 17545709,
+  "dashboard_export_bytes_after": 17833696,
+  "dashboard_export_sha256_before": "d46ae502e102ef13f3f571f3a2a5650a6c9455e0ef9acd533151a4ab59e1dfbc",
+  "dashboard_export_sha256_after": "324ac320213a8f34eed0fff4b30e629f8df27517e55b6585a555aa924160ab0c",
+  "r047_in_export_before": false,
+  "r047_in_export_after": true,
+  "official_trajectory_ids_after": [
+    "round-000-c001-official-baseline-01",
+    "round-010-c004-official-measured-01",
+    "round-024-c008-official-measured-01",
+    "round-027-c010-device-groups-01"
+  ],
+  "official_trajectory_unchanged": true,
+  "official_peak_fraction": null,
+  "candidate_created": false,
+  "other_model_or_website_optimization_traces_used": false,
+  "knowledge_cards_used": [],
+  "auxiliary_failures": [
+    {
+      "script": "launch-record-v1.py",
+      "failure": "FileNotFoundError before Dashboard invocation",
+      "cause": "Referenced root/benchmarks/tools/run_logged.py instead of project/benchmarks/tools/run_logged.py.",
+      "fix": "Corrected the helper path in launch-record-v1.py; then used the successful logged record command.",
+      "cuda_or_timing_performed": false,
+      "iteration_written_by_failed_call": false
+    },
+    {
+      "script": "launch-check-v1.py",
+      "failure": "AssertionError at the record-existence guard",
+      "cause": "run.parents[2] resolves to the projects container, which produced a nonexistent projects/projects/... path.",
+      "fix": "Resolved project from run.parents[1], root from project.parents[1], and verified the already-written JSON before the logged check.",
+      "cuda_or_timing_performed": false,
+      "iteration_written_by_failed_call": false
+    }
+  ],
+  "files": [
+    {
+      "name": "prepare-registration-v1.py",
+      "bytes": 9277,
+      "sha256": "1a9bd9a983aa3b6388da19365a316647092db534aeb5d270fc75c454e6bd1868"
+    },
+    {
+      "name": "registration-input-v1.json",
+      "bytes": 8815,
+      "sha256": "692b27d00f9e62651bd90f31eb48bf4e932bd8c327db1ab8a34b96941beb7080"
+    },
+    {
+      "name": "launch-record-v1.py",
+      "bytes": 976,
+      "sha256": "445395da491b3f4303d36a7374055b227eb82265d50c6ba54c519b82550b4c97"
+    },
+    {
+      "name": "dashboard-record-v1.log",
+      "bytes": 151,
+      "sha256": "f1e75691eadb6eb17e8d23ae1c59af1475421790ac270ed76a621b3c3d3fd110"
+    },
+    {
+      "name": "dashboard-record-v1.log.launcher.json",
+      "bytes": 569,
+      "sha256": "47cc0f9fe897b1874c982f744dc0889d4545183aab3d7be0ee4cea6d946089ea"
+    },
+    {
+      "name": "launch-check-v1.py",
+      "bytes": 768,
+      "sha256": "b9d40cdcb5dd02bdb5a32a3025ac1a60aef2cebf12834e2fcebc51cc1706f01d"
+    },
+    {
+      "name": "dashboard-check-v1.log",
+      "bytes": 1643,
+      "sha256": "2ac1b20ede2cc4ea515e5d2a7ecfd6fa69a20c1b4a9e33c23872bace0bc44460"
+    },
+    {
+      "name": "dashboard-check-v1.log.launcher.json",
+      "bytes": 383,
+      "sha256": "cf414f0071fe80b9ba784502d53ad6441b660290efa326153427e33bbaf0fd56"
+    },
+    {
+      "name": "launch-export-v1.py",
+      "bytes": 1683,
+      "sha256": "b33a007c32ae8a56df797782a9a9454851aaa9ad34a1495d2514f1402a41f351"
+    },
+    {
+      "name": "dashboard-before-v1.json",
+      "bytes": 616,
+      "sha256": "70e43207dbc40178fd49249f72b99ced5ae5ac94b2afc5e11b2b6f8487e09718"
+    },
+    {
+      "name": "dashboard-export-v1.log",
+      "bytes": 74,
+      "sha256": "f8f54dd9f93c3ae1c6f1777130e9e513dc5f541e3e89b02583a6f1074be94918"
+    },
+    {
+      "name": "dashboard-export-v1.log.launcher.json",
+      "bytes": 482,
+      "sha256": "49f4bac3465f526561d105f2032484b4faa4b79781cb43d49c90f89f9905e8a8"
+    },
+    {
+      "name": "verify-dashboard-v1.py",
+      "bytes": 3731,
+      "sha256": "ecf0b0f43806772f67d7666d61de20d9d38bcee4ddd0415836c09edb5bd8b643"
+    },
+    {
+      "name": "dashboard-validation-v1.json",
+      "bytes": 3420,
+      "sha256": "1a40b8b9daaaaf598a44bef09a84cdf844d2dfaf29b50fb5849f87eb20af29d4"
+    }
+  ],
+  "graphical_click_test_performed": false,
+  "scope": "Dashboard record linkage, actual log exit codes, bytes and hashes; not a browser click test, a native54 run or an official six-shape evaluation."
+}

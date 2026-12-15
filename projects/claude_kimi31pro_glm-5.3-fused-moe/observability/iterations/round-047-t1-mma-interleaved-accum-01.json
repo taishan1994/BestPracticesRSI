@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "round-047-t1-mma-interleaved-accum-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 47,
+  "recorded_at": "2026-12-14T11:20:42.196355+00:00",
+  "title": "W1交错双FP32 accumulator：18条数值与相对门限通过，绝对0.350ms门限失败，拒绝晋级",
+  "summary": "R047在R046真实BF16 m16n8k16 MMA基础上，仅把W1交错的16-wide K tile放入两组独立FP32 accumulator再FP32相加；真实A只有首行、15行零padding，八路动态routed及shared的W1/W2、gate/up、SiLU、down、route-weighted combine完整执行。W2、combine、路由、top-k和BF16 fragment weight layout不改变。unit-v2真实1 test通过且无skip，随后H19a的18条C010/R047对Torch reference全部passed/finite、bad_elements=0。H19b四组有效配对C010 median为0.4183039963245392ms、R047为0.3686400055885315ms，时间比0.8812729709197515，满足≤0.90但不满足≤0.350ms，故联合失败、不创建C011。第五轮因SM时钟2362→2392被排除，全部150个原始timing samples保留。主SASS与unit相同，W1为42 registers、无stack/local spills；采取最近C producer解析得到两条独立链。单独NSYS十次实际kernel诊断定位W1约255460.5ns，不替换正式配对或官方测量。",
+  "workload": "实体GPU UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，SM120/188SM；shape-isolated T=1、H4096/I2048，BF16输入/权重/输出及FP32累加。H19a为seed 42/123/456×nominal/small_hidden/large_hidden，C010/reference与R047/reference共18条，沿用原case tolerance；并非完整native54。H19b使用seed 2026和同一C010 packed BF16数值来源；每实现每轮10 warmup+15 samples，每sample前128MiB L2 flush、CUDA event，AB/BA五轮；4组边界SM/MEM时钟相同有效，1组SM 2362→2392无效，150样本全部保留。NSYS另用10预热及10标记forward，所有调用边界时钟为[2272,12481]MHz；这是独立诊断窗口，不是正式频率、锁频声明或官方得分。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H19a通过；H19b相对门限通过，绝对门限失败。R047 median高于0.350ms的差距仍为0.018640005588531516ms，不能选接近门限的值或重算baseline来放行，不能晋级C011或增加官方trajectory点。R047与R046的probe median数值相同，但两轮正式频率窗口不同，不据此声称改进、持平或退步。下一H20若实施，将只隔离W1跨CTA K分块、FP32 partial及finish阶段，仍需独立unit、18条数值、源码/SASS与同频配对，同时满足≤0.90和≤0.350ms；之后才有资格进入native54、memcheck、9 audit和官方六shape。",
+  "limitations": "仅为T=1独立probe，不是生产候选；没有native54、memcheck、9 audit、完整候选或官方六shape成绩，peak_fraction必须为null。逻辑选中权重452984832B÷时间不是DRAM/counter；R046的实际NCU ERR_NVGPUCTRPERM未在本轮变为可用，不能伪造stall、cache、occupancy或MFU。profile中W1/W2/combine的kernel span不等于完整CUDA event/host成本，NVTX CPU range也在异步GPU完成前结束。辅助生成与解析错误均保留实际边界：unit-v1在任何CUDA工作前KeyError，v2才真实通过；v1 NSYS parser漏写JSON，exit0和空日志不算结果，v2以独立输出路径重新读取同一SQLite后才产生profile-analysis-v2.json。正式raw probe、前序R046文件和官方四点轨迹均未改写；未使用其他模型/网站优化trace。",
+  "stages": [
+    {
+      "name": "independent_ilp2_source_and_diagnosis_preregistration",
+      "status": "completed"
+    },
+    {
+      "name": "unit_v1_launcher_key_error_before_cuda",
+      "status": "failed"
+    },
+    {
+      "name": "unit_v2_fragment_dynamic_routes_mutation_and_fresh_outputs",
+      "status": "completed"
+    },
+    {
+      "name": "compiled_dual_accumulator_sass_and_resource_verification",
+      "status": "completed"
+    },
+    {
+      "name": "h19a_18_numeric_records",
+      "status": "completed"
+    },
+    {
+      "name": "h19b_five_pair_relative_and_absolute_gate",
+      "status": "failed"
+    },
+    {
+      "name": "scoped_nsys_capture_and_readonly_v2_kernel_analysis",
+      "status": "completed"
+    },
+    {
+      "name": "v1_profile_parser_missing_persistence",
+      "status": "failed"
+    },
+    {
+      "name": "c011_native54_memcheck_audit_and_official_six_shape",
+      "status": "skipped"
+    },
+    {
+      "name": "next_w1_cross_cta_split_k_hypothesis",
+      "status": "planned"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_ilp2_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/probe-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/profile-analysis-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/unit-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_ilp2_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_t1_mma_fragment_ilp2_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/launch-nsys-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/launch-probe-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/parser-source-audit-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/phase-nsys-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/prelaunch-stop-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/probe-build-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/probe-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/profile-analysis-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/profile-source-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/resource-usage-probe-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/sass-analysis-unit-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/sass-probe-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/source-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r047-t1-mma-interleaved-accum/unit-v2-result.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "R046的W1串行累加链已在本轮独立对象中改为两组交错FP32累加链，并完成unit、18条数值、SASS和配对速度验证；目标局部调度虽然存在，绝对门限仍未通过。下一轮跨CTA K分块是根据实际grid/kernel构成形成的可反驳假设，不是已证明stall或occupancy原因的结论。融合partial会增加一个kernel，必须计入总forward，不能忽略新成本。",
+  "previous_probe": {
+    "round_id": "round-046-t1-bf16-mma-01",
+    "gemv_median_ms": 0.3686400055885315,
+    "time_ratio": 0.8591885796288463,
+    "official_score": null,
+    "new_improvement_claim": false,
+    "cross_clock_performance_conclusion": null
+  },
+  "raw_probe_sha256": "3e591302356597fac664bd5500a8d6a7fb44891b1bd2687d7bbd2822c454eda3",
+  "evidence_manifest_sha256": "5797058075e3ad2be8934ae0f41548381f4134522a4d15c0ec25f790fbc1f233",
+  "candidate_label": "R047",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-shell-safe-logged-launcher"
+  ],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-027-c010-device-groups-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r047-t1-mma-interleaved-accum/unit-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r047-t1-mma-interleaved-accum/probe-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r047-t1-mma-interleaved-accum/profile-analysis-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r047-t1-mma-interleaved-accum/profile-analysis-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r047-t1-mma-interleaved-accum/profile-analysis-v1.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

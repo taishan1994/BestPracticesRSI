@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "round-063-c010-memcheck-stage-control-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 63,
+  "recorded_at": "2026-12-14T18:00:13.855324+00:00",
+  "title": "C010同条件memcheck/staging控制通过，N192正常执行对照待独立诊断",
+  "summary": "用与R062相同的输入、GPU权重、poison和官方checker直接调用冻结C010 N128 SO，完成一次真实前向，9个真实gather行逐位匹配输入，gather/W1/W2/output全finite，nominal checker通过，memcheck原始ERROR SUMMARY为0。首次JIT load因历史空lock在forward前停顿，v1进程树停止且原始日志保留，v2改为无编译的直接SO加载；本控制不验证Python缓存wrapper，不涉及N192重跑或计时。",
+  "workload": "指定GPU UUID、SM120，T=1/seed42真实官方输入、八routed+一shared、完整H/I；GPU权重seed2026和RNG状态与R062相同，工作区0xFF poison，真实权重pack、C010扩展forward和完整reference。保存四阶段BF16 bits。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H36证明此staging/memcheck流程能实际运行C010并取得真实全finite、reference-matched输出，不是通用工具故障。它未定位N192具体根因，未复活N192；仅允许独立预登记的无插桩N192固定diagnostic对照，不恢复任何计时。",
+  "limitations": "v2调用retained SO的pack/forward，不是C010 Python Model/cache门禁，不是重新官方correctness或官评。只有T=1一组新GPU权重和一个控制forward。v1为宿主锁等待、未有forward marker，已中断且无process exit可填，未删除lock。没有原生N192重复、bounds/stress/native54/nine audits/timing/score/C011，没有DRAM/occupancy推断。无其他模型trace，不commit/push。",
+  "stages": [
+    {
+      "name": "v1_jit_load_preexisting_lock_pre_forward_interruption",
+      "status": "cancelled"
+    },
+    {
+      "name": "v2_hash_verified_direct_c010_so_import",
+      "status": "completed"
+    },
+    {
+      "name": "one_real_c010_forward_and_full_reference",
+      "status": "completed"
+    },
+    {
+      "name": "true_xg_and_stage_bits_saved",
+      "status": "completed"
+    },
+    {
+      "name": "unchanged_nominal_checker",
+      "status": "completed"
+    },
+    {
+      "name": "application_memcheck",
+      "status": "completed"
+    },
+    {
+      "name": "n192_normal_control_native54_timing_and_official_score",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/interruption-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/memcheck-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/memcheck-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/diagnostic-result-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/memcheck_stage_control_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/memcheck_stage_control_v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r063-c010-memcheck-staging-control/preflight-lock-v1.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "H36：同一staging/memcheck条件下C010是可用控制还是同样异常？实际结果：C010普通扩展前向真实写入全部stage，匹配官方reference，sanitizer零error；R062异常不能归为通用stage/finite工具故障。",
+  "actual_c010_forward_count": 1,
+  "actual_n192_forward_count": 0,
+  "formal_correctness_records": 0,
+  "reference_matched_control_count": 1,
+  "formal_timing_samples": 0,
+  "v1_pre_forward_interrupted": true,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "5a4e0c59c6b9ee769a56cad4a60ddbed79b92dbd5eca1549335aea14cb46d54d",
+  "candidate_label": "R063",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-062-n192-memcheck-warning-poisoned-stages-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r063-c010-memcheck-staging-control/memcheck-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r063-c010-memcheck-staging-control/memcheck-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r063-c010-memcheck-staging-control/gathered_x-bf16-bits-v2.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r063-c010-memcheck-staging-control/w1_hidden-bf16-bits-v2.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r063-c010-memcheck-staging-control/w2_down-bf16-bits-v2.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r063-c010-memcheck-staging-control/output-bf16-bits-v2.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r063-c010-memcheck-staging-control/reference-output-bf16-bits-v2.bin",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/build-local/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/build-local/glm52_moe_c010_device_groups_lda.so"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

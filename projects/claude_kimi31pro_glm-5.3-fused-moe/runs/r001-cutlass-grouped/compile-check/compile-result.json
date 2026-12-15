@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "stage": "standalone_compile_only",
+  "input": "benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c002/moe_mma.cu",
+  "source_sha256": "60b543922b93454af722670e20f4cb209d5063f00e405e6f63e35e193c6e0ead",
+  "command": "/usr/local/cuda/bin/nvcc -std=c++17 -O0 --expt-relaxed-constexpr -DTORCH_EXTENSION_NAME=glm52_moe_c002 -gencode=arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c002/moe_mma.cu -o /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/compile-check/moe_mma.o -I/usr/local/lib/python3.12/dist-packages/torch/include -I/usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -I/usr/include/python3.12",
+  "eda_log": "compile.log",
+  "exit_status": 0,
+  "finished_at": "2026-12-13T05:09:28Z",
+  "cuda_version": "13.2",
+  "source_line_count": 357,
+  "mma_instruction_lines": 64,
+  "kernel_registers": {"GemmGrouped": 254},
+  "limitations": [
+    "No CUDA model execution has occurred in this stage.",
+    "This standalone -O0 compile is not the PyTorch nightly -O3 extension build.",
+    "SASS uses BF16 tensor operations but does not establish correctness or performance."
+  ]
+}

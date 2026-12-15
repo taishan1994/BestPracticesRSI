@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "recorded_at": "2026-12-14T09:47:00+00:00",
+  "baseline_id": null,
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "以同一目标GPU的runtime kernel identity、次数与device time决定热点，而非从总逻辑bytes或新剪枝口号选优化项；记录CUTLASS模板symbol并在独立范围核对actual nvjet，测量本局不定义为锁频同协议。"
+    },
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "将profile冻结为C50整条forward的问题域，而非只比较独立microbenchmark；保存原profile和明确未变正式计分。"
+    }
+  ],
+  "change_refs": [],
+  "id": "c55-routed-gemm-profile",
+  "round": 55,
+  "title": "真实profiler量出T512两次 grouped GEMM 占绝大部分GPU时间",
+  "summary": "在冻结C50共享专家重叠候选上，以同样512 tokens、真实route counts与BF16权重预热后做torch profiler CPU/CUDA记录并导出proc trace。测量对象未修改，记录native CUTLASS grouped与nvjet shared GEMM，不替代14ms full MoE官方平均；明确诊断热点。",
+  "workload": "固定物理GPU5 UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b，E=256/top_k=8/n_shared=1/H=4096/I=2048/BF16。保留每条真实route与expert以及原参数；局部 advance检查不可取代原54-case与原六档、10 warmup/15 event median/128MiB flush。",
+  "status": "observed",
+  "comparison_key": null,
+  "decision": "T512 profile一次transform steps约8.955 ms CUDA，两次cutlass_80_tensorop_bf16 grouped合计8.657 ms（两次routed GEMM占该步骤device time约96.7%；按profiler表Total/Net口径为97.42%）；share两次nvjet合计86.498 us，SiLU合计32.674 us。后续主攻真实routed小行GEMM的kernel选择与数据流，C52的外围向量化不是主优化方向。",
+  "limitations": "T512局部profile，不等于六档官方计间的性能占比或锁频证明。stage内prefill和decode不任意通用化；未改动算子，没有分数晋级。",
+  "stages": [
+    {
+      "name": "隔离数值与接口事实",
+      "status": "completed"
+    },
+    {
+      "name": "保留局部性能或能力失败",
+      "status": "completed"
+    },
+    {
+      "name": "决定是否进入正式轨迹",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c55_profile_c50/profile.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c55_profile_c50/profile-command.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c55_profile_c50/profile.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c55_profile_c50/torch-profiler-top.txt"
+  ],
+  "candidate_label": "C55",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-local-c55-routed-gemm-profile",
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

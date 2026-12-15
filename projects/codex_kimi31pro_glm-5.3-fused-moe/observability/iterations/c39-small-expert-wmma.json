@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "c39-small-expert-wmma",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 39,
+  "recorded_at": "2026-12-13T15:52:00+00:00",
+  "title": "小专家WMMA地址与并行修复后仍受权重带宽限制",
+  "summary": "继承C35未完成WMMA原型，修复accumulator对真实短行数组的越界、共享输入跨轮覆盖、跨warp共享输出覆盖、线程槽提前return导致barrier覆盖不全，以及超过128个专家的host侧二维stride32位溢出。逐步扩大到256个真实独立专家的16×4096×2048与16×4096×4096 BF16矩阵，FP32累加输出通过数值，但没有提高C18的分组权重流吞吐，因此不进入正式MoE。",
+  "workload": "物理GPU5；G=256，独立专家rows=16，BF16 X/W、FP32 accumulator，N=4096 K=4096/2048；15次CUDA event，128MiB临时flush。这是matrix筛选，不是官方评分。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "numerics": {
+    "g256_rows16_n4096_k4096_max_abs_diff": 3.62396e-05,
+    "g256_rows16_n4096_k2048_max_abs_diff": 1.23978e-05
+  },
+  "latency_ms": {
+    "g256_rows16_n4096_k4096": 16.878592,
+    "g256_rows16_n4096_k2048": 8.411136,
+    "g256_rows1_n4096_k4096": 16.590848
+  },
+  "decision": "淘汰此WMMA小N实现，不合入当前最佳；数学正确性修复不构成性能提升。下一步回到decode的9CTA串行资源瓶颈，而不是继续拼WMMA tile。",
+  "limitations": "未接入完整MoE，没有原checker PASS，不能计算正式peak fraction；初始小N、小Ncolumns和G<256结论均扩展至真实G256后才判断。未锁频。",
+  "stages": [
+    {
+      "name": "修复真实短行输出覆盖",
+      "status": "completed"
+    },
+    {
+      "name": "activation、barrier、warp独立输出",
+      "status": "completed"
+    },
+    {
+      "name": "G>=128权重地址溢出修复为64位",
+      "status": "completed"
+    },
+    {
+      "name": "G256数值及带宽筛选",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c39_wmma_address/bad.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c39_wmma_address/warp-owned64.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c39_wmma_address/warp_owned.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "保留失败候选谱系，逐层区分tensor核心、barrier、输出所有权及地址stride，在局部数值通过后继续扩展G256，而未将原型直接接到正式worker。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "小N tensor core也许改善并行度；实际同真实权重下达成数学一致也未能提升吞吐，证实不能凭WMMA tile名晋级。",
+  "candidate_label": "C39",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c18-cublas-grouped-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

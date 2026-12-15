@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "round-051-t1-mma-w1-launch-bound-ablation-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 51,
+  "recorded_at": "2026-12-14T13:10:49.994597+00:00",
+  "title": "W1 launch-bound消融：no-cap与cap6指令相同，静态准入拒绝",
+  "summary": "R051仅移除R050的__launch_bounds__(THREADS,First?6:1)中minBlocksPerSM部分，保持compactpartial、half-K、单loop-carried FP32 accumulator链及完整W1/finish/W2/combine。真实SM120结果W1仍为40 registers/API理论6 CTA/SM、stack/local=0，预登记<=5条件失败。W1及W2均104条指令逐条等于R050 cap6；finish/combine指令也相同。因此取消该编译目标没有产生新机器指令，不能将此前跨窗口表现差异归因于该开关。停止在unit/formal forward前，没有C011或官方分数。",
+  "workload": "固定GPU UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36、SM120/188SM，真实T=1 BF16 source/object与resource/SASS分析，无forward/correctness/timing。原计划主C010/no-cap五轮AB/BA加C010/cap6诊断共300 samples；静态拒绝后0样本执行，不存在选取或删除。理论6 blocks不是实测occupancy。没有native54/memcheck/9 audit/官方六shape。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H23的no-cap API=6而不是<=5，静态gate失败。逐条指令对比又证实该变量未改变W1机器代码；即使怀疑其性能意义也不得越过预登记gate继续probe，更不能将0 forward的静态对象包装成收益。下一次设计必须改变实际计算/独立累加或访存调度，并再次从静态、unit、18条主数值和同频性能测试开始。",
+  "limitations": "这是静态失败，H20a/H20b not evaluated。0次unit、0条正式数值、0个正式timing sample；没有median、speedup或kernel breakdown。instruction-body相同不等于whole binary/SASS相同；没有硬件counter。前四次analyzer在编译前停止；v5实际SM120编译后因旧so dump名失败，v6获得真实转储后遇到report NameError，v7校验静态转储不变得到最终gate拒绝。host-only verifier前两次分别修复ROOT层级和显式cap.so路径；所有这些helper错误都不是kernel运行或数值失败，日志/源码均保留。没有网站/其他优化trace，knowledge_uses为空。",
+  "stages": [
+    {
+      "name": "independent_no_cap_sources_and_frozen_cap6_identity",
+      "status": "completed"
+    },
+    {
+      "name": "real_sm120_object_and_resource_query",
+      "status": "completed"
+    },
+    {
+      "name": "four_kernel_instruction_body_comparison",
+      "status": "completed"
+    },
+    {
+      "name": "preregistered_theoretical_at_most_five_gate",
+      "status": "failed"
+    },
+    {
+      "name": "unit_27_numeric_records_and_300_timing_samples",
+      "status": "skipped"
+    },
+    {
+      "name": "native54_memcheck_audit_official_six_shape",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_w1_ablation_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v3.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v4.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v5.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v6.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v7.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/cuda-source-v1.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/evidence-generator-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v3.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_w1_ablation_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_t1_mma_w1_ablation_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/driver-source-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/generate-evidence-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v3.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v4.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v5.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v6.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-build-v7.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-generated-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-generated-v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/inspect-generated-v3.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/resource-usage-unit-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/sass-unit-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/source-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/static-ablation-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/unit-source-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r051-t1-mma-w1-launch-bound-ablation/w1-loop-carried-chain-sass-unit-v1.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "检验compact partial下W1 minBlocksPerSM=6是否单独改变正确性/速度。no-cap源无该目标但真实对象仍为40 registers/API 6且指令完全不变；five-CTA预登记不通过，0 forward。",
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "raw_probe_sha256": null,
+  "evidence_manifest_sha256": "bf476cc807b3aa03c24a5582e30b9a2683706cee32d0b28367d4e3b9fca6e830",
+  "candidate_label": "R051",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-050-t1-mma-w1-compact-partial-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/.ninja_deps",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/build.ninja",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/t1_bf16_mma_w1_nocap_v1.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/build-unit-v1/t1_packed_mma_w1_ablation_probe.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v4.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v5.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v6.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/compile-resource-v7.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/evidence-generator-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/prepare-ablation-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r051-t1-mma-w1-launch-bound-ablation/verify-static-v3.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

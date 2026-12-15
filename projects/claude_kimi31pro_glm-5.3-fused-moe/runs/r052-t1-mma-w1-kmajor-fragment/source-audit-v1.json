@@ -1,0 +1,30 @@
+{
+  "round": 52,
+  "hypothesis": "H24 W1 K-major fragment; all actual BF16 MMA, K order, finish, routed/shared W2 and combine retained",
+  "parent_r050_manifest_sha256": "c10455564924b3b915a1ed4de9590816a5a7e08175e6731b314953392825874e",
+  "parent_r051_cuda_sha256": "2c9398a291c43457ad5392dcf1558c43d6ec0adb251c7b5f841a80182a2e726a",
+  "canonical": {
+    "cuda": "benchmarks/tools/t1_packed_mma_w1_kmajor_probe.cu",
+    "driver": "benchmarks/tools/t1_packed_mma_w1_kmajor_probe.py",
+    "unit": "tests/test_t1_mma_w1_kmajor_probe.py"
+  },
+  "frozen": {
+    "cuda": "cuda-source-v1.cu",
+    "driver": "driver-source-v1.py",
+    "unit": "unit-source-v1.py"
+  },
+  "source_sha256": {
+    "cuda_sha256": "b4f79f4501e66ae87020a6acb35ca7e2e65c6af278ec675763896e7d0dfb991f",
+    "driver_sha256": "5b6514cfec43340b147778f0afc0b04311fc62b1f95a065cce44e5946502b484",
+    "unit_sha256": "7a0cc5697d8bc26ba801cab823dfab2f4a8354a1f5ee6d1111bd326b683980b9"
+  },
+  "formal_stages": [
+    "real_sm120_sass_resource_and_zerospill",
+    "unit",
+    "18 correctness records",
+    "150 same-clock ABBA samples"
+  ],
+  "knowledge_uses": [],
+  "other_optimization_traces_used": false,
+  "preparation_note": "Host-only source preparation failures precede this direct audit. No build directory, forward or timing exists before the true compile step."
+}

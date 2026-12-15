@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-candidate-source-freezing",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "冻结实际候选 CUDA 源文件，避免跨候选漏校验",
+  "summary": "原正式流程把 CUDA 文件名硬编码为 C001 的 moe_cuda.cu。现在发现候选目录实际的 .cu/.cuh/.cpp/.h，并将它们与 solution、官方正确性及计时脚本一并逐阶段 SHA-256 校验；C002 的 moe_mma.cu 因而不能再绕过冻结列表。",
+  "rationale": "C001 评测期间需要隔离实现 CUTLASS 候选，若工具只允许固定源文件名，看似受保护的新候选实际会漏掉 CUDA 文件校验。该缺陷由本项目多候选并行开发的真实需求暴露。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/run_eval_pipeline.py",
+    "tests/test_moe_eval_pipeline.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/preflight.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/framework-tests.log",
+    "tests/test_moe_eval_pipeline.py"
+  ],
+  "validation": "无 GPU 的源文件发现测试覆盖非固定名称、C001/C002 互斥发现与 .cu/.cuh/.cpp/.h；与 Dashboard 合计 19 项 unittest 实测通过。当前正在运行的 C001 进程仍持有所需原冻结逻辑；新代码供后续候选调用。此处 validated 不表示 C002 的模板编译、数值或性能已经通过。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T05:13:46+00:00"
+}

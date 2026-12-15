@@ -1,0 +1,23 @@
+test_activation_is_not_quantized_during_simulation (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_activation_is_not_quantized_during_simulation) ... ok
+test_main_wires_original_cases_and_tolerances_through_nine_iterations (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations) ... usage: python -m unittest [-h] --project PROJECT --problem PROBLEM --output
+                          OUTPUT [--tokens TOKENS] [--seeds SEEDS [SEEDS ...]]
+python -m unittest: error: Refusing partial or permuted seeds; require exactly (42, 123, 456)
+ok
+test_partial_or_permuted_seeds_are_refused_before_model_load (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_partial_or_permuted_seeds_are_refused_before_model_load) ... usage: python -m unittest [-h] --project PROJECT --problem PROBLEM --output
+                          OUTPUT [--tokens TOKENS] [--seeds SEEDS [SEEDS ...]]
+python -m unittest: error: Refusing partial or permuted seeds; require exactly (42, 123, 456)
+ok
+test_quantize_dequantize_math_and_input_preserved (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_quantize_dequantize_math_and_input_preserved) ... FAIL
+
+======================================================================
+FAIL: test_quantize_dequantize_math_and_input_preserved (test_int8_int4_weight_only_numerics.Int8Int4WeightOnlyNumericsTest.test_quantize_dequantize_math_and_input_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_int4_weight_only_numerics.py", line 55, in test_quantize_dequantize_math_and_input_preserved
+    self.assertLess(int4_error, int8_error)
+AssertionError: 0.0015624761581420898 not less than 0.0015624761581420898
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.091s
+
+FAILED (failures=1)

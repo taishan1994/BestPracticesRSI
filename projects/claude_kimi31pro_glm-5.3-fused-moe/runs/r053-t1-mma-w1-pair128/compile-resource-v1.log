@@ -1,0 +1,112 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF t1_packed_mma_w1_pair128_probe.cuda.o.d -DTORCH_EXTENSION_NAME=t1_bf16_mma_w1_pair128_v1 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_pair128_probe.cu -o t1_packed_mma_w1_pair128_probe.cuda.o 
+[2/2] c++ t1_packed_mma_w1_pair128_probe.cuda.o -shared -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o t1_bf16_mma_w1_pair128_v1.so
+{
+  "passed": false,
+  "gates": {
+    "w1_real_128bit_lanes_load_present": true,
+    "w1_exactly_eight_hmmas_one_loop_carried_accumulator_chain": true,
+    "w1_actual_address_and_load_instruction_body_changed": true,
+    "w1_registers_at_most_measured_six_cta_budget": false,
+    "w1_theoretical_six_active_blocks_per_sm": false,
+    "no_stack_or_local_spill_any_kernel": true,
+    "api_local_and_static_shared_zero": true,
+    "w2_instruction_body_unchanged": true,
+    "w1_partial_store_present": true,
+    "w2_store_present": true,
+    "finish_store_and_no_hmma": true
+  },
+  "resources_api": {
+    "w1": {
+      "num_regs": 44,
+      "theoretical_max_active_blocks_per_sm": 5,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    },
+    "w2": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    }
+  },
+  "resource_usage": {
+    "w2": {
+      "symbol": "_ZN66_GLOBAL__N__1b10a162_33_t1_packed_mma_w1_pair128_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "w1": {
+      "symbol": "_ZN66_GLOBAL__N__1b10a162_33_t1_packed_mma_w1_pair128_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 44,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "combine": {
+      "symbol": "_ZN66_GLOBAL__N__1b10a162_33_t1_packed_mma_w1_pair128_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+      "registers": 37,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    },
+    "finish": {
+      "symbol": "_ZN66_GLOBAL__N__1b10a162_33_t1_packed_mma_w1_pair128_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+      "registers": 38,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    }
+  },
+  "w1_hmma_count": 8,
+  "w1_128bit_loads": [
+    "/*0310*/                   LDG.E.128.CONSTANT R24, desc[UR4][R40.64] ;                       /* 0x0000000428187981 */",
+    "/*0380*/                   LDG.E.128.CONSTANT R20, desc[UR4][R40.64+0x40000] ;               /* 0x0400000428147981 */",
+    "/*0480*/                   LDG.E.128.CONSTANT R4, desc[UR4][R40.64+0x80000] ;                /* 0x0800000428047981 */",
+    "/*0540*/                   LDG.E.128.CONSTANT R28, desc[UR4][R40.64+0xc0000] ;               /* 0x0c000004281c7981 */"
+  ],
+  "loop_chain": {
+    "mma_count_per_unrolled_body": 8,
+    "straight_line_hmma_chain": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "entry_zero_initializer": {
+      "address": 288,
+      "destination_pair_base": "R28",
+      "instruction": "/*0120*/                   CS2R R28, SRZ ;                                                   /* 0x00000000001c7805 */"
+    },
+    "loop_backedge": {
+      "address": 1728,
+      "target": 752,
+      "instruction": "/*06c0*/              @!P2 BRA 0x2f0 ;                                                       /* 0xfffffffc0008a947 */"
+    },
+    "loop_carried_c_producer": 7,
+    "loop_carried_c_consumer": 0,
+    "loop_carried_register_pair_base": "R28",
+    "cross_iteration_chain": [
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "all_unrolled_hmma_instructions_covered": true
+  },
+  "w2_instruction_body_unchanged": true,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "official_peak_fraction": null
+}

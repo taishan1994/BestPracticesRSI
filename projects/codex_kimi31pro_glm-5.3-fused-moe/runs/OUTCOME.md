@@ -1,0 +1,1 @@
+Formal best C40 original correctness PASS, original six-shape geometric mean 0.0890. Target strictly greater than 0.1440 unmet. Official CUDA source and C40 snapshot hash b658cb1b5cbec46c9a6b6d8c4faa204f1406529a842b8b8779e9239925cd1256. IDs reached C43, candidate ledger max_candidates=40 exceeded, stop new attempt under same ledger. No strict lock-frequency comparison available.

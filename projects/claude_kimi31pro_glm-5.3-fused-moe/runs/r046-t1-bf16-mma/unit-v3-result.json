@@ -1,0 +1,28 @@
+{
+  "task": "bvf8oq73n",
+  "status": "engineering_unit_regression_passed",
+  "exit_code": 0,
+  "tests_passed": 1,
+  "test_seconds": 52.343,
+  "gpu_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "permutation_byte_identity": "source four tensors unchanged; all packed tensors contiguous BF16 with independent storage and identical total bytes",
+  "coordinate_checks": "all 128 BF16 values in first shared W2 tile and later shared W1 tile against raw lane/coordinate values",
+  "m1_checks": "dynamic eight IDs plus shared, selected W1/W2 hidden/down, SiLU*up BF16 intermediate rounded separately, shared-first FP32 combine, changed input, changed route ID and independent output storage",
+  "small_input_difference_bound": 0.002,
+  "small_bound_is_official_tolerance": false,
+  "no_output_or_weight_quantization": true,
+  "official_stress_cases_run": 0,
+  "timing_samples": 0,
+  "h18a_decision_made": false,
+  "source_files": {
+    "t1_packed_mma_probe-unit-v3.cu": "28bbace3eafbabc3b5ac83d875173eb98430c5bd6718ed4f09191b62157e8311",
+    "t1_packed_gemv_probe-unit-v3.py": "99df30d3575345c3eb71aafa26d0fe6cf8172332f6bebd0fb93cc39c647bc994",
+    "test_t1_mma_fragment_probe-unit-v3.py": "6a30c7a9bce769c03ddf39bd12ba69682d11723dab6c1e5f33f53b1fdef59f37"
+  },
+  "compiled_object_hashes": {
+    "t1_bf16_mma_fragment_v3.so": "3e70113b1e3b45cf3a60ae36876a422dfb72cb8e422103f9645403f2370fad23",
+    "t1_packed_mma_probe.cuda.o": "564505177be9922b060a581c42df3661d806e0fdd61b1e5ff8c52ea6401c3afb"
+  },
+  "unit_log_sha256": "e9779cbef8f16f2fa0b55b7f3eb9f71efd30e66f8773bf59a6c62085c046ebfa",
+  "required_next_step": "Complete all nine official stress/seed combinations and 18 paired numeric records before any paired timing; do not promote based on this engineering test."
+}

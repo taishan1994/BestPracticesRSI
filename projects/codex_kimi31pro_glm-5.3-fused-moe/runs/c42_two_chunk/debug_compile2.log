@@ -1,0 +1,24 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF variant.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c42_two_chunk -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c42_two_chunk/variant.cu -o variant.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c42_two_chunk/variant.cu(40): warning #177-D: variable "slice" was declared but never referenced
+     for(int e=0;e<E;e++){int cnt=c[e];if(cnt){int slice=cnt/(int)nsplit;if((e+(stage[0]=='u'?0:1))%nsplit==j){rows.push_back(cnt);a.push_back(in+cur*red);b.push_back(ww+(int64_t)e*width*red);d.push_back(out+cur*width);}}cur+=cnt;}
+                                                   ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c42_two_chunk/variant.cu(38): warning #177-D: variable "l" was declared but never referenced
+    for(int j=0;j<nsplit;j++){rows.clear();a.clear();b.clear();d.clear();int64_t cur=0;int64_t l=0;
+                                                                                               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c42_two_chunk/variant.cu(35): warning #177-D: variable "off" was declared but never referenced
+   const int*c=counts.data_ptr<int>();std::vector<int>rows;std::vector<const void*>a,b;std::vector<void*>d;int64_t off=0;
+                                                                                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c42_two_chunk/variant.cu(36): warning #550-D: variable "make" was set but never used
+   auto make=[&](const BF16*in,const BF16*ww,BF16*out,int width,int red){int64_t cur=0;for(int e=0;e<E;e++)if(c[e]){rows.push_back(c[e]);a.push_back((const void*)(in+cur*red));b.push_back((const void*)(ww+(int64_t)e*width*red));d.push_back((void*)(out+cur*width));cur+=c[e];}};
+        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c42_two_chunk/variant.cu(37): warning #177-D: variable "divided" was declared but never referenced
+   auto divided=[&](const char*stage,BF16*out,int width,int red,const BF16*in,const BF16*ww){
+        ^
+
+[2/2] c++ variant.cuda.o -shared -lcublas -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_c42_two_chunk.so

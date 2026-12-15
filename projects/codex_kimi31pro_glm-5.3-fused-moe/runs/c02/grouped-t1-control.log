@@ -1,0 +1,40 @@
+Selected physical GPU 5, UUID 2a744e7c-1aff-5d3f-4bce-cda377304f9b
+weight generated w1_routed
+weight generated w2_routed
+weight generated w1_shared
+weight generated w2_shared
+INITIALIZE_NATIVE
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF glm52_fused_moe_grouped.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_grouped_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu -o glm52_fused_moe_grouped.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu(88): warning #1143-D: arithmetic on pointer to void or function type
+     pv1[e]=(int64_t)w1[e].data_ptr();pv1[E+e]=(int64_t)(packed.data_ptr()+(int64_t)offs[e]*H*sizeof(BF16));pv1[2*E+e]=(int64_t)((BF16*)gu.data_ptr()+offs[e]*2*I);
+                                                                          ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu(88): warning #1143-D: arithmetic on pointer to void or function type
+     pv1[e]=(int64_t)w1[e].data_ptr();pv1[E+e]=(int64_t)(packed.data_ptr()+(int64_t)offs[e]*H*sizeof(BF16));pv1[2*E+e]=(int64_t)((BF16*)gu.data_ptr()+offs[e]*2*I);
+                                                                          ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu(81): warning #177-D: variable "last" was declared but never referenced
+   int last=-1;
+       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu(35): warning #177-D: function "<unnamed>::reduce" was declared but never referenced
+                                   void reduce(const BF16*shared,const BF16*down,const BF16*weights,const int*routes,BF16*out,int64_t n){
+                                        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu: In function ‘std::vector<at::Tensor> routed(at::Tensor, at::Tensor, at::Tensor, at::Tensor)’:
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe_grouped.cu:88:83: warning: pointer of type ‘void *’ used in arithmetic [-Wpointer-arith]
+   88 |    pv1[e]=(int64_t)w1[e].data_ptr();pv1[E+e]=(int64_t)(packed.data_ptr()+(int64_t)offs[e]*H*sizeof(BF16));pv1[2*E+e]=(int64_t)((BF16*)gu.data_ptr()+offs[e]*2*I);
+      |                                                                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2/2] c++ glm52_fused_moe_grouped.cuda.o -shared -lcublas -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_grouped_v1.so
+START_CANDIDATE
+DONE
+{"T": 1, "max_abs_diff": 5.4296875, "mean_abs_diff": 1.0127487182617188, "passed": false, "ref_mean": 1.2723274230957031, "bad_count": 3704, "offset_zero": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/control_smoke_fast.py", line 30, in <module>
+    assert torch.allclose(expected.float(),actual.float(),atol=.08,rtol=.08)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "round-068-n64-local-numerical-admission-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 68,
+  "recorded_at": "2026-12-14T18:44:15.610769+00:00",
+  "title": "新N64 grouped CUTLASS对象通过本地数值/缓存准入，尚未测量性能",
+  "summary": "独立于冻结N192构造N64：仅两处TB_N 128->64及module说明改变，warp-N64、完整K/top-k/shared与BF16/FP32 accum保持。hash绑定的真实SO完成131个forward，130条显式reference-matched检查全过，其中包括13种shape×三seed×三stress、4个特殊route实例与输出独立、workspace/权重状态失效。静态两grouped kernels各254 registers，STACK/LOCAL=0；不含speed结论。",
+  "workload": "指定UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，SM120/188 SM。真实state_dict参数，BF16输入输出、FP32 accumulation、八routed+shared，T=1只计真实routing rows。13 Ts包围64/128/192 tile边界并包含4096/4127，三官方stress/tolerance函数，共117个shape-seed-stress条目再加4特殊route、9状态/输出检查。零timing。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H40只获本地数值/状态准入：N64不是已经被拒绝的N192，也不是生产candidate。下一步独立运行未修改native六shape×三seed×三stress及九route/state audit；不含T=8192的本轮不得替代native。memory-safety和同频计时仍未完成，绝不创建C011或官方点。",
+  "limitations": "本地列表没有8192，不是native54/官方分数。131次forward与130条检查差一为preservation测试故意污染的首份输出。输出绝对误差按官方case tolerance，不能一律对照nominal 0.08。无N64 memcheck、动态bandwidth/cache/stall/occupancy、clock或timing数据。资源数目仅静态。保存了未执行v1 driver和两次host-preparation失败记录，未重跑gate。官方最佳仍0.0967。knowledge_uses为空，未用其他模型trace、commit/push。",
+  "stages": [
+    {
+      "name": "independent_n64_source_and_sm120_build",
+      "status": "completed"
+    },
+    {
+      "name": "static_resource_and_sass_attached",
+      "status": "completed"
+    },
+    {
+      "name": "local_reference_matched_shape_stress_cache_gate",
+      "status": "completed"
+    },
+    {
+      "name": "host_preparation_mistakes_preserved",
+      "status": "completed"
+    },
+    {
+      "name": "native54_and_nine_audits",
+      "status": "planned"
+    },
+    {
+      "name": "memory_safety_timing_and_official_score",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/moe_fused_silu.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/host-preparation-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/n64-resource-sm120-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/unit-n64-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/solution.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/audit_static_n64_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/build-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/closure-finalization-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/prepare_n64_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/resource-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/source-diff-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/unit-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/unit_n64_v2.py"
+  ],
+  "hypothesis": "若N64降低低route-count expert的token padding，可能改善中小shape，但会增加大expert tile/reload成本；本轮仅验证其数值/状态可行性。不能从逻辑padding或static resources推断速度；需逐shape真实对比。",
+  "formal_correctness_records": 130,
+  "official_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "fb0605f86e692eb0468b1d004c67996dbc2ac1bb65a7d7355c2308180b7a5544",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "closure_manifest_sha256": "fb0605f86e692eb0468b1d004c67996dbc2ac1bb65a7d7355c2308180b7a5544",
+  "closure_finalization_sha256": "657d6ea8390a3d1cb7defd7c5f29434220b151971976e93f09928a21913e8e63",
+  "dashboard_input_v1_rejected_for_unknown_metric_keys_sha256": "59ea582b6703c0422b67d0957962948907f44e88edea29882bc84bc0f65c7f9b",
+  "dashboard_input_v2_rejected_for_unsupported_stage_status_sha256": "f349a8eb5981e4d2e5e24d2b9c32f7bf9e92d4883b1672e5fcd0ff61b3a3414a",
+  "dashboard_input_v3_rejected_for_pending_stage_status_sha256": "9571885746024dd8293d23fc36e75cbfb4187077ed03e292c2f385938098edcb",
+  "candidate_label": "R068",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": null,
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/n64-sass-sm120-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/unit-n64-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/glm52_moe_n64_prototype.so"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

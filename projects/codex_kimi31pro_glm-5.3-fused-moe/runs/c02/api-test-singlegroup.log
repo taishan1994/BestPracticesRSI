@@ -1,0 +1,17 @@
+BUILD_SOURCE= /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/api_probe/group_probe.cu
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF group_probe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_group_api_probe5 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/api_probe/group_probe.cu -o group_probe.cuda.o 
+[2/2] c++ group_probe.cuda.o -shared -lcublas -L/usr/local/lib/python3.12/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o glm52_group_api_probe5.so
+actual tensor([[[-3.2344,  1.8906, -2.3281, -0.3340,  2.3281,  1.1406]],
+
+        [[ 0.0000,  0.0000,  0.0000,  0.0000,  0.0000,  0.0000]]],
+       device='cuda:0', dtype=torch.bfloat16)
+expected tensor([[[ 3.0469, -2.2031, -1.7891, -2.8438,  2.6875, -2.9531]],
+
+        [[-0.4297, -2.4062, -1.1953,  3.8438,  2.3438, -0.5859]]],
+       device='cuda:0', dtype=torch.bfloat16)
+MAX_ABS_DIFF= 6.28125
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/api_test.py", line 13, in <module>
+    assert torch.allclose(y,ref,atol=.03,rtol=.03)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

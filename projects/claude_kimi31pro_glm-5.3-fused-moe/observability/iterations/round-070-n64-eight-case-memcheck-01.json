@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "round-070-n64-eight-case-memcheck-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 70,
+  "recorded_at": "2026-12-14T19:28:40.041103+00:00",
+  "title": "N64八个真实forward的memcheck零错误，仍未测试速度",
+  "summary": "同一N64 SO直接加载并显式使用真实packed BF16权重、八routed slots+shared及0xFF poisoned caller workspace；T=1/63/64/65/127/128/129/8192八例全完成，输出finite，raw ERROR SUMMARY=0 errors与launcher exit 0。保留v1因错误distinct-ID断言而提前终止，并用未修改CPU get_inputs验证/保留重复路由。数值native54和九audit仍由R069提供，本轮无reference比较、timing或官方分数。",
+  "workload": "固定GPU6 mask ordinal0、SM120/188 SMs；CUDA13.2 compute-sanitizer 2026.1.0.0 --tool memcheck --error-exitcode=99。每T一次真实direct N64 forward，全H/I/E/top-k/shared，真实seed42 CPU原始输入（包括重复expert IDs）转CUDA，seed2026完整真实权重；八工作区均保留至teardown。无N192 forward、无benchmark或CUDA timing。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "N64 current direct-SO fixture现在具备独立memory-safety准入；不是candidate creation、不是C011、不是cache-wrapper memcheck或速度通过。全部原始错误/中断/输入控制保留，官方trajectory不增加。任何下一阶段的matched-clock逐shape A/B、至少三轮AB/BA和全样本保存仍需独立满足准入，未在本轮实施。",
+  "limitations": "Memcheck只覆盖实际八例，finite检查不等于reference比较。本轮九个N64 forwards（v1一次+v2八次）；v1工具error来自第二次forward前的driver exception，不能算作N64内存错误或干净全通过。Python cache wrapper未在本次sanitizer中测试，只能沿用R069独立native/state证据。无动态bandwidth/L2/stall/achieved occupancy；launcher秒数不是kernel表现。无timing、无官方peak_fraction，official best仍0.0967，未超过0.1440/0.1500。N192仍冻结。knowledge_uses为空，无其他模型trace/未授权commit/push。",
+  "stages": [
+    {
+      "name": "preregistered_cpu_syntax_and_object_identity_guards",
+      "status": "completed"
+    },
+    {
+      "name": "invalid_v1_distinct_id_assumption_one_forward_then_host_abort",
+      "status": "failed"
+    },
+    {
+      "name": "cpu_only_unmodified_input_control_preserving_duplicate_routes",
+      "status": "completed"
+    },
+    {
+      "name": "corrected_v2_eight_direct_so_forward_memcheck",
+      "status": "completed"
+    },
+    {
+      "name": "raw_zero_errors_and_parent_exit_zero_verified",
+      "status": "completed"
+    },
+    {
+      "name": "timing_benchmark_candidate_and_trajectory",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/moe_fused_silu.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/close-r070-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/host-preparation-v2.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/input-preparation-control-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/memcheck-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/memcheck-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/benchmark.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/check.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/problem.yaml",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/reference.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/shapes.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/solution.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/resource-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/source-diff-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/gate-result-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/close-r070-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/driver-v1-v2.diff",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/host-preparation-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/host-preparation-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/input-preparation-control-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/memcheck-result-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/memcheck_n64_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/memcheck_n64_v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/prepare_input_control_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/v1-attempt-classification.json"
+  ],
+  "hypothesis": "N64降低低route-count expert padding可能改善部分shape，但大expert可能增加tile/reload；memory零错误仅排除本fixture内存问题，不判断这一性能取舍。后续需独立准入后的同clock逐shape C010/N64 A/B实测，而不能按静态padding制造成绩。",
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "da33ab41a5bcf2dfb29e4e08c62dbcf1b2d673cc102d1891e7b50eafb21bd9b8",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "candidate_label": "R070",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-069-n64-native54-and-nine-audits-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/glm52_moe_n64_prototype.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r070-n64-memcheck/memcheck-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r070-n64-memcheck/memcheck-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r070-n64-memcheck/input-preparation-control-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/round-069-n64-native54-and-nine-audits-01.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r070-n64-memcheck/close-r070-v1.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

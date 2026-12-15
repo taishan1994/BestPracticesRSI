@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "c46-packed-read-ones64-rejected",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 46,
+  "recorded_at": "2026-12-14T04:53:36+00:00",
+  "title": "C46中间历史：预排序读取与写回混叠（后续修复见verified记录）",
+  "summary": "按用户要求把验证收紧到唯一全1、K64、N128场景，每个输出就是原始BF16权重的64项和。对同一CUDA探针比较自然N,K矩阵的col-major B读取和N/16,K/16,16(k),16(n)封装的row-major B读取。后者连全零特征都读取非零，且探针写回漏掉行下标，因此拒绝，未接入正式候选。",
+  "workload": "隔离GPU5，单group / 16行全1 BF16 / N128 / K64，仅一个WMMA reduction chunk；原始BF16特征权重FP32转换、FP64求和参考，FP32 kernel输出；严格零容差。无路由、无多chunk、无随机激活、无延迟测量、无榜单分数推断。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "失败计数2033/2048，最大绝对差1.4411518807585587e17；首行packed/natural读取路径128/128不等；feature0原始权重全0但packed输出0.38126295804977417，control为0。当前预排序WMMA读取契约证伪，写回亦漏行。此版本不可保留，不进行性能比较或正式晋阶。C40最佳原始官方peak_fraction仍为0.0890且目标>0.1440未达。",
+  "limitations": "原记录沿用当时的最佳成绩，该轮没有新全档分数。这是准确的最小反例，不是完整官方correctness或benchmark；自然control普通范围124/128首行特征精确，特征6--9的极窄精度大动态范围和出现FP32求和舍入差，不能将该舍入掩蔽为packed混叠。未证明所有可能的预打包都不可能，也未对所有shape归纳。fixed script最终预期非零退出，用于保留失败门禁。",
+  "stages": [
+    {
+      "name": "把验证限定为全1 / 原始BF16权重64项和",
+      "status": "completed"
+    },
+    {
+      "name": "全行自然布局与预排序读取路径比较",
+      "status": "completed"
+    },
+    {
+      "name": "全零特征反例拒绝C46并保持C40正式基线",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/VERDICT.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/ones-build.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/ones64-invalid-k-fast-packing.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/ones64-packed-only.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/ones64.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/probe.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c46_packed_experts/test.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "预先整理权重可能有价值，但该特定读地址和WMMA语义必须先通过全1单chunk的原始BF16和校验；预测若混叠存在，零特征非零可以直接推翻它，没必要先讨论复杂DBL或多shape。",
+  "candidate_label": "C46",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": 0.089,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

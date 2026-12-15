@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "c61-official-peak-0.0904",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 61,
+  "recorded_at": "2026-12-14T11:15:00+00:00",
+  "title": "C61 · 按专家行数自适应拆分 N 维，六档 9.04%",
+  "summary": "继承 C50 共享专家与路由分支重叠。专家行数达到 192 时按 256 列分组，较小专家保留完整 N。T=8192 延迟从 17.840864 降至 16.956127 ms，部分形状略有回退。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 11.382208 / 11.383712 / 0.381120 / 16.956127 / 9.060672 / 9.445760。几何均值 6.444898 ms。",
+  "workload": "Physical GPU5 exact UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b. Original check6 T=[4096,4127,1,8192,512,1000]×seed42,123,456×stress nominal/small_hidden/large_hidden=54. Original benchmark seed2026 BF16 dense peak500Tfs compute,geomean6 shapes,10 warmup with15 CUDA-eventmedian and128MiB L2 flush before each timing.",
+  "status": "confirmed",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "decision": "保留 C61。以原始日志显示的 0.0904 为准。",
+  "limitations": "NVML clock locking unavailable,not isochron proof.Do notroundTFL0Pscore back0.0905766; exactraw value derives actual event time withtrue FLOP formula. No genericforces bitwise contract for library-splitting:ourworkingC61tested repeated bitwise on localroute but originaltoleranceC54 strict. SourcebinarySHA consistent.Rule affectsselected N onlyandnotallshapesuniformlyimproved.",
+  "stages": [
+    {
+      "name": "C61 adaptiveN pointer addresses first/repeat valid with actualrows",
+      "status": "completed"
+    },
+    {
+      "name": "original6 shapes*3seeds*3stress matrix checker PASS full prefix met",
+      "status": "completed"
+    },
+    {
+      "name": "original benchmark6luum scoregeomean0.0904 and all-latencies captured for parent comparison",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/official/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/official/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/evidence/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/evidence/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/results.json",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/evidence/VERDICT.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/evidence/benchmark-snapshot.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/evidence/check-snapshot.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/evidence/solution-snapshot.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/evidence/variant.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/solution.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/glm52_cublas_grouped.cu",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c61_adaptive_n256/evidence/installed-hashes.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/weight-stream-diagnostic.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "Use original timer/correctness rather than dashing progress.Given existingglobalC50 baseline, the fullMoE candidate benefit is isolated asraw comparison with all6 points to decide acceptance, no localT8192 3% far extrapolation."
+    },
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "ConsistentlytestT/N pointers true rowcount matrix input allK to prevent layout patch half garbage frombeingtimed. SourceweightsA/B/C offsetand output Cfull stride and sharedstream lifecycle carriedfromC50; officialcompletable correct each family first."
+    },
+    {
+      "ref": "knowledge/methodologies/weight-stream-diagnostic.md",
+      "usage": "Targetrealroutedgrouped GEMM hotspot, task scorer incompute regime preservesprobativeinvariants: do not lower precision or gate up/removes routes. ChannelN-only islocalkernel shape change;N×M,Monly,andN/T model failure categories remain separate, neitherautomatic promotionunda stand hardware."
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "N geometry of only sufficiently row-denseexpertschangesruntime kernel while lowerrow countsretainsC50. Fullmet a t shows step-limitedbenefit;goalmuststilldealT1 and middlegroups factorscouldreach >0.1440 eventually.",
+  "candidate_label": "C61",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.09043572412329984,
+    "relative_speedup": 1.0081960536657077
+  },
+  "metrics": {
+    "roofline_geomean_percent": 9.04,
+    "latency_ms": 6.444897612987151
+  },
+  "archived_change_ids": [
+    "glm-moe-adaptive-n-column-contract"
+  ],
+  "original_comparison_key": "glm52-original-six-shape-v1",
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+  "latency_by_shape_ms": {
+    "4096": 11.382208,
+    "4127": 11.383712,
+    "1": 0.38112,
+    "8192": 16.956127,
+    "512": 9.060672,
+    "1000": 9.44576
+  }
+}

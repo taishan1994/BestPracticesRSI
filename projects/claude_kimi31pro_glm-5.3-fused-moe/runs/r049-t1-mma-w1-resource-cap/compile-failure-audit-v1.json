@@ -1,0 +1,17 @@
+{
+  "attempt": "inspect-build-v1.py",
+  "raw_log": "compile-resource-v1.log",
+  "raw_log_sha256": "da47ad998ef1f07969c39c2478091df00b612aafd7adbc7a42f4e7cafbc19830",
+  "launcher": "compile-resource-v1.log.launcher.json",
+  "launcher_sha256": "ef65c8b259dbb3de0b26180b3a7d28ac51c8a7e4fbddb3edd09443ef0380b594",
+  "exit_code": 1,
+  "failure": "Ambient TORCH_CUDA_ARCH_LIST includes SM75; BF16 MMA requires SM80 or newer",
+  "failed_before_complete_object_or_forward": true,
+  "candidate_cuda_changed_by_this_repair": false,
+  "repair": "Set TORCH_CUDA_ARCH_LIST=12.0 in run_logged --env before Python/CUDA import; fresh build-unit-v2",
+  "unit_executed": false,
+  "forward_calls": 0,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "official_peak_fraction": null
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "round-053-t1-mma-w1-pair128-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 53,
+  "recorded_at": "2026-12-14T13:49:57.628727+00:00",
+  "title": "W1双K16 128-bit读取：真实实现成立，但44 registers/理论5 CTA静态拒绝",
+  "summary": "R053把W1每lane连续两个原序K16 fragment打包为16 B，真实SM120编译得到4条LDG.E.128、8条单loop-carried FP32链HMMA，W2指令不变，全kernel零stack/local。W1为44 registers、CUDA API理论5 CTA/SM，超过预登记<=42且未达6，因此在unit/正式数值/计时之前拒绝。没有编译器错误，也没有数值结论或性能结果。",
+  "workload": "固定真实GPU UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，SM120 -gencode实际编译；保留8 routed+shared、全部BF16权重、两个half-K FP32 partial、ordered finish和九路输出。本轮仅为source/object/resource/SASS静态验收；0 unit、0正式correctness records、0 timing samples。没有native54/官方分数，没有将logical weight bytes/s当成DRAM带宽。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "当前四段展开双K16实现不满足预登记W1<=42 registers/理论6 CTA，静态拒绝，不弃置原始对象或伪造unit。下一H26仅把W1展开4降为2，保留128-bit pack、原K顺序、单FP32链与W2/finish/combine，重新检查四HMMA的实际chain和零spill，再决定是否进入相同18条/150-sample正式协议。",
+  "limitations": "5 CTA/SM是CUDA API理论资源上限，不是实测active occupancy。没有硬件counter、NSYS/NCU、cache/DRAM/stall或kernel duration结论。0正式correctness/timing不是数值失败，也没有128-bit读取的性能结论。不重跑R049强制spill、R051 launch-bound或R047双accumulator。",
+  "stages": [
+    {
+      "name": "independent_pair128_sources_and_hashes",
+      "status": "completed"
+    },
+    {
+      "name": "real_sm120_compile_object_128bit_load_and_single_chain",
+      "status": "completed"
+    },
+    {
+      "name": "preregistered_w1_42_registers_and_theoretical_six_cta",
+      "status": "failed"
+    },
+    {
+      "name": "unit_correctness_and_paired_timing",
+      "status": "skipped"
+    },
+    {
+      "name": "production_native54_memcheck_audits_official_six_shape",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_w1_pair128_probe.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/compile-resource-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/cuda-source-v1.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/evidence-generator-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/static-verification-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/verify-source-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/t1_packed_mma_w1_pair128_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/probes/test_t1_mma_w1_pair128_probe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/compile-resource-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/driver-source-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/freeze-unit-and-launch-probe-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/generate-evidence-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/inspect-build-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/resource-usage-unit-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/sass-unit-v1.txt",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/source-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/static-verification-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/unit-source-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/verify-source-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/verify-static-failure-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/verify-static-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r053-t1-mma-w1-pair128/w1-loop-carried-chain-sass-unit-v1.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "一个16-byte W1 B读取供应连续两个原序K16 MMA可保留单FP32链且无spill，但当前四段展开需44 registers，未达到资源门限；没有runtime性能结论。",
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "evidence_manifest_sha256": "4d7e15975938a1364ba7dc109a01ff94526f79832333a409cac1a3f4b4778c11",
+  "candidate_label": "R053",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-052-t1-mma-w1-kmajor-fragment-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/build-unit-v1/.ninja_deps",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/build-unit-v1/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/build-unit-v1/build.ninja",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/build-unit-v1/t1_bf16_mma_w1_pair128_v1.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/build-unit-v1/t1_packed_mma_w1_pair128_probe.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/compile-resource-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/evidence-generator-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/static-verification-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r053-t1-mma-w1-pair128/verify-source-v1.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

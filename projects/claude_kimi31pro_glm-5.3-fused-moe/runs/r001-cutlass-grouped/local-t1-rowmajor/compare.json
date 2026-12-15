@@ -1,0 +1,289 @@
+{
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "init_args": [
+    512,
+    256,
+    8,
+    1,
+    4096,
+    2048
+  ],
+  "comparison_tool_sha256": "346db3b3579f204915f8ca64f7c9c4cd320ee81a9444e1f5e969ae4397c048d3",
+  "reference_init": "Diagnostic reference initialized on cuda:0 with seed2026; both models load its state_dict strictly. This does not replace the untouched official CPU-reference gate.",
+  "source_hashes": {
+    "baseline": {
+      "benchmark.py": "b25886a58ec30324fd792f8ec2029e4d55e5246cfa09ed50c7b35362dad5609d",
+      "check.py": "eceb80649132c1c4d118593c66877e9809a7a76d92dd3486241b1a1900e98bc2",
+      "moe_cuda.cu": "6f264f70e031495c3b289f7d207ec410eb3505c2269a2efb6a50d81dfccab8b2",
+      "problem.yaml": "72e8b4986a7a5e2a94605d6410876e31fa2fd1b82e44100617f51bedd7fe8516",
+      "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+      "shapes.py": "62984536e02bf78490bcbafad9f1a6543844fc4ac579d3a58ca24b147bed4fa9",
+      "solution.py": "0ec1c130c9390898a2de5bb0d4a4f7bd29e1a18946466fe7e0f26eebcef27d3f"
+    },
+    "candidate": {
+      "benchmark.py": "b25886a58ec30324fd792f8ec2029e4d55e5246cfa09ed50c7b35362dad5609d",
+      "check.py": "eceb80649132c1c4d118593c66877e9809a7a76d92dd3486241b1a1900e98bc2",
+      "moe_mma.cu": "37571d09ae300d6b4d452b28d27d219eaefb515863f682f607b514560d94dec5",
+      "problem.yaml": "72e8b4986a7a5e2a94605d6410876e31fa2fd1b82e44100617f51bedd7fe8516",
+      "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+      "shapes.py": "62984536e02bf78490bcbafad9f1a6543844fc4ac579d3a58ca24b147bed4fa9",
+      "solution.py": "6a7a27a2a078467b20d173af8ed5a620ac88dde5ebfdecf5064ee8155c3f3251"
+    }
+  },
+  "source": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c002",
+  "protocol": "Nominal bf16 correctness; 10-warmup interleaved paired replay. Clock brackets are observational, not a locked-frequency claim. This is diagnostic data, not an official score.",
+  "shapes": [
+    {
+      "shape": 1,
+      "seed": 2026,
+      "status": "measured",
+      "nominal_correctness_passed": true,
+      "candidate_checks": [
+        {
+          "name": "baseline",
+          "passed": true,
+          "message": "ok (atol=0.08, rtol=0.08)",
+          "max_abs": 0.015625,
+          "max_excess": -0.0741906687617302
+        },
+        {
+          "name": "candidate",
+          "passed": true,
+          "message": "ok (atol=0.08, rtol=0.08)",
+          "max_abs": 0.015625,
+          "max_excess": -0.0741906687617302
+        }
+      ],
+      "eligible_rounds": 1,
+      "rounds": [
+        {
+          "clock_brackets_compatible": true,
+          "clock_values_mhz": [
+            [
+              2422,
+              12481
+            ]
+          ],
+          "status": "measured",
+          "timings_ms": {
+            "baseline": [
+              0.5209599733352661,
+              0.6544640064239502
+            ],
+            "candidate": [
+              0.6286720037460327,
+              0.6869440078735352
+            ]
+          },
+          "samples": [
+            {
+              "round": 0,
+              "sample": 0,
+              "name": "baseline",
+              "ms": 0.5209599733352661,
+              "compatible": true,
+              "before": {
+                "sm_mhz": 2422,
+                "mem_mhz": 12481,
+                "reasons": "0x0000000000000000",
+                "no_throttling": true,
+                "temperature_c": 51,
+                "power_w": 102.81,
+                "gpu_utilization_percent": 4
+              },
+              "after": {
+                "sm_mhz": 2422,
+                "mem_mhz": 12481,
+                "reasons": "0x0000000000000000",
+                "no_throttling": true,
+                "temperature_c": 51,
+                "power_w": 98.63,
+                "gpu_utilization_percent": 4
+              }
+            },
+            {
+              "round": 0,
+              "sample": 0,
+              "name": "candidate",
+              "ms": 0.6286720037460327,
+              "compatible": true,
+              "before": {
+                "sm_mhz": 2422,
+                "mem_mhz": 12481,
+                "reasons": "0x0000000000000000",
+                "no_throttling": true,
+                "temperature_c": 51,
+                "power_w": 98.54,
+                "gpu_utilization_percent": 1
+              },
+              "after": {
+                "sm_mhz": 2422,
+                "mem_mhz": 12481,
+                "reasons": "0x0000000000000000",
+                "no_throttling": true,
+                "temperature_c": 51,
+                "power_w": 98.76,
+                "gpu_utilization_percent": 1
+              }
+            },
+            {
+              "round": 0,
+              "sample": 1,
+              "name": "candidate",
+              "ms": 0.6869440078735352,
+              "compatible": true,
+              "before": {
+                "sm_mhz": 2422,
+                "mem_mhz": 12481,
+                "reasons": "0x0000000000000000",
+                "no_throttling": true,
+                "temperature_c": 51,
+                "power_w": 98.91,
+                "gpu_utilization_percent": 0
+              },
+              "after": {
+                "sm_mhz": 2422,
+                "mem_mhz": 12481,
+                "reasons": "0x0000000000000000",
+                "no_throttling": true,
+                "temperature_c": 51,
+                "power_w": 99.22,
+                "gpu_utilization_percent": 0
+              }
+            },
+            {
+              "round": 0,
+              "sample": 1,
+              "name": "baseline",
+              "ms": 0.6544640064239502,
+              "compatible": true,
+              "before": {
+                "sm_mhz": 2422,
+                "mem_mhz": 12481,
+                "reasons": "0x0000000000000000",
+                "no_throttling": true,
+                "temperature_c": 51,
+                "power_w": 99.26,
+                "gpu_utilization_percent": 0
+              },
+              "after": {
+                "sm_mhz": 2422,
+                "mem_mhz": 12481,
+                "reasons": "0x0000000000000000",
+                "no_throttling": true,
+                "temperature_c": 51,
+                "power_w": 99.6,
+                "gpu_utilization_percent": 1
+              }
+            }
+          ],
+          "baseline": 0.5877119898796082,
+          "candidate": 0.6578080058097839,
+          "speedup_candidate": 0.8934400078577864
+        }
+      ],
+      "telemetry": [
+        {
+          "round": 0,
+          "sample": 0,
+          "name": "baseline",
+          "ms": 0.5209599733352661,
+          "compatible": true,
+          "before": {
+            "sm_mhz": 2422,
+            "mem_mhz": 12481,
+            "reasons": "0x0000000000000000",
+            "no_throttling": true,
+            "temperature_c": 51,
+            "power_w": 102.81,
+            "gpu_utilization_percent": 4
+          },
+          "after": {
+            "sm_mhz": 2422,
+            "mem_mhz": 12481,
+            "reasons": "0x0000000000000000",
+            "no_throttling": true,
+            "temperature_c": 51,
+            "power_w": 98.63,
+            "gpu_utilization_percent": 4
+          }
+        },
+        {
+          "round": 0,
+          "sample": 0,
+          "name": "candidate",
+          "ms": 0.6286720037460327,
+          "compatible": true,
+          "before": {
+            "sm_mhz": 2422,
+            "mem_mhz": 12481,
+            "reasons": "0x0000000000000000",
+            "no_throttling": true,
+            "temperature_c": 51,
+            "power_w": 98.54,
+            "gpu_utilization_percent": 1
+          },
+          "after": {
+            "sm_mhz": 2422,
+            "mem_mhz": 12481,
+            "reasons": "0x0000000000000000",
+            "no_throttling": true,
+            "temperature_c": 51,
+            "power_w": 98.76,
+            "gpu_utilization_percent": 1
+          }
+        },
+        {
+          "round": 0,
+          "sample": 1,
+          "name": "candidate",
+          "ms": 0.6869440078735352,
+          "compatible": true,
+          "before": {
+            "sm_mhz": 2422,
+            "mem_mhz": 12481,
+            "reasons": "0x0000000000000000",
+            "no_throttling": true,
+            "temperature_c": 51,
+            "power_w": 98.91,
+            "gpu_utilization_percent": 0
+          },
+          "after": {
+            "sm_mhz": 2422,
+            "mem_mhz": 12481,
+            "reasons": "0x0000000000000000",
+            "no_throttling": true,
+            "temperature_c": 51,
+            "power_w": 99.22,
+            "gpu_utilization_percent": 0
+          }
+        },
+        {
+          "round": 0,
+          "sample": 1,
+          "name": "baseline",
+          "ms": 0.6544640064239502,
+          "compatible": true,
+          "before": {
+            "sm_mhz": 2422,
+            "mem_mhz": 12481,
+            "reasons": "0x0000000000000000",
+            "no_throttling": true,
+            "temperature_c": 51,
+            "power_w": 99.26,
+            "gpu_utilization_percent": 0
+          },
+          "after": {
+            "sm_mhz": 2422,
+            "mem_mhz": 12481,
+            "reasons": "0x0000000000000000",
+            "no_throttling": true,
+            "temperature_c": 51,
+            "power_w": 99.6,
+            "gpu_utilization_percent": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+C61 is confirmed by the original full task gates.
+check.log: PASS with the original 6 shapes×3 seeds×3 stress cases=54-case.
+benchmark.log: peak_fraction 0.0904; RESULT OK. Exact-latency geometric formula value 0.09043572412329984.
+parent C50 original native output: 0.0897 (0.08979095461035391 from its exact FLOPs and event-latencies).
+T8192 event time: C50 17.840864ms -> C61 16.956127ms (1.05218x).
+Three moderate or regression cases are not hidden: T4127 11.364832 -> 11.383712ms,
+T1 0.379936 -> 0.381120ms, T1000 9.404736 -> 9.445760ms.
+Config: shared expert C50 stream and T1 decoder unchanged. Actual nonempty routed
+experts are split in N into 256-column groups only when their actual count >=192. B
+adds column*K, C adds column, C leading dimension isthe full width. Every original
+expert/row/K, BF16 inputs, FP32 accum and weighted reduction is intact. Not N/T.
+Native source SHA256: abecf37fdcda4a7630cf3acfe84cf52328b814509b295dd14fdb1a1551ae9cbf.
+Native binary SHA256: 88c81986aa3cc9ed81393db94525374ad91edafa1ff3cf678fe6ea63fe9d9f39.
+C59 and C60 are screen/reject support, not separate official upward points.
+The goal remains active because 0.0904 does not exceed 0.1440.

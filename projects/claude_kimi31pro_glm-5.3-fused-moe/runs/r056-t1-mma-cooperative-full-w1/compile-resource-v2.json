@@ -1,0 +1,711 @@
+{
+  "round": 56,
+  "scope": "Existing R056 SM120 object resource/SASS plus independently revalidated grid synchronization semantics; no forward",
+  "uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "sm": "SM120",
+  "architecture": "sm_120",
+  "source_audit": "source-audit-v1.json",
+  "source_sha256": {
+    "cuda_sha256": "80589edc33afe2398c584442c42eec360bc11fe8f7bcd8f1020ee5ab74ae23ac",
+    "driver_sha256": "b41ca2651d1f40de28fc06f386672c93a4fed77b2f750bedbff6fe543cc4b7af",
+    "unit_sha256": "6ac26eaba8b0733097482275da72bad4e48f0e06d90878f0e03c1da9f4aee7c3"
+  },
+  "parent_r055_cuda_sha256": "44e040e26e2bafb4745c654b21680e9f876b5f4f5e469f4d5f69bf3112ef1e29",
+  "resources_api": {
+    "num_regs": 40,
+    "theoretical_max_active_blocks_per_sm": 6,
+    "local_bytes": 0,
+    "static_shared_bytes": 32,
+    "max_threads_per_block": 256,
+    "cooperative_device": 1,
+    "multiprocessor_count": 188,
+    "cooperative_grid_blocks": 1128,
+    "cooperative_grid_fits": 1
+  },
+  "cuobjdump_resource_usage": {
+    "fused": {
+      "symbol": "_ZN75_GLOBAL__N__5dc6f073_42_t1_packed_mma_cooperative_full_w1_probe_cu_1fb2ee8618cooperative_phasesEPK13__nv_bfloat16PKlS2_S2_S2_S2_S2_PfPS0_S6_S6_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    }
+  },
+  "fused_hmma_records": [
+    {
+      "sequence": 0,
+      "address": 1120,
+      "destination": "R8",
+      "a": "R12",
+      "b": "R4",
+      "c": "R8",
+      "instruction": "/*0460*/                   HMMA.16816.F32.BF16 R8, R12, R4, R8 ;                          /* 0x000000040c08723c */"
+    },
+    {
+      "sequence": 1,
+      "address": 1184,
+      "destination": "R8",
+      "a": "R16",
+      "b": "R6",
+      "c": "R8",
+      "instruction": "/*04a0*/                   HMMA.16816.F32.BF16 R8, R16, R6, R8 ;                          /* 0x000000061008723c */"
+    },
+    {
+      "sequence": 2,
+      "address": 1280,
+      "destination": "R8",
+      "a": "R20",
+      "b": "R12",
+      "c": "R8",
+      "instruction": "/*0500*/                   HMMA.16816.F32.BF16 R8, R20, R12, R8 ;                         /* 0x0000000c1408723c */"
+    },
+    {
+      "sequence": 3,
+      "address": 1328,
+      "destination": "R8",
+      "a": "R24",
+      "b": "R14",
+      "c": "R8",
+      "instruction": "/*0530*/                   HMMA.16816.F32.BF16 R8, R24, R14, R8 ;                         /* 0x0000000e1808723c */"
+    },
+    {
+      "sequence": 4,
+      "address": 4928,
+      "destination": "R16",
+      "a": "R16",
+      "b": "R28",
+      "c": "R20",
+      "instruction": "/*1340*/                   HMMA.16816.F32.BF16 R16, R16, R28, R20 ;                       /* 0x0000001c1010723c */"
+    },
+    {
+      "sequence": 5,
+      "address": 5024,
+      "destination": "R12",
+      "a": "R12",
+      "b": "R26",
+      "c": "R16",
+      "instruction": "/*13a0*/                   HMMA.16816.F32.BF16 R12, R12, R26, R16 ;                       /* 0x0000001a0c0c723c */"
+    },
+    {
+      "sequence": 6,
+      "address": 5088,
+      "destination": "R8",
+      "a": "R8",
+      "b": "R24",
+      "c": "R12",
+      "instruction": "/*13e0*/                   HMMA.16816.F32.BF16 R8, R8, R24, R12 ;                         /* 0x000000180808723c */"
+    },
+    {
+      "sequence": 7,
+      "address": 5184,
+      "destination": "R20",
+      "a": "R20",
+      "b": "R28",
+      "c": "R8",
+      "instruction": "/*1440*/                   HMMA.16816.F32.BF16 R20, R20, R28, R8 ;                        /* 0x0000001c1414723c */"
+    }
+  ],
+  "phase_chains": {
+    "w1": {
+      "hmma_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "single_loop_carried_fp32_chain": true,
+      "loop_carried_register_pair_base": "R8",
+      "candidate_backedges": [
+        {
+          "address": 1376,
+          "target": 848,
+          "instruction": "/*0560*/              @!P0 BRA 0x350 ;                                                    /* 0xfffffffc00788947 */"
+        },
+        {
+          "address": 1552,
+          "target": 336,
+          "instruction": "/*0610*/              @!P0 BRA 0x150 ;                                                    /* 0xfffffff800cc8947 */"
+        }
+      ],
+      "closed_loop_backedge_covering_all_four_hmmas": true
+    },
+    "w2": {
+      "hmma_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "single_loop_carried_fp32_chain": true,
+      "loop_carried_register_pair_base": "R20",
+      "candidate_backedges": [
+        {
+          "address": 5232,
+          "target": 4640,
+          "instruction": "/*1470*/              @!P0 BRA 0x1220 ;                                                   /* 0xfffffffc00688947 */"
+        },
+        {
+          "address": 7216,
+          "target": 2400,
+          "instruction": "/*1c30*/                   BRA 0x960 ;                                                    /* 0xffffffec00487947 */"
+        },
+        {
+          "address": 7408,
+          "target": 3440,
+          "instruction": "/*1cf0*/                   BRA 0xd70 ;                                                    /* 0xfffffff0001c7947 */"
+        },
+        {
+          "address": 7600,
+          "target": 4128,
+          "instruction": "/*1db0*/                   BRA 0x1020 ;                                                   /* 0xfffffff000987947 */"
+        }
+      ],
+      "closed_loop_backedge_covering_all_four_hmmas": true
+    }
+  },
+  "w1_128bit_load_instructions": [
+    "/*0370*/                   LDG.E.128.CONSTANT R4, desc[UR8][R2.64] ;                      /* 0x0000000802047981 */",
+    "/*0470*/                   LDG.E.128.CONSTANT R12, desc[UR8][R2.64+0x40000] ;             /* 0x04000008020c7981 */"
+  ],
+  "branch_records": [
+    {
+      "address": 224,
+      "target": 1568,
+      "instruction": "/*00e0*/               @P0 BRA 0x620 ;                                                    /* 0x00000004004c0947 */"
+    },
+    {
+      "address": 1376,
+      "target": 848,
+      "instruction": "/*0560*/              @!P0 BRA 0x350 ;                                                    /* 0xfffffffc00788947 */"
+    },
+    {
+      "address": 1552,
+      "target": 336,
+      "instruction": "/*0610*/              @!P0 BRA 0x150 ;                                                    /* 0xfffffff800cc8947 */"
+    },
+    {
+      "address": 1584,
+      "target": 1616,
+      "instruction": "/*0630*/               @P0 BRA 0x650 ;                                                    /* 0x0000000000040947 */"
+    },
+    {
+      "address": 1728,
+      "target": 2336,
+      "instruction": "/*06c0*/               @P0 BRA 0x920 ;                                                    /* 0x0000000000940947 */"
+    },
+    {
+      "address": 2320,
+      "target": 2240,
+      "instruction": "/*0910*/               @P0 BRA 0x8c0 ;                                                    /* 0xfffffffc00e80947 */"
+    },
+    {
+      "address": 2432,
+      "target": 3328,
+      "instruction": "/*0980*/               @P0 BRA 0xd00 ;                                                    /* 0x0000000000dc0947 */"
+    },
+    {
+      "address": 3088,
+      "target": 3152,
+      "instruction": "/*0c10*/              @!P0 BRA 0xc50 ;                                                    /* 0x00000000000c8947 */"
+    },
+    {
+      "address": 3296,
+      "target": 2640,
+      "instruction": "/*0ce0*/              @!P0 BRA 0xa50 ;                                                    /* 0xfffffffc00588947 */"
+    },
+    {
+      "address": 3344,
+      "target": 3376,
+      "instruction": "/*0d10*/               @P0 BRA 0xd30 ;                                                    /* 0x0000000000040947 */"
+    },
+    {
+      "address": 3456,
+      "target": 4064,
+      "instruction": "/*0d80*/               @P0 BRA 0xfe0 ;                                                    /* 0x0000000000940947 */"
+    },
+    {
+      "address": 4048,
+      "target": 3968,
+      "instruction": "/*0fd0*/               @P0 BRA 0xf80 ;                                                    /* 0xfffffffc00e80947 */"
+    },
+    {
+      "address": 4160,
+      "target": 5344,
+      "instruction": "/*1040*/               @P0 BRA 0x14e0 ;                                                   /* 0x0000000400240947 */"
+    },
+    {
+      "address": 5232,
+      "target": 4640,
+      "instruction": "/*1470*/              @!P0 BRA 0x1220 ;                                                   /* 0xfffffffc00688947 */"
+    },
+    {
+      "address": 5360,
+      "target": 5392,
+      "instruction": "/*14f0*/               @P0 BRA 0x1510 ;                                                   /* 0x0000000000040947 */"
+    },
+    {
+      "address": 5472,
+      "target": 6080,
+      "instruction": "/*1560*/               @P0 BRA 0x17c0 ;                                                   /* 0x0000000000940947 */"
+    },
+    {
+      "address": 6064,
+      "target": 5984,
+      "instruction": "/*17b0*/               @P0 BRA 0x1760 ;                                                   /* 0xfffffffc00e80947 */"
+    },
+    {
+      "address": 7008,
+      "target": 6496,
+      "instruction": "/*1b60*/              @!P0 BRA 0x1960 ;                                                   /* 0xfffffffc007c8947 */"
+    },
+    {
+      "address": 7216,
+      "target": 2400,
+      "instruction": "/*1c30*/                   BRA 0x960 ;                                                    /* 0xffffffec00487947 */"
+    },
+    {
+      "address": 7408,
+      "target": 3440,
+      "instruction": "/*1cf0*/                   BRA 0xd70 ;                                                    /* 0xfffffff0001c7947 */"
+    },
+    {
+      "address": 7600,
+      "target": 4128,
+      "instruction": "/*1db0*/                   BRA 0x1020 ;                                                   /* 0xfffffff000987947 */"
+    },
+    {
+      "address": 7792,
+      "target": 5456,
+      "instruction": "/*1e70*/                   BRA 0x1550 ;                                                   /* 0xfffffff400b47947 */"
+    },
+    {
+      "address": 7984,
+      "target": 6144,
+      "instruction": "/*1f30*/                   BRA 0x1800 ;                                                   /* 0xfffffff800307947 */"
+    },
+    {
+      "address": 8176,
+      "target": 8576,
+      "instruction": "/*1ff0*/              @!P0 BRA 0x2180 ;                                                   /* 0x0000000000608947 */"
+    },
+    {
+      "address": 8256,
+      "target": 9600,
+      "instruction": "/*2040*/               @P0 BRA 0x2580 ;                                                   /* 0x00000004004c0947 */"
+    },
+    {
+      "address": 8288,
+      "target": 9568,
+      "instruction": "/*2060*/              @!P0 BRA 0x2560 ;                                                   /* 0x00000004003c8947 */"
+    },
+    {
+      "address": 8352,
+      "target": 9568,
+      "instruction": "/*20a0*/              @!P1 BRA !P2, 0x2560 ;                                              /* 0x00000004002c9947 */"
+    },
+    {
+      "address": 8400,
+      "target": 9536,
+      "instruction": "/*20d0*/               @P1 BRA 0x2540 ;                                                   /* 0x0000000400181947 */"
+    },
+    {
+      "address": 8448,
+      "target": 9488,
+      "instruction": "/*2100*/               @P0 BRA 0x2510 ;                                                   /* 0x0000000400000947 */"
+    },
+    {
+      "address": 8912,
+      "target": 9440,
+      "instruction": "/*22d0*/              @!P0 BRA 0x24e0 ;                                                   /* 0x0000000000808947 */"
+    },
+    {
+      "address": 8944,
+      "target": 9392,
+      "instruction": "/*22f0*/               @P0 BRA 0x24b0 ;                                                   /* 0x00000000006c0947 */"
+    },
+    {
+      "address": 8976,
+      "target": 9456,
+      "instruction": "/*2310*/               @P0 BRA 0x24f0 ;                                                   /* 0x0000000000740947 */"
+    },
+    {
+      "address": 9024,
+      "target": 9456,
+      "instruction": "/*2340*/              @!P0 BRA 0x24f0 ;                                                   /* 0x0000000000688947 */"
+    },
+    {
+      "address": 9376,
+      "target": 9456,
+      "instruction": "/*24a0*/                   BRA 0x24f0 ;                                                   /* 0x0000000000107947 */"
+    },
+    {
+      "address": 9424,
+      "target": 9456,
+      "instruction": "/*24d0*/                   BRA 0x24f0 ;                                                   /* 0x0000000000047947 */"
+    },
+    {
+      "address": 9472,
+      "target": 9616,
+      "instruction": "/*2500*/                   BRA 0x2590 ;                                                   /* 0x0000000000207947 */"
+    },
+    {
+      "address": 9520,
+      "target": 9616,
+      "instruction": "/*2530*/                   BRA 0x2590 ;                                                   /* 0x0000000000147947 */"
+    },
+    {
+      "address": 9552,
+      "target": 9616,
+      "instruction": "/*2550*/                   BRA 0x2590 ;                                                   /* 0x00000000000c7947 */"
+    },
+    {
+      "address": 9584,
+      "target": 9616,
+      "instruction": "/*2570*/                   BRA 0x2590 ;                                                   /* 0x0000000000047947 */"
+    },
+    {
+      "address": 9664,
+      "target": 9664,
+      "instruction": "/*25c0*/                   BRA 0x25c0;                                                    /* 0xfffffffc00fc7947 */"
+    }
+  ],
+  "grid_membar_instructions": [
+    "/*0830*/               @P0 MEMBAR.ALL.GPU ;                                               /* 0x0000000000000992 */",
+    "/*0ef0*/               @P0 MEMBAR.ALL.GPU ;                                               /* 0x0000000000000992 */",
+    "/*16d0*/               @P0 MEMBAR.ALL.GPU ;                                               /* 0x0000000000000992 */"
+  ],
+  "grid_divergence_reconvergence_branches": [
+    "/*0940*/                   BRA.DIV UR4, 0x1b80 ;                                          /* 0x00000012048c7947 */",
+    "/*0d50*/                   BRA.DIV UR4, 0x1c40 ;                                          /* 0x0000000e04b87947 */",
+    "/*1000*/                   BRA.DIV UR4, 0x1d00 ;                                          /* 0x0000000e043c7947 */",
+    "/*1530*/                   BRA.DIV UR4, 0x1dc0 ;                                          /* 0x0000000a04207947 */",
+    "/*17e0*/                   BRA.DIV UR4, 0x1e80 ;                                          /* 0x0000000604a47947 */"
+  ],
+  "barrier_instructions": [
+    "/*0690*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                  /* 0x0000000000007b1d */",
+    "/*0950*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                  /* 0x0000000000007b1d */",
+    "/*0d60*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                  /* 0x0000000000007b1d */",
+    "/*1010*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                  /* 0x0000000000007b1d */",
+    "/*1540*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                  /* 0x0000000000007b1d */",
+    "/*17f0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                  /* 0x0000000000007b1d */",
+    "/*18e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;                                  /* 0x0000000000007b1d */",
+    "/*1bf0*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+    "/*1cb0*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+    "/*1d70*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+    "/*1e30*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+    "/*1ef0*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */"
+  ],
+  "store_instructions": [
+    "/*05e0*/              @!P0 STG.E.64 desc[UR8][R2.64], R8 ;                                /* 0x0000000802008986 */",
+    "/*0cd0*/                   STG.E.U16 desc[UR8][R2.64], R10 ;                              /* 0x0000000a02007986 */",
+    "/*14d0*/              @!P1 STG.E desc[UR8][R2.64], R21 ;                                  /* 0x0000001502009986 */",
+    "/*1b40*/                   STG.E.U16 desc[UR8][R12.64], R22 ;                             /* 0x000000160c007986 */"
+  ],
+  "w1_physical_grid": [
+    1128,
+    1,
+    1
+  ],
+  "w1_virtual_grid": [
+    576,
+    2,
+    1
+  ],
+  "w1_physical_ctas_with_two_virtual_tiles": 24,
+  "gates": {
+    "single_real_cooperative_kernel": true,
+    "actual_sm120_elf": true,
+    "fused_registers_at_most_40": true,
+    "theoretical_at_least_six_cta_per_sm": true,
+    "cooperative_device_and_full_1128_grid_fit": true,
+    "no_stack_or_local_spill": true,
+    "declared_shared_32b_and_reserved_inclusive_1056b": true,
+    "exactly_eight_bf16_hmma_in_two_closed_single_fp32_chains": true,
+    "w1_exactly_two_128bit_b_loads": true,
+    "partial_hidden_down_output_stores_present": true,
+    "three_grid_synchronization_paths": true,
+    "additional_div_paths_do_not_introduce_grid_boundaries_or_early_exit": true
+  },
+  "passed": true,
+  "build": {
+    "artifacts": {
+      "object": {
+        "path": "build-unit-v1/t1_packed_mma_cooperative_full_w1_probe.cuda.o",
+        "bytes": 734096,
+        "sha256": "bcb17b508830b94bcdf96465dfdb68c5fbc654b89677a25e767d289b6cfeb8b2"
+      },
+      "shared_object": {
+        "path": "build-unit-v1/t1_bf16_mma_cooperative_full_w1_v1.so",
+        "bytes": 456528,
+        "sha256": "0fde995ed4a7c5347f9a6486ba3503d4bdec683e8a1396b42b174c44b12ca992"
+      },
+      "sass": {
+        "path": "sass-unit-v1.txt",
+        "bytes": 156155,
+        "sha256": "0efd9f1866bf714be049e0a4c047b1a4fc4d543bda15f935b876e5b95408f633"
+      },
+      "resource_usage": {
+        "path": "resource-usage-unit-v1.txt",
+        "bytes": 700,
+        "sha256": "55244076e6ffe9f39c5af8b898a0994a56414fc98def9a43f818d8054b016cbe"
+      },
+      "elf": {
+        "path": "elf-unit-v1.txt",
+        "bytes": 68,
+        "sha256": "b4b612b905abed6e608b5dc6549fdf3fce67be0f67368435fd29c7509cf03bfe"
+      },
+      "phase_sass": {
+        "path": "phase-sass-v1.txt",
+        "bytes": 11881,
+        "sha256": "4e773606ae6aadb0e08f693a60cdb5ebd23e24a137d59e4d98ac6e0ce64d1ab2"
+      }
+    }
+  },
+  "theoretical_occupancy_not_active_utilization": true,
+  "hardware_counter_measured": false,
+  "forward_calls": 0,
+  "unit_executed": false,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "knowledge_uses": [],
+  "initial_gate_failure_retained": {
+    "path": "compile-resource-v1.json",
+    "sha256": "89c462dfec4b2f017faafb4e0301c59d2ca9250885304106963322b729b01324",
+    "passed": false,
+    "failed_gate": "three_grid_synchronization_paths",
+    "heuristic": "len(membars) == len(BRA.DIV) == 3",
+    "observed_membars": 3,
+    "observed_div_branches": 5
+  },
+  "static_parser_correction": "static-parser-correction-v1.json",
+  "additional_grid_synchronization_path_evidence": {
+    "five_div_slow_paths": [
+      {
+        "div_address": "0x940",
+        "slow_path_address": "0x1b80",
+        "return_address": "0x960",
+        "return_instruction": "/*1c30*/                   BRA 0x960 ;                                                    /* 0xffffffec00487947 */",
+        "slow_path_instructions": [
+          "/*1b80*/                   BSSY B0, 0x1c30 ;                                              /* 0x000000a000007945 */",
+          "/*1b90*/                   MOV R3, 0x0 ;                                                  /* 0x0000000000037802 */",
+          "/*1ba0*/                   MOV R4, 0x0 ;                                                  /* 0x0000000000047802 */",
+          "/*1bb0*/                   MOV R2, 0xffffffff ;                                           /* 0xffffffff00027802 */",
+          "/*1bc0*/                   WARPSYNC.COLLECTIVE.ALL 0x1c20 ;                               /* 0x0000000000147948 */",
+          "/*1bd0*/                   SHF.L.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1be0*/                   LOP3.LUT R4, R4, 0xf, R3, 0xf8, !PT ;                          /* 0x0000000f04047812 */",
+          "/*1bf0*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+          "/*1c00*/                   SHF.R.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1c10*/                   ENDCOLLECTIVE ;                                                /* 0x000000000000791b */",
+          "/*1c20*/                   BSYNC B0 ;                                                     /* 0x0000000000007941 */",
+          "/*1c30*/                   BRA 0x960 ;                                                    /* 0xffffffec00487947 */"
+        ],
+        "operations": [
+          "BSSY",
+          "MOV",
+          "MOV",
+          "MOV",
+          "WARPSYNC.COLLECTIVE.ALL",
+          "SHF.L.U32",
+          "LOP3.LUT",
+          "BAR.SYNC.DEFER_BLOCKING",
+          "SHF.R.U32",
+          "ENDCOLLECTIVE",
+          "BSYNC",
+          "BRA"
+        ],
+        "extra_global_fence_or_wait": false,
+        "cta_level_collective_only": true
+      },
+      {
+        "div_address": "0xd50",
+        "slow_path_address": "0x1c40",
+        "return_address": "0xd70",
+        "return_instruction": "/*1cf0*/                   BRA 0xd70 ;                                                    /* 0xfffffff0001c7947 */",
+        "slow_path_instructions": [
+          "/*1c40*/                   BSSY B0, 0x1cf0 ;                                              /* 0x000000a000007945 */",
+          "/*1c50*/                   MOV R3, 0x0 ;                                                  /* 0x0000000000037802 */",
+          "/*1c60*/                   MOV R4, 0x0 ;                                                  /* 0x0000000000047802 */",
+          "/*1c70*/                   MOV R2, 0xffffffff ;                                           /* 0xffffffff00027802 */",
+          "/*1c80*/                   WARPSYNC.COLLECTIVE.ALL 0x1ce0 ;                               /* 0x0000000000147948 */",
+          "/*1c90*/                   SHF.L.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1ca0*/                   LOP3.LUT R4, R4, 0xf, R3, 0xf8, !PT ;                          /* 0x0000000f04047812 */",
+          "/*1cb0*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+          "/*1cc0*/                   SHF.R.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1cd0*/                   ENDCOLLECTIVE ;                                                /* 0x000000000000791b */",
+          "/*1ce0*/                   BSYNC B0 ;                                                     /* 0x0000000000007941 */",
+          "/*1cf0*/                   BRA 0xd70 ;                                                    /* 0xfffffff0001c7947 */"
+        ],
+        "operations": [
+          "BSSY",
+          "MOV",
+          "MOV",
+          "MOV",
+          "WARPSYNC.COLLECTIVE.ALL",
+          "SHF.L.U32",
+          "LOP3.LUT",
+          "BAR.SYNC.DEFER_BLOCKING",
+          "SHF.R.U32",
+          "ENDCOLLECTIVE",
+          "BSYNC",
+          "BRA"
+        ],
+        "extra_global_fence_or_wait": false,
+        "cta_level_collective_only": true
+      },
+      {
+        "div_address": "0x1000",
+        "slow_path_address": "0x1d00",
+        "return_address": "0x1020",
+        "return_instruction": "/*1db0*/                   BRA 0x1020 ;                                                   /* 0xfffffff000987947 */",
+        "slow_path_instructions": [
+          "/*1d00*/                   BSSY B0, 0x1db0 ;                                              /* 0x000000a000007945 */",
+          "/*1d10*/                   MOV R3, 0x0 ;                                                  /* 0x0000000000037802 */",
+          "/*1d20*/                   MOV R4, 0x0 ;                                                  /* 0x0000000000047802 */",
+          "/*1d30*/                   MOV R2, 0xffffffff ;                                           /* 0xffffffff00027802 */",
+          "/*1d40*/                   WARPSYNC.COLLECTIVE.ALL 0x1da0 ;                               /* 0x0000000000147948 */",
+          "/*1d50*/                   SHF.L.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1d60*/                   LOP3.LUT R4, R4, 0xf, R3, 0xf8, !PT ;                          /* 0x0000000f04047812 */",
+          "/*1d70*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+          "/*1d80*/                   SHF.R.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1d90*/                   ENDCOLLECTIVE ;                                                /* 0x000000000000791b */",
+          "/*1da0*/                   BSYNC B0 ;                                                     /* 0x0000000000007941 */",
+          "/*1db0*/                   BRA 0x1020 ;                                                   /* 0xfffffff000987947 */"
+        ],
+        "operations": [
+          "BSSY",
+          "MOV",
+          "MOV",
+          "MOV",
+          "WARPSYNC.COLLECTIVE.ALL",
+          "SHF.L.U32",
+          "LOP3.LUT",
+          "BAR.SYNC.DEFER_BLOCKING",
+          "SHF.R.U32",
+          "ENDCOLLECTIVE",
+          "BSYNC",
+          "BRA"
+        ],
+        "extra_global_fence_or_wait": false,
+        "cta_level_collective_only": true
+      },
+      {
+        "div_address": "0x1530",
+        "slow_path_address": "0x1dc0",
+        "return_address": "0x1550",
+        "return_instruction": "/*1e70*/                   BRA 0x1550 ;                                                   /* 0xfffffff400b47947 */",
+        "slow_path_instructions": [
+          "/*1dc0*/                   BSSY B0, 0x1e70 ;                                              /* 0x000000a000007945 */",
+          "/*1dd0*/                   MOV R3, 0x0 ;                                                  /* 0x0000000000037802 */",
+          "/*1de0*/                   MOV R4, 0x0 ;                                                  /* 0x0000000000047802 */",
+          "/*1df0*/                   MOV R2, 0xffffffff ;                                           /* 0xffffffff00027802 */",
+          "/*1e00*/                   WARPSYNC.COLLECTIVE.ALL 0x1e60 ;                               /* 0x0000000000147948 */",
+          "/*1e10*/                   SHF.L.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1e20*/                   LOP3.LUT R4, R4, 0xf, R3, 0xf8, !PT ;                          /* 0x0000000f04047812 */",
+          "/*1e30*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+          "/*1e40*/                   SHF.R.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1e50*/                   ENDCOLLECTIVE ;                                                /* 0x000000000000791b */",
+          "/*1e60*/                   BSYNC B0 ;                                                     /* 0x0000000000007941 */",
+          "/*1e70*/                   BRA 0x1550 ;                                                   /* 0xfffffff400b47947 */"
+        ],
+        "operations": [
+          "BSSY",
+          "MOV",
+          "MOV",
+          "MOV",
+          "WARPSYNC.COLLECTIVE.ALL",
+          "SHF.L.U32",
+          "LOP3.LUT",
+          "BAR.SYNC.DEFER_BLOCKING",
+          "SHF.R.U32",
+          "ENDCOLLECTIVE",
+          "BSYNC",
+          "BRA"
+        ],
+        "extra_global_fence_or_wait": false,
+        "cta_level_collective_only": true
+      },
+      {
+        "div_address": "0x17e0",
+        "slow_path_address": "0x1e80",
+        "return_address": "0x1800",
+        "return_instruction": "/*1f30*/                   BRA 0x1800 ;                                                   /* 0xfffffff800307947 */",
+        "slow_path_instructions": [
+          "/*1e80*/                   BSSY B0, 0x1f30 ;                                              /* 0x000000a000007945 */",
+          "/*1e90*/                   MOV R3, 0x0 ;                                                  /* 0x0000000000037802 */",
+          "/*1ea0*/                   MOV R4, 0x0 ;                                                  /* 0x0000000000047802 */",
+          "/*1eb0*/                   MOV R2, 0xffffffff ;                                           /* 0xffffffff00027802 */",
+          "/*1ec0*/                   WARPSYNC.COLLECTIVE.ALL 0x1f20 ;                               /* 0x0000000000147948 */",
+          "/*1ed0*/                   SHF.L.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1ee0*/                   LOP3.LUT R4, R4, 0xf, R3, 0xf8, !PT ;                          /* 0x0000000f04047812 */",
+          "/*1ef0*/                   BAR.SYNC.DEFER_BLOCKING R4, R4 ;                               /* 0x000000040000731d */",
+          "/*1f00*/                   SHF.R.U32 R4, R4, 0x10, RZ ;                                   /* 0x0000001004047819 */",
+          "/*1f10*/                   ENDCOLLECTIVE ;                                                /* 0x000000000000791b */",
+          "/*1f20*/                   BSYNC B0 ;                                                     /* 0x0000000000007941 */",
+          "/*1f30*/                   BRA 0x1800 ;                                                   /* 0xfffffff800307947 */"
+        ],
+        "operations": [
+          "BSSY",
+          "MOV",
+          "MOV",
+          "MOV",
+          "WARPSYNC.COLLECTIVE.ALL",
+          "SHF.L.U32",
+          "LOP3.LUT",
+          "BAR.SYNC.DEFER_BLOCKING",
+          "SHF.R.U32",
+          "ENDCOLLECTIVE",
+          "BSYNC",
+          "BRA"
+        ],
+        "extra_global_fence_or_wait": false,
+        "cta_level_collective_only": true
+      }
+    ],
+    "three_grid_barrier_protocols": [
+      {
+        "index": 0,
+        "membar_address": "0x830",
+        "arrival": "/*0860*/               @P0 ATOM.E.ADD.STRONG.GPU PT, R3, desc[UR8][R34.64+0x4], R3 ;      /* 0x800004032203098a */",
+        "strong_wait": "/*08c0*/                   LD.E.STRONG.GPU R3, desc[UR8][R34.64+0x4] ;                    /* 0x0000040822037980 */",
+        "spin_backedges": [
+          {
+            "address": 2320,
+            "target": 2240,
+            "instruction": "/*0910*/               @P0 BRA 0x8c0 ;                                                    /* 0xfffffffc00e80947 */"
+          }
+        ],
+        "cache_invalidate_and_yield_present": true
+      },
+      {
+        "index": 1,
+        "membar_address": "0xef0",
+        "arrival": "/*0f20*/               @P0 ATOM.E.ADD.STRONG.GPU PT, R3, desc[UR8][R34.64+0x4], R3 ;      /* 0x800004032203098a */",
+        "strong_wait": "/*0f80*/                   LD.E.STRONG.GPU R3, desc[UR8][R34.64+0x4] ;                    /* 0x0000040822037980 */",
+        "spin_backedges": [
+          {
+            "address": 4048,
+            "target": 3968,
+            "instruction": "/*0fd0*/               @P0 BRA 0xf80 ;                                                    /* 0xfffffffc00e80947 */"
+          }
+        ],
+        "cache_invalidate_and_yield_present": true
+      },
+      {
+        "index": 2,
+        "membar_address": "0x16d0",
+        "arrival": "/*1700*/               @P0 ATOM.E.ADD.STRONG.GPU PT, R3, desc[UR8][R34.64+0x4], R3 ;      /* 0x800004032203098a */",
+        "strong_wait": "/*1760*/                   LD.E.STRONG.GPU R3, desc[UR8][R34.64+0x4] ;                    /* 0x0000040822037980 */",
+        "spin_backedges": [
+          {
+            "address": 6064,
+            "target": 5984,
+            "instruction": "/*17b0*/               @P0 BRA 0x1760 ;                                                   /* 0xfffffffc00e80947 */"
+          }
+        ],
+        "cache_invalidate_and_yield_present": true
+      }
+    ]
+  }
+}

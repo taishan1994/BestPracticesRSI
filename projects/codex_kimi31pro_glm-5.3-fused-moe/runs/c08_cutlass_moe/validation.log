@@ -1,0 +1,10 @@
+REFERENCE 1
+cutlass-purpose-group 1
+{"T": 1, "max_abs_diff": 0.015625, "mean_abs_diff": 0.0028944211080670357, "bad_count": 0, "control_max_diff": 0.015625, "passed": true, "active": 8}
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c08_cutlass_moe/test.py", line 32, in <module>
+    flush=torch.Tensor() if torch.jit_is_scripting() else None
+                            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/__init__.py", line 2876, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute 'jit_is_scripting'

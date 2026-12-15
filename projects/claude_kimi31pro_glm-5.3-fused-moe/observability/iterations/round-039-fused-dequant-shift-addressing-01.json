@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "round-039-fused-dequant-shift-addressing-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 39,
+  "recorded_at": "2026-12-14T02:02:50+00:00",
+  "title": "fused decode 移位寻址修正：H5逐位通过，比值3.50–3.70×，除法非主因",
+  "summary": "R038 复查发现自定义 PackedRb3Iterator 每次 access 用运行时 64 位除法从线性偏移恢复 (k,n)，每线程约 512 次。新增 v2 源，仅把该恢复改为 2 的幂移位/掩码（log2K 由 __clzll 在构造时计算，kb/lane 常量除法改移位），反量化算术、--fmad=false、packed 布局、头字段、tile 配置、输入、种子、warmup/样本、128 MiB L2 flush、AB/BA 五轮与 clock 配对协议全部与 R038 相同。H5 在 M∈{128,200,256,512,4096} 上 fused 与 plain 逐位相等，packed 参考与 R030 逐位一致。H6 仍失败：有效轮3/5，fused/plain 时间比3.50–3.70×（门限≤1.25×），M=256 fused 19.06 TF/s。H7：v2/v1 fused 中位时间比0.924–0.934（≥0.90），判定运行时除法只贡献约7%、不是主要瓶颈，按预登记维持 R038 停止结论。cuobjdump 显示 REG:252、32768 B smem、每SM 2 CTA（8 warps），把占用率/延迟隐藏列为下一轮待检验主因。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；单可见设备；单 expert W1，K=N=4096，M∈{128,200,256,512,4096}；真实 reference w1_routed[0]，R030 quantize residual_bits=3，R037 pack_rb3；5 warmup+15 samples、每样本128 MiB L2 flush、CUDA events、median、AB/BA五轮；每轮前后 (SM clock, mem clock) 完全一致才计入，3/5轮有效，其余保留原始数据但排除；有效轮 SM clock 2340–2370 MHz、mem clock 12481 MHz。构建 TORCH_CUDA_ARCH_LIST=12.0、-O3 -lineinfo --fmad=false、CUTLASS 4.3.5。冻结 R030 a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4、R037 driver d865778d131203d7c34db5438cac158cf6a6f0f302871515cd5321074bc9a271、reference 5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H5 通过；H6 失败（最大时间比3.697×、M=256 19.06 TF/s）；H7 v2/v1=0.924–0.934 ≥0.90，判定除法不是主要瓶颈，维持 R038 停止 register 路径 fused 反量化的结论，不进入 W2/grouped/SiLU，不建 C011。下一轮改验证占用率假设：降低每线程累加器、增加 warp 数或缩小 tile。",
+  "limitations": "仅单 expert W1、K=N=4096、单一 tile 配置、2-stage MmaPipelined 原型；不含路由、W2、SiLU、grouped 调度、native memcheck、完整54实跑、9项audit、独立构建、频率匹配诊断或官方六档。H6b 的 M=256 ≥300 TF/s 在单 expert 探针中不可达（同 tile plain 仅69.3 TF/s），此后改用 M=4096 绝对吞吐与 fused/plain 比值。官方最佳仍为 C010 0.0967，严格>0.1440 与>0.1500 均未达到。",
+  "stages": [
+    {
+      "name": "fused_shift_addressing_probe",
+      "status": "completed"
+    },
+    {
+      "name": "w2_grouped_silu_candidate",
+      "status": "skipped"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r039-fused-dequant-shift-addressing/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_fused_gemm_probe_v2.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r039-fused-dequant-shift-addressing/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_fused_gemm_probe_v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r038-fused-dequant-gemm-probe/gemm-probe-v6.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r039-fused-dequant-shift-addressing/gemm-probe-v7.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "对实际计时的 fused/plain 入口做 cuobjdump -res-usage 与 SASS 静态指令数对照，记录 REG:252、smem 32768 B，并据以计算每 SM 2 CTA / 8 warps，把静态资源作为解释计时差异与下一轮占用率假设的依据。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "若运行时 64 位 (k,n) 恢复除法是 R038 的主要成本，则只改移位寻址应把 v2/v1 fused 时间比压到 ≤0.60 并显著改善 fused/plain；实测 0.924–0.934，反驳该假设。静态资源 252 regs / 2 CTA/SM 给出后续可反驳的替代假设：解码延迟在 8 warps 下无法隐藏。",
+  "candidate_label": "R039",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-038-fused-dequant-gemm-probe-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r039-fused-dequant-shift-addressing/gemm-probe-v7.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r039-fused-dequant-shift-addressing/gemm-probe-v7.log.launcher.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

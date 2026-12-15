@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "recorded_at": "2026-12-14T09:47:00+00:00",
+  "baseline_id": null,
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先保留独立形状与原输出的验证证据，再执行CUDA event局部筛选；本轮减少筛选矩阵，完整54-case和正式六档仍不可跳过。新同协议性能证据为零时记录空正式分数与不一致指标，不把可读微测外推成新最佳。"
+    }
+  ],
+  "change_refs": [],
+  "id": "c52-peripheral-vectorization-not-promoted",
+  "round": 52,
+  "title": "SiLU与归约向量化首调一致，但整体收益不稳定",
+  "summary": "C52分别用八个值的BFloat16读取/storing实现原SiLU算式和向量归约；对照C50完成T>1数值初筛，集中路由也检查过。原SiLU相关六档局部首调均为bitwise true；归约抽样不产生超容差项。以10 warmup、15 CUDA event median交错测量C50/候选的T512、1000、2048、4096、8192。",
+  "workload": "固定物理GPU5 UUID GPU-2a744e7c-1aff-5d3f-4bce-cda377304f9b，E=256/top_k=8/n_shared=1/H=4096/I=2048/BF16。保留每条真实route与expert以及原参数；局部 advance检查不可取代原54-case与原六档、10 warmup/15 event median/128MiB flush。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "decision": "两方向均未取得一致、稳定的全shape收益。例如C52归约512：8.903360、8.905088 ms，父再测8.902688、候选再测8.905504；C55真实profile中T512的两次routed GEMM占8.657 ms，外围向量化不能触及主要瓶颈。重大波动未归因并正式晋级，保留为观察。",
+  "limitations": "原实验未最终54-case，没有build final binary和原六档新成绩，不可把它当C50升级版；归约只验证数值容差而非完整bitwise。C52向量化不是0.1440还差很近的证明。",
+  "stages": [
+    {
+      "name": "隔离数值与接口事实",
+      "status": "completed"
+    },
+    {
+      "name": "保留局部性能或能力失败",
+      "status": "completed"
+    },
+    {
+      "name": "决定是否进入正式轨迹",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c52_vectorized_reduction/HYPOTHESIS.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c52_vectorized_reduction/paired_silu.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c52_vectorized_reduction/silu-screen.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c52_vectorized_reduction/vec-reduce-screen.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c55_profile_c50/torch-profiler-top.txt"
+  ],
+  "candidate_label": "C52",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-local-c52-peripheral-vectorization-not-promoted",
+  "original_baseline_id": "c50-shared-overlap-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

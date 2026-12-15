@@ -1,0 +1,12 @@
+ACTUAL_UNIT 2 16 128 64 max 3.8001816272735596 mean 0.2336689680814743
+E first [0.12567313015460968, -0.05502697825431824, -0.15234708786010742, 0.07659652829170227] Y first [0.1259765625, -0.054931640625, -0.15234375, 0.07666015625]
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c45_resident_weights/diagnostic/test_marsh.py", line 10, in <module>
+    y=m.resident_matrix(x,w).float();d=(y-e).abs();print('ACTUAL_UNIT',G,M,N,K,'max',float(d.max()),'mean',float(d.mean()),flush=True)
+                                                                                     ^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

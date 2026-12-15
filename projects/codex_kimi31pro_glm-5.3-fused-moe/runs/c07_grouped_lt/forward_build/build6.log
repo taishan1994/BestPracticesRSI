@@ -1,0 +1,10 @@
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(15): warning #177-D: function "<unnamed>::unused_sum_outputs" was declared but never referenced
+  __attribute__((global)) __attribute__((launch_bounds(256))) void unused_sum_outputs(const BF16*down,const int*route,const BF16*weight,const BF16*shared,BF16*out,int64_t n){int64_t i=(int64_t)blockIdx.x*256+threadIdx.x;if(i<n){int p=route[i/H];atomicAdd(out+p/K*H+i%H,__float2bfloat16(__bfloat162float(down[i])*__bfloat162float(weight[p])));}}
+                                                                   ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_grouped_working.cu(16): warning #177-D: function "<unnamed>::unused_from_shared" was declared but never referenced
+  __attribute__((global)) __attribute__((launch_bounds(256))) void unused_from_shared(const BF16*shared,BF16*out,int64_t n){int64_t i=(int64_t)blockIdx.x*256+threadIdx.x;if(i<n)out[i]=shared[i];}
+                                                                   ^
+

@@ -1,0 +1,28 @@
+test_both_operands_are_int8_and_scales_apply_per_row (tests.test_int8_numerics.Int8NumericsTest.test_both_operands_are_int8_and_scales_apply_per_row) ... ok
+test_exact_integer_codes_and_scale_placement (tests.test_int8_numerics.Int8NumericsTest.test_exact_integer_codes_and_scale_placement) ... ok
+test_main_wires_original_cases_and_tolerances_through_nine_iterations (tests.test_int8_numerics.Int8NumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations) ... ERROR
+test_small_real_reference_routing_gate_up_and_roundtrip (tests.test_int8_numerics.Int8NumericsTest.test_small_real_reference_routing_gate_up_and_roundtrip) ... ok
+test_zero_blocks_input_preservation_and_int8_roundtrip (tests.test_int8_numerics.Int8NumericsTest.test_zero_blocks_input_preservation_and_int8_roundtrip) ... ok
+
+======================================================================
+ERROR: test_main_wires_original_cases_and_tolerances_through_nine_iterations (tests.test_int8_numerics.Int8NumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_numerics.py", line 133, in test_main_wires_original_cases_and_tolerances_through_nine_iterations
+    status = int8.main([
+             ^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_numerics.py", line 160, in main
+    "stress_module_sha256": hashlib.sha256(stress_module.read_bytes()).hexdigest(),
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/benchmarks/src/eval/numeric_stress.py'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.064s
+
+FAILED (errors=1)

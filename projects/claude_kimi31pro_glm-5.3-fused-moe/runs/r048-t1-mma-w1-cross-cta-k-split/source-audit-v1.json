@@ -1,0 +1,102 @@
+{
+  "round": 48,
+  "hypotheses": {
+    "numeric": "H20a",
+    "speed": "H20b"
+  },
+  "parents": [
+    {
+      "path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_ilp2_probe.cu",
+      "sha256": "c1ccfa8bbc61d7e4cad1605ced7611d15cccdd47b4980f776072ce6518164575"
+    },
+    {
+      "path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_ilp2_probe.py",
+      "sha256": "b5419779584f641c697d7e60046a7acfeb457df2b02b5df011a303ef06292f53"
+    },
+    {
+      "path": "tests/test_t1_mma_fragment_ilp2_probe.py",
+      "sha256": "93104fcbc5404fa1ed4e81b75e5de387d09561b56b3aeb29df5c775446e176b7"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_split_probe.cu",
+      "bytes": 11290,
+      "sha256": "7a8ae3c10edeeeb41a60600d80fcf4185b0826e3be3076142ed5898b2ad0be88"
+    },
+    {
+      "path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_w1_split_probe.py",
+      "bytes": 14134,
+      "sha256": "9812010f0669071a8acfd7d69b110f2988ac73bafb340f43354610cda3f2e567"
+    },
+    {
+      "path": "tests/test_t1_mma_w1_split_probe.py",
+      "bytes": 8705,
+      "sha256": "09390d4b8ce6c2b2f5be3351f1d0083fe81f0749b1bddddee0008b17d8a52b82"
+    },
+    {
+      "path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/cuda-source-v1.cu",
+      "bytes": 11290,
+      "sha256": "7a8ae3c10edeeeb41a60600d80fcf4185b0826e3be3076142ed5898b2ad0be88"
+    },
+    {
+      "path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/driver-source-v1.py",
+      "bytes": 14134,
+      "sha256": "9812010f0669071a8acfd7d69b110f2988ac73bafb340f43354610cda3f2e567"
+    },
+    {
+      "path": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r048-t1-mma-w1-cross-cta-k-split/unit-source-v1.py",
+      "bytes": 8705,
+      "sha256": "09390d4b8ce6c2b2f5be3351f1d0083fe81f0749b1bddddee0008b17d8a52b82"
+    }
+  ],
+  "generation_assertions_passed": true,
+  "partial_bytes": 294912,
+  "hidden_bytes": 36864,
+  "down_bytes": 73728,
+  "workspace_bytes": 405504,
+  "w1_k_ranges_by_block_y": {
+    "0": [
+      0,
+      2048
+    ],
+    "1": [
+      2048,
+      4096
+    ]
+  },
+  "w1_grid_source": [
+    576,
+    2,
+    1
+  ],
+  "finish_grid_source": [
+    9,
+    1,
+    1
+  ],
+  "w2_grid_source": [
+    576,
+    1,
+    1
+  ],
+  "combine_grid_source": [
+    1,
+    1,
+    1
+  ],
+  "four_launches_per_forward_source": true,
+  "fragment_layout_unchanged": true,
+  "selected_weight_bytes": 452984832,
+  "w1_accumulator_chains_per_cta_source": 1,
+  "w1_partial_dtype": "float32",
+  "finish_order": "low half plus high half, then BF16 gate/up round-trip, FP32 SiLU*up and BF16 hidden",
+  "weight_pack_before_correctness_and_timing": true,
+  "w2_and_combine_math_changed": false,
+  "source_claims_only_no_sass_or_counter_claim": true,
+  "official_score_claimed": false,
+  "candidate_created": false,
+  "bitwise_equality_claimed": false,
+  "other_model_or_website_optimization_traces_used": false,
+  "knowledge_cards_used": []
+}

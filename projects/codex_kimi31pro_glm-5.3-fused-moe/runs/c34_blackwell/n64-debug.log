@@ -1,0 +1,21 @@
+BLACKWELL_SMEM=77824
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/device/gemm_universal_adapter.h:251    workspace_bytes: 1203200
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/device/gemm_universal_adapter.h:319  GemmUniversal::initialize() - workspace 0x72a829c20000, stream: null
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/sm100_gemm_array_tma_warpspecialized.hpp:346  to_underlying_arguments():
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/sm100_gemm_array_tma_warpspecialized.hpp:359  to_underlying_arguments(): Setting persistent grid SM count to 188
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/device/gemm_universal_adapter.h:343    Setting smem size to 77824
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/device/gemm_universal_adapter.h:379  GemmUniversal::run()
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cute/arch/copy_sm90_tma.hpp:1240: void cute::tma_desc_commit_group(): block: [0,0,0], thread: [352,0,0] Assertion `0 && "Trying to use tma without CUTE_ARCH_TMA_SM90_ENABLED."` failed.
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cute/arch/copy_sm90_tma.hpp:1240: void cute::tma_desc_commit_group(): block: [0,0,0], thread: [288,0,0] Assertion `0 && "Trying to use tma without CUTE_ARCH_TMA_SM90_ENABLED."` failed.
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cute/arch/copy_sm90_tma.hpp:1240: void cute::tma_desc_commit_group(): block: [0,0,0], thread: [320,0,0] Assertion `0 && "Trying to use tma without CUTE_ARCH_TMA_SM90_ENABLED."` failed.
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cute/arch/copy_sm90_tma.hpp:1240: void cute::tma_desc_commit_group(): block: [0,0,0], thread: [256,0,0] Assertion `0 && "Trying to use tma without CUTE_ARCH_TMA_SM90_ENABLED."` failed.
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c34_blackwell/test_probe.py", line 13, in <module>
+    print('NUMERIC',M,N,K,float((expected-y).abs().max()),float((expected-y).abs().mean()),flush=True)
+                                 ~~~~~~~~^~
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

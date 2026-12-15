@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "c18-cublas-grouped-official",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 18,
+  "recorded_at": "2026-12-13T12:29:00+00:00",
+  "title": "CuBLAS分组GEMM完成六档并提高至0.0837",
+  "summary": "替换C17的CUTLASS大/小tile分组为每真实专家一条bf16 cuBLAS组矩阵计算，A=T权重、B=N token，行主物理布局等价；全部八个路由slot和shared进行实际gate/up/silu/down，FP32按原路由权重累加。补齐USE_CUBLAS_GROUPED和链接后，完成原checker与benchmark。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 11.578144 / 11.488096 / 0.556992 / 17.871361 / 9.111808 / 9.457472。几何均值 6.964322 ms。",
+  "workload": "GLM-5.3原题，BF16 E256 top8+1shared H4096 I2048，物理GPU5；六档T=[4096,4127,1,8192,512,1000]，三seed 42/123/456 × nominal/small_hidden/large_hidden全部正确性；seed2026各10warmup、15个L2 flushed CUDA event中位数。",
+  "status": "confirmed",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "parent_score_ratio": 1.12692,
+  "latency_ms": {
+    "4096": 11.578144,
+    "4127": 11.488096,
+    "1": 0.556992,
+    "8192": 17.871361,
+    "512": 9.111808,
+    "1000": 9.457472
+  },
+  "printed_score_fraction": {
+    "4096": 0.3205,
+    "4127": 0.3255,
+    "1": 0.0016,
+    "8192": 0.4153,
+    "512": 0.0509,
+    "1000": 0.0958
+  },
+  "official_correctness": "PASS",
+  "source_sha256": "946756755dfa9c8471c51d1685444997f2d725caa006e8f4fd5508a5182fa9f8",
+  "decision": "C18确认为当前最好已完整验证候选。大形状按实际共享+8专家计算的吞吐改善明显，T512/T1000有小幅改进，T1略退但综合超过C17。未达到0.1440，继续引入tile、路由与后端边界优化。",
+  "limitations": "未锁频，SM会在负载动态变化；相对父版约12.7%为原分。运行早期出现过构建宏和wrapper语法错误，均已修正式读取compile和PASS重验；screen独立保留两次调试attempt不能视为通过/分数。",
+  "stages": [
+    {
+      "name": "补齐编译宏与源同源",
+      "status": "completed"
+    },
+    {
+      "name": "原六档三seed应力数值PASS",
+      "status": "completed"
+    },
+    {
+      "name": "原六档计分0.0837",
+      "status": "completed"
+    },
+    {
+      "name": "正式源码与wrapper、二进制快照保存",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/output/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/output/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/common/clocks-capability.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/official-solution.py",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c18_cublas_grouped/official_source_snapshot.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md",
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+    "knowledge/methodologies/external-kernel-score-reproduction.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "保持候选谱系同步于源代码与构建参数，通过全矩阵与stress再计算官方gmean，保留早期错误和不可能提升小档的局限。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "同一真实BF16矩阵乘法用调优过的cuBLAS可降低CUTLASS手工分组模板冗余，尤其是行长较大的all-token/shared GEMM；小批仍需另一分支，因此结果期望符合T8192显著提升但总榜仍有距离。",
+  "candidate_label": "C18",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.0837,
+    "relative_speedup": 1.37056
+  },
+  "metrics": {
+    "roofline_geomean_percent": 8.37,
+    "latency_ms": 6.964322414754062
+  },
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-official-full-v1",
+  "original_baseline_id": "c17-host-plan-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+  "latency_by_shape_ms": {
+    "4096": 11.578144,
+    "4127": 11.488096,
+    "1": 0.556992,
+    "8192": 17.871361,
+    "512": 9.111808,
+    "1000": 9.457472
+  }
+}

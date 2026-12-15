@@ -1,0 +1,451 @@
+{
+  "kind": "r070_independent_n64_direct_so_memcheck_no_timing",
+  "status": "eight_forwards_completed_pending_raw_sanitizer_exit_verification",
+  "started_at_utc": "2026-12-14T19:26:41.135865+00:00",
+  "finished_at_utc": "2026-12-14T19:26:46.679385+00:00",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "multi_processor_count": 188,
+  "source_sha256": {
+    "moe_fused_silu.cu": "2f5e361ef0ecd989a09ffdc278f0fb2dce15d6d8b25c8d09b59ba293bd1760ba",
+    "solution.py": "747f024c9e68734f2212a7a8f69a3a896cd7b25b85f0304b01841ed777c834ca",
+    "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9"
+  },
+  "object_sha256": "92568dbd567a320e980f91b7ae3d5dde4603ede390a613602724e9cd49b7be8e",
+  "extension_sha256": "7e095a1611600e46a76b298a3487e243dac9e35c77008228ab7d53c497b0f21c",
+  "driver_sha256": "88aa5e8dc290cafecb36c47e09b25c19491868f4e48c7edebd8927c3d095e1ba",
+  "diagnosis_before_sha256": "f11f4e521ddac88fdf408912c16da790684f33541027ee6e53a01063f5c5921e",
+  "host_correction_sha256": "f974bf477c407b06829ac8a41c0d663a154cc9cd8366cf7fd0b09c542494cbfb",
+  "n64_so_loaded_directly": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/glm52_moe_n64_prototype.so",
+  "reference_forward_count": 0,
+  "actual_n64_forward_count": 8,
+  "actual_n192_forward_count": 0,
+  "planned_t": [
+    1,
+    63,
+    64,
+    65,
+    127,
+    128,
+    129,
+    8192
+  ],
+  "completed_cases": [
+    {
+      "case_index": 0,
+      "T": 1,
+      "input_seed": 42,
+      "real_token_count": 1,
+      "routed_input_slots": 8,
+      "shared_expert_slots": 1,
+      "logical_input_work_slots_including_shared": 9,
+      "eight_distinct_expert_ids_per_token_assumed": false,
+      "all_expert_ids_retained_including_repeats": true,
+      "input_shapes": [
+        [
+          1,
+          4096
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "input_expert_ids_unique": 8,
+      "workspace_bytes": 209664,
+      "workspace_poison_byte": 255,
+      "workspace_poison_verified_before_forward": true,
+      "output_shape": [
+        1,
+        4096
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_elements": 4096,
+      "finite_elements": 4096,
+      "output_all_finite": true,
+      "cuda_synchronized_after_forward": true
+    },
+    {
+      "case_index": 1,
+      "T": 63,
+      "input_seed": 42,
+      "real_token_count": 63,
+      "routed_input_slots": 504,
+      "shared_expert_slots": 63,
+      "logical_input_work_slots_including_shared": 567,
+      "eight_distinct_expert_ids_per_token_assumed": false,
+      "all_expert_ids_retained_including_repeats": true,
+      "input_shapes": [
+        [
+          63,
+          4096
+        ],
+        [
+          63,
+          8
+        ],
+        [
+          63,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "input_expert_ids_unique": 213,
+      "workspace_bytes": 11639296,
+      "workspace_poison_byte": 255,
+      "workspace_poison_verified_before_forward": true,
+      "output_shape": [
+        63,
+        4096
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_elements": 258048,
+      "finite_elements": 258048,
+      "output_all_finite": true,
+      "cuda_synchronized_after_forward": true
+    },
+    {
+      "case_index": 2,
+      "T": 64,
+      "input_seed": 42,
+      "real_token_count": 64,
+      "routed_input_slots": 512,
+      "shared_expert_slots": 64,
+      "logical_input_work_slots_including_shared": 576,
+      "eight_distinct_expert_ids_per_token_assumed": false,
+      "all_expert_ids_retained_including_repeats": true,
+      "input_shapes": [
+        [
+          64,
+          4096
+        ],
+        [
+          64,
+          8
+        ],
+        [
+          64,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "input_expert_ids_unique": 219,
+      "workspace_bytes": 11823616,
+      "workspace_poison_byte": 255,
+      "workspace_poison_verified_before_forward": true,
+      "output_shape": [
+        64,
+        4096
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_elements": 262144,
+      "finite_elements": 262144,
+      "output_all_finite": true,
+      "cuda_synchronized_after_forward": true
+    },
+    {
+      "case_index": 3,
+      "T": 65,
+      "input_seed": 42,
+      "real_token_count": 65,
+      "routed_input_slots": 520,
+      "shared_expert_slots": 65,
+      "logical_input_work_slots_including_shared": 585,
+      "eight_distinct_expert_ids_per_token_assumed": false,
+      "all_expert_ids_retained_including_repeats": true,
+      "input_shapes": [
+        [
+          65,
+          4096
+        ],
+        [
+          65,
+          8
+        ],
+        [
+          65,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "input_expert_ids_unique": 215,
+      "workspace_bytes": 12008192,
+      "workspace_poison_byte": 255,
+      "workspace_poison_verified_before_forward": true,
+      "output_shape": [
+        65,
+        4096
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_elements": 266240,
+      "finite_elements": 266240,
+      "output_all_finite": true,
+      "cuda_synchronized_after_forward": true
+    },
+    {
+      "case_index": 4,
+      "T": 127,
+      "input_seed": 42,
+      "real_token_count": 127,
+      "routed_input_slots": 1016,
+      "shared_expert_slots": 127,
+      "logical_input_work_slots_including_shared": 1143,
+      "eight_distinct_expert_ids_per_token_assumed": false,
+      "all_expert_ids_retained_including_repeats": true,
+      "input_shapes": [
+        [
+          127,
+          4096
+        ],
+        [
+          127,
+          8
+        ],
+        [
+          127,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "input_expert_ids_unique": 247,
+      "workspace_bytes": 23437824,
+      "workspace_poison_byte": 255,
+      "workspace_poison_verified_before_forward": true,
+      "output_shape": [
+        127,
+        4096
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_elements": 520192,
+      "finite_elements": 520192,
+      "output_all_finite": true,
+      "cuda_synchronized_after_forward": true
+    },
+    {
+      "case_index": 5,
+      "T": 128,
+      "input_seed": 42,
+      "real_token_count": 128,
+      "routed_input_slots": 1024,
+      "shared_expert_slots": 128,
+      "logical_input_work_slots_including_shared": 1152,
+      "eight_distinct_expert_ids_per_token_assumed": false,
+      "all_expert_ids_retained_including_repeats": true,
+      "input_shapes": [
+        [
+          128,
+          4096
+        ],
+        [
+          128,
+          8
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "input_expert_ids_unique": 248,
+      "workspace_bytes": 23622144,
+      "workspace_poison_byte": 255,
+      "workspace_poison_verified_before_forward": true,
+      "output_shape": [
+        128,
+        4096
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_elements": 524288,
+      "finite_elements": 524288,
+      "output_all_finite": true,
+      "cuda_synchronized_after_forward": true
+    },
+    {
+      "case_index": 6,
+      "T": 129,
+      "input_seed": 42,
+      "real_token_count": 129,
+      "routed_input_slots": 1032,
+      "shared_expert_slots": 129,
+      "logical_input_work_slots_including_shared": 1161,
+      "eight_distinct_expert_ids_per_token_assumed": false,
+      "all_expert_ids_retained_including_repeats": true,
+      "input_shapes": [
+        [
+          129,
+          4096
+        ],
+        [
+          129,
+          8
+        ],
+        [
+          129,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "input_expert_ids_unique": 248,
+      "workspace_bytes": 23806720,
+      "workspace_poison_byte": 255,
+      "workspace_poison_verified_before_forward": true,
+      "output_shape": [
+        129,
+        4096
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_elements": 528384,
+      "finite_elements": 528384,
+      "output_all_finite": true,
+      "cuda_synchronized_after_forward": true
+    },
+    {
+      "case_index": 7,
+      "T": 8192,
+      "input_seed": 42,
+      "real_token_count": 8192,
+      "routed_input_slots": 65536,
+      "shared_expert_slots": 8192,
+      "logical_input_work_slots_including_shared": 73728,
+      "eight_distinct_expert_ids_per_token_assumed": false,
+      "all_expert_ids_retained_including_repeats": true,
+      "input_shapes": [
+        [
+          8192,
+          4096
+        ],
+        [
+          8192,
+          8
+        ],
+        [
+          8192,
+          8
+        ]
+      ],
+      "input_dtypes": [
+        "torch.bfloat16",
+        "torch.int64",
+        "torch.bfloat16"
+      ],
+      "input_expert_ids_unique": 256,
+      "workspace_bytes": 1510236672,
+      "workspace_poison_byte": 255,
+      "workspace_poison_verified_before_forward": true,
+      "output_shape": [
+        8192,
+        4096
+      ],
+      "output_dtype": "torch.bfloat16",
+      "output_elements": 33554432,
+      "finite_elements": 33554432,
+      "output_all_finite": true,
+      "cuda_synchronized_after_forward": true
+    }
+  ],
+  "weight_initialization": {
+    "seed_all_cuda_generators": 2026,
+    "initial_cuda_rng_state_sha256": "a8f02cd10262012d33a1c2be90b4ab03bbf252d62bb11f5371301bcfccc7b1a7",
+    "shapes": {
+      "w1_routed": [
+        256,
+        4096,
+        4096
+      ],
+      "w2_routed": [
+        256,
+        4096,
+        2048
+      ],
+      "w1_shared": [
+        1,
+        4096,
+        4096
+      ],
+      "w2_shared": [
+        1,
+        4096,
+        2048
+      ]
+    },
+    "dtype": "torch.bfloat16",
+    "container": "unchanged reference.Model parameters; never a reduced or copied output"
+  },
+  "entrypoint": "Direct import of hash-pinned N64 SO; explicit real pack_weights, poisoned workspace, forward.",
+  "python_cache_wrapper_tested": false,
+  "prior_r069_python_wrapper_gate_passed": true,
+  "workspace_allocations_retained_through_all_cases": 8,
+  "input_generation": "unmodified reference.get_inputs() on CPU, then unchanged tensors transfer to cuda:0",
+  "route_ids_filtered_or_deduplicated": false,
+  "previous_v1_attempt": {
+    "kind": "r070_v1_host_input_guard_failure_no_candidate_rejection",
+    "created_at_utc": "2026-12-14T19:22:18.185360+00:00",
+    "actual_n64_forward_count": 1,
+    "completed_T": [
+      1
+    ],
+    "aborted_T_before_forward": 63,
+    "failure_stage": "input unique-ID assertion before second N64 forward",
+    "result_json_written_by_driver": false,
+    "raw_sanitizer_summary": "1 error",
+    "raw_target_application_returned_error": true,
+    "invalid_access_diagnostic_present": false,
+    "memory_safety_gate_passed": false,
+    "candidate_numerical_failure_established": false,
+    "candidate_memory_fault_established": false,
+    "timing_samples": 0,
+    "candidate_created": false,
+    "driver_sha256": "473de9508c586842986a428318ecb5ec1bd3ce2ea628ddcf1136fb984f81a743",
+    "raw_log_sha256": "1d78af938acc45ea193750c4670f9e0fa7b4df575aa1e22eaf28665ce6f969c7",
+    "launcher_sha256": "59760e646f80ca2ae653cd316fbf4eb29e63bb2475771a0242d2b04d91226981"
+  },
+  "raw_sanitizer_log": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r070-n64-memcheck/memcheck-v2.log",
+  "sanitizer_exit_verified": null,
+  "raw_zero_error_summary_verified": null,
+  "formal_correctness_records_this_round": 0,
+  "formal_timing_samples": 0,
+  "timing_admitted": false,
+  "profiler_invoked": false,
+  "official_benchmark_invoked": false,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "knowledge_uses": []
+}

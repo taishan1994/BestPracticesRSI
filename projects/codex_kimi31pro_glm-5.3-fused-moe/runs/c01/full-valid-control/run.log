@@ -1,0 +1,25 @@
+Selected physical GPU 5, UUID 2a744e7c-1aff-5d3f-4bce-cda377304f9b
+weight generated w1_routed
+weight generated w2_routed
+weight generated w1_shared
+weight generated w2_shared
+INITIALIZE_NATIVE
+ninja: no work to do.
+START_CANDIDATE
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c02/control_smoke_fast.py", line 26, in <module>
+    actual=candidate(x,ids,weights)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fuse_interface.py", line 48, in forward
+    return native_forward(self, x, expert_ids, expert_weights)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fuse_interface.py", line 61, in native_forward
+    packed_x = ext.gather(x, routes)
+               ^^^^^^^^^^
+AttributeError: module 'glm52_grouped_v1' has no attribute 'gather'

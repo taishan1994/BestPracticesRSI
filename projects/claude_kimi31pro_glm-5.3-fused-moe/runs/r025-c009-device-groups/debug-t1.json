@@ -1,0 +1,18 @@
+{
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "problem": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/prototypes/c009-device-groups-debug",
+  "build": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/build-debug-t1",
+  "tokens": 1,
+  "seed": 2026,
+  "calls": 1,
+  "timing": "not_measured",
+  "status": "failed",
+  "script_sha256": "45484b100ba29a9f3f4e7d6d6e1441a206864028e6d77512ed804d7211dc47d7",
+  "source_hashes": {
+    "solution.py": "2482def11c0819075397b391989f64d543db470534c1544035da314fbb90283c",
+    "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+    "moe_fused_silu.cu": "2f51e5b7f67941bb592ddd665cc6ccd52fad6eed231353e4246cfb10f974ab35"
+  },
+  "records": [],
+  "exception": "Traceback (most recent call last):\n  File \"/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/isolate_forward.py\", line 71, in main\n    actual = model(*inputs)\n             ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/prototypes/c009-device-groups-debug/solution.py\", line 78, in forward\n    return _ext.forward(\n           ^^^^^^^^^^^^^\nRuntimeError: CUTLASS grouped GEMM failed with status 7\n"
+}

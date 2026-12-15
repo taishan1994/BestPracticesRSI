@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "round-071-n64-c010-local-paired-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 71,
+  "recorded_at": "2026-12-15T01:41:12.591100+00:00",
+  "title": "N64与C010六shape本地配对计时：不支持推广N64",
+  "summary": "完成一次获独立授权、预登记范围的本地N64/C010 A/B，不创建新官方候选。固定4096、4127、1、8192、512、1000顺序，每模型每shape十warmup，五轮AB/BA、每模型每轮15个CUDA-event样本，共900 timed samples。六shape两模型nominal检查均通过；独立复核全部时钟括号和median，21轮compatible、9轮不合格全保留。四个满足至少三轮的shape中，T=4127/512/1000的C010/N64几何均值比分别0.977562/0.993838/0.986226，T=1为1.009893但逐轮有正有负；T=4096仅2轮合格、T=8192零轮，保持inconclusive，不计算总六shape倍率。N64不作为C010的广泛更快替代，也不制造selector/hybrid。",
+  "workload": "Fused MoE本地配对诊断，非Prefill/Decode阶段吞吐测试。固定物理GPU6 UUID mask到ordinal0，SM120/188 SMs；真实BF16、FP32 accumulation、完整E=256/top_k=8/n_shared=1/H=4096/I=2048和routed+shared计算，原始wrapper保留动态T和重复route。C010/N64均从原solution.py的Model和真实packed weights/workspace运行；import-time-only direct-SO loader拒绝JIT、返回哈希固定对象，原比较与时序逻辑不变。同CUDA reference初始化seed2026、同输入、相同128 MiB flush+sync、10 warmup，五轮交替AB/BA；非官方CPU-reference correctness gate，不替换R069 native54或R070 memcheck。每调用前后SM/memory/event-reason括号，round内全相同才compatible，三个或更多compatible rounds才报告shape级本地diagnostic，不追加轮次。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "local_diagnostic": {
+    "seed": 2026,
+    "shape_order": [
+      4096,
+      4127,
+      1,
+      8192,
+      512,
+      1000
+    ],
+    "timed_samples_total": 900,
+    "C010_forward_calls": 516,
+    "N64_forward_calls": 516,
+    "ordinary_reference_forward_calls": 6,
+    "compatible_rounds_by_shape": {
+      "4096": 2,
+      "4127": 4,
+      "1": 5,
+      "8192": 0,
+      "512": 5,
+      "1000": 5
+    },
+    "retained_C010_over_N64_geometric_mean_ratio_by_shape": {
+      "4096": null,
+      "4127": 0.9775620714878456,
+      "1": 1.0098925920685764,
+      "8192": null,
+      "512": 0.9938380980891818,
+      "1000": 0.986225548642866
+    },
+    "overall_six_shape_ratio": null,
+    "all_compatible_clock_brackets_sm_memory_mhz": [
+      2422,
+      12481
+    ],
+    "clock_brackets_are_point_samples_not_continuous_frequency_proof": true,
+    "nominal_checks_for_both_models_at_all_six_shapes_passed": true
+  },
+  "hypothesis": "实际grouped问题为M=hidden 4096、N=route count；降低threadblock N可能减少低route-count padding，也可能增加tiles/weight reload。本轮检验的是这个未经动态profile确认的取舍。充分准入的三个shape变慢、T=1混合而近持平、两个shape不充分，未验证padding收益，也无支撑动态memory/occupancy根因的证据。下一步需独立准入的本项目phase/kernel attribution，而不是凭静态资源或理论字节继续造tile。",
+  "decision": "不推广N64，不创建C011或官方trajectory新点；保留源码、SO/object、完整raw timing、原始clock括号、失败准备和所有不合格轮。官方best仍为C010 0.0967，0.1440/0.1500严格目标均未达到。后续动态kernel/phase归因和其他模型trace禁用边界继续有效；本轮没有实施profile追加、official benchmark、commit或push。",
+  "limitations": "T=4096只有2个compatible rounds、T=8192为零；不能把其不合格median、局部shape或合格shape子集换算成官方peak_fraction或总体收益。T=1的1.009893不是确认的单点收益，逐轮比值0.988522至1.048429。clock brackets为观测点，非锁频或连续频率认证；没有动态DRAM/L2/stall/achieved occupancy或phase分解。比较使用本地CUDA reference nominal检查，不冒充官方正式correctness或复跑R069。v1被已有C010 JIT lock在零CUDA前阻止，owner/staleness未知，未读取/删除/等待；v2只改变本地诊断import-time load入口回原wrapper，非官方evaluator修改。CPU closure v1的T/shape KeyError与修正版均保留，并非kernel失败或计时重试。N192冻结，无本轮forward；无其他模型或项目trace、knowledge_uses为空。",
+  "stages": [
+    {
+      "name": "v1_cpu_lock_guard_stops_before_CUDA",
+      "status": "failed"
+    },
+    {
+      "name": "v2_hash_pinned_direct_SO_host_preparation",
+      "status": "completed"
+    },
+    {
+      "name": "six_shape_both_models_nominal_correctness",
+      "status": "completed"
+    },
+    {
+      "name": "five_round_AB_BA_900_local_CUDA_event_samples",
+      "status": "completed"
+    },
+    {
+      "name": "independent_all_sample_clock_median_analysis",
+      "status": "completed"
+    },
+    {
+      "name": "N64_local_promotion_decision",
+      "status": "observed"
+    },
+    {
+      "name": "additional_profile_or_timing_official_candidate_and_trajectory",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/moe_fused_silu.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/moe_fused_silu.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/diagnosis-before-erratum-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/diagnosis-five-axes-v1.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/direct-so-adapter-ast-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/host-closure-v2.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/host-preparation-v2.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/paired-analysis-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/paired-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/preparation-v1.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/preparation-v2.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/reference.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c010_device_groups_lda/solution.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/reference.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_n64_prototype/solution.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/compare_moe.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r068-n64-local-admission/resource-audit-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r069-n64-native-and-state-gates/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r070-n64-memcheck/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/analyze_paired_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/close-r071-v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/close-r071-v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/direct-so-staging-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/direct_so_compare_stage_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/driver-v1-v2.diff",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/guard_and_run_paired_v1.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/guard_and_run_paired_v2.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/host-preparation-failure-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/paired-analysis-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/paired-completion-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/paired-completion-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/paired-result-v1.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r071-n64-c010-paired-timing/preparation-v2.json"
+  ],
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "local_diagnostic_timing_samples": 900,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "official_trajectory_sha256": "e46c3eb5d80dc19f460158b3e78527b1820fb03f12e5353a49d110cfc7892793",
+  "evidence_manifest_sha256": "e179806edc61dbf8a0da72b28bc3cabe7e0674a055454da6c60aa9d844bb107b",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "candidate_label": "R071",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-070-n64-eight-case-memcheck-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r071-n64-c010-paired-timing/direct-so-adapter-ast-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r071-n64-c010-paired-timing/paired-analysis-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r071-n64-c010-paired-timing/paired-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r071-n64-c010-paired-timing/preparation-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r071-n64-c010-paired-timing/preparation-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/build-local/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/build-local/glm52_moe_c010_device_groups_lda.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/moe_fused_silu.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/glm52_moe_n64_prototype.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/round-070-n64-eight-case-memcheck-01.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/observability/trajectory.json"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

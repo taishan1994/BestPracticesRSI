@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "round-027-c010-device-groups-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 27,
+  "recorded_at": "2026-12-13T15:40:18+00:00",
+  "title": "C010修复设备侧权重lda，完整官方0.0967仍未达标",
+  "summary": "从失败C009出发，仅把两段grouped GEMM的packed权重A leading dimension从route_count修为固定4096；route_count仍是problem N，packed权重为[K,4096]。不改变C008继承的交织gate/up权重、pair epilogue中的BF16 round-trip、FP32 SiLU乘法、hidden半宽，未改写冻结的C008/C009。独立extension构建及逐forward同步先完成18次局部nominal和六shape memcheck，再执行严格频率括号过滤的局部五轮AB/BA配对。相同SHA随后完成官方54组合和独立9项route/state audit，最终六shape官方显示总分0.0967。提高相对评分目标仍未达到，不是完成任务。",
+  "workload": "物理GPU6 UUID。官方T=4096,4127,1,8192,512,1000，E=256/top_k=8/n_shared=1/H=4096/I=2048；6 shapes × seeds 42/123/456 × nominal/small_hidden/large_hidden =54组合，另9项独立audit。原样benchmark为10 warmup/15 samples/每样本128 MiB L2 flush/CUDA-event median，500 TF/s分母。独立局部配对使用相同reference state_dict与inputs、独立build目录、AB/BA五轮，整轮SM时钟/内存时钟/event reasons括号都相同才许可比值，不合格原始轮已保留。",
+  "status": "observed",
+  "comparison_key": "gpu6-glm52-fusedmoe-official-v1",
+  "baseline_id": "round-024-c008-official-measured-01",
+  "metrics": {
+    "peak_fraction": 0.0967
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "C010以正确性通过、完整官方0.0967进入轨迹；严格大于0.1440=false，强目标严格大于0.1500=false，不能批准结项。修正lda后的真实六档event medians为10.334880、10.340640、0.415424、13.702080、8.807968、8.934176 ms，显示TFLOP/s为179.530、180.788、1.090、270.824、26.332、50.702。后续继续独立FP8数值/接口路线，不把这次BF16通过外推为FP8通过。",
+  "limitations": "官方0.0967不是用户目标达成，也不是RESULT: OK即可通过的0.01门槛含义。独立C008官方0.0953与本次独立C010不是同频A/B，不用二者比值推断因果性能收益。局部合格配比均值1.0392361564277015属于诊断，不是官方peak_fraction；三个大shape各有一轮时钟/event-state不一致不参与该比值，也没有连续时钟窗口或锁频证明。没有Ncu性能计数、完整DRAM利用率或native FP8结果。新版pipeline的官方辅助源码冻结/原子阶段状态是在本运行启动后修改的，R027加载的是旧工具，不追溯增加其能力。",
+  "stages": [
+    {
+      "name": "independent_build_local_nominal_and_six_shape_memcheck",
+      "status": "completed"
+    },
+    {
+      "name": "clock_filtered_local_five_round_interleaved_diagnostic",
+      "status": "completed"
+    },
+    {
+      "name": "official_54_shape_seed_stress_combinations",
+      "status": "completed"
+    },
+    {
+      "name": "independent_nine_case_route_weight_state_audit",
+      "status": "completed"
+    },
+    {
+      "name": "official_six_shape_benchmark_and_result_parser",
+      "status": "completed"
+    },
+    {
+      "name": "strict_goal_gt_0_1440_and_strong_gt_0_1500",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/diagnosis-local.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/source-verification.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/nominal-v2.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/nominal-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/memcheck-all.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/memcheck-all.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/paired-summary.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/pipeline.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/pipeline.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/official/check.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/official/audit/audit.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/official/audit/audit.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/official/benchmark.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/official/result.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/official/diagnostic-event-recompute.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-isolated-extension-builds",
+    "glm-kernel-isolated-extension-verification",
+    "glm-kernel-official-evaluator-provenance"
+  ],
+  "hypothesis": "C009的权重lda改变导致按不同route_count解释连续[K,4096]权重，已用C010单变量恢复固定4096并完成局部和完整门禁。device metadata带来的局部T1改善不足以使六shape官方总分达到目标。下一阶段需独立验证每128元素独立E4M3 scale是否能保留stress精度，并就真实native接口、空组、生命周期和实际kernel建立证据，不能把理论权重流量减半或任何单档、局部诊断数据换算成已获分数。"
+}

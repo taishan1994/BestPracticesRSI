@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "c56-sm120-grouped-bf16-unsupported",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 56,
+  "recorded_at": "2026-12-14T10:21:00+00:00",
+  "title": "CUTLASS SM120 grouped BF16 能力核对静态拒绝",
+  "summary": "C56基于本工程CUTLASS 4.3.5官方头文件构造独立BF16 GroupProblemShape聚合，SM120与自动schedule，未使用任何其他模型优化trace。探针编译直接断在sm120_mma_builder.inl和cute SM120_16x8x32_TN的static assertion：此集合只支持F8F6F4且non-blockscaled collective拒绝BF16 ptr-array，没形成可执行kernel，更无精度下降方案。",
+  "workload": "GPU5 UUID限定，CUDA 13.2，带CUTLASS 4.3.5 include的工具探针；没有MoE调用、54-case/six-shape，静态编译verification不接受F8F6F4或FP4替代原BF16题设。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "关闭当前版SM120 CUTLASS3.x dense BF16 ptr-array路线，但仅认定为源头文件与我原合同的能力缺缺口，不外推GPU整体不支持native BF16；C50 shared nvjet SM120已经实测且保留。不移植当时旧SM100调度错误的工作；保持precision EFT。",
+  "limitations": "编译失败而非gpu kernel和压力验证，当然没有时间或分数。自动选调度低层错误连串不作为没有BF16全部支持的能力否定，只关闭这一具体builder/dispatch为下一选择。",
+  "stages": [
+    {
+      "name": "库SM120 BF16 grouped contract检查及instantiate",
+      "status": "completed"
+    },
+    {
+      "name": "静态能力拒绝并保留编译日志",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c56_sm120_grouped/build.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c56_sm120_grouped/probe.cu"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "核对目标架构模板真实BF16 MMA选择，而不是仅看build成功或Sm80名字；具体源码能力断言与已有的native SM120实例区分，停止改变precision与不兼容扩展。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "从SM120原生grouped BF16提升tile与TensorCore利用率；被本版本编译器模板的具体静态断言反证，不再采用少量8bit输入以绕过任务精度。",
+  "candidate_label": "C56",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c55-routed-gemm-profile",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

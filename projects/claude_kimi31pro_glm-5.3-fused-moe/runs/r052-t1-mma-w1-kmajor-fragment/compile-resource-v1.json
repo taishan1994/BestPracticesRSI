@@ -1,0 +1,192 @@
+{
+  "scope": "R052 real candidate compilation, host resource API and static SASS gate; no forward call",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "device_sm": "SM120",
+  "cuda_arch": "sm_120",
+  "source_audit": "source-audit-v1.json",
+  "sources": {
+    "cuda": "benchmarks/tools/t1_packed_mma_w1_kmajor_probe.cu",
+    "driver": "benchmarks/tools/t1_packed_mma_w1_kmajor_probe.py",
+    "unit": "tests/test_t1_mma_w1_kmajor_probe.py"
+  },
+  "source_sha256": {
+    "cuda_sha256": "b4f79f4501e66ae87020a6acb35ca7e2e65c6af278ec675763896e7d0dfb991f",
+    "driver_sha256": "5b6514cfec43340b147778f0afc0b04311fc62b1f95a065cce44e5946502b484",
+    "unit_sha256": "7a0cc5697d8bc26ba801cab823dfab2f4a8354a1f5ee6d1111bd326b683980b9"
+  },
+  "only_device_code_intent": "W1 K-major tile layout and addressing; compact partial, full K order/finish/W2/combine retained; no cap target because R051 showed its inherited instruction body identical",
+  "parent_r051_no_cap_source_sha256": "2c9398a291c43457ad5392dcf1558c43d6ec0adb251c7b5f841a80182a2e726a",
+  "w1_layout": "[E/1,K/16,N/8,32,4]",
+  "w2_layout": "[E/1,N/8,K/16,32,4] unchanged",
+  "resources_api": {
+    "w1": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    },
+    "w2": {
+      "num_regs": 40,
+      "theoretical_max_active_blocks_per_sm": 6,
+      "local_bytes": 0,
+      "static_shared_bytes": 0,
+      "max_threads_per_block": 256
+    }
+  },
+  "cuobjdump_resource_usage": {
+    "w2": {
+      "symbol": "_ZN65_GLOBAL__N__d260febc_32_t1_packed_mma_w1_kmajor_probe_cu_1fb2ee8610mma_kernelILb0EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "w1": {
+      "symbol": "_ZN65_GLOBAL__N__d260febc_32_t1_packed_mma_w1_kmajor_probe_cu_1fb2ee8610mma_kernelILb1EEEvPK13__nv_bfloat16S3_PKlS3_S3_S3_S3_PfPS1_S7_",
+      "registers": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    "combine": {
+      "symbol": "_ZN65_GLOBAL__N__d260febc_32_t1_packed_mma_w1_kmajor_probe_cu_1fb2ee8611combine_oneEPK13__nv_bfloat16S2_PS0_",
+      "registers": 37,
+      "stack": 0,
+      "shared": 1056,
+      "local": 0
+    },
+    "finish": {
+      "symbol": "_ZN65_GLOBAL__N__d260febc_32_t1_packed_mma_w1_kmajor_probe_cu_1fb2ee869w1_finishEPKfP13__nv_bfloat16",
+      "registers": 38,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    }
+  },
+  "instruction_comparison": {
+    "w1": {
+      "actual_instruction_count": 104,
+      "parent_instruction_count": 104,
+      "instruction_texts_equal": false,
+      "actual_instruction_sha256": "fe7f424674932bbfffa1d1f48ba808a21263784cdbf1cea3b4ffec2062da2f6a",
+      "parent_instruction_sha256": "e33d47d4a0224724a74f70bb8b0ebb4aa73b6d1faeb34c5e193b028f21a9ed9b"
+    },
+    "w2": {
+      "actual_instruction_count": 104,
+      "parent_instruction_count": 104,
+      "instruction_texts_equal": true,
+      "actual_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b",
+      "parent_instruction_sha256": "6f0f9740a3162b8586cd20e6fa8d532ec29d5c482f4a33a832350a45d901592b"
+    }
+  },
+  "w1_records": [
+    {
+      "sequence": 0,
+      "address": 1152,
+      "destination": "R16",
+      "a": "R16",
+      "b": "R32",
+      "c": "R20",
+      "straight_line_c_producer": null,
+      "instruction": "/*0480*/                   HMMA.16816.F32.BF16 R16, R16, R32, R20 ;                          /* 0x000000201010723c */"
+    },
+    {
+      "sequence": 1,
+      "address": 1200,
+      "destination": "R12",
+      "a": "R12",
+      "b": "R28",
+      "c": "R16",
+      "straight_line_c_producer": 0,
+      "instruction": "/*04b0*/                   HMMA.16816.F32.BF16 R12, R12, R28, R16 ;                          /* 0x0000001c0c0c723c */"
+    },
+    {
+      "sequence": 2,
+      "address": 1248,
+      "destination": "R8",
+      "a": "R8",
+      "b": "R26",
+      "c": "R12",
+      "straight_line_c_producer": 1,
+      "instruction": "/*04e0*/                   HMMA.16816.F32.BF16 R8, R8, R26, R12 ;                            /* 0x0000001a0808723c */"
+    },
+    {
+      "sequence": 3,
+      "address": 1296,
+      "destination": "R20",
+      "a": "R4",
+      "b": "R24",
+      "c": "R8",
+      "straight_line_c_producer": 2,
+      "instruction": "/*0510*/                   HMMA.16816.F32.BF16 R20, R4, R24, R8 ;                            /* 0x000000180414723c */"
+    }
+  ],
+  "w1_loop_chain": {
+    "mma_count_per_unrolled_body": 4,
+    "straight_line_hmma_chain": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "entry_zero_initializer": {
+      "address": 288,
+      "destination_pair_base": "R20",
+      "instruction": "/*0120*/                   CS2R R20, SRZ ;                                                   /* 0x0000000000147805 */"
+    },
+    "loop_backedge": {
+      "address": 1344,
+      "target": 752,
+      "instruction": "/*0540*/              @!P2 BRA 0x2f0 ;                                                       /* 0xfffffffc0068a947 */"
+    },
+    "loop_carried_c_producer": 3,
+    "loop_carried_c_consumer": 0,
+    "loop_carried_register_pair_base": "R20",
+    "cross_iteration_chain": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "all_unrolled_hmma_instructions_covered": true
+  },
+  "independent_accumulator_chain_count": 1,
+  "gates": {
+    "w1_registers_at_most_measured_six_cta_budget": true,
+    "w1_theoretical_six_active_blocks_per_sm": true,
+    "no_stack_or_local_spill_any_kernel": true,
+    "api_local_and_static_shared_zero": true,
+    "w2_instruction_body_unchanged": true,
+    "w1_single_loop_carried_accumulator_chain": true,
+    "w1_partial_store_present": true,
+    "w2_store_present": true,
+    "finish_store_and_no_hmma": true
+  },
+  "passed": true,
+  "resource_limit_is_theoretical_not_measured_occupancy": true,
+  "no_hardware_counter_measured": true,
+  "build": {
+    "object": "build-unit-v1/t1_packed_mma_w1_kmajor_probe.cuda.o",
+    "object_bytes": 752768,
+    "object_sha256": "adb1396046270babeb485306490b328b3e3cf4fe672a0c1b950095b057a88afc",
+    "shared_object": "build-unit-v1/t1_bf16_mma_w1_kmajor_v1.so",
+    "shared_object_bytes": 478840,
+    "shared_object_sha256": "d05603e8e1f69ab980ef9f1d1a8f242233a5159acf38a142a671f4228b91d67b",
+    "sass": "sass-unit-v1.txt",
+    "sass_sha256": "f5b4a2f9a9a00cee4d046d3e30aff1596333c0cc1f12ea79e145ab1507d1db62",
+    "resource": "resource-usage-unit-v1.txt",
+    "resource_sha256": "d4ad4e5372e3b6088968f46a83e533667ab116ef27bd16227ecb70d81f483c53",
+    "w1_chain_extract": "w1-loop-carried-chain-sass-unit-v1.txt",
+    "w1_chain_extract_sha256": "6edcc75b2e7189e309cd60fa725d703bcf3eacc0cf590ffad93531472834bc7c",
+    "complete_sass_match_parent": false
+  },
+  "forward_calls": 0,
+  "unit_executed": false,
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "h20a": null,
+  "h20b": null,
+  "candidate_created": false,
+  "official_peak_fraction": null
+}

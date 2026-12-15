@@ -1,0 +1,148 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "gemm_blas" not defined.
+Breakpoint 1 (gemm_blas) pending.
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x73cbccfff6c0 (LWP 219735)]
+[Thread 0x73cbccfff6c0 (LWP 219735) exited]
+[New Thread 0x73cbbf1ff6c0 (LWP 219736)]
+[New Thread 0x73cbbe9fe6c0 (LWP 219737)]
+[New Thread 0x73cbbbfff6c0 (LWP 219738)]
+[New Thread 0x73cbb95ff6c0 (LWP 219739)]
+[New Thread 0x73cbb6bff6c0 (LWP 219740)]
+[New Thread 0x73cbb41ff6c0 (LWP 219741)]
+[New Thread 0x73cbb17ff6c0 (LWP 219742)]
+[New Thread 0x73cbaedff6c0 (LWP 219743)]
+[New Thread 0x73cbac3ff6c0 (LWP 219744)]
+[New Thread 0x73cba99ff6c0 (LWP 219745)]
+[New Thread 0x73cba6fff6c0 (LWP 219746)]
+[New Thread 0x73cba45ff6c0 (LWP 219747)]
+[New Thread 0x73cba1bff6c0 (LWP 219748)]
+[New Thread 0x73cb9f1ff6c0 (LWP 219749)]
+[New Thread 0x73cb9c7ff6c0 (LWP 219750)]
+[New Thread 0x73cb99dff6c0 (LWP 219751)]
+[New Thread 0x73cb973ff6c0 (LWP 219752)]
+[New Thread 0x73cb949ff6c0 (LWP 219753)]
+[New Thread 0x73cb91fff6c0 (LWP 219754)]
+[New Thread 0x73cb8f5ff6c0 (LWP 219755)]
+[New Thread 0x73cb8cbff6c0 (LWP 219756)]
+[New Thread 0x73cb8a1ff6c0 (LWP 219757)]
+[New Thread 0x73cb877ff6c0 (LWP 219758)]
+[New Thread 0x73cb84dff6c0 (LWP 219759)]
+[New Thread 0x73cb823ff6c0 (LWP 219760)]
+[New Thread 0x73cb7f9ff6c0 (LWP 219761)]
+[New Thread 0x73cb7cfff6c0 (LWP 219762)]
+[New Thread 0x73cb7a5ff6c0 (LWP 219763)]
+[New Thread 0x73cb77bff6c0 (LWP 219764)]
+[New Thread 0x73cb751ff6c0 (LWP 219765)]
+[New Thread 0x73cb727ff6c0 (LWP 219766)]
+[New Thread 0x73cb6fdff6c0 (LWP 219767)]
+[New Thread 0x73cb6d3ff6c0 (LWP 219768)]
+[New Thread 0x73cb6a9ff6c0 (LWP 219769)]
+[New Thread 0x73cb67fff6c0 (LWP 219770)]
+[New Thread 0x73cb655ff6c0 (LWP 219771)]
+[New Thread 0x73cb62bff6c0 (LWP 219772)]
+[New Thread 0x73cb601ff6c0 (LWP 219773)]
+[New Thread 0x73cb5d7ff6c0 (LWP 219774)]
+[New Thread 0x73cb5adff6c0 (LWP 219775)]
+[New Thread 0x73cb583ff6c0 (LWP 219776)]
+[New Thread 0x73cb559ff6c0 (LWP 219777)]
+[New Thread 0x73cb52fff6c0 (LWP 219778)]
+[New Thread 0x73cb505ff6c0 (LWP 219779)]
+[New Thread 0x73cb4dbff6c0 (LWP 219780)]
+[New Thread 0x73cb4b1ff6c0 (LWP 219781)]
+[New Thread 0x73cb487ff6c0 (LWP 219782)]
+[New Thread 0x73cb45dff6c0 (LWP 219783)]
+[New Thread 0x73cb433ff6c0 (LWP 219784)]
+[New Thread 0x73cb409ff6c0 (LWP 219785)]
+[New Thread 0x73cb3dfff6c0 (LWP 219786)]
+[New Thread 0x73cb3b5ff6c0 (LWP 219787)]
+[New Thread 0x73cb3adfe6c0 (LWP 219788)]
+[New Thread 0x73cb383ff6c0 (LWP 219789)]
+[New Thread 0x73cb359ff6c0 (LWP 219790)]
+[New Thread 0x73cb32fff6c0 (LWP 219791)]
+[New Thread 0x73cb2e5ff6c0 (LWP 219792)]
+[New Thread 0x73cb2bbff6c0 (LWP 219793)]
+[New Thread 0x73cb291ff6c0 (LWP 219794)]
+[New Thread 0x73cb267ff6c0 (LWP 219795)]
+[New Thread 0x73cb21dff6c0 (LWP 219796)]
+[New Thread 0x73cb215fe6c0 (LWP 219797)]
+[New Thread 0x73cb1ebff6c0 (LWP 219798)]
+[New Thread 0x73cb19ceb6c0 (LWP 219799)]
+BEGIN
+[New Thread 0x73c90a5ff6c0 (LWP 219800)]
+[New Thread 0x73c902ffd6c0 (LWP 219801)]
+CALL
+
+Thread 1 "python3" hit Breakpoint 1, gemm_blas (x=..., w=...) at /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c44_bucketed_n/variant.cu:325
+325	torch::Tensor gemm_blas(torch::Tensor x,torch::Tensor w){
+326	 torch::Tensor out=torch::empty({x.size(0),w.size(0)},x.options());
+327	 std::vector<int> rows{int(x.size(0))};
+out = {<at::TensorBase> = {impl_ = {target_ = 0x331a9ea0}}, <No data fields>}
+rows = std::vector of length 35181019533255, capacity 35181019533243 = {<error reading variable rows (Cannot access memory at address 0x1)>
+#0  gemm_blas (x=..., w=...) at /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c44_bucketed_n/variant.cu:327
+#1  0x000073cb3d79944f in pybind11::detail::argument_loader<at::Tensor, at::Tensor>::call_impl<at::Tensor, at::Tensor (*&)(at::Tensor, at::Tensor), 0ul, 1ul, pybind11::detail::void_type>(at::Tensor (*&)(at::Tensor, at::Tensor), std::integer_sequence<unsigned long, 0ul, 1ul>, pybind11::detail::void_type&&) && (this=0x7ffce0b040a0, f=@0x32ff28a8: 0x73cb3d746b7f <gemm_blas(at::Tensor, at::Tensor)>) at /usr/local/lib/python3.12/dist-packages/torch/include/pybind11/cast.h:2138
+#2  0x000073cb3d793bf1 in pybind11::detail::argument_loader<at::Tensor, at::Tensor>::call<at::Tensor, pybind11::detail::void_type, at::Tensor (*&)(at::Tensor, at::Tensor)>(at::Tensor (*&)(at::Tensor, at::Tensor)) && (this=0x7ffce0b040a0, f=@0x32ff28a8: 0x73cb3d746b7f <gemm_blas(at::Tensor, at::Tensor)>) at /usr/local/lib/python3.12/dist-packages/torch/include/pybind11/cast.h:2106
+#3  0x000073cb3d78b841 in pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::operator()(pybind11::detail::function_call&) const (__closure=0x0, call=...) at /usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h:430
+#4  0x000073cb3d78ba5e in pybind11::cpp_function::initialize<at::Tensor (*&)(at::Tensor, at::Tensor), at::Tensor, at::Tensor, at::Tensor, pybind11::name, pybind11::scope, pybind11::sibling>(at::Tensor (*&)(at::Tensor, at::Tensor), at::Tensor (*)(at::Tensor, at::Tensor), pybind11::name const&, pybind11::scope const&, pybind11::sibling const&)::{lambda(pybind11::detail::function_call&)#1}::_FUN(pybind11::detail::function_call&) () at /usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h:401
+#5  0x000073cb3d764270 in pybind11::cpp_function::dispatcher (self=0x73cb4d33d910, args_in=0x73cc6f855480, kwargs_in=0x0) at /usr/local/lib/python3.12/dist-packages/torch/include/pybind11/pybind11.h:1064
+#6  0x0000000000581e9f in ?? ()
+#7  0x0000000000548f75 in _PyObject_MakeTpCall ()
+#8  0x00000000005d6f09 in _PyEval_EvalFrameDefault ()
+#9  0x00000000005d543b in PyEval_EvalCode ()
+#10 0x00000000006085d2 in ?? ()
+#11 0x00000000006b4d03 in ?? ()
+#12 0x00000000006b4a6a in _PyRun_SimpleFileObject ()
+#13 0x00000000006b489f in _PyRun_AnyFileObject ()
+#14 0x00000000006bc905 in Py_RunMain ()
+#15 0x00000000006bc3ed in Py_BytesMain ()
+#16 0x000073cc6fbcd1ca in __libc_start_call_main (main=main@entry=0x518930, argc=argc@entry=3, argv=argv@entry=0x7ffce0b04ab8) at ../sysdeps/nptl/libc_start_call_main.h:58
+#17 0x000073cc6fbcd28b in __libc_start_main_impl (main=0x518930, argc=3, argv=0x7ffce0b04ab8, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffce0b04aa8) at ../csu/libc-start.c:360
+#18 0x00000000006576c5 in _start ()
+#0  gemm_blas (x=..., w=...) at /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c44_bucketed_n/variant.cu:327
+327	 std::vector<int> rows{int(x.size(0))};
+Current source file is /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c44_bucketed_n/variant.cu
+Compilation directory is /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c44_bucketed_n/build_dbg
+Located in /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c44_bucketed_n/variant.cu
+Contains 346 lines.
+Source language is c++.
+Producer is GNU C++17 13.3.0 -m64 -mtune=generic -march=x86-64 -g -std=c++17 -fPIC -fasynchronous-unwind-tables -fstack-protector-strong -fstack-clash-protection -fcf-protection.
+Compiled with DWARF 5 debugging format.
+Does not include preprocessor macro info.
+=> 0x73cb3d746c5c <_Z9gemm_blasN2at6TensorES0_+221>:	mov    -0x130(%rbp),%rax
+   0x73cb3d746c63 <_Z9gemm_blasN2at6TensorES0_+228>:	mov    $0x0,%esi
+   0x73cb3d746c68 <_Z9gemm_blasN2at6TensorES0_+233>:	mov    %rax,%rdi
+   0x73cb3d746c6b <_Z9gemm_blasN2at6TensorES0_+236>:	call   0x73cb3d738f70 <_ZNK2at10TensorBase4sizeEl@plt>
+   0x73cb3d746c70 <_Z9gemm_blasN2at6TensorES0_+241>:	mov    %eax,-0x50(%rbp)
+   0x73cb3d746c73 <_Z9gemm_blasN2at6TensorES0_+244>:	lea    -0x50(%rbp),%rax
+   0x73cb3d746c77 <_Z9gemm_blasN2at6TensorES0_+248>:	mov    %rax,-0x160(%rbp)
+   0x73cb3d746c7e <_Z9gemm_blasN2at6TensorES0_+255>:	movq   $0x1,-0x158(%rbp)
+   0x73cb3d746c89 <_Z9gemm_blasN2at6TensorES0_+266>:	lea    -0x80(%rbp),%rax
+   0x73cb3d746c8d <_Z9gemm_blasN2at6TensorES0_+270>:	mov    %rax,-0x110(%rbp)
+   0x73cb3d746c94 <_Z9gemm_blasN2at6TensorES0_+277>:	nop
+   0x73cb3d746c95 <_Z9gemm_blasN2at6TensorES0_+278>:	nop
+   0x73cb3d746c96 <_Z9gemm_blasN2at6TensorES0_+279>:	lea    -0x80(%rbp),%rdx
+   0x73cb3d746c9a <_Z9gemm_blasN2at6TensorES0_+283>:	mov    -0x160(%rbp),%rcx
+   0x73cb3d746ca1 <_Z9gemm_blasN2at6TensorES0_+290>:	mov    -0x158(%rbp),%rbx
+   0x73cb3d746ca8 <_Z9gemm_blasN2at6TensorES0_+297>:	mov    %rcx,%rsi
+   0x73cb3d746cab <_Z9gemm_blasN2at6TensorES0_+300>:	mov    %rbx,%rdi
+   0x73cb3d746cae <_Z9gemm_blasN2at6TensorES0_+303>:	mov    %rbx,%rdi
+   0x73cb3d746cb1 <_Z9gemm_blasN2at6TensorES0_+306>:	lea    -0xe0(%rbp),%rax
+   0x73cb3d746cb8 <_Z9gemm_blasN2at6TensorES0_+313>:	mov    %rdx,%rcx
+   0x73cb3d746cbb <_Z9gemm_blasN2at6TensorES0_+316>:	mov    %rdi,%rdx
+   0x73cb3d746cbe <_Z9gemm_blasN2at6TensorES0_+319>:	mov    %rax,%rdi
+   0x73cb3d746cc1 <_Z9gemm_blasN2at6TensorES0_+322>:	call   0x73cb3d73c6a0 <_ZNSt6vectorIiSaIiEEC1ESt16initializer_listIiERKS0_@plt>
+   0x73cb3d746cc6 <_Z9gemm_blasN2at6TensorES0_+327>:	lea    -0x80(%rbp),%rax
+   0x73cb3d746cca <_Z9gemm_blasN2at6TensorES0_+331>:	mov    %rax,%rdi
+   0x73cb3d746ccd <_Z9gemm_blasN2at6TensorES0_+334>:	call   0x73cb3d73f560 <_ZNSt15__new_allocatorIiED2Ev@plt>
+   0x73cb3d746cd2 <_Z9gemm_blasN2at6TensorES0_+339>:	nop
+   0x73cb3d746cd3 <_Z9gemm_blasN2at6TensorES0_+340>:	mov    -0x128(%rbp),%rax
+   0x73cb3d746cda <_Z9gemm_blasN2at6TensorES0_+347>:	mov    %rax,%rdi
+   0x73cb3d746cdd <_Z9gemm_blasN2at6TensorES0_+350>:	call   0x73cb3d7411d0 <_ZNK2at10TensorBase8data_ptrEv@plt>
+No symbol "XR_RAX" in current context.

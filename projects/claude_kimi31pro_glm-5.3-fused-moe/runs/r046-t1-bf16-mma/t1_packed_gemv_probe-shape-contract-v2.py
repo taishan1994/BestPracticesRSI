@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""R044 real T=1 packed-BF16 GEMV versus the frozen C010 general GEMM path.
+
+Nine official stress/seed correctness records precede any paired timing. The
+probe consumes actual route ids and every selected routed/shared W1/W2 weight;
+N=1 changes the implementation, not the mathematical work or combine order.
+This is a shape-isolated diagnostic, not a candidate or official score.
+"""
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import os
+from pathlib import Path
+import statistics
+import sys
+
+import torch
+
+TOOLS = Path(__file__).resolve().parent
+PROJECT = TOOLS.parents[1]
+sys.path.insert(0, str(TOOLS))
+import int8_rb3_packed_stream_probe as helpers  # noqa:E402
+
+base = helpers.int8_int4.base
+_EXTENSION = None
+_EXTENSION_VARIANT = None
+VARIANTS = {
+    "lane8": ("t1_packed_gemv_probe.cu", "t1_packed_gemv_probe_v1",
+              {"warps_per_group_matrix": 1, "threads": 32,
+               "bf16_outputs_per_warp": 256, "bf16_outputs_per_lane": 8,
+               "layout": "[K,M]"}),
+    "lane4": ("t1_packed_gemv_lane4_probe.cu", "t1_lane4_four_warp_v1",
+              {"warps_per_group_matrix": 4, "threads": 128,
+               "bf16_outputs_per_warp": 128, "bf16_outputs_per_lane": 4,
+               "raw_outputs_per_block": 512, "layout": "[K,M]"}),
+    "mma8": ("t1_packed_mma_probe.cu", "t1_bf16_mma_fragment_v2",
+             {"warps_per_group_matrix": 8, "threads": 256,
+              "raw_outputs_per_warp": 8, "raw_outputs_per_block": 64,
+              "mma_shape": [16, 8, 16], "live_a_rows": 1,
+              "zero_padded_a_rows": 15, "accumulators_per_lane": 4,
+              "layout": "[E/1,M/8,K/16,32,4] weight-only BF16 fragments"}),
+}
+
+
+def prepare_probe_packed_weights(probe, packed, variant):
+    if variant == "mma8":
+        return probe.pack_weights(*packed)
+    return packed
+
+
+def extension(build_dir, variant="lane8"):
+    global _EXTENSION, _EXTENSION_VARIANT
+    filename, name, _ = VARIANTS[variant]
+    if _EXTENSION is not None and _EXTENSION_VARIANT != variant:
+        raise ValueError("Run different GEMV variants in separate processes")
+    if _EXTENSION is None:
+        from torch.utils.cpp_extension import load
+        root = PROJECT.parents[1]
+        Path(build_dir).mkdir(parents=True, exist_ok=True)
+        _EXTENSION = load(
+            name=name,
+            sources=[str(TOOLS / filename)],
+            build_directory=str(build_dir),
+            extra_include_paths=[str(root / "third_party/cutlass-4.3.5/include")],
+            extra_cflags=["-O3"],
+            extra_cuda_cflags=["-O3", "-lineinfo"],
+            verbose=True,
+        )
+        _EXTENSION_VARIANT = variant
+    return _EXTENSION
+
+
+def timed(function, flush):
+    for _ in range(10):
+        function()
+    values = []
+    for _ in range(15):
+        flush.zero_()
+        begin = torch.cuda.Event(enable_timing=True)
+        end = torch.cuda.Event(enable_timing=True)
+        begin.record()
+        function()
+        end.record()
+        end.synchronize()
+        values.append(begin.elapsed_time(end))
+    return values
+
+
+def stats(values):
+    return {"median_ms": statistics.median(values), "min_ms": min(values),
+            "max_ms": max(values), "samples": values}
+
+
+def error_metrics(actual, expected, check, tolerance, effective_tolerance):
+    passed, message = check(expected.float(), actual.float(), dtype=torch.bfloat16,
+                            override=tolerance)
+    diff = (actual.float() - expected.float()).abs()
+    excess = (diff - effective_tolerance["atol"]
+              - effective_tolerance["rtol"] * expected.float().abs())
+    return {"passed": bool(passed), "message": message,
+            "tolerance": dict(effective_tolerance),
+            "max_abs_diff": float(diff.max().item()),
+            "max_excess": float(excess.max().item()),
+            "bad_elements": int((excess > 0).sum().item()),
+            "elements": expected.numel(),
+            "finite": bool(torch.isfinite(actual).all().item())}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project", type=Path, required=True)
+    parser.add_argument("--problem", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--build-dir", type=Path, required=True)
+    parser.add_argument("--rounds", type=int, default=5)
+    parser.add_argument("--variant", choices=tuple(VARIANTS), default="lane8")
+    args = parser.parse_args(argv)
+    if args.rounds != 5:
+        parser.error("Shape-isolated GEMV requires five paired rounds")
+    if args.output.exists():
+        parser.error(f"Refusing to overwrite {args.output}")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.build_dir.mkdir(parents=True, exist_ok=True)
+    if torch.cuda.device_count() != 1:
+        raise RuntimeError("Expected exactly one UUID-masked device")
+    if str(torch.cuda.get_device_properties(0).uuid) != helpers.REQUIRED_GPU_UUID.removeprefix("GPU-"):
+        raise RuntimeError("Physical GPU UUID mismatch")
+    helpers.require_frozen()
+    torch.set_float32_matmul_precision("highest")
+    sys.path.insert(0, str(args.project / "benchmarks"))
+    from src.eval.correctness import check_correctness, tolerance_for_dtype
+    from src.eval.numeric_stress import tolerance_for_case
+    metadata = base.yaml.safe_load((args.problem / "problem.yaml").read_text())
+    stress_cases = base.required_stress_cases(metadata.get("name", args.problem.name))
+    probe = extension(args.build_dir, args.variant)
+    variant_source, _, variant_tile = VARIANTS[args.variant]
+    report = {
+        "kind": "t1_packed_bf16_real_gemv_probe",
+        "variant": args.variant,
+        "kind": ("t1_bf16_mma_fragment_probe" if args.variant == "mma8"
+                 else "t1_packed_bf16_real_gemv_probe"),
+        "comparison_labels": {"gemv": args.variant, "c010": "unmodified C010"},
+        "gate": {"numeric": "H18a" if args.variant == "mma8" else "legacy numeric gate",
+                 "speed": "H18b" if args.variant == "mma8" else "legacy speed gate",
+                 "legacy_json_keys": "timing.H16_* retain the shared runner's old key names; they are not an official R044 result"},
+        "weight_preprocessing": {
+            "performed_before_all_correctness_and_timed_calls": args.variant == "mma8",
+            "scope": "deterministic weight-only BF16 fragment permutation" if args.variant == "mma8" else "C010 packed tensors",
+            "source": "baseline._get_packed_weights(); separate contiguous tensors, original C010 storage retained",
+            "among_timed_calls": False,
+        },
+        "scope": "T=1 only. All 8 selected routed experts + shared W1/W2 are computed. No native grouped candidate, full54, audit, or official score.",
+        "device_uuid": helpers.REQUIRED_GPU_UUID,
+        "bf16_selected_weight_bytes": 452984832,
+        "streaming_reference_gib_s": 1493.6111120664903,
+        "clock_locking_claimed": False,
+        "source_sha256": helpers.file_sha(Path(__file__)),
+        "cuda_sha256": helpers.file_sha(TOOLS / variant_source),
+        "reference_sha256": helpers.REFERENCE_SHA256,
+        "baseline": "C010 _ext.forward with identical packed BF16 tensors",
+        "tile": variant_tile,
+        "correctness_records": [],
+        "timing": {},
+        "status": "running",
+        "passed": False,
+    }
+    def save():
+        temporary = args.output.with_suffix(args.output.suffix + ".tmp")
+        temporary.write_text(json.dumps(report, indent=2) + "\n")
+        temporary.replace(args.output)
+    save()
+    try:
+        reference_module = base.load_module("r044_reference", args.problem / "reference.py")
+        reference_module.T = 1
+        baseline_build = os.environ.get("KERNELBENCH_BUILD_DIR")
+        if baseline_build:
+            Path(baseline_build).mkdir(parents=True, exist_ok=True)
+        baseline_module = base.load_module("r044_c010", args.problem / "solution.py")
+        for seed in (42, 123, 456):
+            torch.manual_seed(seed)
+            torch.cuda.manual_seed_all(seed)
+            with torch.device("cuda:0"):
+                reference = reference_module.Model(*reference_module.get_init_inputs()).eval()
+                baseline = baseline_module.Model(*reference_module.get_init_inputs()).eval()
+            baseline.load_state_dict(reference.state_dict(), strict=True)
+            with torch.device("cuda:0"):
+                workspace = torch.empty(probe.workspace_bytes(), dtype=torch.uint8)
+                packed = prepare_probe_packed_weights(probe, baseline._get_packed_weights(), args.variant)
+            for case in stress_cases:
+                reference_module.T = 1
+                torch.manual_seed(seed)
+                torch.cuda.manual_seed_all(seed)
+                inputs = [value.cuda() for value in reference_module.get_inputs()]
+                scale = case.input_scales.get(0, 1.0)
+                if scale != 1.0:
+                    inputs[0] = (inputs[0].float() * scale).to(inputs[0].dtype)
+                tolerance = tolerance_for_case(metadata.get("tolerance"), case)
+                with torch.no_grad():
+                    expected = reference(*inputs)
+                    actual_baseline = baseline(*inputs)
+                    actual_probe = probe.forward(*inputs, *packed, workspace)
+                for name, actual in (("c010", actual_baseline), ("gemv", actual_probe)):
+                    item = {"seed": seed, "case": case.name, "implementation": name}
+                    item.update(error_metrics(
+                        actual, expected, check_correctness, tolerance,
+                        tolerance_for_dtype(torch.bfloat16, tolerance)))
+                    report["correctness_records"].append(item)
+                    print(json.dumps(item), flush=True)
+                save()
+                if not all(item["passed"] for item in report["correctness_records"]):
+                    report["status"] = "failed_correctness"
+                    save()
+                    return 1
+                del inputs, expected, actual_baseline, actual_probe
+            del reference, baseline, packed, workspace
+            gc.collect()
+            torch.cuda.empty_cache()
+
+        torch.manual_seed(2026)
+        torch.cuda.manual_seed_all(2026)
+        with torch.device("cuda:0"):
+            baseline = baseline_module.Model(*reference_module.get_init_inputs()).eval()
+            packed = prepare_probe_packed_weights(probe, baseline._get_packed_weights(), args.variant)
+            workspace = torch.empty(probe.workspace_bytes(), dtype=torch.uint8)
+            flush = torch.empty(128 * 1024 * 1024, dtype=torch.uint8)
+        torch.manual_seed(2026)
+        torch.cuda.manual_seed_all(2026)
+        inputs = [value.cuda() for value in reference_module.get_inputs()]
+        with torch.no_grad():
+            functions = {
+                "c010": lambda: baseline(*inputs),
+                "gemv": lambda: probe.forward(*inputs, *packed, workspace),
+            }
+            for name, function in functions.items():
+                output = function()
+                if not bool(torch.isfinite(output).all().item()):
+                    raise RuntimeError(f"Non-finite timed {name} output")
+            for _ in range(200):
+                functions["c010"]()
+                functions["gemv"]()
+            torch.cuda.synchronize()
+        rounds = []
+        for round_index in range(args.rounds):
+            before = helpers.clocks()
+            measurements = {}
+            for name in (("c010", "gemv") if round_index % 2 == 0 else ("gemv", "c010")):
+                measurements[name] = stats(timed(functions[name], flush))
+            after = helpers.clocks()
+            rounds.append({"round": round_index, "before": before, "after": after,
+                           "valid": before is not None and before == after,
+                           "measurements": measurements})
+            report["rounds"] = rounds
+            save()
+        valid = [item for item in rounds if item["valid"]]
+        if valid:
+            c010_ms = statistics.median(r["measurements"]["c010"]["median_ms"] for r in valid)
+            gemv_ms = statistics.median(r["measurements"]["gemv"]["median_ms"] for r in valid)
+            report["timing"] = {
+                "valid_rounds": len(valid), "paired_rounds": len(rounds),
+                "c010_median_ms": c010_ms, "gemv_median_ms": gemv_ms,
+                "baseline_over_gemv_speedup": c010_ms / gemv_ms,
+                "gemv_over_baseline_time_ratio": gemv_ms / c010_ms,
+                "logical_weight_bytes_per_second": 452984832 / (gemv_ms * 1e-3),
+            }
+        report["timing"]["H16_numeric_passed"] = len(report["correctness_records"]) == 18 and all(
+            item["passed"] for item in report["correctness_records"])
+        report["timing"]["H16_speed_passed"] = (
+            len(valid) >= 3 and report["timing"]["gemv_over_baseline_time_ratio"] <= 0.90
+            and report["timing"]["gemv_median_ms"] <= 0.35)
+        report["status"] = "completed" if valid else "failed_clocks"
+        report["passed"] = bool(report["timing"]["H16_numeric_passed"]
+                                and report["timing"]["H16_speed_passed"])
+        save()
+        return 0 if report["passed"] else 1
+    except BaseException as error:
+        report["status"] = "error"
+        report["error"] = f"{type(error).__name__}: {error}"
+        save()
+        raise
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

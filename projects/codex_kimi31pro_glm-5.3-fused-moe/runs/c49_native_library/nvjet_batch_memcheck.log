@@ -1,0 +1,17 @@
+========= COMPUTE-SANITIZER
+========= CUDA API Error: Copy is larger than memobj size, for destination operand
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuMemcpyHtoD_v2 [0x3f1419] in libcuda.so.1
+=========         Host Frame:  [0x4bde0] in libcudart.so.13
+=========         Host Frame:  [0x18023] in libcudart.so.13
+=========         Host Frame: cudaMemcpy [0x7b98e] in libcudart.so.13
+=========         Host Frame: main [0x196c] in nvjet_batch
+========= 
+========= Program hit cudaErrorInvalidValue (error 1) due to "invalid argument" on CUDA API call to cudaMemcpy.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: main [0x196c] in nvjet_batch
+========= 
+POINTER_ARRAY groups=2 tokens=32 heuristic=0 algorithms=7
+FAIL copy dp invalid argument
+========= Target application returned an error
+========= ERROR SUMMARY: 2 errors

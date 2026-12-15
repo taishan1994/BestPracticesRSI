@@ -1,0 +1,54 @@
+test_activation_is_not_quantized_during_simulation (test_int8_weight_only_numerics.WeightOnlyInt8NumericsTest.test_activation_is_not_quantized_during_simulation) ... ERROR
+test_dequantize_returns_bf16_and_preserves_input (test_int8_weight_only_numerics.WeightOnlyInt8NumericsTest.test_dequantize_returns_bf16_and_preserves_input) ... ERROR
+test_main_wires_original_cases_and_tolerances_through_nine_iterations (test_int8_weight_only_numerics.WeightOnlyInt8NumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations) ... ERROR
+test_partial_or_permuted_seeds_are_refused_before_model_load (test_int8_weight_only_numerics.WeightOnlyInt8NumericsTest.test_partial_or_permuted_seeds_are_refused_before_model_load) ... usage: python -m unittest [-h] --project PROJECT --problem PROBLEM --output
+                          OUTPUT [--tokens TOKENS] [--seeds SEEDS [SEEDS ...]]
+python -m unittest: error: Refusing partial or permuted seeds; require exactly (42, 123, 456)
+ok
+
+======================================================================
+ERROR: test_activation_is_not_quantized_during_simulation (test_int8_weight_only_numerics.WeightOnlyInt8NumericsTest.test_activation_is_not_quantized_during_simulation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_weight_only_numerics.py", line 60, in test_activation_is_not_quantized_during_simulation
+    actual = weight_only.simulate_weight_only(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_weight_only_numerics.py", line 98, in simulate_weight_only
+    weight = dequantize_int8_blocks_to_bf16(q, s)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_weight_only_numerics.py", line 53, in dequantize_int8_blocks_to_bf16
+    raise ValueError(f"Scale shape {tuple(scales.shape)} does not match {expected}")
+ValueError: Scale shape (256, 1) does not match (256, 1, 1)
+
+======================================================================
+ERROR: test_dequantize_returns_bf16_and_preserves_input (test_int8_weight_only_numerics.WeightOnlyInt8NumericsTest.test_dequantize_returns_bf16_and_preserves_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_weight_only_numerics.py", line 31, in test_dequantize_returns_bf16_and_preserves_input
+    decoded = weight_only.dequantize_int8_blocks_to_bf16(encoded, scales)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_weight_only_numerics.py", line 53, in dequantize_int8_blocks_to_bf16
+    raise ValueError(f"Scale shape {tuple(scales.shape)} does not match {expected}")
+ValueError: Scale shape (2, 1) does not match (2, 1, 1)
+
+======================================================================
+ERROR: test_main_wires_original_cases_and_tolerances_through_nine_iterations (test_int8_weight_only_numerics.WeightOnlyInt8NumericsTest.test_main_wires_original_cases_and_tolerances_through_nine_iterations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/tests/test_int8_weight_only_numerics.py", line 131, in test_main_wires_original_cases_and_tolerances_through_nine_iterations
+    status = weight_only.main([
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_weight_only_numerics.py", line 204, in main
+    w1_diag_r["max_abs_bf16_dequant_error"] = bf16_dequant_max_error(
+                                              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_weight_only_numerics.py", line 67, in bf16_dequant_max_error
+    decoded = dequantize_int8_blocks_to_bf16(encoded[index], scales[index])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_weight_only_numerics.py", line 53, in dequantize_int8_blocks_to_bf16
+    raise ValueError(f"Scale shape {tuple(scales.shape)} does not match {expected}")
+ValueError: Scale shape (256, 1) does not match (256, 1, 1)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.042s
+
+FAILED (errors=3)

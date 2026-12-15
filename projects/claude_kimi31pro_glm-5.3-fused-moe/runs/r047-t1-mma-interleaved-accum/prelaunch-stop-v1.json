@@ -1,0 +1,19 @@
+{
+  "status": "prelaunch_launcher_error_no_cuda_unit_or_timing",
+  "task_id": "b25vl5leh",
+  "task_exit_code": 1,
+  "error": "KeyError: timing_started at launch-unit-v1.py line 13",
+  "reason": "timing_started and official_score_claimed are nested in source-audit-v1.json.contract; launcher v1 read them at the top level",
+  "cuda_compilation_launched": false,
+  "unit_test_started": false,
+  "forward_calls": 0,
+  "timing_samples": 0,
+  "unit-v1.log_created": false,
+  "unit-v1.log.launcher.json_created": false,
+  "build-unit-v1_created": false,
+  "probe-v1.json_created": false,
+  "preserved_launcher": "launch-unit-v1.py",
+  "preserved_source_audit": "source-audit-v1.json",
+  "raw_bash_task_output": "/tmp/claude-1001/-home-redacted1-p6000/c59e17e5-098d-44f6-9701-15d800148447/tasks/b25vl5leh.output",
+  "correction": "Separate launch-unit-v2.py reads contract keys and verifies all three generated source hashes. The CUDA, driver protocol and H19 thresholds remain unchanged."
+}

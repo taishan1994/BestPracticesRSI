@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "glm-precision-scheme-official-token-gate",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "title": "精度方案门禁：官方形状×stress×seed 的完整数值筛选，双判据余量与字节 roofline 先于 native",
+  "summary": "在OptimizationRSI算子模板中新增精度方案门禁：任何权重/激活精度或量化表示在构建原生kernel前，必须在任务全部官方评分形状、预定义stress case和固定seed上做数值筛选；小形状或T=17九case通过不能外推。每条记录同时报告官方判据余量（torch.allclose以第二参数幅值计算atol+rtol*|actual|）和参考幅值余量；任一预定义case失败即停止该表示。字节预算用实测流式带宽与可达算力重算roofline，确认达到目标所需效率余量后再实现。项目侧新增可复用的官方token数筛选与完整54组合driver，拒绝覆盖输出、冻结父脚本与reference SHA、校验GPU UUID。",
+  "rationale": "R032的T=17九case显示routed W1/W2都可用INT8-only、shared精确BF16全过（1.035 B/weight），但同一表示在large_hidden的官方token数12/12失败（bad 2-45，max_excess最高+0.669），证明小规模预检会漏掉33M元素下的尾部累积。R033又发现B模式在参考幅值判据下bad=0，却被官方torch.allclose以solution幅值判定单元素超限，说明只报一种余量会误判。R035/R036据此改为整矩阵残余位数扫描并跑完整官方54组合，最终定位W1 3-bit+W2 high在1.284 B/weight通过54/54；该流程避免了在1.035或1.533 B/weight上直接构建无望的native kernel。",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_routed_modes_scaling_screen.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_half_residual_scaling_screen.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_residual_bits_scaling_screen.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_int4_residual_bits_official_suite.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_routed_shared_bf16_scaling_screen.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/scaling-screen-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r032-per-matrix-precision-isolation/diagnosis-addendum-shared-bf16.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r033-precision-assignment-official-scale-screen/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r033-precision-assignment-official-scale-screen/scaling-screen-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r033-precision-assignment-official-scale-screen/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r034-half-residual-official-scale-screen/scaling-screen-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r035-residual-bits-official-scale-screen/scaling-screen-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r036-residual-bits-official-54-suite/suite-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r036-residual-bits-official-54-suite/diagnosis-after.md"
+  ],
+  "validation": "R032-R036在物理GPU6完成：R032否证both-high官方token表示；R033确认仅1.533 full通过但roofline上限约0.145；R034否证1.201半残差；R035定位W1 3-bit+W2 high在1.284 B/weight通过large_hidden四shape×三seed；R036在6官方shapes×3 seeds×3 stress cases共54组合上54/54通过，bad_official=0、bad_ref=0（2 modes共108条）。该验证是数值模拟，不是native kernel、完整54实跑、9 audit、独立构建、频率匹配诊断或官方分数；门禁未覆盖native dequant ALU、tile效率与workspace/lifetime。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T17:45:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-int8-int4-packed-native-probe"
+  ]
+}

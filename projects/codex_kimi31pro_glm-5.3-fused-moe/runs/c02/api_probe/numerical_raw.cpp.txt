@@ -1,0 +1,24 @@
+#include <cublas_v2.h>
+#include <cuda_bf16.h>
+#include <cstdio>
+#include <vector>
+#include <cmath>
+int main() {
+ int n=1,m=4096,k=4096;std::vector<__nv_bfloat16>a(4096*4096),b(4096),c(4096);
+ for(int j=0;j<(int)a.size();++j)a[j]=__float2bfloat16(((j*37)%199-99)*.001f);
+ for(int j=0;j<k;++j)b[j]=__float2bfloat16(((j*17)%99-49)*.01f);
+ __nv_bfloat16 *da,*db,*dc;cudaMalloc(&da,a.size()*2);cudaMalloc(&db,b.size()*2);cudaMalloc(&dc,c.size()*2);
+  cudaMemcpy(da,a.data(),a.size()*2,cudaMemcpyHostToDevice);cudaMemcpy(db,b.data(),b.size()*2,cudaMemcpyHostToDevice);
+ __nv_bfloat16 **pa,**pb,**pc;cudaMalloc(&pa,8);cudaMalloc(&pb,8);cudaMalloc(&pc,8);
+ cudaMemcpy(pa,&da,8,cudaMemcpyHostToDevice);cudaMemcpy(pb,&db,8,cudaMemcpyHostToDevice);cudaMemcpy(pc,&dc,8,cudaMemcpyHostToDevice);
+ cublasHandle_t h;cublasCreate(&h);float alpha=1,beta=0;cublasOperation_t op;
+ for(int no=0;no<4;no++){
+ int groups=1,count=1;
+ op=(cublasOperation_t)(no>=2?no-2:no);
+ auto s=cublasGemmGroupedBatchedEx(h,&op,&op,&m,&n,&k,&alpha,(const void*const*)pa,CUDA_R_16BF,&k,(const void*const*)pb,CUDA_R_16BF,&k,&beta,(void*const*)pc,CUDA_R_16BF,&m,groups,&count,CUBLAS_COMPUTE_32F);
+ cudaMemcpy(c.data(),dc,c.size()*2,cudaMemcpyDeviceToHost);
+ float diff=0,rmean=0;
+ for(int i=0;i<64;++i){float sum=0;for(int j=0;j<k;++j)sum+=__bfloat162float(a[i*k+j])*__bfloat162float(b[j]);diff=fmax(diff,std::abs(sum-__bfloat162float(c[i])));rmean=fmax(rmean,std::abs(sum));}
+ printf("op=%d status=%d error=%f expected_abs=%f\n",no,s,diff,rmean);
+ }
+}

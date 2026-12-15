@@ -1,0 +1,141 @@
+{
+  "kind": "diagnostic_profile_breakdown",
+  "source_trace": "_cuda_gpu_trace_nvtx-name.csv",
+  "attribution": "Explicit outer profile_T iteration boundaries assign memory operations lacking a forward_T NVTX prefix; per-call synchronization remains in the profile. GPU span is first-to-last forward activity, not an official event or score.",
+  "iterations": [
+    {
+      "T": 1,
+      "iteration": 0,
+      "gpu_span_ms": 0.565866,
+      "gpu_activity_ms": 0.390055,
+      "grouped_gemm_ms": 0.372903,
+      "unoccupied_or_overhead_ms": 0.175811,
+      "stages_ms": {
+        "memset": 0.00112,
+        "count_routes": 0.001088,
+        "Device-to-Host": 0.000896,
+        "prepare_metadata": 0.00128,
+        "gather_scatter": 0.00224,
+        "Host-to-Device": 0.001984,
+        "grouped_gemm_gate_up": 0.264933,
+        "silu_multiply": 0.001088,
+        "grouped_gemm_down": 0.10797,
+        "combine": 0.007456
+      }
+    },
+    {
+      "T": 1,
+      "iteration": 1,
+      "gpu_span_ms": 0.463272,
+      "gpu_activity_ms": 0.387495,
+      "grouped_gemm_ms": 0.370887,
+      "unoccupied_or_overhead_ms": 0.075777,
+      "stages_ms": {
+        "memset": 0.000448,
+        "count_routes": 0.00096,
+        "Device-to-Host": 0.001152,
+        "prepare_metadata": 0.001184,
+        "gather_scatter": 0.00208,
+        "Host-to-Device": 0.0024,
+        "grouped_gemm_gate_up": 0.264421,
+        "silu_multiply": 0.001024,
+        "grouped_gemm_down": 0.106466,
+        "combine": 0.00736
+      }
+    },
+    {
+      "T": 1,
+      "iteration": 2,
+      "gpu_span_ms": 0.453545,
+      "gpu_activity_ms": 0.385128,
+      "grouped_gemm_ms": 0.369543,
+      "unoccupied_or_overhead_ms": 0.068417,
+      "stages_ms": {
+        "memset": 0.000448,
+        "count_routes": 0.00096,
+        "Device-to-Host": 0.000448,
+        "prepare_metadata": 0.001216,
+        "gather_scatter": 0.001984,
+        "Host-to-Device": 0.002176,
+        "grouped_gemm_gate_up": 0.262885,
+        "silu_multiply": 0.001024,
+        "grouped_gemm_down": 0.106658,
+        "combine": 0.007329
+      }
+    },
+    {
+      "T": 512,
+      "iteration": 0,
+      "gpu_span_ms": 8.949126,
+      "gpu_activity_ms": 8.910661,
+      "grouped_gemm_ms": 8.812162,
+      "unoccupied_or_overhead_ms": 0.038465,
+      "stages_ms": {
+        "memset": 0.000768,
+        "count_routes": 0.001632,
+        "Device-to-Host": 0.000448,
+        "prepare_metadata": 0.001216,
+        "gather_scatter": 0.037569,
+        "Host-to-Device": 0.00304,
+        "grouped_gemm_gate_up": 5.866988,
+        "silu_multiply": 0.029921,
+        "grouped_gemm_down": 2.945174,
+        "combine": 0.023905
+      }
+    },
+    {
+      "T": 512,
+      "iteration": 1,
+      "gpu_span_ms": 8.928517,
+      "gpu_activity_ms": 8.891876,
+      "grouped_gemm_ms": 8.792801,
+      "unoccupied_or_overhead_ms": 0.036641,
+      "stages_ms": {
+        "memset": 0.00048,
+        "count_routes": 0.0016,
+        "Device-to-Host": 0.000448,
+        "prepare_metadata": 0.001216,
+        "gather_scatter": 0.037825,
+        "Host-to-Device": 0.002656,
+        "grouped_gemm_gate_up": 5.841259,
+        "silu_multiply": 0.029985,
+        "grouped_gemm_down": 2.951542,
+        "combine": 0.024865
+      }
+    },
+    {
+      "T": 512,
+      "iteration": 2,
+      "gpu_span_ms": 8.938085,
+      "gpu_activity_ms": 8.90042,
+      "grouped_gemm_ms": 8.80237,
+      "unoccupied_or_overhead_ms": 0.037665,
+      "stages_ms": {
+        "memset": 0.000448,
+        "count_routes": 0.0016,
+        "Device-to-Host": 0.000416,
+        "prepare_metadata": 0.001184,
+        "gather_scatter": 0.038016,
+        "Host-to-Device": 0.002624,
+        "grouped_gemm_gate_up": 5.850252,
+        "silu_multiply": 0.029313,
+        "grouped_gemm_down": 2.952118,
+        "combine": 0.024449
+      }
+    }
+  ],
+  "median_by_shape": {
+    "1": {
+      "gpu_span_ms": 0.463272,
+      "gpu_activity_ms": 0.387495,
+      "grouped_gemm_ms": 0.370887,
+      "unoccupied_or_overhead_ms": 0.075777
+    },
+    "512": {
+      "gpu_span_ms": 8.938085,
+      "gpu_activity_ms": 8.90042,
+      "grouped_gemm_ms": 8.80237,
+      "unoccupied_or_overhead_ms": 0.037665
+    }
+  }
+}

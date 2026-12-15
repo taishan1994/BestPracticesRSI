@@ -1,0 +1,12 @@
+#pragma once
+#include <cuda_runtime.h>
+#include <cublas_v2.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <limits>
+#define CUDA_CHECK(x) do { auto s=x;if(s!=cudaSuccess){printf("CUDA %d %s:%d\n",s,__FILE__,__LINE__);exit(1);} } while(0)
+#define CUBLAS_CHECK(x) do { auto s=x;if(s!=CUBLAS_STATUS_SUCCESS){printf("CUBLAS %d %s:%d\n",s,__FILE__,__LINE__);exit(1);} } while(0)
+template<class T>struct traits;
+template<>struct traits<float>{static constexpr cudaDataType_t cuda_data_type=CUDA_R_32F;};
+template<class T>void print_matrix(int m,int n,const T*a,int lda){for(int i=0;i<m;++i){for(int j=0;j<n;++j)printf(" %f",a[i+j*lda]);printf("\n");}}

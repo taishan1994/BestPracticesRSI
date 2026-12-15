@@ -1,0 +1,95 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF probe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_wmma_m16 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu -o probe.cuda.o 
+FAILED: [code=2] probe.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF probe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_wmma_m16 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++17 --expt-relaxed-constexpr -gencode arch=compute_120,code=sm_120 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu -o probe.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(20): error: name followed by "::" must be a class or namespace name
+   wmma::fragment<wmma::accumulator,16,16,16,float> acc;
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(20): error: type name is not allowed
+   wmma::fragment<wmma::accumulator,16,16,16,float> acc;
+                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(20): error: identifier "acc" is undefined
+   wmma::fragment<wmma::accumulator,16,16,16,float> acc;
+                                                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(21): error: name followed by "::" must be a class or namespace name
+   wmma::fill_fragment(acc,0.f);
+   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(32): error: name followed by "::" must be a class or namespace name
+     wmma::fragment<wmma::matrix_a,16,16,16,__nv_bfloat16,wmma::row_major> a;
+     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(32): error: type name is not allowed
+     wmma::fragment<wmma::matrix_a,16,16,16,__nv_bfloat16,wmma::row_major> a;
+                                            ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(32): error: name followed by "::" must be a class or namespace name
+     wmma::fragment<wmma::matrix_a,16,16,16,__nv_bfloat16,wmma::row_major> a;
+                                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(32): error: identifier "a" is undefined
+     wmma::fragment<wmma::matrix_a,16,16,16,__nv_bfloat16,wmma::row_major> a;
+                                                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(33): error: name followed by "::" must be a class or namespace name
+     wmma::fragment<wmma::matrix_b,16,16,16,__nv_bfloat16,wmma::col_major> b;
+     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(33): error: type name is not allowed
+     wmma::fragment<wmma::matrix_b,16,16,16,__nv_bfloat16,wmma::col_major> b;
+                                            ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(33): error: name followed by "::" must be a class or namespace name
+     wmma::fragment<wmma::matrix_b,16,16,16,__nv_bfloat16,wmma::col_major> b;
+                                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(33): error: identifier "b" is undefined
+     wmma::fragment<wmma::matrix_b,16,16,16,__nv_bfloat16,wmma::col_major> b;
+                                                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(34): error: name followed by "::" must be a class or namespace name
+     wmma::load_matrix_sync(a,&activations[0][k],64);
+     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(35): error: name followed by "::" must be a class or namespace name
+     wmma::load_matrix_sync(b,w[group]+feature0*reduction+base+k,reduction);
+     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(36): error: name followed by "::" must be a class or namespace name
+     wmma::mma_sync(acc,a,b,acc);
+     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(40): error: name followed by "::" must be a class or namespace name
+   if(feature0<width)wmma::store_matrix_sync(out[group]+row0*width+feature0,acc,width,wmma::mem_row_major);
+                     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu(40): error: name followed by "::" must be a class or namespace name
+   if(feature0<width)wmma::store_matrix_sync(out[group]+row0*width+feature0,acc,width,wmma::mem_row_major);
+                                                                                      ^
+
+17 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/probe.cu".
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c35_wmma_m16/build.py", line 5, in <module>
+    load(name='glm52_wmma_m16',sources=[str(here/'probe.cu')],build_directory=str(here/'build'),verbose=True,
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_wmma_m16'

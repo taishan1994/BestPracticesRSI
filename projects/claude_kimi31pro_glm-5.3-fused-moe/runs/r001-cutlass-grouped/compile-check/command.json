@@ -1,0 +1,16 @@
+[
+  "/usr/local/cuda/bin/nvcc",
+  "-std=c++17",
+  "-O0",
+  "--expt-relaxed-constexpr",
+  "-DTORCH_EXTENSION_NAME=glm52_moe_c002",
+  "-gencode=arch=compute_120,code=sm_120",
+  "-c",
+  "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c002/moe_mma.cu",
+  "-o",
+  "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/compile-check/moe_mma.o",
+  "-I/usr/local/lib/python3.12/dist-packages/torch/include",
+  "-I/usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include",
+  "-I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include",
+  "-I/usr/include/python3.12"
+]

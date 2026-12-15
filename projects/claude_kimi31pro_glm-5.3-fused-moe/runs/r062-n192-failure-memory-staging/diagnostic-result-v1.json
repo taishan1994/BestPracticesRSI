@@ -1,0 +1,875 @@
+{
+  "kind": "r062_memcheck_and_real_stage_failure_diagnostic",
+  "driver_sha256": "bc32741ce0a84bc32a25304c51839448cfe575f72300702a6145af97b94ab092",
+  "diagnosis_before_sha256": "9544f6f5b1786816e2a2024be5e3fc5f4560f0ab2a2e0d6e3fd0448a56a5bb31",
+  "uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "source_sha256": {
+    "moe_fused_silu.cu": "ec5c090964fd9de04d69d60b6d05cbd7f27ad27f980ed45eb6bc1e9a7746d726",
+    "solution.py": "e7917f47ed6e8d495b8ba60b487fdf243e574457195ff8445f3e5f2d264bc36b",
+    "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9"
+  },
+  "object_sha256": "7dd4cb8451e4c787d600b11d8003dc69be2ecc6fb124822412a78a60c6a4b165",
+  "extension_sha256": "0bd5859f93df55d02f478a45cb501dfc35a996e56102a14ea3b8a22d7092cc1b",
+  "input": {
+    "T": 1,
+    "seed": 42,
+    "shape": [
+      1,
+      4096
+    ],
+    "expert_ids": [
+      [
+        37,
+        77,
+        107,
+        229,
+        3,
+        86,
+        64,
+        93
+      ]
+    ]
+  },
+  "new_weight_initialization": {
+    "device": "cuda:0",
+    "seed_for_all_cuda_generators": 2026,
+    "initial_cuda_rng_state_sha256": "a8f02cd10262012d33a1c2be90b4ab03bbf252d62bb11f5371301bcfccc7b1a7",
+    "same_as_r061_cpu_rng_weights_claimed": false
+  },
+  "workspace_poison_byte": 255,
+  "actual_solution_forward_count": 1,
+  "reference_output_all_finite": true,
+  "official_check_correctness_pass": false,
+  "official_check_message": "solution contains NaN",
+  "nominal_tolerance": 0.08,
+  "same_failed_driver_repeated_for_timing": false,
+  "stages": {
+    "gathered_x": {
+      "shape": [
+        9,
+        4096
+      ],
+      "elements": 36864,
+      "finite": 0,
+      "nan": 36864,
+      "inf": 0,
+      "all_finite": false,
+      "nonfinite_indices_first16": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "w1_hidden": {
+      "shape": [
+        9,
+        2048
+      ],
+      "elements": 18432,
+      "finite": 0,
+      "nan": 18432,
+      "inf": 0,
+      "all_finite": false,
+      "nonfinite_indices_first16": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "w2_down": {
+      "shape": [
+        9,
+        4096
+      ],
+      "elements": 36864,
+      "finite": 0,
+      "nan": 36864,
+      "inf": 0,
+      "all_finite": false,
+      "nonfinite_indices_first16": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "output": {
+      "shape": [
+        1,
+        4096
+      ],
+      "elements": 4096,
+      "finite": 1344,
+      "nan": 2752,
+      "inf": 0,
+      "all_finite": false,
+      "nonfinite_indices_first16": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    }
+  },
+  "nonfinite_samples": [
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        0
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        1
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        2
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        3
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        4
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        5
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        6
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        7
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        8
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        9
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        10
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        11
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        12
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        13
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        14
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "gathered_x",
+      "index": [
+        0,
+        15
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        0
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        1
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        2
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        3
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        4
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        5
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        6
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        7
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        8
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        9
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        10
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        11
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        12
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        13
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        14
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w1_hidden",
+      "index": [
+        0,
+        15
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        0
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        1
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        2
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        3
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        4
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        5
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        6
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        7
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        8
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        9
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        10
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        11
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        12
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        13
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        14
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "w2_down",
+      "index": [
+        0,
+        15
+      ],
+      "bf16_bits": "0xffff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        0
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        1
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        2
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        3
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        4
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        5
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        6
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        7
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        8
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        9
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        10
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        11
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        12
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        13
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        14
+      ],
+      "bf16_bits": "0x7fff"
+    },
+    {
+      "stage": "output",
+      "index": [
+        0,
+        15
+      ],
+      "bf16_bits": "0x7fff"
+    }
+  ],
+  "timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "diagnostic_completed": true
+}

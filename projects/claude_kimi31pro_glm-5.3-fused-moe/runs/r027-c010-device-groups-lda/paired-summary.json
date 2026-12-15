@@ -1,0 +1,140 @@
+{
+  "kind": "diagnostic_only_not_official_score",
+  "source_hashes": {
+    "baseline": {
+      "benchmark.py": "b25886a58ec30324fd792f8ec2029e4d55e5246cfa09ed50c7b35362dad5609d",
+      "check.py": "eceb80649132c1c4d118593c66877e9809a7a76d92dd3486241b1a1900e98bc2",
+      "moe_fused_silu.cu": "741d2bd737a855741c5edf072c58032020b5432becfc6df8343de8924d6a36ae",
+      "problem.yaml": "72e8b4986a7a5e2a94605d6410876e31fa2fd1b82e44100617f51bedd7fe8516",
+      "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+      "shapes.py": "62984536e02bf78490bcbafad9f1a6543844fc4ac579d3a58ca24b147bed4fa9",
+      "solution.py": "245c02e128a70929003584698d1fd34066e3964723d27cdd90d3d9e2e06d2aa9"
+    },
+    "candidate": {
+      "benchmark.py": "b25886a58ec30324fd792f8ec2029e4d55e5246cfa09ed50c7b35362dad5609d",
+      "check.py": "eceb80649132c1c4d118593c66877e9809a7a76d92dd3486241b1a1900e98bc2",
+      "moe_fused_silu.cu": "e5af4332153b6ae239d216a18682e4757e786b8b761bedd0f0d4ad70f4264296",
+      "problem.yaml": "72e8b4986a7a5e2a94605d6410876e31fa2fd1b82e44100617f51bedd7fe8516",
+      "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+      "shapes.py": "62984536e02bf78490bcbafad9f1a6543844fc4ac579d3a58ca24b147bed4fa9",
+      "solution.py": "2b1acba116c0060dbaa54d0f0d9ff1efb4ac730b51b0aafd6bede5fba197dca2"
+    }
+  },
+  "comparison_tool_sha256": "1f9f46210ac16f67d399365d47090e8b23b1a30e63857d9a9e8599b7be7e400f",
+  "build_directories": {
+    "baseline": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/build-paired/baseline",
+    "candidate": "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/build-paired/candidate"
+  },
+  "protocol": "Nominal bf16 correctness; 10-warmup interleaved paired replay. Every pre/post SM, memory and event-reason state must be identical within a round. A persistent event is not a new event. Brackets are observational, not locked-frequency or continuous-clock certification. Diagnostic only.",
+  "official_shapes_order_observed": [
+    4096,
+    4127,
+    1,
+    8192,
+    512,
+    1000
+  ],
+  "diagnostic_geomean_of_valid_round_speedups": 1.0392361564277015,
+  "shapes": [
+    {
+      "shape": 4096,
+      "seed": 2026,
+      "eligible_rounds": 4,
+      "speedups": [
+        1.0055958340027495,
+        1.0048240026286537,
+        1.003836747506899,
+        1.0049575932990313
+      ],
+      "speedup_min": 1.003836747506899,
+      "speedup_max": 1.0055958340027495,
+      "speedup_geomean": 1.0048033469530484,
+      "locked_frequency": false,
+      "continuous_clock_window_verified": false
+    },
+    {
+      "shape": 4127,
+      "seed": 2026,
+      "eligible_rounds": 4,
+      "speedups": [
+        1.0055119107726795,
+        1.0069385876433157,
+        1.0062203826278213,
+        1.006537223464101
+      ],
+      "speedup_min": 1.0055119107726795,
+      "speedup_max": 1.0069385876433157,
+      "speedup_geomean": 1.0063018905285093,
+      "locked_frequency": false,
+      "continuous_clock_window_verified": false
+    },
+    {
+      "shape": 1,
+      "seed": 2026,
+      "eligible_rounds": 5,
+      "speedups": [
+        1.2058285678887855,
+        1.2298762272247477,
+        1.1656082591375907,
+        1.2272388668184702,
+        1.2258465300088135
+      ],
+      "speedup_min": 1.1656082591375907,
+      "speedup_max": 1.2298762272247477,
+      "speedup_geomean": 1.2106342572311428,
+      "locked_frequency": false,
+      "continuous_clock_window_verified": false
+    },
+    {
+      "shape": 8192,
+      "seed": 2026,
+      "eligible_rounds": 4,
+      "speedups": [
+        1.0056563322620289,
+        1.005008335875378,
+        1.0056817635999218,
+        1.004700838729425
+      ],
+      "speedup_min": 1.004700838729425,
+      "speedup_max": 1.0056817635999218,
+      "speedup_geomean": 1.005261729208771,
+      "locked_frequency": false,
+      "continuous_clock_window_verified": false
+    },
+    {
+      "shape": 512,
+      "seed": 2026,
+      "eligible_rounds": 5,
+      "speedups": [
+        1.0114622182627986,
+        1.0100367949105802,
+        1.0148368022313843,
+        1.0122848218134124,
+        1.0177228758744599
+      ],
+      "speedup_min": 1.0100367949105802,
+      "speedup_max": 1.0177228758744599,
+      "speedup_geomean": 1.0132650568477286,
+      "locked_frequency": false,
+      "continuous_clock_window_verified": false
+    },
+    {
+      "shape": 1000,
+      "seed": 2026,
+      "eligible_rounds": 5,
+      "speedups": [
+        1.0102190132223992,
+        1.0124545893598507,
+        1.0101858335142495,
+        1.011132234550413,
+        1.0076377781611106
+      ],
+      "speedup_min": 1.0076377781611106,
+      "speedup_max": 1.0124545893598507,
+      "speedup_geomean": 1.0103246580131646,
+      "locked_frequency": false,
+      "continuous_clock_window_verified": false
+    }
+  ],
+  "do_not_infer_official_geomean_from_this": true
+}

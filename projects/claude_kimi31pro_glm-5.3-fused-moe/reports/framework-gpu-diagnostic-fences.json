@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-gpu-diagnostic-fences",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "CUDA局部诊断先确认设备与correctness，再进入配对计时",
+  "summary": "compare/profile工具不再假定Torch props.pci_bus_id是PCI字符串，按masked CUDA UUID验证设备并与nvidia-smi物理GPU6交叉确认。补建output/build父目录；baseline/candidate严格加载同一state_dict，nominal correctness前置，失败不写性能数据；保存双方solution、实际CUDA/C++源、官方脚本和工具自身哈希。reference诊断初始化改到GPU以节省重复CPU大权重构造，但官方CPU-reference门禁原样保留。",
+  "rationale": "首次Nsight失败暴露当前Torch build的PCI属性类型与旧假设不同。C002初版编译成功但T=1数值错误，如果先计时再检查会产生没有意义的候选耗时；多候选还需要构建目录隔离和工具版本身份，避免后续脚本修复被回填到旧结果。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/profile_moe.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/profile-t1-t512/device-property-failure.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/profile-t1-t512/profile.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/local-t1/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r001-cutlass-grouped/local-t1-rowmajor/compare.json"
+  ],
+  "validation": "实际GPU6 C001 profile获得成功；错误C002在T=1被先拒绝且无配对数据；RowMajor C002相同流程下T=1 nominal通过并有源哈希和实际时钟括号。compare/profile语法检查通过，31项既有仓库CPU测试通过。此变更验证诊断流程，不代表C002整体正确性或性能通过；全round新时钟规则另项登记。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T06:04:50+00:00"
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "round-000-c001-official-baseline-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 0,
+  "recorded_at": "2026-12-13T05:44:51+00:00",
+  "title": "C001 官方六-shape基线0.0908，保留为未达标对照",
+  "summary": "冻结的 C001 使用 CUDA 路由/归并和 cuBLAS grouped BF16 GEMM；原始官方 correctness 54组合与独立9项audit已在此前完成。此次以相同源哈希续跑原始六-shape benchmark，没有再次执行 correctness/audit。官方计分几何平均0.0908，严格超过0.1440的目标未达到。pipeline的四舍五入校验失败另行修复，原始失败状态和完整官方输出分开保存。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 10.941408 / 10.966272 / 0.426432 / 16.511808 / 8.920160 / 9.265856。几何均值 6.417105 ms。",
+  "workload": "物理GPU6（UUID d1c82c9d…），GLM-5.3 Fused MoE E256/top8/shared1/H4096/I2048。官方shape顺序T=4096,4127,1,8192,512,1000，seed2026；每档10 warmup、15 CUDA-event samples、每样本128MiB L2 flush、median。官方peak_fraction=log数平均的TFLOP/s/500。median_event_ms=[10.941408,10.966272,0.426432,16.511808,8.920160,9.265856]；TFLOP/s=[169.578,170.474,1.062,224.739,26.000,48.888]；显示fraction=[0.3392,0.3409,0.0021,0.4495,0.0520,0.0978]。",
+  "status": "baseline",
+  "comparison_key": "glm52-gpu6-claude-six-bf16",
+  "baseline_id": null,
+  "decision": "保留为后续真实候选的官方基线，不晋级为超过公开榜首的解。分数0.0908需再提高约1.586倍才能严格超过0.1440，强目标0.1500仍未达到。T=1与T=512是下一轮profile的优先形状；先区分路由、D2H同步、GEMM、归并和launch间隙，再决定kernel替换。",
+  "limitations": "原始RESULT: OK仅要求0.01，不是本项目达标。频率没有锁定；遥测保留但没有因此声称同频A/B确认或硬件验收。原始score使用全精度累积，显示的每档fraction独立四舍五入，不能把重算的0.0906558替代官方0.0908。本次续跑复用了相同frozen hash的既有通过门禁，不是再次完成54组合。未改官方reference/check/benchmark或工作量。",
+  "stages": [
+    {
+      "name": "official_check_previous_run",
+      "status": "completed"
+    },
+    {
+      "name": "independent_audit_previous_run",
+      "status": "completed"
+    },
+    {
+      "name": "official_benchmark_resume",
+      "status": "completed"
+    },
+    {
+      "name": "public_margin",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/official-pipeline/check.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/benchmark-resume/benchmark.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/benchmark-resume/telemetry.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/benchmark-resume/frozen-sources.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/benchmark-resume/parsed-measurement.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/benchmark-resume/result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/official-pipeline/audit/audit.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/official-pipeline/result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/solution.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe/moe_cuda.cu",
+    "benchmarks/kernelbench-cuda/problems-rtxpro6000/01_glm52_fused_moe/reference.py",
+    "benchmarks/measurements/glm-5.3-fused-moe/2026-12-15/gpu6.log",
+    "benchmarks/measurements/glm-5.3-fused-moe/2026-12-15/measure_reference.py"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "T=1仅1.062 TFLOP/s，T=512仅26.000 TFLOP/s；从全量计分无法区分小M GEMM、权重流、同步或host/launch效率，必须先做实际profile。公开目标比较仅使用官方displayed score，不能用单个大shape或bytes_formula的gbps外推。",
+  "candidate_label": "R000",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.0908
+  },
+  "metrics": {
+    "roofline_geomean_percent": 9.08,
+    "latency_ms": 6.417104905810331
+  },
+  "archived_change_ids": [
+    "glm-kernel-candidate-source-freezing",
+    "glm-kernel-eval-startup-recovery",
+    "glm-kernel-official-score-rounding"
+  ],
+  "original_comparison_key": "gpu6-glm52-fusedmoe-official-v1",
+  "original_baseline_id": null,
+  "archived_unlinked_refs": [],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "latency_by_shape_ms": {
+    "4096": 10.941408,
+    "4127": 10.966272,
+    "1": 0.426432,
+    "8192": 16.511808,
+    "512": 8.92016,
+    "1000": 9.265856
+  }
+}

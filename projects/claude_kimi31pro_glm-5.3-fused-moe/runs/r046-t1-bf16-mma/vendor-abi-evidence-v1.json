@@ -1,0 +1,12 @@
+{
+  "source_scope": "local packaged CUTLASS ABI definitions, not optimization traces from another model or website",
+  "vendor_headers": {
+    "third_party/cutlass-4.3.5/include/cute/arch/mma_sm80.hpp": "5ab8d6e935ae329001338016ec2ebf1e0d272f23a2aac17302e3879ecdd8006e",
+    "third_party/cutlass-4.3.5/include/cute/atom/mma_traits_sm80.hpp": "5174f8677a04e4b9db2d129d24af55117f50aa1f0d5e61327e3bf10a569da228"
+  },
+  "sass_instruction_evidence": "mma-instruction-shape-contract-v2.txt: HMMA.16816.F32.BF16 on SM120",
+  "compile_success_is_numerical_proof": false,
+  "unit_verified_geometry": "8 warps/block, 256 threads, 64 raw output columns/block, 576 blocks including routed+shared; lane n*4+p holds [b0.twoBF16,b1.twoBF16]",
+  "m1_padding": "Only A row zero contains the real token; 15 rows zero. Fixed-shape tensor-core work, not 16 real input tokens.",
+  "preprocessing": "weight-only BF16 fragment permutation on C010 packed tensors, done before timed calls; baseline original storage retained"
+}

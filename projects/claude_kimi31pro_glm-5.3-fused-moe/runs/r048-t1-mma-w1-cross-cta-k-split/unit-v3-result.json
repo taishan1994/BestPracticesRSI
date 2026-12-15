@@ -1,0 +1,43 @@
+{
+  "status": "unit_failed_high_half_activation_out_of_bounds",
+  "exit_code": 1,
+  "test_count": 1,
+  "failures": 1,
+  "raw_log": "unit-v3.log",
+  "raw_log_sha256": "37a598e5e6d8bb9c42b5e5ea15610c90e99b2a62a5cae72cd7dbcb1c23f432bf",
+  "observed_max_abs_diff": 2.917918716424546e+36,
+  "failing_partial": {
+    "route": 0,
+    "split": 1
+  },
+  "partial_checks_observed": {
+    "route0_split0": "passed",
+    "route0_split1": "failed",
+    "route8_split0_and_split1": "not_reached_after_first_failure"
+  },
+  "full_hidden_down_output_checks": 0,
+  "source_review": "W1 input was x + blockIdx.y*2048 while k_begin also selected the high half. High-half reads started at x+4096.",
+  "source": "cuda-attempt-v3.cu",
+  "source_sha256": "e783c08905a1d49cde38701a57b848c08f331e569f9de64a12cbf8153bfaf627",
+  "unit_source": "unit-attempt-v3.py",
+  "unit_source_sha256": "206d0e8f09b19a983c071e028964ca41d845ea7a2de6a06e070710962407f575",
+  "object": {
+    "path": "cuda-attempt-v3.cuda.o",
+    "bytes": 741328,
+    "sha256": "4b51804e01005993106d26b71d00065b9bd325425d554eca911b297ebfeb7a20"
+  },
+  "shared_object": {
+    "path": "cuda-attempt-v3.so",
+    "bytes": 469200,
+    "sha256": "9f71a14d1bdb1d6764b37dff189caa8fbfe3c510395d594e01494cf0ca0a7fe8"
+  },
+  "is_official_numerical_result": false,
+  "kernel_numerical_pass_or_fail_established": true,
+  "h20a": "not_evaluated",
+  "h20b": "not_evaluated",
+  "official_correctness_cases_run": 0,
+  "paired_timing_samples": 0,
+  "tolerance_changed": false,
+  "official_score": null,
+  "candidate_created": false
+}

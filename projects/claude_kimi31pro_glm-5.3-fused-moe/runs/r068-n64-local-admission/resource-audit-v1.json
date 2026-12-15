@@ -1,0 +1,64 @@
+{
+  "kind": "r068_n64_static_resource_and_sass_dump",
+  "tool": "/usr/local/cuda-13.2/bin/cuobjdump",
+  "commands": [
+    [
+      "/usr/local/cuda-13.2/bin/cuobjdump",
+      "--dump-resource-usage",
+      "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/moe_fused_silu.cuda.o"
+    ],
+    [
+      "/usr/local/cuda-13.2/bin/cuobjdump",
+      "--dump-sass",
+      "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r068-n64-local-admission/build-n64-sm120-v1/moe_fused_silu.cuda.o"
+    ]
+  ],
+  "raw_resource_sha256": "cc3c90329468ab3aeed1e96b7b6863cbaee37881cd26b92effc6632b95afd738",
+  "raw_sass_sha256": "af2a7426781d09d49ca4f75f4f688e0b762637bedd2e7c47de042300cf30781d",
+  "source_sha256": {
+    "moe_fused_silu.cu": "2f5e361ef0ecd989a09ffdc278f0fb2dce15d6d8b25c8d09b59ba293bd1760ba",
+    "solution.py": "747f024c9e68734f2212a7a8f69a3a896cd7b25b85f0304b01841ed777c834ca",
+    "reference.py": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+    "check.py": "eceb80649132c1c4d118593c66877e9809a7a76d92dd3486241b1a1900e98bc2",
+    "benchmark.py": "b25886a58ec30324fd792f8ec2029e4d55e5246cfa09ed50c7b35362dad5609d",
+    "problem.yaml": "72e8b4986a7a5e2a94605d6410876e31fa2fd1b82e44100617f51bedd7fe8516",
+    "shapes.py": "62984536e02bf78490bcbafad9f1a6543844fc4ac579d3a58ca24b147bed4fa9"
+  },
+  "object_sha256": "92568dbd567a320e980f91b7ae3d5dde4603ede390a613602724e9cd49b7be8e",
+  "extension_sha256": "7e095a1611600e46a76b298a3487e243dac9e35c77008228ab7d53c497b0f21c",
+  "kernels": [
+    {
+      "symbol": "_ZN7cutlass6KernelINS_4gemm6kernel11GemmGroupedINS1_11threadblock13MmaMultistageINS1_9GemmShapeILi128ELi64ELi32EEENS_9transform11threadblock28PredicatedTileAccessIteratorINS_11MatrixShapeILi128ELi32EEENS_10bfloat16_tENS_6layout8RowMajorELi1ENS8_29PitchLinearWarpRakedThreadMapINS_16PitchLinearShapeILi32ELi128EEELi64ENSH_ILi4ELi8EEELi8EEENS_5ArrayISD_Li8ELb0EEELb0ENSE_9NoPermuteEEENS9_25RegularTileAccessIteratorISC_SD_NSE_37RowMajorTensorOpMultiplicandCrosswiseILi16ELi32EEELi0ESK_Li16EEELNS_4arch14CacheOperation4KindE1ENSA_INSB_ILi32ELi64EEESD_SF_Li0ENSG_INSH_ILi64ELi32EEELi64ENSH_ILi8ELi4EEELi8EEESM_Lb0ESN_EENSP_ISW_SD_NSE_37RowMajorTensorOpMultiplicandCongruousILi16ELi64EEELi0ESZ_Li16EEELSV_1EfSF_NS4_9MmaPolicyINS1_4warp11MmaTensorOpINS6_ILi64ELi64ELi32EEESD_SR_SD_S12_fSF_NS15_17MmaTensorOpPolicyINST_3MmaINS6_ILi16ELi8ELi16EEELi32ESD_SF_SD_NSE_11ColumnMajorEfSF_NST_13OpMultiplyAddEEENSB_ILi1ELi1EEEEELi1ELb0EbEENSB_ILi0ELi0EEES1H_Li1EEELi4ELNS1_23SharedMemoryClearOptionE0EbEENS_8epilogue11threadblock8EpilogueIS7_S1G_Li1ENS1M_22PredicatedTileIteratorINS1M_26OutputTileOptimalThreadMapINS1M_15OutputTileShapeILi64ELi8ELi2ELi1ELi1EEENS1Q_ILi1ELi8ELi1ELi1ELi8EEELi64ELi8ELi16EEESD_Lb0ESN_Lb0EEENS1L_4warp24FragmentIteratorTensorOpIS17_S1A_fNSL_IfLi4ELb1EEESF_EENS1V_20TileIteratorTensorOpIS17_S1A_fSF_EENS1M_18SharedLoadIteratorINS1T_18CompactedThreadMapEfLi32EEENS1L_6thread17LinearCombinationISD_Li8EffLNS24_9ScaleType4KindE0ELNS_15FloatRoundStyleE2ESD_EENSB_ILi0ELi8EEELi1ELi1EEENS4_37GemmBatchedIdentityThreadblockSwizzleELNS2_17GroupScheduleModeE0ELb1EEEEEvNT_6ParamsE",
+      "registers": 254,
+      "stack": 0,
+      "static_shared_bytes": 1024,
+      "local_bytes": 0,
+      "kind": "ordinary_w2",
+      "hmma_static_instruction_kinds": {
+        "16816.F32.BF16": 64
+      },
+      "hmma_static_instructions": 64,
+      "has_stack_local_ldst": false
+    },
+    {
+      "symbol": "_ZN7cutlass6KernelINS_4gemm6kernel11GemmGroupedINS1_11threadblock13MmaMultistageINS1_9GemmShapeILi128ELi64ELi32EEENS_9transform11threadblock28PredicatedTileAccessIteratorINS_11MatrixShapeILi128ELi32EEENS_10bfloat16_tENS_6layout8RowMajorELi1ENS8_29PitchLinearWarpRakedThreadMapINS_16PitchLinearShapeILi32ELi128EEELi64ENSH_ILi4ELi8EEELi8EEENS_5ArrayISD_Li8ELb0EEELb0ENSE_9NoPermuteEEENS9_25RegularTileAccessIteratorISC_SD_NSE_37RowMajorTensorOpMultiplicandCrosswiseILi16ELi32EEELi0ESK_Li16EEELNS_4arch14CacheOperation4KindE1ENSA_INSB_ILi32ELi64EEESD_SF_Li0ENSG_INSH_ILi64ELi32EEELi64ENSH_ILi8ELi4EEELi8EEESM_Lb0ESN_EENSP_ISW_SD_NSE_37RowMajorTensorOpMultiplicandCongruousILi16ELi64EEELi0ESZ_Li16EEELSV_1EfSF_NS4_9MmaPolicyINS1_4warp11MmaTensorOpINS6_ILi64ELi64ELi32EEESD_SR_SD_S12_fSF_NS15_17MmaTensorOpPolicyINST_3MmaINS6_ILi16ELi8ELi16EEELi32ESD_SF_SD_NSE_11ColumnMajorEfSF_NST_13OpMultiplyAddEEENSB_ILi1ELi1EEEEELi1ELb0EbEENSB_ILi0ELi0EEES1H_Li1EEELi4ELNS1_23SharedMemoryClearOptionE0EbEEN50_GLOBAL__N__26774d85_17_moe_fused_silu_cu_e2d017fc20PairReducingEpilogueIS7_S1G_EENS4_37GemmBatchedIdentityThreadblockSwizzleELNS2_17GroupScheduleModeE0ELb1EEEEEvNT_6ParamsE",
+      "registers": 254,
+      "stack": 0,
+      "static_shared_bytes": 1024,
+      "local_bytes": 0,
+      "kind": "pair_reducing_w1",
+      "hmma_static_instruction_kinds": {
+        "16816.F32.BF16": 64
+      },
+      "hmma_static_instructions": 64,
+      "has_stack_local_ldst": false
+    }
+  ],
+  "static_gate_pass": true,
+  "forward_count": 0,
+  "timing_samples": 0,
+  "formal_correctness_records": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "interpretation": "Actual SM120 object resources and static opcode membership only. Not dynamic counts, active occupancy, numerical correctness, cache/DRAM/stall measurements, or performance."
+}

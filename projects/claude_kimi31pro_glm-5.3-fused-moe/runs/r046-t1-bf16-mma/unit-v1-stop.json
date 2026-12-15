@@ -1,0 +1,18 @@
+{
+  "status": "stopped_before_any_cuda_case_or_timing",
+  "task": "bwezxc0k0",
+  "stop_reason": "Pre-numeric address audit found that the fragment tile offset used global_m instead of local_m, crossing expert bounds for later routes.",
+  "log_bytes": 0,
+  "launcher_reported_exit_code": null,
+  "build_files": {
+    "build.ninja": 1925,
+    "lock": 0
+  },
+  "object_or_cuda_case_or_timing_evidence": false,
+  "residual_matching_workers": [],
+  "source_draft": {
+    "file": "t1_packed_mma_probe-tile-address-draft-v2.cu",
+    "sha256": "a8c67bc458613d20e10211d6297fe1b3527ba3820ca74417e6af59d81128d0ee"
+  },
+  "required_action": "Use local_m / 8 for within-expert N tile offset; fresh build directory and unit log version. This stop is not a GPU numerical or performance result."
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "round-008-c003-large-tiles-rejected-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 8,
+  "recorded_at": "2026-12-13T06:32:13+00:00",
+  "title": "C003大形状tile筛选：退化及不完整时钟覆盖，不建立adaptive candidate",
+  "summary": "C002/C003补测T=4096/4127/8192，双方nominal都通过。T=4096三轮有效配对一致退化约3.5%–3.7%，T=4127两轮有效配对约0.9%退化，另一轮有频率和event变化；T=8192三轮均有SM变化，0个有效轮，没有speedup。静态padding减少不足以证明性能收益，不建立adaptive-tile candidate，C001与C002/C003源不改写。",
+  "workload": "GPU6 UUID，C002/C003，T=4096/4127/8192；shared diagnostic reference之后10 warmup×15 samples×3 rounds，AB/BA、L2 flush、CUDA events。T=4096 3轮有效，SM2422/mem12481/0x0；T=4127 2轮有效，round0出现2415/2422和0x0/0x4；T=8192 0轮有效，round0含SM2220/2407/2415和0x0/0x4，其余两轮为2407/2415变化。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "淘汰本轮large-tile配置，不建立mixed candidate。原始无效时钟样本仅保存，不用于性能判断。由已有直接C001局部正信号、五类cache检查支持的C004另开R005完整official gate。",
+  "limitations": "三个大shape nominal不是完整54组合，也没有C003官方benchmark或轨迹点。T=8192配对不可判决方向，不能重写为退化或改善。CPU静态tile/padding推导不等于实际CUDA CTA数、利用率、occupancy或硬件counter。未完成硬件完整验收。",
+  "stages": [
+    {
+      "name": "isolated_tile_configuration",
+      "status": "completed"
+    },
+    {
+      "name": "large_shape_nominal",
+      "status": "completed"
+    },
+    {
+      "name": "clock_gated_paired_comparison",
+      "status": "completed"
+    },
+    {
+      "name": "adaptive_candidate",
+      "status": "cancelled"
+    },
+    {
+      "name": "official_suite",
+      "status": "cancelled"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r004-large-token-tile/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r004-large-token-tile/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r004-large-token-tile/paired-c002-c003/compare.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r004-large-token-tile/paired-c002-c003/compare.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r004-large-token-tile/paired-c002-c003/summary.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r004-large-token-tile/route-tile-static-analysis.json"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "64-token tile可能对每个expert有上百token时的padding更有利；实际T=4096/4127有效轮未验证该设想，T=8192则没有有效频率匹配。只保留静态形状事实与真实样本，不推进未经验证的大shape收益。",
+  "candidate_label": "R008",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [
+    "glm-kernel-comparison-preflight"
+  ],
+  "original_comparison_key": "gpu6-glm52-fusedmoe-local-c002-c003-large-tile-v1",
+  "original_baseline_id": "round-003-c002-rowmajor-local-01",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

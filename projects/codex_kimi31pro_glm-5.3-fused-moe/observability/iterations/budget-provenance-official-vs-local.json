@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "budget-provenance-official-vs-local",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 43,
+  "recorded_at": "2026-12-14T01:40:45.998021+00:00",
+  "title": "核验额度出处：官方不设40候选，12小时为项目任务卡字段",
+  "summary": "用户质疑官方是否存在额度限制。已核对原始PROMPT.txt相同时提供『Take as long as you need』，而max_candidates=40、max_gpu_hours=12、max_wall_clock_hours=12仅出现在本项目task.yaml。并非各原始checker/benchmark prompt的硬限制。其中当前GitHub master raw与原文件SHA一致。此前阻止继续的官方额度归因需更正。项目任务卡的stop无法自动变目标而是保留Budget provenance clarification，不修改评估器。",
+  "workload": "仅为PROMPT/check.py/benchmark.py/task.yaml/OptimizationRSI/README.md和本地缓存的权威源文件读取，2026-12-14 UTC fresh upstream hash。没有新的GPU计时或分数变化。",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "先前以『官方要求扩展授权才能继续』的说法不成立，应撤回并修正。核对范围：原PROMPT明确可以take as long as you need，且6shape/正确性/计时的官方契约不修改。项目本地task预算字段与官方无参数量限制层次分开；若该预算是用户预设运行约束也不能随意改写，应展示并澄清项目本地管理而非伪装成KernelBench官方要求。",
+  "limitations": "原记录沿用当时的最佳成绩，该轮没有新全档分数。尚无法从当前文件证出谁为本项目task.yaml填入这些值（2026-12-13），又有本地工作流指向budget条款，故不能擅自把字段当不存在。既有score最佳仍C40，0.0890<0.1440，官方目标保持未达成。当前 turn 仅 source检查，无新C44得分。",
+  "stages": [
+    {
+      "name": "核验原始PROMPT和当前upstream",
+      "status": "completed"
+    },
+    {
+      "name": "本地task.yaml预算与全局RSI模板对照",
+      "status": "completed"
+    },
+    {
+      "name": "纠正之前错误的官方停止归因",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "OptimizationRSI/README.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/budget-provenance/FINDINGS.md",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/budget-provenance/source-prompt-match.txt",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/budget-provenance/upstream-prompt-current.txt"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "额度限制需从被赋予的task属性而非官方想当然。综合初审纠正后，未来不改变官方benchmark的合法优化仍需按照用户要求和实际task管理边界决定，非简单以C43防盗掉档。",
+  "candidate_label": "C43",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": 0.089,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/task.yaml"
+  ],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

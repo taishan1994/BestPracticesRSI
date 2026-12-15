@@ -1,0 +1,104 @@
+--- memcheck_n64_v1.py
++++ memcheck_n64_v2.py
+@@ -1,4 +1,4 @@
+-"""Independent N64 direct-SO memcheck; eight one-shot cases, no timing."""
++"""Corrected N64 direct-SO memcheck: preserve valid duplicate routes; no timing."""
+ from datetime import datetime, timezone
+ from pathlib import Path
+ import hashlib
+@@ -25,7 +25,8 @@
+ build = project / 'runs/r068-n64-local-admission/build-n64-sm120-v1'
+ extension_path = build / 'glm52_moe_n64_prototype.so'
+ object_path = build / 'moe_fused_silu.cuda.o'
+-result_path = run / 'memcheck-result-v1.json'
++result_path = run / 'memcheck-result-v2.json'
++previous_attempt_path = run / 'v1-attempt-classification.json'
+ expected_sources = {
+     'moe_fused_silu.cu': '2f5e361ef0ecd989a09ffdc278f0fb2dce15d6d8b25c8d09b59ba293bd1760ba',
+     'solution.py': '747f024c9e68734f2212a7a8f69a3a896cd7b25b85f0304b01841ed777c834ca',
+@@ -47,7 +48,20 @@
+ 
+ 
+ guard()
+-assert not result_path.exists(), 'one-shot result must not be overwritten'
++assert not result_path.exists(), 'one-shot corrected result must not be overwritten'
++previous_attempt = json.loads(previous_attempt_path.read_text())
++assert previous_attempt['actual_n64_forward_count'] == 1
++assert previous_attempt['aborted_T_before_forward'] == 63
++assert previous_attempt['result_json_written_by_driver'] is False
++assert previous_attempt['raw_sanitizer_summary'] == '1 error'
++assert previous_attempt['invalid_access_diagnostic_present'] is False
++assert sha(run / 'memcheck-v1.log') == previous_attempt['raw_log_sha256']
++assert sha(run / 'memcheck-v1.log.launcher.json') == previous_attempt['launcher_sha256']
++control = json.loads((run / 'input-preparation-control-v1.json').read_text())
++assert control['cuda_executed'] is False and len(control['cases']) == 8
++assert control['reference_sha256'] == expected_sources['reference.py']
++assert control['cases'][1]['unique_expert_id_values_across_all_slots'] == 213
++assert control['no_routes_filtered_no_seeds_changed_no_input_deduplication'] is True
+ os.environ['KERNELBENCH_BUILD_DIR'] = str(build)
+ os.environ['TORCH_CUDA_ARCH_LIST'] = '12.0'
+ os.environ['GLM_MOE_VERBOSE'] = '0'
+@@ -98,14 +112,14 @@
+     reference.T = token_count
+     torch.manual_seed(42)
+     torch.cuda.manual_seed_all(42)
+-    with torch.device('cuda:0'):
+-        inputs = reference.get_inputs()
++    cpu_inputs = reference.get_inputs()
++    assert all(value.device.type == 'cpu' for value in cpu_inputs)
++    inputs = [value.to('cuda:0') for value in cpu_inputs]
+     assert tuple(inputs[0].shape) == (token_count, 4096)
+     assert tuple(inputs[1].shape) == (token_count, 8)
+     assert tuple(inputs[2].shape) == (token_count, 8)
+     assert inputs[0].dtype == inputs[2].dtype == torch.bfloat16
+     assert inputs[1].dtype == torch.int64
+-    assert inputs[1].unique().numel() == 8 * token_count
+     assert bool(((inputs[1] >= 0) & (inputs[1] < 256)).all().item())
+     assert bool(torch.isfinite(inputs[0]).all().item())
+     assert bool(torch.isfinite(inputs[2]).all().item())
+@@ -124,8 +138,10 @@
+     assert bool(finite.all().item()), f'N64 nonfinite output at T={token_count}'
+     records.append({
+         'case_index': index, 'T': token_count, 'input_seed': 42,
+-        'real_token_count': token_count, 'real_routed_assignments': token_count * 8,
+-        'real_shared_expert_count': 1, 'real_work_rows_including_shared': token_count * 9,
++        'real_token_count': token_count, 'routed_input_slots': token_count * 8,
++        'shared_expert_slots': token_count, 'logical_input_work_slots_including_shared': token_count * 9,
++        'eight_distinct_expert_ids_per_token_assumed': False,
++        'all_expert_ids_retained_including_repeats': True,
+         'input_shapes': [list(value.shape) for value in inputs],
+         'input_dtypes': [str(value.dtype) for value in inputs],
+         'input_expert_ids_unique': int(inputs[1].unique().numel()),
+@@ -140,7 +156,7 @@
+     print(f'END_MEMCHECK_CASE {index}: T={token_count}, finite BF16 output', flush=True)
+ 
+ assert len(records) == len(planned_t) == 8
+-assert sum(case['real_work_rows_including_shared'] for case in records) == 78921 == 9 * sum(planned_t)
++assert sum(case['logical_input_work_slots_including_shared'] for case in records) == 78921 == 9 * sum(planned_t)
+ result = {
+     'kind': 'r070_independent_n64_direct_so_memcheck_no_timing',
+     'status': 'eight_forwards_completed_pending_raw_sanitizer_exit_verification',
+@@ -151,7 +167,10 @@
+     'multi_processor_count': properties.multi_processor_count,
+     'source_sha256': expected_sources,
+     'object_sha256': sha(object_path), 'extension_sha256': sha(extension_path),
+-    'reference_so_loaded_directly': str(Path(solution.__file__).resolve()),
++    'driver_sha256': sha(Path(__file__).resolve()),
++    'diagnosis_before_sha256': sha(run / 'diagnosis-before.md'),
++    'host_correction_sha256': sha(run / 'host-preparation-v2.md'),
++    'n64_so_loaded_directly': str(Path(solution.__file__).resolve()),
+     'reference_forward_count': 0,
+     'actual_n64_forward_count': len(records),
+     'actual_n192_forward_count': 0,
+@@ -164,7 +183,10 @@
+     'entrypoint': 'Direct import of hash-pinned N64 SO; explicit real pack_weights, poisoned workspace, forward.',
+     'python_cache_wrapper_tested': False, 'prior_r069_python_wrapper_gate_passed': True,
+     'workspace_allocations_retained_through_all_cases': len(workspaces),
+-    'raw_sanitizer_log': str(run / 'memcheck-v1.log'),
++    'input_generation': 'unmodified reference.get_inputs() on CPU, then unchanged tensors transfer to cuda:0',
++    'route_ids_filtered_or_deduplicated': False,
++    'previous_v1_attempt': previous_attempt,
++    'raw_sanitizer_log': str(run / 'memcheck-v2.log'),
+     'sanitizer_exit_verified': None, 'raw_zero_error_summary_verified': None,
+     'formal_correctness_records_this_round': 0,
+     'formal_timing_samples': 0, 'timing_admitted': False,

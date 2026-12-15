@@ -1,0 +1,15 @@
+{
+ "schema_version":1,
+ "id":"glm-moe-c41-c43-closeout-and-rsi-scope",
+ "project":"projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+ "source_project":"projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+ "recorded_at":"2026-12-13T17:42:00+00:00",
+ "title":"GLM MoE局部验证、首次调用与候选额度收尾约束",
+ "summary":"将实际每专家行分布筛选与GEMM微测分层，增加first-call oracle与异步stream依赖生命周期要求。区分NOT_SUPPORTED能力未完成、完整数值A/B筛选及原checker+原六档正式晋级；明确max_candidates用尽后只做证据收尾。",
+ "rationale":"共享weight/WMMA在C43实际全MoE上明显退速，即使简单比较里输出相同，micro GEMM的快进也不能当成全局改善。预热后正确的病害外部流不能直接晋级。改模板而非score evaluator，保留原C40官方工件并终结无新预算原型扩张信号。",
+ "files":["OptimizationRSI/templates/operator-optimization.md","projects/codex_kimi31pro_GLM-5.3-Fused-MoE/observability/iterations/c43-shared-tile-moe-rejected.json"],
+ "evidence":["projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/CAPACITY_CLOSEOUT.md","projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c43_async_wmma/moe/compare2.out","projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c42_two_chunk/parent_control/compare_large.log","projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/common/dashboard-check-final.log"],
+ "frameworks":["OptimizationRSI"],
+ "status":"validated",
+ "validation":"C40实际原始完整检查PASS与六档0.0890保留，C43筛选明显退速没提升成正式结果。模板补充基于真实拒绝而非虚构加速。通过Dashboard check检查引用/数据后导出。无新kernel候选，无目标达成分数。"
+}

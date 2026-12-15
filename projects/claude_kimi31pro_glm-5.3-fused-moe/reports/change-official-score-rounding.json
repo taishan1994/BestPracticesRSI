@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-official-score-rounding",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "区分官方全精度几何平均与每档显示舍入",
+  "summary": "评估pipeline原先把四位小数的每档fraction再次求几何平均，并以固定绝对误差归类为失败。现改为从官方显示的TFLOP/s和硬件分母重建几何平均，要求与官方四位小数总分的正常舍入一致，同时保留六档精确event median。解析器抽成可独立测试函数；错误总分和缺shape仍会拒绝。",
+  "rationale": "C001官方benchmark.exit_status=0且明确输出0.0908，但独立舍入的shape_fraction求平均为0.0906558，原0.00011固定阈值错误把已完成测量标成failed。此前不能通过放宽阈值掩盖真正缺项或分数不一致，也不能为解析器问题花18分钟重跑GPU计时。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/run_eval_pipeline.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/profile_moe.py",
+    "tests/test_moe_eval_pipeline.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/benchmark-resume/benchmark.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/benchmark-resume/result.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/benchmark-resume/parsed-measurement.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r000-cublas-grouped-workspace/framework-tests-score-parser.log"
+  ],
+  "validation": "仓库根目录31项CPU unittest通过；使用实际C001官方log验证0.0908，并验证篡改分数和缺shape被拒绝。通过一次性只读脚本保存parsed-measurement.json而没有重新运行计时；原始失败result.json不覆盖。compare/profile的额外修正仅通过语法检查，GPU执行结果另记，不作为本项性能或正确性通过证据。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T05:44:51+00:00"
+}

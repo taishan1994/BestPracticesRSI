@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "round-040-fused-dequant-tile-occupancy-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 40,
+  "recorded_at": "2026-12-14T02:02:50+00:00",
+  "title": "fused decode tile/warp 占用扫描：8→16 warps/SM 无增益，占用率假设被反驳",
+  "summary": "为检验 R039 的假设（REG:252 导致每SM仅2 CTA/8 warps，解码延迟无法隐藏），新增 v3 源以编译期 RB3_VARIANT 提供四种 tile/warp：1）128×128×32 / 64×64×32 / 4 warps（R039 控制）；2）128×128×32 / 32×64×32 / 8 warps；3）64×128×32 / 32×64×32 / 4 warps；4）64×64×32 / 32×32×32 / 4 warps。解码算术、移位寻址、packed 布局、输入、种子、warmup/样本、128 MiB L2 flush、AB/BA 与 clock 配对协议均与 R039 相同。H5 在 variant 2/3/4 上全部逐位通过。H8a/H8b 失败：最好 fused/plain 为 variant 4 的 M=4096 2.34×（门限≤1.50×），fused 99.8 TF/s（门限233）。H8c：cuobjdump 记录 variant 2/3/4 fused REG 164/168/126、smem 32768/24576/16384，每SM CTA 1/3/4，即 8/12/16 warps；占用提高后 fused 的 M=4096 绝对吞吐为97.6/74.6/99.8 TF/s，不高于控制的106.6，variant 4 的比值改善来自 plain 变慢（311.4→233.0 TF/s）。判定“占用率不足是主因”被反驳，瓶颈是逐元素解码指令吞吐；按预登记永久停止 CUTLASS 2.x MmaPipelined register 路径 fused 反量化。",
+  "workload": "物理GPU6 UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36；单可见设备；单 expert W1，K=N=4096，M∈{128,200,256,512,4096}；真实 reference w1_routed[0]，R030 quantize residual_bits=3，R037 pack_rb3；5 warmup+15 samples、每样本128 MiB L2 flush、CUDA events、median、AB/BA五轮；每 variant 3/5轮有效，有效轮 SM clock 2377–2422 MHz、mem clock 12481 MHz，不一致轮保留原始数据但排除。构建 TORCH_CUDA_ARCH_LIST=12.0、-O3 -lineinfo --fmad=false、-DRB3_VARIANT=2/3/4、CUTLASS 4.3.5。冻结 R030、R037 driver、reference 与 R039 相同。",
+  "status": "not_promoted",
+  "comparison_key": null,
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H5 通过（3/3 新 variant 逐位）；H8a 失败（最好2.34×）、H8b 失败（最好99.8 TF/s）、H8c 反驳占用率假设。永久停止 CUTLASS 2.x MmaPipelined register 填充路径的 fused 反量化，不再在该方向做 tile/warp 微调。不进入 W2/grouped/SiLU，不建 C011。下一步若继续权重压缩，需要换架构（例如先反量化到全局/共享缓冲再走纯 BF16 GEMM，或 producer/consumer 流水线），并重新预登记。",
+  "limitations": "仅单 expert W1、K=N=4096、CUTLASS 2.x MmaPipelined 2-stage 原型；未做 grouped 聚合、路由、W2、SiLU、native memcheck、完整54实跑、9项audit、独立构建或官方六档。单 expert 探针不能代表 256 expert 并发时的聚合占用与解码重复次数，因此本结论只否定 register 路径实现，不构成对“权重压缩”整体方向的否定。官方最佳仍为 C010 0.0967，严格>0.1440 与>0.1500 均未达到。",
+  "stages": [
+    {
+      "name": "tile_warp_occupancy_probe",
+      "status": "completed"
+    },
+    {
+      "name": "w2_grouped_silu_candidate",
+      "status": "skipped"
+    },
+    {
+      "name": "official_score_and_strict_goal",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r040-fused-dequant-tile-occupancy/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_fused_gemm_probe_v3.cu",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r040-fused-dequant-tile-occupancy/diagnosis-before.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/tools/int8_rb3_fused_gemm_probe_v3.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r039-fused-dequant-shift-addressing/gemm-probe-v7.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r040-fused-dequant-tile-occupancy/gemm-probe-v8-v2.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r040-fused-dequant-tile-occupancy/gemm-probe-v8-v3.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r040-fused-dequant-tile-occupancy/gemm-probe-v8-v4.json"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/tensor-instruction-resource-audit.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/tensor-instruction-resource-audit.md",
+      "usage": "对四个编译变体的实际计时入口分别执行 cuobjdump -res-usage，记录 fused/plain 的 REG 与 dynamic smem，并用 65536/(REG×threads) 与 smem 夹取每 SM CTA 数，将静态占用与实测绝对吞吐对照；发现占用 8→16 warps 不提高 fused 吞吐，从而反驳占用率假设而不是保留其为未验证解释。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "若 R039 的 8 warps/SM 使解码依赖链无法隐藏，则提高 warp 占用（variant 2/3/4）应显著降低 fused 绝对时间并压低 fused/plain 比值；实测绝对吞吐 74.6–99.8 TF/s 均不高于控制的106.6，且比值改善仅随 plain 变慢出现，反驳该假设并指向指令吞吐上限。",
+  "candidate_label": "R040",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "round-039-fused-dequant-shift-addressing-01",
+  "archived_unlinked_refs": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r040-fused-dequant-tile-occupancy/gemm-probe-v8-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r040-fused-dequant-tile-occupancy/gemm-probe-v8-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r040-fused-dequant-tile-occupancy/gemm-probe-v8-v4.log"
+  ],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE"
+}

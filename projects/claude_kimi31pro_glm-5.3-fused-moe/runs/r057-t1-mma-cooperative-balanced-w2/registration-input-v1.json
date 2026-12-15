@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "round-057-t1-mma-cooperative-balanced-w2-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 57,
+  "recorded_at": "2026-12-14T15:40:17.972602+00:00",
+  "title": "W2双K-half的1128-CTA映射：40寄存器但8-byte stack，静态门限失败",
+  "summary": "独立placement microkernel实际观察576 CTA覆盖188 SMID（176个SM各3、12个各4），1128 CTA则188个SM各6；这不是GEMM实测active occupancy。H29保留W1，构造576输出tile×两个完整K=1024 half的1152个W2 virtual tiles，FP32 low+high再BF16 down后fixed-route combine。源冻结和完整映射/protocol审计通过，但真实SM120对象虽40 registers、理论6 CTA/SM、8条HMMA及两条128-bit loads，仍有8-byte stack（1次STL.64和6次LDL.64），不满足零stack门限。未执行unit或H20，正式数值/计时=0。",
+  "workload": "仅独立microplacement和真实SM120编译/资源/SASS；未运行候选forward。构造上完整8 routed+shared、4096 W1 K、2048 W2 K、BF16和FP32 accumulate、三处真实grid.sync保留，workspace为626688 B，没有atomic reduction、cache或禁止量化。microkernel不是GEMM、正式timing或官方分数。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": "round-056-t1-mma-cooperative-full-w1-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "严格保留R057-v1失败，不改40-register或zero-stack要求，不运行未过静态门限的候选来取局部成绩。下一候选预登记为缩短grid-group handle live range、每个同步点仍执行完整grid.sync，并重新独立编译/资源/SASS/动态unit/H20。不能使用本对象或placement宣称runtime正确或性能提升。",
+  "limitations": "正式correctness_records=0、formal_timing_samples=0，unit、native54、memcheck、9 audits和六shape未执行。没有官方peak fraction，不能保证两个K-half合并在任意数值上通过原tolerance。placement结果只针对10-register辅助microkernel，不能冒充GEMM硬件counter、DRAM带宽或利用率。辅助头文件、device初始化、size_t转换、源派生边界及主机审计失败日志全部保留。",
+  "stages": [
+    {
+      "name": "independent_576_1128_cooperative_placement_microprobe",
+      "status": "completed"
+    },
+    {
+      "name": "canonical_frozen_source_and_complete_w2_half_mapping",
+      "status": "completed"
+    },
+    {
+      "name": "real_sm120_registers_theoretical_occupancy_hmma_and_grid_sites",
+      "status": "completed"
+    },
+    {
+      "name": "zero_stack_and_local_gate",
+      "status": "failed"
+    },
+    {
+      "name": "unit_and_h20",
+      "status": "skipped"
+    },
+    {
+      "name": "production_native54_memcheck_audits_official_six_shape",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_cooperative_balanced_w2_probe.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_mma_cooperative_balanced_w2_probe.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-placement-v1/.ninja_deps",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-placement-v1/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-placement-v1/build.ninja",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-placement-v1/r057_t1_cooperative_cta_placement_v1.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-placement-v1/t1_cooperative_cta_placement_probe.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-unit-v1/.ninja_deps",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-unit-v1/.ninja_log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-unit-v1/build.ninja",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-unit-v1/t1_bf16_mma_cooperative_balanced_w2_v1.so",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/build-unit-v1/t1_packed_mma_cooperative_balanced_w2_probe.cuda.o",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/close-static-failure-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/compile-resource-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/cuda-source-v1.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/derive-inspect-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/derive-inspect-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/derive-inspect-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/derive-inspect-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/derive-inspect-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/driver-source-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/elf-unit-v1.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/evidence-manifest-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/generate-canonical-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/generate-canonical-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/generate-canonical-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/generate-canonical-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/inspect-build-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/inspect-build-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/inspect-build-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/phase-sass-v1.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v4.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v4.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v5.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/placement-v5.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/prepare-and-verify-sources-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/prepare-and-verify-sources-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/prepare-and-verify-sources-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/prepare-and-verify-sources-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/prepare-and-verify-sources-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/prepare-and-verify-sources-v3.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/prepare-and-verify-sources-v3.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/prepare-r057-canonical-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/resource-usage-unit-v1.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/sass-unit-v1.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/source-audit-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/unit-source-v1.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r057-t1-mma-cooperative-balanced-w2/verify-synchronization-paths-v1.py",
+    "tests/test_t1_mma_cooperative_balanced_w2_probe.py"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "完整W2 K-half负载均衡的候选源可以通过映射审计，但R057-v1实际对象因8-byte stack未获得执行许可。",
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "profile_formal_timing_samples": 0,
+  "profile_custom_kernel_observations": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "evidence_manifest_sha256": "b43e51c90cf1bf9355c523131800d053057cee88fadec9562e989fcdd6e33a00"
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "round-010-c004-official-measured-01",
+  "project": "projects/claude_kimi31pro_glm-5.3-fused-moe",
+  "round": 10,
+  "recorded_at": "2026-12-13T09:42:35+00:00",
+  "title": "C004完整官方评测通过，六档几何平均0.0939仍未达标",
+  "summary": "C004以冻结的packed [E,K,M]权重布局与版本化缓存，在C002的CUTLASS grouped tensor-op基础上改用ColumnMajor A；保持128×128×32 threadblock、64×64×32 warp、4 stages及device-only scheduling不变。与C001相比，这次不是启动预检或局部配对，而是完整执行未修改的官方54组correctness、独立9项audit和原始六档benchmark，三阶段均exit 0。官方总分由C001的0.0908到C004的0.0939，约1.0341倍；严格超过0.1440及强目标0.1500均未达到。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 10.802048 / 10.733056 / 0.434720 / 14.173536 / 8.854592 / 9.038336。几何均值 6.206723 ms。",
+  "workload": "物理GPU6 UUID d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，GLM-5.3 Fused MoE E256/top8/shared1/H4096/I2048。官方shape顺序T=4096,4127,1,8192,512,1000；6 shapes×3 seeds{42,123,456}×3 variants{nominal,small_hidden,large_hidden}共54组合，随后9项独立route/state audit。计时保留每档10 warmup、15 measured samples、每样本128MiB L2 flush、CUDA event同步后median及官方TFLOP/s/500全精度几何平均。C004的median_event_ms=[10.802048,10.733056,0.434720,14.173536,8.854592,9.038336]；显示TFLOP/s=[171.766,174.179,1.042,261.816,26.193,50.118]；显示fraction=[0.3435,0.3484,0.0021,0.5236,0.0524,0.1002]。C001对照为0.0908，二者reference/check/benchmark/shapes/problem.yaml均同哈希；评测为分进程独立运行，不是同频交错A/B。",
+  "status": "confirmed",
+  "comparison_key": "glm52-gpu6-claude-six-bf16",
+  "baseline_id": null,
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "将C004登记为已通过完整官方门禁的新最佳候选及下一轮比较基线，保留C001源和0.0908官方对照。总分提高但未超过0.1440，不晋级为达标或生产完成。下一步优先分析T=1/512/1000的小shape瓶颈；T=8192差值较大，但必须先做相同实际频率、相等预热、交错至少三轮的局部验证，不能从独立官评推断纯packed-weight收益。淘汰的uniform 64-token tile不重引入。",
+  "limitations": "两次完整官评分进程、不同时间执行；R006遥测在shape0至shape1附近含SM2272/2280及0x400事件，shape5结束附近也出现2272/0x400，R000遥测也有类似混合状态，因此这不是同频A/B确认。C001/C004已有直接同频配对仅覆盖T=1/512/1000；T=1局部方向不稳定，官方T=1 fraction也未实质改善。T=8192的较大跨运行差值尚无独立合格同频配对，不能全部归因于候选或跨运行简单相除为确定加速比。没有新hardware counters、实际DRAM利用率或occupancy数据，gbps为官方bytes公式导出。本会话旧R000 result.json无score字段；0.0908已从原始benchmark.log用修复后的官方解析器重新核验，不修改旧测量。硬件压力、稳态及counter权限完整验收未完成。",
+  "stages": [
+    {
+      "name": "official_check_54_combinations",
+      "status": "completed"
+    },
+    {
+      "name": "independent_audit_9_cases",
+      "status": "completed"
+    },
+    {
+      "name": "official_benchmark_6_shapes",
+      "status": "completed"
+    },
+    {
+      "name": "official_score_and_source_verification",
+      "status": "completed"
+    },
+    {
+      "name": "strict_public_target",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r006-c004-official-build-fix/check.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r006-c004-official-build-fix/benchmark.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/benchmark-resume/benchmark.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r006-c004-official-build-fix/diagnosis-after.md",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/reports/official-preflight-tests.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r000-cublas-grouped-workspace/benchmark-resume/telemetry.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r006-c004-official-build-fix/pipeline.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r006-c004-official-build-fix/telemetry.log",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r003-cutlass-packed-weights/cache-contract/check.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r003-cutlass-packed-weights/paired-c001-c004/compare.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r006-c004-official-build-fix/audit/audit.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r006-c004-official-build-fix/frozen-sources.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/runs/r006-c004-official-build-fix/result.json",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c004_packed/solution.py",
+    "projects/claude_kimi31pro_glm-5.3-fused-moe/benchmarks/problems-rtxpro6000/01_glm52_fused_moe_c004_packed/moe_packed.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [],
+  "hypothesis": "若packed weight减少了重复prepare开销并改善局部GEMM布局，完整官方分数可能提高，但不能把局部小shape信号外推到全分数。实际官方0.0939支持保留候选继续优化；分数仍远低于公开目标，且大shape同频归因、显式小shape瓶颈和counter机制证据未闭环。",
+  "candidate_label": "R010",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": 0.0939
+  },
+  "metrics": {
+    "roofline_geomean_percent": 9.39,
+    "latency_ms": 6.206723440820347
+  },
+  "archived_change_ids": [
+    "glm-kernel-official-preflight"
+  ],
+  "original_comparison_key": "gpu6-glm52-fusedmoe-official-v1",
+  "original_baseline_id": "round-000-c001-official-baseline-01",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "latency_by_shape_ms": {
+    "4096": 10.802048,
+    "4127": 10.733056,
+    "1": 0.43472,
+    "8192": 14.173536,
+    "512": 8.854592,
+    "1000": 9.038336
+  }
+}

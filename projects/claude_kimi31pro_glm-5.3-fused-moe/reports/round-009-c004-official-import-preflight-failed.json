@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "round-009-c004-official-import-preflight-failed-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 9,
+  "recorded_at": "2026-12-13T06:32:13+00:00",
+  "title": "C004首次完整评测：JIT build目录缺失导致启动失败",
+  "summary": "首次完整评测保持C004冻结源，check.py在2.446秒退出，import error为新建build/lock的父目录不存在。没有模型输出比较、没有54组通过记录，也没有计时。这是评测准备失败，不解读为候选数值错误。修复工具后保留R005并使用独立R006重试。",
+  "workload": "GPU6 UUID pipeline，问题目录为隔离C004 packed candidate，原始官方reference/check/benchmark/metadata未修改；冻结CUDA hash ce526950d55fb54a16212c5b19dfbd8ea0d21b7b86f93a449159e1b05551c826。仅official_check启动即失败，audit和benchmark均取消。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": "round-000-c001-official-baseline-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "decision": "修补run_eval_pipeline.py的build/run目录初始化，加入目录测试和工具hash，另开r006-c004-official-build-fix重跑。不能把R005失败当成candidate correctness disagreement，也不能宣称重试已通过。生产C001保持0.0908。",
+  "limitations": "本次没有生成54 correctness结果、独立audit或原始六档测量，metrics为null。新工具目前仅证明目录创建和40项CPU测试通过，完整C004评测仍取决于R006真实阶段结果。",
+  "stages": [
+    {
+      "name": "official_check_import",
+      "status": "failed"
+    },
+    {
+      "name": "independent_audit",
+      "status": "cancelled"
+    },
+    {
+      "name": "official_benchmark",
+      "status": "cancelled"
+    },
+    {
+      "name": "directory_and_hash_repair",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r005-c004-official/check.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r005-c004-official/pipeline.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r005-c004-official/result.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r005-c004-official/frozen-sources.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/official-preflight-tests.log"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-official-preflight"
+  ],
+  "hypothesis": "仅当build/run父目录在官方扩展加载前存在，完整correctness才可能开始。本假设修复的是执行环境，既不改变candidate数学，也不是performance优化。"
+}

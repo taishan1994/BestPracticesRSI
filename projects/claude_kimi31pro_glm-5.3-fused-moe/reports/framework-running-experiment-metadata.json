@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-running-experiment-metadata",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI"
+  ],
+  "title": "长实验在子进程启动前保留未完成元数据，结束后原子更新退出码",
+  "summary": "run_logged.py先以open(\"x\")创建日志，再写入带command、时区started_at、finished_at:null及exit_code:null的launcher metadata，然后才启动子进程。normal/OSError结束后通过临时文件及replace原子更新同一invocation的metadata，填finished_at与真实exit code。已有log、metadata或meta临时文件均拒绝启动。该工具不更改任何GPU输入、warmup、计时或评分。未完成状态不等于进程存活证明。",
+  "rationale": "C008完整官方门禁运行中，launcher以前只在child结束后写metadata，R020尝试链接该时尚不存在的文件而被dashboard拒绝。这类长实验需要从一开始就保留命令与启动时间，同时不能把未完成记录当成终态或性能证据。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/run_logged.py",
+    "tests/test_logged_launcher.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/device-group-contract-tests-final.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/device-group-test-cancellation.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/reports/device-group-contract-tests.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r025-c009-device-groups/source-and-tool-sha256.txt"
+  ],
+  "validation": "真实CPU测试共9项通过：5项pair/device-group地址及packing反例，4项launcher。新增测试用未结束子进程读取到unfinished metadata，核对命令、started_at和null终态，再释放子进程并核对exit 0、finished_at及启动时间保持一致。已有日志拒绝运行、缺失child命令和原退出码均保持。最初communicate断言消息造成测试死锁，停止任务的日志和未完成元数据均保留并以取消说明解释。没有GPU性能收益或全稳态验证宣称。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T11:19:36+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-logged-experiment-launcher"
+  ]
+}

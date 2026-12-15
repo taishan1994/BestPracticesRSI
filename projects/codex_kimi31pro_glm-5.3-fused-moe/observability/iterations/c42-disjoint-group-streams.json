@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "c42-disjoint-group-streams",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 42,
+  "recorded_at": "2026-12-13T17:24:00+00:00",
+  "title": "小规模disjoint grouped streams只在大档提供微小且不稳收益",
+  "summary": "C18/C40母版保持相同的gather、silu、真实BF16 rows/weights和FP32归约，尝试按相邻真实expert奇偶拆出disjoint group launches。原独立pool草稿共享资源与外部异步stream出现首次输出错误，停止后重新从头继承C40，保留原shared计算路径与固定output streams，增加明确cuda event完成/流等待。完成版首轮T512/T1000/T8192与父版在split1/2均逐位相同，性能只T8192有小的收益或不稳定，在T512/T1000/T4096反而调度成本更高。",
+  "workload": "GPU5，真实GLM权重和routing seed inputs；T=512,1000,4096,8192; T4127不在本次pre-screen；每版本10 warmup、15 event和128MiB temporarieszero；完整原始check六档和benchmark未跑。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "numerics": {
+    "description": "parent_control tested first-call split1/2 compared to C18 bitwise identical, not original 54case complete C42 PASS"
+  },
+  "native_c42sync_ms": {
+    "split1_512": 9.06288,
+    "split2_512": 9.070624,
+    "split2_1000": 9.384544,
+    "split2_8192": 17.295776
+  },
+  "native_c42_streamwait_ms": {
+    "split1_4096": 11.327296,
+    "split2_4096": 11.458528,
+    "split2_8192_first": 17.542528,
+    "split2_8192_repeat1": 17.613888,
+    "split2_8192_second": 17.54624,
+    "split2_8192_third": 17.525345
+  },
+  "decision": "拒绝split stream方案。C40不修改。T8192提升约为0-1%且与波动相当，T512/T1000/T4096调度成本更高，不考虑晋级；构型变更没有产生一个经过原始54case与六档的新分数。",
+  "limitations": "未锁频，不是严格ABBA，不能把T8192 probabilistic小增益当精确百分点。screen调试cp工具管理错误也保留；firstcall问题用parent_control重写纠正后才有bitwise一致结果。未运行六档check/benchmark，没有full score。",
+  "stages": [
+    {
+      "name": "研究per-GEMM与32stream既有负收益",
+      "status": "completed"
+    },
+    {
+      "name": "首次输出与streams生命周期失败记录",
+      "status": "completed"
+    },
+    {
+      "name": "从C40重写disjoint schedule与stage gate",
+      "status": "completed"
+    },
+    {
+      "name": "同input bitwise+真实shape性能筛选未晋级",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c42_two_chunk/compare2.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c42_two_chunk/parent_control/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c42_two_chunk/parent_control/compare_large.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c42_two_chunk/parent_control/variant.txt"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "先用正确父候选重写而不是掩盖first-call同步错误，保留screen与同GPU L2事件序列，没有让预热后的正确性掩盖firstcall错误。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "将gexpert disjoint launch限流在2受有时可能提高SM占用；测量表明小批不降反加，long仅微小不稳定改善，原C40 cuBLAS仍强，不宜晋级。",
+  "candidate_label": "C42",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-c42-native-screen-v1",
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}

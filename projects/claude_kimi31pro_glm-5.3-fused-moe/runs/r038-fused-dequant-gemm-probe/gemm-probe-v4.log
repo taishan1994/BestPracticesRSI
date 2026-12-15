@@ -1,0 +1,85 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.py", line 318, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.py", line 178, in main
+    ext = extension()
+          ^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.py", line 40, in extension
+    _EXTENSION = load(
+                 ^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'int8_rb3_fused_gemm_probe_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF int8_rb3_fused_gemm_probe.cuda.o.d -DTORCH_EXTENSION_NAME=int8_rb3_fused_gemm_probe_ext -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo --fmad=false -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu -o int8_rb3_fused_gemm_probe.cuda.o 
+FAILED: [code=1] int8_rb3_fused_gemm_probe.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF int8_rb3_fused_gemm_probe.cuda.o.d -DTORCH_EXTENSION_NAME=int8_rb3_fused_gemm_probe_ext -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo --fmad=false -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu -o int8_rb3_fused_gemm_probe.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu(308): error: no instance of constructor "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params [with Mma_=<unnamed>::Mma, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" matches the argument list
+            argument types are: (cutlass::gemm::GemmCoord, cutlass::gemm::GemmCoord, cutlass::TensorRef<<unnamed>::Bf16, cutlass::layout::RowMajor>, cutlass::TensorRef<<unnamed>::Bf16, cutlass::layout::ColumnMajor>, RefD, RefD, <unnamed>::OutputOp)
+    typename KernelT::Params params(problem_size, grid_shape, ref_A, ref_B, ref_D,
+                                    ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h(72): note #3322-D: number of parameters of function "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params(const cutlass::gemm::kernel::Gemm<<unnamed>::Mma, <unnamed>::Epilogue, <unnamed>::Swizzle, false>::Params &) [with Mma_=<unnamed>::Mma, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" does not match the call
+    struct Params {
+           ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h(72): note #3322-D: number of parameters of function "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params(cutlass::gemm::kernel::Gemm<<unnamed>::Mma, <unnamed>::Epilogue, <unnamed>::Swizzle, false>::Params &&) [with Mma_=<unnamed>::Mma, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" does not match the call
+    struct Params {
+           ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h(100): note #3326-D: function "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params(const cutlass::gemm::GemmCoord &, const cutlass::gemm::GemmCoord &, Mma_::IteratorA::TensorRef, Mma_::IteratorB::TensorRef, Epilogue_::OutputTileIterator::TensorRef, Epilogue_::OutputTileIterator::TensorRef, Epilogue_::OutputOp::Params, int *, const int *, const int *, const int *) [with Mma_=<unnamed>::Mma, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" does not match because argument #7 does not match parameter
+     Params(
+     ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h(97): note #3322-D: number of parameters of function "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params() [with Mma_=<unnamed>::Mma, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" does not match the call
+     Params(): swizzle_log_tile(0), semaphore(0), gemm_k_size(0) { }
+     ^
+          detected during instantiation of "void <unnamed>::launch_with<KernelT,RefB>(at::Tensor, RefB, at::Tensor) [with KernelT=<unnamed>::GemmKernel, RefB=cutlass::TensorRef<<unnamed>::Bf16, cutlass::layout::ColumnMajor>]" at line 338
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu(106): error: the default constructor of "cutlass::transform::threadblock::PredicatedTileAccessIterator<<unnamed>::PackedRb3Iterator<cutlass::MatrixShape<32, 128>, <unnamed>::Bf16, cutlass::layout::ColumnMajor, 0, cutlass::gemm::threadblock::DefaultMmaCore<<unnamed>::ThreadblockShape, <unnamed>::WarpShape, <unnamed>::InstructionShape, <unnamed>::Bf16, cutlass::layout::RowMajor, <unnamed>::Bf16, cutlass::layout::ColumnMajor, float, cutlass::layout::RowMajor, cutlass::arch::OpClassTensorOp, 2, cutlass::arch::OpMultiplyAdd, false, cutlass::arch::CacheOperation::Global, cutlass::arch::CacheOperation::Global, cutlass::ComplexTransform::kNone, cutlass::ComplexTransform::kNone, false>::IteratorThreadMapB, 8>::Shape, <unnamed>::PackedRb3Iterator<cutlass::MatrixShape<32, 128>, <unnamed>::Bf16, cutlass::layout::ColumnMajor, 0, cutlass::gemm::threadblock::DefaultMmaCore<<unnamed>::ThreadblockShape, <unnamed>::WarpShape, <unnamed>::InstructionShape, <unnamed>::Bf16, cutlass::layout::RowMajor, <unnamed>::Bf16, cutlass::layout::ColumnMajor, float, cutlass::layout::RowMajor, cutlass::arch::OpClassTensorOp, 2, cutlass::arch::OpMultiplyAdd, false, cutlass::arch::CacheOperation::Global, cutlass::arch::CacheOperation::Global, cutlass::ComplexTransform::kNone, cutlass::ComplexTransform::kNone, false>::IteratorThreadMapB, 8>::Element, <unnamed>::PackedRb3Iterator<cutlass::MatrixShape<32, 128>, <unnamed>::Bf16, cutlass::layout::ColumnMajor, 0, cutlass::gemm::threadblock::DefaultMmaCore<<unnamed>::ThreadblockShape, <unnamed>::WarpShape, <unnamed>::InstructionShape, <unnamed>::Bf16, cutlass::layout::RowMajor, <unnamed>::Bf16, cutlass::layout::ColumnMajor, float, cutlass::layout::RowMajor, cutlass::arch::OpClassTensorOp, 2, cutlass::arch::OpMultiplyAdd, false, cutlass::arch::CacheOperation::Global, cutlass::arch::CacheOperation::Global, cutlass::ComplexTransform::kNone, cutlass::ComplexTransform::kNone, false>::IteratorThreadMapB, 8>::Layout, 0, <unnamed>::PackedRb3Iterator<cutlass::MatrixShape<32, 128>, <unnamed>::Bf16, cutlass::layout::ColumnMajor, 0, cutlass::gemm::threadblock::DefaultMmaCore<<unnamed>::ThreadblockShape, <unnamed>::WarpShape, <unnamed>::InstructionShape, <unnamed>::Bf16, cutlass::layout::RowMajor, <unnamed>::Bf16, cutlass::layout::ColumnMajor, float, cutlass::layout::RowMajor, cutlass::arch::OpClassTensorOp, 2, cutlass::arch::OpMultiplyAdd, false, cutlass::arch::CacheOperation::Global, cutlass::arch::CacheOperation::Global, cutlass::ComplexTransform::kNone, cutlass::ComplexTransform::kNone, false>::IteratorThreadMapB, 8>::ThreadMap, <unnamed>::PackedRb3Iterator<cutlass::MatrixShape<32, 128>, <unnamed>::Bf16, cutlass::layout::ColumnMajor, 0, cutlass::gemm::threadblock::DefaultMmaCore<<unnamed>::ThreadblockShape, <unnamed>::WarpShape, <unnamed>::InstructionShape, <unnamed>::Bf16, cutlass::layout::RowMajor, <unnamed>::Bf16, cutlass::layout::ColumnMajor, float, cutlass::layout::RowMajor, cutlass::arch::OpClassTensorOp, 2, cutlass::arch::OpMultiplyAdd, false, cutlass::arch::CacheOperation::Global, cutlass::arch::CacheOperation::Global, cutlass::ComplexTransform::kNone, cutlass::ComplexTransform::kNone, false>::IteratorThreadMapB, 8>::AccessType, false, cutlass::layout::NoPermute>" (aka "cutlass::transform::threadblock::PredicatedTileAccessIterator<cutlass::MatrixShape<32, 128>, cutlass::bfloat16_t, cutlass::layout::ColumnMajor, 0, cutlass::transform::PitchLinearWarpRakedThreadMap<cutlass::PitchLinearShape<32, 128>, 128, cutlass::PitchLinearShape<4, 8>, 8>, cutlass::AlignedArray<cutlass::bfloat16_t, 8, 16>, false, cutlass::layout::NoPermute>") cannot be referenced -- it is a deleted function
+                      int const *indices = nullptr) {
+                                                    ^
+          detected during:
+            instantiation of "<unnamed>::PackedRb3Iterator<Shape_, Element_, Layout_, AdvanceRank_, ThreadMap_, AccessSize_>::PackedRb3Iterator(const <unnamed>::PackedRb3Iterator<Shape_, Element_, Layout_, AdvanceRank_, ThreadMap_, AccessSize_>::Params &, <unnamed>::PackedRb3Iterator<Shape_, Element_, Layout_, AdvanceRank_, ThreadMap_, AccessSize_>::Pointer, <unnamed>::PackedRb3Iterator<Shape_, Element_, Layout_, AdvanceRank_, ThreadMap_, AccessSize_>::TensorCoord, int, const <unnamed>::PackedRb3Iterator<Shape_, Element_, Layout_, AdvanceRank_, ThreadMap_, AccessSize_>::TensorCoord &, const int *) [with Shape_=cutlass::MatrixShape<32, 128>, Element_=<unnamed>::Bf16, Layout_=cutlass::layout::ColumnMajor, AdvanceRank_=0, ThreadMap_=cutlass::transform::PitchLinearWarpRakedThreadMap<cutlass::PitchLinearShape<32, 128>, 128, cutlass::PitchLinearShape<4, 8>, 8>, AccessSize_=8]" at line 255 of /home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h
+            instantiation of "void cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::operator()(const cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params &, cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::SharedStorage &) [with Mma_=<unnamed>::Mma, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" at line 84 of /home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/device_kernel.h
+            instantiation of "void cutlass::Kernel<Operator>(Operator::Params) [with Operator=<unnamed>::GemmKernel]" at line 318
+            instantiation of "void <unnamed>::launch_with<KernelT,RefB>(at::Tensor, RefB, at::Tensor) [with KernelT=<unnamed>::GemmKernel, RefB=cutlass::TensorRef<<unnamed>::Bf16, cutlass::layout::ColumnMajor>]" at line 338
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu(308): error: no instance of constructor "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params [with Mma_=<unnamed>::MmaPlain, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" matches the argument list
+            argument types are: (cutlass::gemm::GemmCoord, cutlass::gemm::GemmCoord, cutlass::TensorRef<<unnamed>::Bf16, cutlass::layout::RowMajor>, cutlass::TensorRef<<unnamed>::Bf16, cutlass::layout::ColumnMajor>, RefD, RefD, <unnamed>::OutputOp)
+    typename KernelT::Params params(problem_size, grid_shape, ref_A, ref_B, ref_D,
+                                    ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h(72): note #3322-D: number of parameters of function "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params(const cutlass::gemm::kernel::Gemm<<unnamed>::MmaPlain, <unnamed>::Epilogue, <unnamed>::Swizzle, false>::Params &) [with Mma_=<unnamed>::MmaPlain, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" does not match the call
+    struct Params {
+           ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h(72): note #3322-D: number of parameters of function "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params(cutlass::gemm::kernel::Gemm<<unnamed>::MmaPlain, <unnamed>::Epilogue, <unnamed>::Swizzle, false>::Params &&) [with Mma_=<unnamed>::MmaPlain, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" does not match the call
+    struct Params {
+           ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h(100): note #3326-D: function "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params(const cutlass::gemm::GemmCoord &, const cutlass::gemm::GemmCoord &, Mma_::IteratorA::TensorRef, Mma_::IteratorB::TensorRef, Epilogue_::OutputTileIterator::TensorRef, Epilogue_::OutputTileIterator::TensorRef, Epilogue_::OutputOp::Params, int *, const int *, const int *, const int *) [with Mma_=<unnamed>::MmaPlain, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" does not match because argument #7 does not match parameter
+     Params(
+     ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/kernel/gemm.h(97): note #3322-D: number of parameters of function "cutlass::gemm::kernel::Gemm<Mma_, Epilogue_, ThreadblockSwizzle_, SplitKSerial>::Params::Params() [with Mma_=<unnamed>::MmaPlain, Epilogue_=<unnamed>::Epilogue, ThreadblockSwizzle_=<unnamed>::Swizzle, SplitKSerial=false]" does not match the call
+     Params(): swizzle_log_tile(0), semaphore(0), gemm_k_size(0) { }
+     ^
+          detected during instantiation of "void <unnamed>::launch_with<KernelT,RefB>(at::Tensor, RefB, at::Tensor) [with KernelT=<unnamed>::GemmKernelPlain, RefB=cutlass::TensorRef<<unnamed>::Bf16, cutlass::layout::ColumnMajor>]" at line 346
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu(61): warning #177-D: member "<unnamed>::PackedRb3Iterator<Shape_, Element_, Layout_, AdvanceRank_, ThreadMap_, AccessSize_>::kAccessSize [with Shape_=cutlass::MatrixShape<32, 128>, Element_=<unnamed>::Bf16, Layout_=cutlass::layout::ColumnMajor, AdvanceRank_=0, ThreadMap_=cutlass::transform::PitchLinearWarpRakedThreadMap<cutlass::PitchLinearShape<32, 128>, 128, cutlass::PitchLinearShape<4, 8>, 8>, AccessSize_=8]" was declared but never referenced
+    static int const kAccessSize = AccessSize_;
+                     ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+3 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu".
+ninja: build stopped: subcommand failed.
+

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "c21-wide-warps-check",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 21,
+  "recorded_at": "2026-12-13T12:47:00+00:00",
+  "title": "64x32 warp筛选通过但不超过C18",
+  "summary": "在C17 CUTLASS路径上把128x64和64x64 CTA的warp从32x32变为64x32，减少warp数量并提高每warp M覆盖。完整六档三seed压力PASS。与C15的老比较看似全档加快，更正为直接C17比较后T1/T512等近似持平或稍慢，T4096/T8192略有提高；整体仍远逊C18 cuBLAS的大档。 六档延迟（ms）按 T=4096/4127/1/8192/512/1000 排列为 14.065920 / 13.993216 / 0.554592 / 24.663008 / 9.134816 / 9.592064。几何均值 7.860549 ms。",
+  "workload": "官方GLM-5.3完整六档正确性，物理GPU5；另有native父版C17直接同进程配对T=[1,512,1024,2048,4096,8192]，L2 flushed CUDA event中位数15次。",
+  "status": "not_promoted",
+  "comparison_key": "glm52-gpu5-codex-six-bf16",
+  "baseline_id": null,
+  "native_c17_ms": {
+    "1": 0.395264,
+    "512": 8.949728,
+    "1024": 9.354208,
+    "2048": 11.50976,
+    "4096": 13.762528,
+    "8192": 24.630272
+  },
+  "native_c21_ms": {
+    "1": 0.407552,
+    "512": 8.954848,
+    "1024": 9.355232,
+    "4096": 13.70112,
+    "8192": 24.326112
+  },
+  "official_correctness": "PASS",
+  "decision": "原检通过，六档仅 7.41%，低于 C18 的 8.37%，未晋级。",
+  "limitations": "不是lock-frequency A/BBA实验，<1%差异不作确定加速。此记录没有官方peak fraction，禁止与前金牌C18值混写。",
+  "stages": [
+    {
+      "name": "扩大每warp M",
+      "status": "completed"
+    },
+    {
+      "name": "完整原checker PASS",
+      "status": "completed"
+    },
+    {
+      "name": "直接C17配对修正父版",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c21_wide_warps/output/check.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c21_wide_warps/output/benchmark.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c21_wide_warps/compare.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c21_wide_warps/compare_c17.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/ako-agentic-kernel-optimization.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/ako-agentic-kernel-optimization.md",
+      "usage": "纠正错误父版筛选并用直接C17基准，防止老baseline产生假的全shape提升，保持完整PASS与局部时延分层。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "宽warp可能减少中小CTA调度冗余并提高大N利用，但明技巧差异要在直接父版测量协对照后才保留；实际仅见大shape小幅改进。",
+  "candidate_label": "C21",
+  "scene_label": "原检通过 · 六档实测",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {
+    "roofline_geomean_percent": 7.41,
+    "latency_ms": 7.860548762745025
+  },
+  "archived_change_ids": [],
+  "original_comparison_key": "glm52-c21-native-c17-screen-v1",
+  "original_baseline_id": "c17-host-plan-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+  "latency_by_shape_ms": {
+    "4096": 14.06592,
+    "4127": 13.993216,
+    "1": 0.554592,
+    "8192": 24.663008,
+    "512": 9.134816,
+    "1000": 9.592064
+  }
+}

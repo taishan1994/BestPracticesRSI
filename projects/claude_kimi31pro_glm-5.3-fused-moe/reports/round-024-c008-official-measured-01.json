@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "round-024-c008-official-measured-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 24,
+  "recorded_at": "2026-12-13T14:20:27+00:00",
+  "title": "C008完整官方评测0.0953，成为已验证最佳但未达标",
+  "summary": "冻结R022/R023同一C008源码，不新增或变更优化。C008在C004的packed权重与CUTLASS grouped BF16 tensor-op基础上，将gate/up持久交织，第一段pair epilogue分别做BF16 round-trip后以FP32计算SiLU*up，并只写半宽hidden。完整执行未修改的官方54组correctness、独立9项route/state audit及六档benchmark，三阶段exit 0。官方全精度几何平均显示为0.0953，严格超过0.1440和强目标0.1500均未达到；C008是当前具有完整真实官方门禁结果的最佳候选。",
+  "workload": "物理GPU6 UUID d1c82c9d-b0e0-c004-0aa0-9998d4dffa36，GLM-5.3 Fused MoE E256/top8/shared1/H4096/I2048。官方shape顺序T=4096,4127,1,8192,512,1000；6 shapes×3 seeds{42,123,456}×3 variants{nominal,small_hidden,large_hidden}共54组合，以及9项独立audit。计时10 warmup、15 measured samples、每样本128 MiB L2 flush、CUDA-event同步后median，官方TFLOP/s÷500的全精度几何平均。median_event_ms=[10.447488,10.366496,0.445504,13.660000,8.826080,8.974464]；显示TFLOP/s=[177.595,180.338,1.017,271.658,26.278,50.475]；显示fraction=[0.3552,0.3607,0.0020,0.5433,0.0526,0.1009]。这是另一次独立官方进程，不与C004构造同频A/B。",
+  "status": "observed",
+  "comparison_key": "gpu6-glm52-fusedmoe-official-v1",
+  "baseline_id": "round-010-c004-official-measured-01",
+  "metrics": {
+    "peak_fraction": 0.0953
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "保留冻结C008作为后继实验的已通过官方门禁父候选，不将RESULT: OK或0.0953解释为成功结项。官方T=1为0.445504 ms，同hash在R023的小shape配对收益波动跨1；中档shape的官方bytes导出带宽接近本机copy中位数，只作为可证伪的权重流量假设。下一步先隔离C009配对的misaligned address，在故障归因前不宣称C009正确或退化；FP8仅进入独立数值预检，不预写性能或精度收益。",
+  "limitations": "C004与C008的完整官评为不同进程、不同时间的观测，含动态调频与降频事件；显示分数比约1.014909不能当作严格同频加速比。R023的T=4127有0/5完整同频轮，T=1的5轮speedup跨1。没有连续窗口频率认证、NCU occupancy/DRAM/sector counters，也没有多档负载、稳态平台与全目标硬件验收；官方gbps由bytes公式导出，不等于实际DRAM counter。六位小数event中位数只用于诊断重算，不增加官方总分精度。目标严格大于0.1440与0.1500均仍未达到。",
+  "stages": [
+    {
+      "name": "official_check_54_combinations",
+      "status": "completed"
+    },
+    {
+      "name": "independent_audit_9_cases",
+      "status": "completed"
+    },
+    {
+      "name": "official_benchmark_6_shapes",
+      "status": "completed"
+    },
+    {
+      "name": "official_score_and_source_verification",
+      "status": "completed"
+    },
+    {
+      "name": "strict_public_target",
+      "status": "not_promoted"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/result.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/check.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/audit/audit.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/benchmark.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/pipeline.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/pipeline.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/frozen-sources.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/telemetry.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/event-derived-score.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r024-c008-official/launcher-history.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r023-c008-six-shape-replication/compare.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r023-c008-six-shape-replication/diagnosis-after.md"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": [
+    "glm-kernel-running-experiment-metadata",
+    "glm-kernel-experiment-history"
+  ],
+  "hypothesis": "交织gate/up和pair-reducing epilogue可能通过减少hidden写入改善端到端分数，但官方几何平均由小shape主导，单项融合不能自动克服T=1、T=512和T=1000的瓶颈。实际官方0.0953证明完整门禁通过而目标仍未达成；后续设备metadata和权重流量假设必须分别通过隔离正确性、同频配对及官方评测。"
+}

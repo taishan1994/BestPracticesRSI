@@ -1,0 +1,39 @@
+Source object: /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r046-t1-bf16-mma/build-mma-v1/t1_packed_mma_probe.cuda.o
+Object SHA256: 0567a4d42730d9ac5a57133e14d419645272956800b5cbc75e30c3b6b3642333
+Only selection; complete disassembly is in sass-main-v1.txt.
+        /*0110*/               @P0 LDG.E R5, desc[UR6][R4.64] ;                                      /* 0x0000000604050981 */
+        /*02a0*/                   LDG.E.64.CONSTANT R32, desc[UR6][R34.64] ;                        /* 0x0000000622207981 */
+        /*02b0*/              @!P0 LDG.E.CONSTANT R16, desc[UR6][R30.64+-0x70] ;                     /* 0xffff90061e108981 */
+        /*02c0*/              @!P0 LDG.E.CONSTANT R18, desc[UR6][R30.64+-0x60] ;                     /* 0xffffa0061e128981 */
+        /*0300*/                   LDG.E.64.CONSTANT R28, desc[UR6][R34.64+0x100] ;                  /* 0x00010006221c7981 */
+        /*0330*/                   LDG.E.64.CONSTANT R26, desc[UR6][R34.64+0x200] ;                  /* 0x00020006221a7981 */
+        /*0360*/                   LDG.E.64.CONSTANT R24, desc[UR6][R34.64+0x300] ;                  /* 0x0003000622187981 */
+        /*0370*/              @!P0 LDG.E.CONSTANT R12, desc[UR6][R30.64+-0x50] ;                     /* 0xffffb0061e0c8981 */
+        /*0380*/              @!P0 LDG.E.CONSTANT R14, desc[UR6][R30.64+-0x40] ;                     /* 0xffffc0061e0e8981 */
+        /*0390*/              @!P0 LDG.E.CONSTANT R8, desc[UR6][R30.64+-0x30] ;                      /* 0xffffd0061e088981 */
+        /*03a0*/              @!P0 LDG.E.CONSTANT R10, desc[UR6][R30.64+-0x20] ;                     /* 0xffffe0061e0a8981 */
+        /*03b0*/              @!P0 LDG.E.CONSTANT R4, desc[UR6][R30.64+-0x10] ;                      /* 0xfffff0061e048981 */
+        /*03c0*/              @!P0 LDG.E.CONSTANT R6, desc[UR6][R30.64] ;                            /* 0x000000061e068981 */
+        /*0420*/                   HMMA.16816.F32.BF16 R16, R16, R32, R20 ;                          /* 0x000000201010723c */
+        /*0450*/                   HMMA.16816.F32.BF16 R12, R12, R28, R16 ;                          /* 0x0000001c0c0c723c */
+        /*0480*/                   HMMA.16816.F32.BF16 R8, R8, R26, R12 ;                            /* 0x0000001a0808723c */
+        /*04b0*/                   HMMA.16816.F32.BF16 R20, R4, R24, R8 ;                            /* 0x000000180414723c */
+        /*04e0*/                   BRA.U !UP0, 0x280 ;                                               /* 0xfffffffd08647547 */
+        /*0660*/              @!P0 BRA 0x6a0 ;                                                       /* 0x00000000000c8947 */
+        /*07e0*/              @!P0 BRA 0x970 ;                                                       /* 0x0000000000608947 */
+        /*0830*/               @P0 BRA 0xd70 ;                                                       /* 0x00000004004c0947 */
+        /*0850*/              @!P0 BRA 0xd50 ;                                                       /* 0x00000004003c8947 */
+        /*0890*/              @!P1 BRA !P2, 0xd50 ;                                                  /* 0x00000004002c9947 */
+        /*08c0*/               @P1 BRA 0xd30 ;                                                       /* 0x0000000400181947 */
+        /*08f0*/               @P0 BRA 0xd00 ;                                                       /* 0x0000000400000947 */
+        /*0ac0*/              @!P0 BRA 0xcd0 ;                                                       /* 0x0000000000808947 */
+        /*0ae0*/               @P0 BRA 0xca0 ;                                                       /* 0x00000000006c0947 */
+        /*0b00*/               @P0 BRA 0xce0 ;                                                       /* 0x0000000000740947 */
+        /*0b30*/              @!P0 BRA 0xce0 ;                                                       /* 0x0000000000688947 */
+        /*0c90*/                   BRA 0xce0 ;                                                       /* 0x0000000000107947 */
+        /*0cc0*/                   BRA 0xce0 ;                                                       /* 0x0000000000047947 */
+        /*0cf0*/                   BRA 0xd80 ;                                                       /* 0x0000000000207947 */
+        /*0d20*/                   BRA 0xd80 ;                                                       /* 0x0000000000147947 */
+        /*0d40*/                   BRA 0xd80 ;                                                       /* 0x00000000000c7947 */
+        /*0d60*/                   BRA 0xd80 ;                                                       /* 0x0000000000047947 */
+        /*0db0*/                   BRA 0xdb0;                                                        /* 0xfffffffc00fc7947 */

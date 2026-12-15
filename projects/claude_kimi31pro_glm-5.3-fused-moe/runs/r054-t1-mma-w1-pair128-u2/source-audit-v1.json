@@ -1,0 +1,33 @@
+{
+  "round": 54,
+  "hypothesis": "H26: only W1 unroll 4->2 from R053 pair128, preserving original K order and one FP32 chain",
+  "canonical": {
+    "cuda": "benchmarks/tools/t1_packed_mma_w1_pair128_u2_probe.cu",
+    "driver": "benchmarks/tools/t1_packed_mma_w1_pair128_u2_probe.py",
+    "unit": "tests/test_t1_mma_w1_pair128_u2_probe.py"
+  },
+  "frozen": {
+    "cuda": "cuda-source-v1.cu",
+    "driver": "driver-source-v1.py",
+    "unit": "unit-source-v1.py"
+  },
+  "source_sha256": {
+    "cuda_sha256": "fe05a87609626aaafacc4353378e45dddd429a9b780be277dfacf2a8e0b5ff1f",
+    "driver_sha256": "9fbff47191ce0df30e707c8a671944ec1b0c9ec448573d20793c24f546e06cc3",
+    "unit_sha256": "76d49ae107eed32f80de373176b83078dacfcadab5e9d8892135432e6a63d9b1"
+  },
+  "parent_r053_cuda_sha256": "d2604a8db4d90b2d6f2ab2904eb231af7f5219e50cb28ad09f41bfd2084ed6dc",
+  "cuda_kernel_diff_only_unroll_and_descriptive_comment": true,
+  "timed_function_ast_identical_to_r053": true,
+  "host_preparation_attempts": [
+    "Unlogged failed source-prep count guard before GPU",
+    "prepare-sources-v1.log success",
+    "verify-source-v1.log failed literal-path guard before GPU",
+    "verify-source-v2.py semantic AST checks"
+  ],
+  "formal_correctness_records": 0,
+  "formal_timing_samples": 0,
+  "candidate_created": false,
+  "official_peak_fraction": null,
+  "knowledge_uses": []
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py", line 198, in <module>
+    args.output.write_text(json.dumps(result, indent=2) + "\n")
+^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/compare_moe.py", line 133, in main
+    result["status"] = "correctness_failed"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Candidate T=1 failed nominal reference: {'name': 'candidate', 'passed': False, 'message': 'tolerance exceeded: max_abs_diff=5.375 max_rel_diff=3019.43 bad=3786/4096 worst_idx=(0, 895) (atol=0.08, rtol=0.08)', 'max_abs': 5.375, 'max_excess': 5.040625095367432}

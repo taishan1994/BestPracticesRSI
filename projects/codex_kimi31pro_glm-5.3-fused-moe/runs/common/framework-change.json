@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "glm-moe-grouped-interface-and-score-bootstrap",
+  "recorded_at": "2026-12-13T07:17:30+00:00",
+  "title": "分组 MoE 接口核验、时钟边界和评分依赖补齐",
+  "summary": "从 GLM-5.3 Fused MoE 的路由/分组/评分初始化实测出发，模板新增原始 route 五元组核验、空专家零工作量、矩阵真值锚点、设备指针数组与 memcheck 要求；分离 CPU 初始化、JIT 与实际计时；硬件 registry 和参数平台作为部署前依赖校验。",
+  "rationale": "本项目出现路由权重二次置换、路由计数覆盖、松散的 row/column 映射误设、空专家混进分组、shader构建等待，以及 registry 缺失导致 scoring bootstrap 失败。格式化的代码调用并不等于数学或评分可运行，必须按层验证。",
+  "status": "validated",
+  "project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+  "files": [
+    "OptimizationRSI/templates/operator-optimization.md",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/src/hardware/__init__.py"
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c06_official_control/progress4.log",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/cutlass_test.log",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/c07_grouped_lt/sanitizer.log",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/common/hardware-bootstrap.log",
+    "projects/codex_kimi31pro_GLM-5.3-Fused-MoE/runs/common/clocks-capability.log"
+  ],
+  "validation": "模板条目与原始全形状基线检查的 PASS 及 CUTLASS proof/分组候选多形态对照互证；register lookup 输出仍为 bf16=500、bandwidth=1800。锁频权限仍不可用，因此这不是同频性能晋级证明，也不是领先榜首的结论。",
+  "source_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": [
+    "OptimizationRSI",
+    "BenchmarkBootstrap"
+  ]
+}

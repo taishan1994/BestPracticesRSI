@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "round-045-t1-four-warp-gemv-01",
+  "project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "round": 45,
+  "recorded_at": "2026-12-14T10:09:50+00:00",
+  "title": "T=1四独立warp/lane4标量GEMV数值18条全过但配对1.817倍更慢，拒绝晋级",
+  "summary": "R045把R044每block一个32-thread warp、每lane八输出改为四个独立warp、每lane四输出；修正版每512原始输出一个72-block grid的block，仍是真实FP32 dot、[K,M] BF16权重、原gate/up round-trip和九路combine。H17a九组合共18条C010/GEMV对reference全部通过且finite。H17b在同一输入与C010 packed tensors下完成AB/BA五轮，四个有效同频配对新GEMV 0.7628800272941589ms、C010 0.4198399931192398ms，时间比1.8170732655225903，未过0.90或0.350ms门限。相对R044的0.821760ms有小幅下降，但没有通过预登记，拒绝C011。",
+  "workload": "同一物理GPU UUID GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36（SM120/188SM/128MiB L2），T=1、H4096/I2048、8 routed + shared的真实9条route与全部选中BF16权重，无activation/weight量化或输出缓存。正确性为seed42/123/456×nominal/small_hidden/large_hidden×C010/GEMV共18条全过；有效tolerance沿用官方接口。性能为seed2026同baseline模型与同C010 packed BF16 tensors，10 warmup/15 samples/128MiB flush/CUDA event median、AB/BA五轮。保留150个原始sample和前后SM/mem clock，4组前后完全相等；round0 2400/12481→2392/12481排除，其他组为2392或2287/12481。不锁频，不借用旧官方0.415424ms算A/B。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": "round-027-c010-device-groups-01",
+  "metrics": {
+    "peak_fraction": null
+  },
+  "targets": {
+    "strict_public_peak_fraction_exclusive": 0.144,
+    "strong_peak_fraction_exclusive": 0.15,
+    "beat_public_0_1440": false,
+    "beat_strong_0_1500": false
+  },
+  "decision": "H17a通过，H17b失败：4/5有效配对下0.762880ms对C010 0.419840ms，比值1.817073，绝对时间未达到0.350ms。关闭四独立warp、标量K-loop/lane4的这版实现，不晋级C011，没有六shape官评。下一轮变换为BF16 m16n8k16 N=1及显式fragment权重layout，不再假定只改标量warp数会成功；仍需同样的独立数值和速度门禁。",
+  "limitations": "仅是单shape探针，无原生54、memcheck、9audit、独立完整官方候选或trajectory新点。0.594TB/s为逻辑权重字节/forward event time，不是DRAM counter；未测cache、sector、stall、SM active或分kernel profile，不能把72 blocks直接解释为只有38%利用率或归罪单一cache。v1 grid算术使部分地址可能被重复，在0 case/0 timing时TaskStop，raw running未改写为完成；该错版没有速度或数值结论。有效数据为已修正72×512每route覆盖一次的v2。v1的source/object/resource按原hash保存，v2保存独立source/build/hash。18条同协议数值和150个时间样本足以证明本预注册门禁失败，但不证明所有N=1设计或MFU均不可改善。官方最佳仍C010 0.0967。",
+  "stages": [
+    {
+      "name": "initial_grid_build_and_pre_numeric_stop",
+      "status": "completed"
+    },
+    {
+      "name": "corrected_72block_four_warp_build_and_h17a_nine_combinations",
+      "status": "completed"
+    },
+    {
+      "name": "h17b_ab_ba_five_round_speed_gate",
+      "status": "failed"
+    },
+    {
+      "name": "c011_dispatch_full54_memcheck_audit_and_official_shapes",
+      "status": "skipped"
+    }
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/diagnosis-before.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/revision-note-v1.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/diagnosis-after.md",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/probe-v1.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/probe-v1-stop.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/t1_packed_gemv_lane4_probe-v1.cu",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/probe-v1.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/probe-v2.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/probe-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/probe-v2.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/t1_packed_gemv_probe-v2.py",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/resource-usage-v2.txt",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/evidence-manifest-v2.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/device-capability-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r045-t1-four-warp-gemv/unit-tests-v1.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/t1_packed_gemv_lane4_probe.cu"
+  ],
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-shell-safe-logged-launcher"],
+  "hypothesis": "在真实权重/计算不变的条件下，把单warp/长lane8依赖改为四warp/短lane4依赖，可能提高K-direction加载与FP32流水重叠并达到0.350ms。数值18/18确认方法可行，但72个block、每lane四累加器的修正版median 0.762880ms，对比C010仍慢1.817073倍；独立warp/标量loop调整的假设不足，需改变MMA和B fragment全局布局，不能继续靠此调度走向候选。",
+  "previous_probe": {
+    "round_id": "round-044-t1-packed-gemv-01",
+    "gemv_median_ms": 0.8217599987983704,
+    "time_ratio": 1.9621026855719645,
+    "official_score": null,
+    "new_improvement_claim": false
+  }
+}

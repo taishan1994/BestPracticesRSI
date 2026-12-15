@@ -1,0 +1,36 @@
+{
+  "kind": "int8_rb3_fused_dequant_a_side_stack_probe",
+  "variant": "G experts stacked along M, tokens as single N-tile",
+  "orientation": "A = [G*4096, K] stacked packed rb3 weights; B = x [tokens, K] ColumnMajor(K); C/D [G*4096, tokens]. Per-expert work equals C010's first grouped GEMM at route_count <= 128, with G experts concurrent.",
+  "predecessor": "r041/int8_rb3_fused_a_gemm_probe.cu@a262eb912447ee48dabad11254576c903af9d6a7c1f35cf22fd771db21ec2918",
+  "scope": "Aggregate single-layer W1 prototype only. No routing, W2, SiLU, grouped schedule, memcheck, correctness gate, candidate, official score or speedup claim.",
+  "candidate": false,
+  "native_status": "probe_only",
+  "device_uuid": "GPU-d1c82c9d-b0e0-c004-0aa0-9998d4dffa36",
+  "physical_index": 6,
+  "experts": 32,
+  "tokens": 128,
+  "shape": {
+    "M_total": 131072,
+    "N_tokens": 128,
+    "K": 4096
+  },
+  "script_sha256": "efb34e1f29bd34359a80ec0180ca6c4cbfe3632b8e84936158aefe03dd33cf3f",
+  "cuda_source_sha256": "a262eb912447ee48dabad11254576c903af9d6a7c1f35cf22fd771db21ec2918",
+  "r037_source_sha256": "d865778d131203d7c34db5438cac158cf6a6f0f302871515cd5321074bc9a271",
+  "r030_script_sha256": "a20d8950d4be7ab614191113c4127daf9c1030c90361710aad8102741551cba4",
+  "reference_sha256": "5eb967d49a972f31e400725c3e4b5e16835e7729e5b05a1518c2ea72a0d5b0f9",
+  "packed_reference_equal_r030": true,
+  "max_abs_roundtrip_error": 7.64140859246254e-05,
+  "hypotheses": {
+    "H9_fused_equal_plain_bitwise": true,
+    "H10b_fused_over_plain_time_ratio": 0.8
+  },
+  "correctness": [],
+  "timing": [],
+  "shared_storage_bytes": 32768,
+  "status": "error",
+  "passed": false,
+  "shared_storage_bytes_plain": 32768,
+  "error": "RuntimeError: The size of tensor a (4096) must match the size of tensor b (131072) at non-singleton dimension 0"
+}

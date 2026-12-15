@@ -1,0 +1,157 @@
+NVCC_SOURCE=/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF native_moe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c01_build -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu -o native_moe.cuda.o 
+FAILED: [code=2] native_moe.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF native_moe.cuda.o.d -DTORCH_EXTENSION_NAME=glm52_c01_build -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu -o native_moe.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(35): error: class "c10::Device" has no member "to"
+      auto di=device.to(torch::kLong);
+                     ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(56): error: a variable declared with an auto type specifier cannot appear in its own initializer
+    do {auto e=(cudaMemcpyAsync(p.a.data_ptr(),a.data(),e*8,cudaMemcpyHostToDevice,stream)); 
+                                                        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(57): error: a variable declared with an auto type specifier cannot appear in its own initializer
+    do {auto e=(cudaMemcpyAsync(p.b.data_ptr(),b.data(),e*8,cudaMemcpyHostToDevice,stream)); 
+                                                        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(58): error: a variable declared with an auto type specifier cannot appear in its own initializer
+    do {auto e=(cudaMemcpyAsync(p.c.data_ptr(),c.data(),e*8,cudaMemcpyHostToDevice,stream)); 
+                                                        ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(65): error: class "<unnamed>::Meta" has no member "ldad"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,p.op1.data_ptr<cublasOperation_t>(),p.op2.data_ptr<cublasOperation_t>(), p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(),p.alpha.data_ptr<float>(),A,CUDA_R_16BF,p.ldad.data_ptr<int>(),B,CUDA_R_16BF,p.ldad.data_ptr<int>(),p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                            ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(65): error: type name is not allowed
+    do {auto e=(cublasGemmGroupedBatchedEx(h,p.op1.data_ptr<cublasOperation_t>(),p.op2.data_ptr<cublasOperation_t>(), p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(),p.alpha.data_ptr<float>(),A,CUDA_R_16BF,p.ldad.data_ptr<int>(),B,CUDA_R_16BF,p.ldad.data_ptr<int>(),p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                          ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(65): error: expected an expression
+    do {auto e=(cublasGemmGroupedBatchedEx(h,p.op1.data_ptr<cublasOperation_t>(),p.op2.data_ptr<cublasOperation_t>(), p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(),p.alpha.data_ptr<float>(),A,CUDA_R_16BF,p.ldad.data_ptr<int>(),B,CUDA_R_16BF,p.ldad.data_ptr<int>(),p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(65): error: class "<unnamed>::Meta" has no member "ldad"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,p.op1.data_ptr<cublasOperation_t>(),p.op2.data_ptr<cublasOperation_t>(), p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(),p.alpha.data_ptr<float>(),A,CUDA_R_16BF,p.ldad.data_ptr<int>(),B,CUDA_R_16BF,p.ldad.data_ptr<int>(),p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(65): error: type name is not allowed
+    do {auto e=(cublasGemmGroupedBatchedEx(h,p.op1.data_ptr<cublasOperation_t>(),p.op2.data_ptr<cublasOperation_t>(), p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(),p.alpha.data_ptr<float>(),A,CUDA_R_16BF,p.ldad.data_ptr<int>(),B,CUDA_R_16BF,p.ldad.data_ptr<int>(),p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                                               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(65): error: expected an expression
+    do {auto e=(cublasGemmGroupedBatchedEx(h,p.op1.data_ptr<cublasOperation_t>(),p.op2.data_ptr<cublasOperation_t>(), p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(),p.alpha.data_ptr<float>(),A,CUDA_R_16BF,p.ldad.data_ptr<int>(),B,CUDA_R_16BF,p.ldad.data_ptr<int>(),p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                                                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(65): error: a variable declared with an auto type specifier cannot appear in its own initializer
+    do {auto e=(cublasGemmGroupedBatchedEx(h,p.op1.data_ptr<cublasOperation_t>(),p.op2.data_ptr<cublasOperation_t>(), p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(),p.alpha.data_ptr<float>(),A,CUDA_R_16BF,p.ldad.data_ptr<int>(),B,CUDA_R_16BF,p.ldad.data_ptr<int>(),p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                                                                                                                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: type name is not allowed
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                             ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: expected an expression
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: class "at::Tensor" has no member "data_"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: expected a ")"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: argument of type "int *" is incompatible with parameter of type "const cublasOperation_t *"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                      ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: argument of type "float *" is incompatible with parameter of type "const int *"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                   ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: argument of type "cudaDataType_t" is incompatible with parameter of type "const void *const *"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: argument of type "int *" is incompatible with parameter of type "cudaDataType_t"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: argument of type "const void **" is incompatible with parameter of type "const int *"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                               ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: argument of type "cudaDataType_t" is incompatible with parameter of type "const void *const *"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: too few arguments in function call
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                       ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: a variable declared with an auto type specifier cannot appear in its own initializer
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                                                                                              ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(68): error: expected a ";"
+    do {auto e=(cublasGemmGroupedBatchedEx(h,cublasOperation_t*> (cublasOperation_t*)p.op1.data_ptr(),p.n.data_ptr<int>(),p.m.data_ptr<int>(),p.k.data_ptr<int>(), p.alpha.data_ptr<float>(),B,CUDA_R_16BF,p.k.data_ptr<int>(),A,CUDA_R_16BF,p.k.data_ ptr<int>(), p.beta.data_ptr<float>(),C,CUDA_R_16BF,p.n.data_ptr<int>(),e,p.sizes.data_ptr<int>(),CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                                                                                                                                                                                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(95): error: identifier "CUBLAS_OP" is undefined
+      do {auto e=(cublasGemmEx(handle,CUBLAS_OP N,CUBLAS_OP_N,2*I,T,H,&one, w1n.data_ptr(),CUDA_R_16BF,H,x.data_ptr(),CUDA_R_16BF,H,&zero,gu.data_ptr(),CUDA_R_16BF,2*I,CUBLAS_COMPUTE_32F)); 
+                                      ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(95): error: expected a ")"
+      do {auto e=(cublasGemmEx(handle,CUBLAS_OP N,CUBLAS_OP_N,2*I,T,H,&one, w1n.data_ptr(),CUDA_R_16BF,H,x.data_ptr(),CUDA_R_16BF,H,&zero,gu.data_ptr(),CUDA_R_16BF,2*I,CUBLAS_COMPUTE_32F)); 
+                                                ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(95): error: no instance of overloaded function "cublasGemmEx" matches the argument list
+            argument types are: (cublasHandle_t, <error-type>)
+      do {auto e=(cublasGemmEx(handle,CUBLAS_OP N,CUBLAS_OP_N,2*I,T,H,&one, w1n.data_ptr(),CUDA_R_16BF,H,x.data_ptr(),CUDA_R_16BF,H,&zero,gu.data_ptr(),CUDA_R_16BF,2*I,CUBLAS_COMPUTE_32F)); 
+                  ^
+/usr/local/cuda/include/cublas_api.h(5717): note #3322-D: number of parameters of function "cublasGemmEx(cublasHandle_t, cublasOperation_t, cublasOperation_t, int, int, int, const void *, const void *, cudaDataType, int, const void *, cudaDataType, int, const void *, void *, cudaDataType, int, cudaDataType, cublasGemmAlgo_t)" does not match the call
+  static inline cublasStatus_t cublasGemmEx(cublasHandle_t handle,
+                               ^
+/usr/local/cuda/include/cublas_api.h(3368): note #3322-D: number of parameters of function "cublasGemmEx(cublasHandle_t, cublasOperation_t, cublasOperation_t, int, int, int, const void *, const void *, cudaDataType, int, const void *, cudaDataType, int, const void *, void *, cudaDataType, int, cublasComputeType_t, cublasGemmAlgo_t)" does not match the call
+  cublasStatus_t cublasGemmEx(cublasHandle_t handle,
+                 ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(95): error: expected a ";"
+      do {auto e=(cublasGemmEx(handle,CUBLAS_OP N,CUBLAS_OP_N,2*I,T,H,&one, w1n.data_ptr(),CUDA_R_16BF,H,x.data_ptr(),CUDA_R_16BF,H,&zero,gu.data_ptr(),CUDA_R_16BF,2*I,CUBLAS_COMPUTE_32F)); 
+                                                                                                                                                                                           ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu(100): error: no instance of overloaded function "cublasGemmEx" matches the argument list
+            argument types are: (cublasHandle_t, cublasOperation_t, cublasOperation_t, const int, int, const int, float *, void *, cudaDataType_t, const int, void *, cudaDataType_t, int, float *, void *, cudaDataType_t, const int, cublasComputeType_t)
+      do {auto e=(cublasGemmEx(handle,CUBLAS_OP_T,CUBLAS_OP_T,H,T,I,&one, w2n.data_ptr(),CUDA_R_16BF,I,h.data_ptr(),CUDA_R_16BF,T,&zero,y.data_ptr(),CUDA_R_16BF,H,CUBLAS_COMPUTE_32F)); 
+                  ^
+/usr/local/cuda/include/cublas_api.h(5717): note #3322-D: number of parameters of function "cublasGemmEx(cublasHandle_t, cublasOperation_t, cublasOperation_t, int, int, int, const void *, const void *, cudaDataType, int, const void *, cudaDataType, int, const void *, void *, cudaDataType, int, cudaDataType, cublasGemmAlgo_t)" does not match the call
+  static inline cublasStatus_t cublasGemmEx(cublasHandle_t handle,
+                               ^
+/usr/local/cuda/include/cublas_api.h(3368): note #3322-D: number of parameters of function "cublasGemmEx(cublasHandle_t, cublasOperation_t, cublasOperation_t, int, int, int, const void *, const void *, cudaDataType, int, const void *, cudaDataType, int, const void *, void *, cudaDataType, int, cublasComputeType_t, cublasGemmAlgo_t)" does not match the call
+  cublasStatus_t cublasGemmEx(cublasHandle_t handle,
+                 ^
+
+29 errors detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/codex_kimi31pro_GLM-5.3-Fused-MoE/kernels/glm52_fused_moe/candidates/c01_grouped_cublas/native_moe.cu".
+ninja: build stopped: subcommand failed.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '8']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'glm52_c01_build'

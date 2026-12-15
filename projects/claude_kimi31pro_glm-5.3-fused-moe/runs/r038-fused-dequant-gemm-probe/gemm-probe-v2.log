@@ -1,0 +1,55 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2753, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 2.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.py", line 318, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.py", line 178, in main
+    ext = extension()
+          ^^^^^^^^^^^
+  File "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.py", line 40, in extension
+    _EXTENSION = load(
+                 ^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 1804, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2247, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2408, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2770, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'int8_rb3_fused_gemm_probe_ext': [1/2] /usr/local/cuda/bin/nvcc -MD -MF int8_rb3_fused_gemm_probe.cuda.o.d -DTORCH_EXTENSION_NAME=int8_rb3_fused_gemm_probe_ext -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_100,code=sm_100 -gencode=arch=compute_120,code=compute_120 -gencode=arch=compute_120,code=sm_120 -gencode=arch=compute_75,code=sm_75 -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 -lineinfo --fmad=false -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu -o int8_rb3_fused_gemm_probe.cuda.o 
+FAILED: [code=2] int8_rb3_fused_gemm_probe.cuda.o 
+/usr/local/cuda/bin/nvcc -MD -MF int8_rb3_fused_gemm_probe.cuda.o.d -DTORCH_EXTENSION_NAME=int8_rb3_fused_gemm_probe_ext -DTORCH_API_INCLUDE_EXTENSION_H -I/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_100,code=sm_100 -gencode=arch=compute_120,code=compute_120 -gencode=arch=compute_120,code=sm_120 -gencode=arch=compute_75,code=sm_75 -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O3 -lineinfo --fmad=false -std=c++17 -c /home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu -o int8_rb3_fused_gemm_probe.cuda.o 
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu(285): error: no instance of overloaded function "cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<N>::get_tiled_shape [with N=1]" matches the argument list
+            argument types are: (cutlass::gemm::GemmCoord (int, int, int), {...}, int)
+            object type is: <unnamed>::Swizzle
+    cutlass::gemm::GemmCoord grid_shape = swizzle.get_tiled_shape(
+                                                  ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/threadblock/threadblock_swizzle.h(95): note #3322-D: number of parameters of function "cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<N>::get_tiled_shape(cutlass::conv::Operator, const cutlass::conv::Conv3dProblemSize &, cutlass::gemm::GemmCoord, int) [with N=1]" does not match the call
+   static GemmCoord get_tiled_shape(
+                    ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/threadblock/threadblock_swizzle.h(79): note #3322-D: number of parameters of function "cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<N>::get_tiled_shape(cutlass::conv::Operator, const cutlass::conv::Conv2dProblemSize &, cutlass::gemm::GemmCoord, int) [with N=1]" does not match the call
+   static GemmCoord get_tiled_shape(
+                    ^
+/home/redacted1/p6000/BestPracticesRSI/third_party/cutlass-4.3.5/include/cutlass/gemm/threadblock/threadblock_swizzle.h(65): note #3326-D: function "cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<N>::get_tiled_shape(cutlass::gemm::GemmCoord, cutlass::gemm::GemmCoord, int) [with N=1]" does not match because argument #1 does not match parameter
+   static GemmCoord get_tiled_shape(
+                    ^
+
+/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu(283): warning #114-D: function "<unnamed>::problem_size" was referenced but not defined
+    cutlass::gemm::GemmCoord problem_size(int(M), int(N), int(K));
+                             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+1 error detected in the compilation of "/home/redacted1/p6000/BestPracticesRSI/projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/int8_rb3_fused_gemm_probe.cu".
+ninja: build stopped: subcommand failed.
+

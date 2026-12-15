@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "glm-kernel-isolated-extension-verification",
+  "source_project": "projects/claude_kimi31pro_GLM-5.3-Fused-MoE",
+  "frameworks": ["OptimizationRSI"],
+  "title": "隔离前向工具日志调用修复与真实多shape验证",
+  "summary": "在独立扩展构建目录与逐forward同步隔离基础上，修正isolate_forward.py把flush误传给json.dumps导致的诊断退出，改为只对print使用flush；新增小型MoE CPU fixture，核对routing、shared expert、gate/up和BF16 roundtrip，不侵入官方reference/check/benchmark。",
+  "rationale": "R027第一次C010 T=1前向已完成并保存nominal通过记录，却因诊断工具JSON日志参数错误exit 1。工具失败不应被记成kernel失败，已保存的局部数值记录也不能误写成全shape通过。框架需要在GPU操作上留下逐调用真实进度，同时保留未完成和工具故障的区别。",
+  "files": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/benchmarks/tools/isolate_forward.py",
+    "tests/test_fp8_numerics.py"
+  ],
+  "evidence": [
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/nominal.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/nominal.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/nominal-v2.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/nominal-v2.log.launcher.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/memcheck-all.log",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r027-c010-device-groups-lda/memcheck-all.json",
+    "projects/claude_kimi31pro_GLM-5.3-Fused-MoE/runs/r026-fp8-numerics/simulation-unit-tests-v3.log"
+  ],
+  "validation": "5项CPU fixture在上机前通过。C010以seed2026、每shape三calls完成T=1/17/512/1000/4096/8192共18次显式同步nominal检查，全部通过且finite=true，launcher exit 0。未改变compiled C010候选，随后同一候选6个memcheck forward报告ERROR SUMMARY: 0 errors并有exit 0元数据。这只验证局部工具与候选预检，不替代54组合、9项audit、严格频率配对或完整官方门禁；memcheck不涵盖race/leak且不作性能解释。",
+  "status": "validated",
+  "recorded_at": "2026-12-13T14:47:00+00:00",
+  "knowledge_refs": [],
+  "knowledge_uses": [],
+  "change_refs": ["glm-kernel-isolated-extension-builds"]
+}

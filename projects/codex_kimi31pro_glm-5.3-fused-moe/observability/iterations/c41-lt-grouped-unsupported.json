@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "c41-lt-grouped-unsupported",
+  "project": "projects/codex_kimi31pro_glm-5.3-fused-moe",
+  "round": 41,
+  "recorded_at": "2026-12-13T17:10:00+00:00",
+  "title": "cuBLASLt grouped prototype未获得有效算法，不能接入正式路径",
+  "summary": "从C38未完成Lt grouped原型开始，实现独立小矩阵接口合同验证。实测初始heuristic CUBLAS_STATUS_NOT_SUPPORTED=15；补全偏好与device ld之后averageK设置返回INVALID_VALUE=7。改变prefs到64位lvalue可配置avgK，但最终普通heuristic仍为NOT_SUPPORTED=15。单组、colorder、无DR/DC hint对照亦相同。未得到可验证输出或性能，不能将C38/C41引入正式MoE。",
+  "workload": "独立C++微probe，CUDA13.2, cuBLASLt库13.3.0.5，GPU5 sm120；不是全量MoE不是benchmark。BF16 A/B及CPU FP32 dot oracle设计，尚未达到数学验证步。",
+  "status": "failed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "decision": "此接口原型当前没获得可用算法，不修改正式worker、不进官方曲线或产生分数。转向实际可执行的routing GEMM调度与权重流，不再用更换API名称代替性能。",
+  "limitations": "多数小例在API层早于unit-output中断，一些生成临时数组传址、lvalue missing等脚本故障有build失败；没有数值PASS、性能数据。该结论不能泛化为硬件永远不支持GroupedLt，只针对当前原型、平台合同未解决的接入。时钟权限与此无关。",
+  "stages": [
+    {
+      "name": "分组descriptor、版本/dynamic path核实",
+      "status": "completed"
+    },
+    {
+      "name": "不同attributes的返回码对照",
+      "status": "completed"
+    },
+    {
+      "name": "未获支持算法输出而淘汰",
+      "status": "completed"
+    }
+  ],
+  "evidence": [
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c41_lt_grouped/capability.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c41_lt_grouped/desc/colorder.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c41_lt_grouped/desc/no-hints.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c41_lt_grouped/desc/scalar.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c41_lt_grouped/initial.log",
+    "projects/codex_kimi31pro_glm-5.3-fused-moe/runs/c41_lt_grouped/ld-ab.log"
+  ],
+  "knowledge_refs": [
+    "knowledge/methodologies/kda-kernel-design-agents.md"
+  ],
+  "knowledge_uses": [
+    {
+      "ref": "knowledge/methodologies/kda-kernel-design-agents.md",
+      "usage": "先在独立小case验证新grouped API而非全量权重，发现API不支持输出后及时退出并保留不合适的路径，避免无效原型进入主job。"
+    }
+  ],
+  "change_refs": [],
+  "hypothesis": "预期Lt grouped可能改善原生队列调度；现实中此未成熟原型未通过实际算法查询，不能断言有kernel收益或比现有C40更强。",
+  "candidate_label": "C41",
+  "scene_label": "筛选与诊断",
+  "archived_metrics": {
+    "peak_fraction": null,
+    "relative_speedup": null
+  },
+  "metrics": {},
+  "archived_change_ids": [],
+  "original_comparison_key": null,
+  "original_baseline_id": "c40-decode-parallel-official",
+  "archived_unlinked_refs": [],
+  "original_project": "projects/codex_kimi31pro_GLM-5.3-Fused-MoE"
+}
