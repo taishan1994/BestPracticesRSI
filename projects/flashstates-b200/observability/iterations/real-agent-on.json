@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "real-agent-on",
+  "project": "projects/flashstates-b200",
+  "round": 0,
+  "recorded_at": "2026-12-16T00:00:00+08:00",
+  "title": "开启 FlashStates 并续接实际 Agent 输出",
+  "summary": "开启 FlashStates 并续接实际 Agent 输出",
+  "workload": "B200 TP1，Python Requests issue #2931，两组均运行 8 轮",
+  "status": "observed",
+  "comparison_key": "real-agent-off",
+  "baseline_id": "real-agent-off",
+  "metrics": {
+    "ttft_ms": 53.82,
+    "tpot_ms": 10.63,
+    "throughput_tok_s": null,
+    "output_tok_s_per_gpu": null
+  },
+  "decision": "相同补丁通过指定回归检查，前沿额外命中 3024 Token。",
+  "limitations": "单次任务 A/B。TTFT 取后续轮均值。 时间为归档日期。",
+  "evidence": [
+    "projects/flashstates-b200/README.md"
+  ]
+}

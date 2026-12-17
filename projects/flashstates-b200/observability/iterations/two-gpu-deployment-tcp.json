@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "two-gpu-deployment-tcp",
+  "project": "projects/flashstates-b200",
+  "round": 0,
+  "recorded_at": "2026-12-17T00:00:00+08:00",
+  "title": "PD TCP 直传",
+  "summary": "PD TCP 直传",
+  "workload": "双 B200，AgentX C10，每卡 100 GB KV，FlashStates 开启",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "ttft_ms": 13182,
+    "tpot_ms": 21.78,
+    "throughput_tok_s": 99.94,
+    "output_tok_s_per_gpu": 49.97
+  },
+  "decision": "P90 TTFT 12.588 s，SLA 内吞吐 38.04 token/s。",
+  "limitations": "部分配置的物理卡对不同。PD 各组均为 1P1D。 时间为归档日期。",
+  "evidence": [
+    "projects/flashstates-b200/README.md"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "standard-agentx-off",
+  "project": "projects/flashstates-b200",
+  "round": 0,
+  "recorded_at": "2026-12-16T00:00:00+08:00",
+  "title": "普通 LRU 前缀缓存",
+  "summary": "普通 LRU 前缀缓存",
+  "workload": "B200 TP1，AgentX C10，自动 KV 配额",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "ttft_ms": 1453,
+    "tpot_ms": 24.25,
+    "throughput_tok_s": 168.92,
+    "output_tok_s_per_gpu": 168.92
+  },
+  "decision": "P90 TTFT 2.968 s，P90 TPOT 28.17 ms。",
+  "limitations": "各一个 20 分钟窗口，起始缓存历史有差异，开启组前沿额外命中为零。 时间为归档日期。",
+  "evidence": [
+    "projects/flashstates-b200/README.md"
+  ]
+}

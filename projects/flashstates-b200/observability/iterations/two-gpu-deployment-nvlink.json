@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "two-gpu-deployment-nvlink",
+  "project": "projects/flashstates-b200",
+  "round": 0,
+  "recorded_at": "2026-12-17T00:00:00+08:00",
+  "title": "PD NVLink 直传",
+  "summary": "PD NVLink 直传",
+  "workload": "双 B200，AgentX C10，每卡 100 GB KV，FlashStates 开启",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "ttft_ms": 1768,
+    "tpot_ms": 18.34,
+    "throughput_tok_s": 194.6,
+    "output_tok_s_per_gpu": 97.3
+  },
+  "decision": "P90 TTFT 4.357 s，SLA 内吞吐 156.51 token/s。",
+  "limitations": "部分配置的物理卡对不同。PD 各组均为 1P1D。 时间为归档日期。",
+  "evidence": [
+    "projects/flashstates-b200/README.md"
+  ]
+}

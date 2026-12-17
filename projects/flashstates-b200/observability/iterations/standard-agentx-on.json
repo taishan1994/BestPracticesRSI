@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "standard-agentx-on",
+  "project": "projects/flashstates-b200",
+  "round": 0,
+  "recorded_at": "2026-12-16T00:00:00+08:00",
+  "title": "开启 FlashStates，沿用历史文本回放",
+  "summary": "开启 FlashStates，沿用历史文本回放",
+  "workload": "B200 TP1，AgentX C10，自动 KV 配额",
+  "status": "observed",
+  "comparison_key": null,
+  "baseline_id": null,
+  "metrics": {
+    "ttft_ms": 1678,
+    "tpot_ms": 25.95,
+    "throughput_tok_s": 161.27,
+    "output_tok_s_per_gpu": 161.27
+  },
+  "decision": "P90 TTFT 4.191 s，P90 TPOT 34.28 ms。",
+  "limitations": "各一个 20 分钟窗口，起始缓存历史有差异，开启组前沿额外命中为零。 时间为归档日期。",
+  "evidence": [
+    "projects/flashstates-b200/README.md"
+  ]
+}

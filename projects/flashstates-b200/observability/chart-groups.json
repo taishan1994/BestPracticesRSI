@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "default_group": "nvlink-pd",
+  "groups": [
+    {
+      "id": "standard-agentx",
+      "title": "非 PD TP1 · 标准 AgentX",
+      "note": "各一个 20 分钟窗口，起始缓存历史有差异，开启组前沿额外命中为零。",
+      "points": [
+        {
+          "id": "standard-agentx-off",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "standard-agentx-on",
+          "label": "AgentX C10"
+        }
+      ]
+    },
+    {
+      "id": "live-agentx",
+      "title": "非 PD TP1 · 论文式 Token 回放",
+      "note": "每组一个 20 分钟窗口。",
+      "points": [
+        {
+          "id": "live-agentx-off",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "live-agentx-on",
+          "label": "AgentX C10"
+        }
+      ]
+    },
+    {
+      "id": "nvlink-pd",
+      "title": "NVLink PD 1P1D · FlashStates × Store",
+      "note": "每组一个 20 分钟窗口。FlashStates 开关按相同 Store 状态配对。",
+      "points": [
+        {
+          "id": "nvlink-pd-no-store-off",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "nvlink-pd-no-store-on",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "nvlink-pd-store-off",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "nvlink-pd-store-on",
+          "label": "AgentX C10"
+        }
+      ]
+    },
+    {
+      "id": "two-gpu-deployment",
+      "title": "两卡部署 · TP2 与 PD 网络对照",
+      "note": "部分配置的物理卡对不同。PD 各组均为 1P1D。",
+      "points": [
+        {
+          "id": "two-gpu-deployment-tp2",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "two-gpu-deployment-tcp",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "two-gpu-deployment-tcp-store",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "two-gpu-deployment-nvlink",
+          "label": "AgentX C10"
+        },
+        {
+          "id": "two-gpu-deployment-nvlink-store",
+          "label": "AgentX C10"
+        }
+      ]
+    },
+    {
+      "id": "real-agent",
+      "title": "非 PD TP1 · 真实 Agent",
+      "note": "单次任务 A/B。TTFT 取后续轮均值。",
+      "points": [
+        {
+          "id": "real-agent-off",
+          "label": "Requests #2931"
+        },
+        {
+          "id": "real-agent-on",
+          "label": "Requests #2931"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 **2026-12-17 · Qwen3.8-27B BF16 · NVIDIA B200 · 单机实测**
 
+[在线 Dashboard](https://taishan1994.github.io/BestPracticesRSI/?project=projects%2Fflashstates-b200) · 查看五组实验、测点详情和报告证据。
+
 ## 1. 结论
 
 - **非 PD，单卡 TP1。** 标准 AgentX 回放中，FlashStates 未产生额外前沿命中，开启时平均 TTFT 上升 15.5%，两组最大实测达标并发均为 10。改用沿用真实输出 Token ID 的论文式回放后，开启 FlashStates 使平均 TTFT 下降 31.7%，单卡吞吐增加 5.2%，且只有开启组通过 P90 门槛。

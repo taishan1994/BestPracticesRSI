@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "nvlink-pd-store-on",
+  "project": "projects/flashstates-b200",
+  "round": 0,
+  "recorded_at": "2026-12-17T00:00:00+08:00",
+  "title": "开启 FlashStates，启用 CPU Store",
+  "summary": "开启 FlashStates，启用 CPU Store",
+  "workload": "双 B200，NVLink 1P1D，AgentX C10，每卡 100 GB KV",
+  "status": "observed",
+  "comparison_key": "nvlink-pd-store-off",
+  "baseline_id": "nvlink-pd-store-off",
+  "metrics": {
+    "ttft_ms": 1384,
+    "tpot_ms": 18.36,
+    "throughput_tok_s": 197.14,
+    "output_tok_s_per_gpu": 98.57
+  },
+  "decision": "P90 TTFT 2.002803 s，SLA 内吞吐 170.61 token/s。",
+  "limitations": "每组一个 20 分钟窗口。FlashStates 开关按相同 Store 状态配对。 时间为归档日期。",
+  "evidence": [
+    "projects/flashstates-b200/README.md"
+  ]
+}

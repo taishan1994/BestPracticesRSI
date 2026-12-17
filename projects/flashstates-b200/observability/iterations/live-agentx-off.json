@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "live-agentx-off",
+  "project": "projects/flashstates-b200",
+  "round": 0,
+  "recorded_at": "2026-12-16T00:00:00+08:00",
+  "title": "普通 LRU 前缀缓存",
+  "summary": "普通 LRU 前缀缓存",
+  "workload": "B200 TP1，AgentX C10，真实输出 Token ID 续接，100 GB KV",
+  "status": "baseline",
+  "comparison_key": "live-agentx-off",
+  "baseline_id": null,
+  "metrics": {
+    "ttft_ms": 1879,
+    "tpot_ms": 28.98,
+    "throughput_tok_s": 159.81,
+    "output_tok_s_per_gpu": 159.81
+  },
+  "decision": "P90 TTFT 2.747 s，P90 TPOT 40.75 ms。",
+  "limitations": "每组一个 20 分钟窗口。 时间为归档日期。",
+  "evidence": [
+    "projects/flashstates-b200/README.md"
+  ]
+}
