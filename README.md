@@ -12,6 +12,8 @@ BestPracticesRSI 是一套面向大模型推理部署和算子优化的实验工
 
 [英文论文 PDF](paper/BestPracticesRSI.pdf) · [LaTeX 源码与图表复现](paper/README.md)
 
+[FlashStates B200 实验归档](projects/flashstates-b200/README.md) · 标准与论文式 AgentX 回放、真实 Agent、NVLink PD 与非 PD 双卡对照。
+
 ## Dashboard
 
 [KernelBench CUDA 三项实验与复现步骤](benchmarks/kernelbench-cuda/README.md) · GLM Fused MoE、DeepSeek NSA、MegaQwen Decode。启动本地服务后，从项目筛选器选择任一算子即可切换三张结果卡。
